@@ -13,5 +13,8 @@ This folder is the standalone version. It runs as a normal website, installs to 
 ## Install it on an iPhone
 Open the address in Safari, tap **Share → Add to Home Screen**, and tap **Add**.
 
+## Sign in and your own plan
+The first time someone opens the app, a short questionnaire (age, height, weight, goal, experience, days a week, session length, equipment, focus areas, anything to go easy on) builds their plan and protein target. After that the app opens straight to their next workout. Each person gets their own profile with an optional 4-digit PIN, so two people can even share one phone. Use the round button at the top right to switch person, add a person, or redo the questions.
+
 ## Your log
-Workouts are saved in the browser on each device. To move your log between devices or from the Claude version, use **History → Backup code**: copy the code on one device and paste it into **Restore** on the other.
+Workouts are saved in the browser on each device, separately for each person. To move your log between devices or from the Claude version, use **History → Backup code**: copy the code on one device and paste it into **Restore** on the other.
