@@ -338,16 +338,16 @@ const JOE=[
  [["rdl","Romanian deadlift",3,8,10,"2 min","Dumbbell RDL"]],
  [["leg-ext","Leg extension",3,12,15,"60 s","Sissy squat"],["sl-curl","Seated leg curl",3,10,12,"60 s","Standing single-leg curl"]],
  [["ht-machine","Hip thrust machine",3,8,12,"75 s","Smith machine hip thrust"],["seat-calf","Seated calf raise",3,12,20,"75 s","Standing calf raise"]]]},
-{id:"push",n:"Push",f:"Chest, shoulders and triceps",b:[
+{id:"push",n:"Push",f:"Chest, shoulders and triceps, plus leg press",b:[
  [["bench","Flat barbell bench press",3,6,10,"2–2.5 min","Dumbbell bench press"]],
  [["m-chest","Machine chest press",3,8,12,"2 min","Incline machine press"]],
  [["c-lat","Cable lateral raise",4,12,20,"60 s","Dumbbell lateral raise"],["pec-deck","Pec deck",3,12,15,"60 s","Cable fly"]],
- [["rope-pd","Rope triceps pushdown",3,10,15,"60 s","Straight-bar pushdown"],["woodchop","Cable woodchop (each side)",3,12,15,"60 s","Pallof press"]]]},
-{id:"pull",n:"Pull",f:"Back, rear delts and biceps",b:[
+ [["rope-pd","Rope triceps pushdown",3,10,15,"60 s","Straight-bar pushdown"],["lp","Leg press",3,10,15,"90 s","Hack squat"]]]},
+{id:"pull",n:"Pull",f:"Back, rear delts, biceps and hamstrings",b:[
  [["wg-pd","Wide-grip lat pulldown",3,8,12,"2 min","Assisted pull-up machine"]],
  [["cable-row","Seated cable row",3,8,12,"2 min","Machine row"]],
  [["rev-pec","Reverse pec deck",3,12,20,"60 s","Rear-delt cable fly"],["db-lat","Dumbbell lateral raise",4,12,20,"60 s","Machine lateral raise"]],
- [["inc-curl","Incline dumbbell curl",3,10,12,"60 s","Bayesian cable curl"],["hammer","Hammer curl",3,10,12,"60 s","Rope cable hammer curl"]]]}
+ [["inc-curl","Incline dumbbell curl",3,10,12,"60 s","Bayesian cable curl"],["sl-curl","Seated leg curl",3,10,12,"60 s","Standing single-leg curl"]]]}
 
 ];
 let P=JOE;
@@ -366,7 +366,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let E={};
-const LEGACY=[["rev-curl","Reverse-grip EZ curl",2,12,15,"60 s","Reverse cable curl"],["smith-sq","Smith machine squat",3,6,10,"2.5–3 min","Hack squat"],["lp","Leg press",3,10,15,"75 s","Pendulum squat"],["lp-calf","Leg press calf raise",3,10,15,"60 s","Calf raise machine"],["cc-raise","Captain's chair knee raise",3,10,15,"60 s","Reverse crunch on a bench"],["ab-machine","Ab crunch machine",3,10,15,"60 s","Cable crunch"]];
+const LEGACY=[["rev-curl","Reverse-grip EZ curl",2,12,15,"60 s","Reverse cable curl"],["smith-sq","Smith machine squat",3,6,10,"2.5–3 min","Hack squat"],["lp","Leg press",3,10,15,"75 s","Pendulum squat"],["lp-calf","Leg press calf raise",3,10,15,"60 s","Calf raise machine"],["cc-raise","Captain's chair knee raise",3,10,15,"60 s","Reverse crunch on a bench"],["ab-machine","Ab crunch machine",3,10,15,"60 s","Cable crunch"],["woodchop","Cable woodchop (each side)",3,12,15,"60 s","Pallof press"]];
 function buildE(){E={};P.forEach(d=>d.b.forEach(bl=>bl.forEach(e=>{E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:e[7]!==undefined?e[7]:ST0[e[0]],st1:e[8]!==undefined?e[8]:ST1[e[0]],each:e[9]!==undefined?!!e[9]:undefined}})));LEGACY.forEach(e=>{if(!E[e[0]])E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:ST0[e[0]]}})}
 const dayKeys=d=>{const k=[];d.b.flat().forEach(e=>{k.push(e[0],e[0]+"~alt")});Object.keys(D.ex).forEach(x=>{if(!k.includes(x)&&E[x.replace("~alt","")])k.push(x)});return k};
 const eid=id=>ST&&ST.sw&&ST.sw[id]?id+"~alt":id;
