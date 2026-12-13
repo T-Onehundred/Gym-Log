@@ -1,0 +1,17 @@
+# Gym log
+
+A phone-first workout logger for a five-day muscle-building program (Upper, Arms, Legs, Push, Pull): one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, progress charts, personal bests, a protein counter and a plate calculator.
+
+This folder is the standalone version. It runs as a normal website, installs to a phone's Home Screen with its own icon, and works offline after the first visit.
+
+## Put it online with GitHub Pages
+1. Create a new **public** repository on GitHub, for example `gym-log`.
+2. Upload every file in this folder (including `.nojekyll`) to the repository's main branch.
+3. In the repository, open **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
+4. After a minute or two the app is live at `https://<your-username>.github.io/gym-log/`.
+
+## Install it on an iPhone
+Open the address in Safari, tap **Share → Add to Home Screen**, and tap **Add**.
+
+## Your log
+Workouts are saved in the browser on each device. To move your log between devices or from the Claude version, use **History → Backup code**: copy the code on one device and paste it into **Restore** on the other.
