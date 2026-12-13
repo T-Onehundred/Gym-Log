@@ -67,6 +67,7 @@ a.pill{display:inline-flex;align-items:center;min-height:44px;border-radius:12px
 .view{flex:1;min-height:0;overflow-y:auto}
 .wrap{max-width:640px;margin:0 auto;padding:16px max(16px,4vw) 28px}
 .lbl{margin:20px 0 8px;font-weight:600;font-size:14px;color:var(--mute)}
+.welcome{display:flex;align-items:center;gap:10px;background:var(--card);border-left:4px solid var(--red);border-radius:16px;padding:12px 6px 12px 16px;margin-bottom:14px}.welcome b{display:block;font:700 28px "Barlow Condensed",sans-serif;line-height:1.1}.welcome span{display:block;color:var(--mute);font-size:15px;margin-top:2px}.wlx{margin-left:auto;flex:none;min-width:44px;min-height:44px;background:none;color:var(--mute);font-size:18px}
 .resume{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;background:var(--tint);color:var(--ink);border:1px solid rgba(255,90,31,.45);border-radius:16px;padding:12px 14px;margin-bottom:14px}
 .resume b{display:block;font:700 22px "Barlow Condensed",sans-serif}.resume span{font-size:14px}
 .resume .rgo{background:var(--red);color:#fff;padding:0 16px;font-weight:600}
@@ -107,6 +108,7 @@ a.pill{display:inline-flex;align-items:center;min-height:44px;border-radius:12px
 .scroll{overflow-x:auto}.rev table{width:100%;border-collapse:collapse}.rev th,.rev td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}.rev th{color:var(--mute);font-weight:600}
 </style>
 <section id="v-home" class="view"><div class="wrap">
+  <div id="welcome" class="welcome hide"><div><b>Welcome Phoebe</b><span>Your plan is ready. Tap Start workout when you get to the gym.</span></div><button id="wlX" class="wlx" aria-label="Close the welcome message">✕</button></div>
   <div id="resume" class="resume hide">
     <div><b id="resT">Resume workout</b><span id="resS"></span></div>
     <button id="resGo" class="rgo">Resume</button>
@@ -457,6 +459,7 @@ function show(v){
 }
 
 function renderHome(){
+ {const me=ME();$("#welcome").classList.toggle("hide",!(me&&/^phoebe\b/i.test(String(me.name||"").trim())&&!ls.get(pk("gl-welcome-x"),false)))}
  const wk=W[ST.week-1]||W[0],nx=P[ST.next]?ST.next:0,d=P[nx];
  $("#wkTxt").textContent=`Block ${ST.block} · Week ${ST.week} of 6`;
  $("#rirTxt").textContent=wk.r+" · tap to change week";
@@ -808,6 +811,7 @@ $("#v-home").addEventListener("click",ev=>{
  else if(b.dataset.day)startDay(+b.dataset.day);
  else if(b.id==="nGo")startDay(P[ST.next]?ST.next:0);
  else if(b.id==="resGo")openWork();
+ else if(b.id==="wlX"){ls.set(pk("gl-welcome-x"),true);$("#welcome").classList.add("hide")}
  else if(b.id==="resX")sheet(`<h3>Discard this workout?</h3><p class="mut">The ${doneCount(D)} sets you logged in ${P[dayIdx(D.day)].n} won't be saved.</p><div class="sb"><button data-s="close">Keep it</button><button class="red" data-s="discard">Discard</button></div>`);
 });
 $("#sheet").addEventListener("input",ev=>{if(ev.target.id==="pcW")calcPlates()});
