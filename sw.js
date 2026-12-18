@@ -1,6 +1,6 @@
 /* Gym log: offline support. Pages load from the network when online (so updates arrive) and from the cache when offline. */
-const CACHE='gym-log-v4';
-const FILES=['./','index.html','manifest.webmanifest?v=4','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4'];
+const CACHE='gym-log-v5';
+const FILES=['./','index.html','manifest.webmanifest?v=5','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4','fonts/anton-400.woff2','fonts/barlow-condensed-600.woff2','fonts/barlow-condensed-700.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 // Other apps on this GitHub Pages host share the same Cache Storage.
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^gym-log-v\d+$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
