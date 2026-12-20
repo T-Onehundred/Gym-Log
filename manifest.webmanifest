@@ -1,6 +1,6 @@
 {
- "name": "Gym log",
- "short_name": "Gym log",
+ "name": "Personal Trainer",
+ "short_name": "Personal Trainer",
  "description": "Five-day muscle-building workout logger: sets, rest timer, progress charts, personal bests, protein and meals.",
  "start_url": "./",
  "scope": "./",
