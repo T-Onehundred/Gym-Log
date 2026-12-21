@@ -1383,8 +1383,6 @@ input,select,textarea{font-size:16px}
   </div>
   <p class="lbl">Personal bests</p>
   <div class="prs card" id="prList"></div>
-  <p class="lbl">Tools</p>
-  <button id="plateOpen" class="tb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Plate calculator</button>
 </div></section>
 
 <section id="v-meals" class="view hide"><div class="wrap" id="mealBody"></div></section>
@@ -2754,7 +2752,6 @@ $("#v-setup").addEventListener("click",ev=>{const b=ev.target.closest("button");
  else if(b.id==="suNext"){if(!suValid())return;if(stp<STEPS-1){stp++;renderSetup();$("#v-setup").scrollTop=0}else{b.disabled=true;saveProfile(buildPlan(A))}}
  else if(b.id==="suBack"){if(stp>0){stp--;renderSetup()}else if(ME())show("home");else if(PROFILES.length)show("who")}});
 $("#exSel").addEventListener("change",ev=>chartFor(ev.target.value));
-$("#plateOpen").addEventListener("click",()=>plateSheet("",20));
 const chRO=new ResizeObserver(()=>{if(view==="prog")drawChart()});chRO.observe($("#chart"));
 $("#revCard").addEventListener("click",()=>show("rev"));
 $("#weekBtn").addEventListener("click",()=>sheet(`<h3>Which week of the block?</h3><p class="mut">Block ${ST.block}. The week moves on by itself once all ${P.length} days are done.</p><div class="wkl">${W.map((w,i)=>`<button data-s="week" data-i="${i+1}" class="${ST.week===i+1?"on":""}"><b>${i+1}</b><span>${w.r}</span><small>${w.s}</small></button>`).join("")}</div>`));

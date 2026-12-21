@@ -1,5 +1,5 @@
 /* BothPlates offline support. Pages load from the network when online (so updates arrive) and from the cache when offline. */
-const CACHE='gym-log-v23';
+const CACHE='gym-log-v24';
 const FILES=['./','index.html','manifest.webmanifest?v=22ddefb2ca','icon-32.png?v=22ddefb2ca','icon-maskable.png?v=22ddefb2ca','icon-180.png?v=22ddefb2ca','icon-192.png?v=22ddefb2ca','icon-512.png?v=22ddefb2ca','fonts/barlow-condensed-600.woff2','fonts/barlow-condensed-700.woff2','fonts/barlow-condensed-800.woff2','fonts/barlow-condensed-800-italic.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 // Other apps on this GitHub Pages host share the same Cache Storage.
