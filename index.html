@@ -533,6 +533,9 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 #splash .gl-phone button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;appearance:none;border:0;margin:0;padding:0;background:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #splash .gl-stage{display:flex;flex-direction:column;align-items:center;position:relative;justify-content:space-evenly;gap:16px;padding:12px 6cqw;isolation:isolate;background:radial-gradient(ellipse 70% 38% at 45% 45%,#333839 0%,#181b1d 56%,transparent 97%),radial-gradient(ellipse 60% 35% at 66% 12%,#1e2324,transparent),var(--gl-film)}
 #splash .gl-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(117deg,transparent 30%,#ffffff07 30.2%,#fff0 50%),linear-gradient(117deg,transparent 54%,#cbff520c 54.1%,transparent 69%);mask-image:linear-gradient(0deg,transparent 19%,#000 54%,transparent 98%);-webkit-mask-image:linear-gradient(0deg,transparent 19%,#000 54%,transparent 98%)}
+#splash .gl-replay{display:grid;place-items:center;min-width:44px;min-height:44px;position:absolute;top:3cqw;right:3cqw;z-index:4;color:var(--gl-dim)}
+#splash .gl-replay svg{width:18px;height:18px}
+#splash .gl-replay:active{transform:rotate(-45deg)}
 #splash .gl-word{font:italic 800 13.4cqw/.82 var(--gl-type);text-transform:uppercase;text-align:center;letter-spacing:-.035em;transform:skewX(-3deg);position:relative;z-index:1;margin:1.5cqw 0 0}
 #splash .gl-word span{display:block;filter:drop-shadow(0 3px 1px #0006);padding:.1em .15em}
 #splash .gl-word span+span{color:var(--gl-key);margin-top:-.13em;letter-spacing:.012em}
@@ -564,6 +567,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 @keyframes gl-light{0%,100%{filter:brightness(1)}45%{filter:brightness(1.35)}}
 @media(prefers-reduced-motion:reduce){#splash .gl-phone *{animation:none!important;transition:none!important}}
 #splash .gl-phone .gl-slide:active{transform:none}
+#splash .gl-phone .gl-replay{color:var(--gl-dim)}
 #splash .gl-weight{cursor:grab}
 #splash .gl-weight:active{cursor:grabbing}
 #splash .gl-stage{min-height:min(880px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}
@@ -580,6 +584,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
  #splash .gl-word{font-size:min(12dvh,7cqw);margin:0;align-self:end}
  #splash .gl-tail{align-self:start}
  #splash .gl-greet{font-size:20px}
+ #splash .gl-replay{top:0;right:0}
 }
 /* Seven tabs. Screen-width rules also work before Safari had container queries. */
 #app{height:var(--gym-height,100%);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
@@ -1152,6 +1157,7 @@ input,select,textarea{font-size:16px}
 <div id="splash">
 <div class="gl-phone" role="dialog" aria-modal="true" aria-label="BothPlates">
  <div class="gl-stage">
+  <button class="gl-replay" type="button" aria-label="Replay launch" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 2.2 8.2"/></svg></button>
   <div class="gl-word"><span>Both</span><span>Plates</span></div>
   <div class="gl-turntable">
    <button class="gl-weight" type="button" aria-label="Spin the 20 kilogram weight plate">
@@ -3776,7 +3782,7 @@ function startLaunch(){
   frame=requestAnimationFrame(run)
  }
  const angle=e=>{const r=plate.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
- plate.onpointerdown=e=>{if(turn||swipe||progress||leaving||e.button!==0)return;cancelAnimationFrame(frame);plate.setPointerCapture(e.pointerId);turn={id:e.pointerId,angle:angle(e),distance:0,last:performance.now(),speed:0}};
+ plate.onpointerdown=e=>{if(turn||swipe||pos||leaving||e.button!==0)return;cancelAnimationFrame(frame);plate.setPointerCapture(e.pointerId);turn={id:e.pointerId,angle:angle(e),distance:0,last:performance.now(),speed:0}};
  plate.onpointermove=e=>{
   if(!turn||turn.id!==e.pointerId)return;
   const now=performance.now(),next=angle(e),diff=(next-turn.angle+540)%360-180;
@@ -3789,19 +3795,20 @@ function startLaunch(){
   turn=null;spin(Math.round(end/360)*360,860)
  };
  plate.onpointerup=plate.onpointercancel=plate.onlostpointercapture=stopTurn;
- plate.onclick=e=>{if(e.detail===0&&!swipe&&!progress&&!leaving)spin(Math.round(rotation/360)*360+360,950)};
- let progress=0,origin=0;
- // Both the slider and plate use the same progress on every frame.
+ plate.onclick=e=>{if(e.detail===0&&!swipe&&!pos&&!leaving)spin(Math.round(rotation/360)*360+360,950)};
+ // progress is the grip's place on the track (0 to 1). pos is the finger's, which can run past either end,
+ // so the plate keeps turning with the finger, back and forward, after the grip stops.
+ let progress=0,pos=0,origin=0;
  const travel=()=>Math.max(1,track.clientWidth-grip.offsetWidth-10);
  function slide(f){
-  progress=Math.min(1,Math.max(0,f));
+  pos=Math.min(2.5,Math.max(-1.5,f));progress=Math.min(1,Math.max(0,pos));
   grip.style.transform='translateX('+progress*travel()+'px)';
   label.style.opacity=String(Math.max(0,1-progress*2.8));
-  rotate(origin+360*progress)
+  rotate(origin+360*pos)
  }
  function settle(target,after){
   cancelAnimationFrame(frame);
-  const start=performance.now(),from=progress;
+  const start=performance.now(),from=pos;
   const duration=reduced?0:Math.abs(target-from)*(target?440:320);
   function step(now){
    const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1;
@@ -3818,17 +3825,17 @@ function startLaunch(){
  }
  function enter(){
   if(leaving)return;
-  swipe=null;leaving=true;turn=null;origin=rotation-360*progress;
-  settle(1,()=>{
+  swipe=null;leaving=true;turn=null;origin=rotation-360*pos;
+  settle(Math.max(1,pos),()=>{
    stage.classList.add('gl-leave');root.classList.add('gone');
    setTimeout(()=>{dismiss()},reduced?0:320)
   })
  }
  track.onpointerdown=e=>{
   if(leaving||swipe||e.button!==0)return;
-  cancelAnimationFrame(frame);turn=null;skipClick=false;origin=rotation-360*progress;
+  cancelAnimationFrame(frame);turn=null;skipClick=false;origin=rotation-360*pos;
   try{track.setPointerCapture(e.pointerId)}catch(x){}
-  const now=performance.now();swipe={id:e.pointerId,x:e.clientX,start:progress,moved:false,px:e.clientX,pt:now,v:0}
+  const now=performance.now();swipe={id:e.pointerId,x:e.clientX,start:pos,moved:false,px:e.clientX,pt:now,v:0}
  };
  track.onpointermove=e=>{
   if(!swipe||swipe.id!==e.pointerId)return;
@@ -3842,6 +3849,7 @@ function startLaunch(){
  track.onpointerup=e=>{if(!swipe||swipe.id!==e.pointerId)return;if(e.clientX!==swipe.px)track.onpointermove(e);const pass=passes();swipe=null;skipClick=true;if(pass)enter();else settle(0)};
  track.onpointercancel=track.onlostpointercapture=e=>{if(swipe&&swipe.id===e.pointerId){const pass=swipe.moved&&progress>.72;swipe=null;skipClick=true;if(pass)enter();else settle(0)}};
  track.onclick=e=>{if(!skipClick||e.detail===0)enter();skipClick=false};
+ find('replay').onclick=()=>{if(!leaving&&!swipe&&!turn)replay()};
  replay();
  }catch(error){
   // A drawing failure must never lock someone out of their log.
