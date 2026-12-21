@@ -767,6 +767,29 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .hub-panel.enter .hub-grid button{animation:hubRise .32s var(--ease-out) both;animation-delay:calc(var(--i) * 25ms)}
 .hub-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
 .hub-tools p,.hub-empty{font-size:.84rem;line-height:1.35;color:var(--silver)}
+/* Brushed gold with a narrow moving reflection when the Hub opens. */
+.hub-grid button[data-tab="bests"]{
+ overflow:hidden;isolation:isolate;color:#301b04;font-weight:700;
+ background:radial-gradient(ellipse at 8% 0%,#fffbdba8,transparent 42%),
+  linear-gradient(128deg,#b97a18 0%,#ffdb78 25%,#fff0b5 35%,#e3ac42 52%,#ffd670 74%,#c58924 100%);
+ box-shadow:inset 0 1px 1px #fffbe0,inset 0 -2px 3px #8d500784,inset 0 0 0 1px #ffdc85,0 5px 18px -7px #dc991779;
+ text-shadow:0 1px #fff4c47a
+}
+.hub-grid button[data-tab="bests"] .ic{filter:drop-shadow(0 1px 0 #fff6cb9c);stroke-width:1.9}
+.hub-panel.enter [data-tab="bests"]::before{
+ content:"";position:absolute;inset:-20% 0;z-index:-1;pointer-events:none;transform:translateX(-120%);
+ background:linear-gradient(110deg,transparent 32%,#fffceba6 50%,transparent 68%);
+ animation:pbShine 1.05s .5s ease-in-out
+}
+@keyframes pbShine{to{transform:translateX(120%)}}
+#dock .hub-grid [data-tab="bests"].picked{color:#301b04;outline:3px solid var(--acc);outline-offset:2px}
+#prList{overflow-anchor:none}
+.pb-cup{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,#3b3020,#201b12);color:#d7b679;box-shadow:inset 0 0 0 1px #a9895244}
+.pb-cup .ic{width:26px;height:26px}
+.pb-cup.earned,#prList .open .pb-cup{color:#ffda79;background:linear-gradient(145deg,#624516,#2b1b08);box-shadow:inset 0 0 0 1px #fbce6a80,inset 0 1px 2px #ffedbf66}
+.pb-empty{padding:4px 0 14px;font-size:.875rem;color:var(--mute)}
+#prList .pr .v{font-size:clamp(1.25rem,6vw,1.625rem)}
+#prList .pr .new{vertical-align:middle}
 #dock .picked{background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
 #dock.editing .ind{opacity:0}
 #dock.editing [data-tab=hub]{opacity:.55}
@@ -1428,7 +1451,7 @@ input,select,textarea{font-size:16px}
 
 <section id="v-bests" class="view hide" aria-label="Personal bests"><div class="wrap">
   <p class="lbl first" id="pbSummary"></p>
-  <div class="prs card" id="prList"></div>
+  <div class="days" id="prList"></div>
 </div></section>
 
 <section id="v-meals" class="view hide"><div class="wrap" id="mealBody"></div></section>
@@ -1959,10 +1982,57 @@ function renderProg(){
  $("#openBests").innerHTML=ic("trophy")+'<span>Personal bests<small>'+(count?count+" "+(count===1?"lift":"lifts")+" · All time":"View your best sets")+'</small></span>'+ic("right");
 }
 $("#openBests").addEventListener("click",()=>show("bests"));
+// Key records by the saved lift, independent of the current workout plan.
+const pbGroups={
+ Chest:"bench inc-db m-chest db-bench pec-deck",
+ Back:"cs-row ng-pd wg-pd cable-row db-row lat-pd db-pullover",
+ Shoulders:"db-ohp c-lat rev-pec db-lat m-ohp db-ohp-s cable-lat face-pull db-rear",
+ Biceps:"ez-curl pc-curl bayes cab-curl hammer inc-curl cable-curl db-curl",
+ Triceps:"oh-ext dip-m tri-m sa-pd rope-pd db-ohe",
+ Forearms:"rev-curl",
+ Core:"c-crunch dead-bug cc-raise ab-machine woodchop",
+ Quads:"hack leg-ext lp smith-sq leg-press goblet-sq bss rev-lunge",
+ Hamstrings:"rdl sl-curl rdl-db sl-rdl",
+ Glutes:"ht-machine db-thrust hip-abd cable-kick glute-br",
+ Calves:"seat-calf lp-calf db-calf"
+};
+const pbById=new Map(Object.entries(pbGroups).flatMap(([name,ids])=>ids.split(" ").map(id=>[id,name])));
+function pbMuscle(id,name){
+ // Swaps can change the primary muscle. Use the recorded name before the base ID.
+ const n=String(name||"").toLowerCase();
+ if(/back extension/.test(n))return "Back";
+ if(/glute|pull-through|hip thrust|hip abduction/.test(n))return "Glutes";
+ if(/reverse.*curl|wrist curl/.test(n))return "Forearms";
+ if(/leg curl|nordic curl|romanian deadlift|\brdl\b/.test(n))return "Hamstrings";
+ const group=pbById.get(String(id).split("~")[0]);
+ if(group)return group;
+ if(/calf|calves/.test(n))return "Calves";
+ if(/squat|leg press|leg extension|lunge|step-up/.test(n))return "Quads";
+ if(/tricep|pushdown|skull crusher|dip machine|close-grip.*press|overhead extension/.test(n))return "Triceps";
+ if(/delt|reverse pec|face pull|lateral raise|shoulder press|arnold press/.test(n))return "Shoulders";
+ if(/row\b|pulldown|pull-up|pullover|chin-up/.test(n))return "Back";
+ if(/bench press|chest press|incline.*press|pec deck|fly|push-up/.test(n))return "Chest";
+ if(/crunch|plank|dead bug|woodchop|knee raise|pallof/.test(n))return "Core";
+ if(/bicep|curl/.test(n))return "Biceps";
+ return "Other lifts";
+}
 function renderBests(){
- const B=bests(S),nw=new Set((S[0]&&Array.isArray(S[0].prs))?S[0].prs:[]),rows=Object.entries(B).sort((x,y)=>y[1].ts-x[1].ts);
- $("#pbSummary").textContent=rows.length?"All time · "+rows.length+(rows.length===1?" lift":" lifts"):"All time";
- $("#prList").innerHTML=rows.length?rows.map(([id,q])=>`<div class="pr">${nw.has(id)?'<span class="new">New</span>':""}<span class="nm">${esc(q.n)}<small>${esc(fdate(q.ts))} · est. max ${Math.round(q.v)} kg</small></span><b class="v">${esc(fw(q.w))}<span class="x">×</span>${esc(q.r)}</b></div>`).join(""):`<p class="emp">${ic("trophy")}<br>Your best set for each lift shows up here.</p>`;
+ const rows=Object.entries(bests(S)).sort((a,b)=>b[1].ts-a[1].ts);
+ const nw=new Set(Array.isArray(S[0]?.prs)?S[0].prs:[]);
+ const groups=new Map(Object.keys(pbGroups).map(name=>[name,[]]));
+ for(const [id,q] of rows){
+  const name=pbMuscle(id,q.n);
+  if(!groups.has(name))groups.set(name,[]);
+  groups.get(name).push(`<div class="pr"><span class="nm">${esc(q.n)}${nw.has(id)?' <span class="new">New</span>':""}<small>${esc(fdate(q.ts))} · est. max ${Math.round(q.v)} kg</small></span><b class="v">${esc(fw(q.w))}<span class="x">×</span>${esc(q.r)}</b></div>`);
+ }
+ $("#pbSummary").textContent="All time · "+rows.length+(rows.length===1?" lift":" lifts");
+ $("#prList").innerHTML=[...groups].map(([name,lifts],i)=>{
+  const count=lifts.length;
+  const summary='<small>'+(count?count+(count===1?" best lift":" best lifts"):"No records yet")+'</small>';
+  const content=count?lifts.join(""):'<p class="pb-empty">Log a weighted exercise for this group to see your first personal best.</p>';
+  return dayCard("pb",i,name,summary,"",'<div class="prs">'+content+'</div>',
+   '<span aria-hidden="true" class="pb-cup'+(count?" earned":"")+'">'+ic("trophy")+'</span>');
+ }).join("");
 }
 function chartFor(id){
  chartData=[...S].reverse().map(s=>{let bb=null;(s.log||[]).forEach(x=>{if(String(x.ex)===id&&+x.w>0){const v=e1(x.w,x.r);if(!bb||v>bb.v)bb={v,w:+x.w,r:+x.r}}});return bb?Object.assign({ts:s.ts},bb):null}).filter(Boolean);
@@ -2772,10 +2842,10 @@ const progressPhotos=(()=>{
  return {enter,leave};
 })();
 
-function dayCard(scope,k,title,summary,state,contents){
+function dayCard(scope,k,title,summary,state,contents,badge=""){
  const id=scope+"-day-"+k;
  return `<div class="dcard card"><button type="button" class="day" aria-expanded="false" aria-controls="${id}">
-  ${dbadge(k,state)}<span><b><span class="cable-sr">Day ${k+1}, </span>${esc(title)}</b>${summary}</span>
+  ${badge||dbadge(k,state)}<span><b>${badge?"":`<span class="cable-sr">Day ${k+1}, </span>`}${esc(title)}</b>${summary}</span>
   <span class="cable" aria-hidden="true"><svg viewBox="0 0 66 54" fill="none" stroke-linecap="round">
    <circle cx="33" cy="12" r="3.5" fill="var(--s1)" stroke="currentColor" stroke-width="1.6"/>
    <path d="M33 16v5M6 31l13-9h28l13 9" stroke="#080b10" stroke-width="6" stroke-linejoin="round"/>
@@ -2883,6 +2953,7 @@ function wireDays(root){
 }
 wireDays($("#days"));
 wireDays($("#planBody"));
+wireDays($("#prList"));
 
 function planDay(d,k){
  const count=d.b.flat().length;

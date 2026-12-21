@@ -52,17 +52,32 @@ test("Personal bests joins existing Hub layouts without moving pinned items",()=
  assert(prog.includes('id="openBests"')&&!prog.includes('id="prList"'));
  assert(slice('<section id="v-bests"',"</section>").includes('id="prList"'));
 });
-test("Personal bests shows the best weighted set per lift, latest first",()=>{
+const pbCode=slice("const pbGroups=","function renderBests(");
+test("all built-in and legacy lift IDs map to a muscle, including swapped lifts",()=>{
+ const {pbMuscle,ids,alts}=vm.runInNewContext(pbCode+slice("const JOE=","let P=JOE;")+slice("const LIB=","const TPL=")+slice("const LEGACY=","function buildE")+slice("const ALTX=","const AR=")+
+  '({pbMuscle,ids:[...Object.keys(LIB),...LEGACY.map(e=>e[0]),...JOE.flatMap(d=>d.b.flat().map(e=>e[0]))],alts:ALTX})');
+ for(const id of [...ids,...Object.keys(alts)])assert.notEqual(pbMuscle(id,""),"Other lifts",id);
+ assert.equal(pbMuscle("inc-db~alt","Incline barbell press"),"Chest");
+ assert.equal(pbMuscle("rdl~alt3","45° back extension"),"Back");
+ assert.equal(pbMuscle("sl-rdl~alt","Glute bridge"),"Glutes");
+ assert.equal(pbMuscle("hammer~alt2","Reverse-grip EZ curl"),"Forearms");
+ assert.equal(pbMuscle("unknown","Unknown lift"),"Other lifts");
+});
+test("PB panels keep the best weighted set per lift, newest first within each group",()=>{
  const fields={},S=[];
  const code=["const e1=","const fw=","const esc=","const fdate=","function bests("].map(k=>slice(k,"\n")).join("\n");
- const render=vm.runInNewContext(code+"\n"+slice("function renderBests()","function chartFor(")+"renderBests",{S,$:id=>fields[id]??={},ic:()=>""});
+ const render=vm.runInNewContext(code+"\n"+slice("function dayCard(","function wireDays(")+slice("const pbGroups=","function chartFor(")+"renderBests",{S,$:id=>fields[id]??={},ic:n=>"icon-"+n});
  render();
- assert.match(fields["#prList"].innerHTML,/Your best set/);
- S.push({ts:2000,prs:["press"],log:[{ex:"press",n:"Press",w:50,r:6},{ex:"curl",n:"Curl",w:10,r:3}]},
-  {ts:1000,log:[{ex:"curl",n:"Curl",w:30,r:5},{ex:"bw",n:"Bodyweight",w:0,r:10}]});
+ const empty=fields["#prList"].innerHTML;
+ assert.equal((empty.match(/No records yet/g)||[]).length,11);
+ assert.equal((empty.match(/icon-trophy/g)||[]).length,11);
+ assert(!empty.includes("cable-sr"));
+ S.push({ts:2000,prs:["bench"],log:[{ex:"bench",n:"Bench press",w:50,r:6},{ex:"curl",n:"Curl",w:10,r:3}]},
+  {ts:1000,log:[{ex:"m-chest",n:"Machine chest press",w:40,r:3},{ex:"curl",n:"Curl",w:30,r:5},{ex:"bw",n:"Bodyweight",w:0,r:10}]});
  render();
  const list=fields["#prList"].innerHTML;
- assert.equal(fields["#pbSummary"].textContent,"All time · 2 lifts");
- assert.match(list,/New.*Press.*60 kg.*Curl.*35 kg/);
+ assert.equal(fields["#pbSummary"].textContent,"All time · 3 lifts");
+ assert.match(list,/Chest.*2 best lifts.*Bench press.*New.*60 kg.*Machine chest press.*Biceps.*Curl.*35 kg/s);
+ assert.equal((list.match(/class="pr"/g)||[]).length,3);
  assert(!list.includes("Bodyweight"));
 });
