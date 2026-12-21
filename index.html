@@ -294,8 +294,14 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .open .arrow-tip{transform:rotate(180deg)}
 .cable.tug{cursor:grabbing;color:var(--acc)}
 .cable.tug::before,.cable.tug svg{transition:none}
-.dcard>.day{padding-bottom:calc(10px + var(--pull-space,0px));transition:padding-bottom .22s var(--ease-out)}
-.dcard:has(.tug) .day{transition:none}
+.dcard>.day{position:relative;z-index:1}
+.cable.tug svg{background:var(--s1);border-radius:16px;box-shadow:0 0 0 1px var(--acc-line),0 5px 16px #0005}
+.cable.tug{z-index:2}
+.dcard:has(.tug){overflow:visible;z-index:2}
+.dcard:has(.tug) .cable::before{top:-10px;height:max(0px,calc(25px + var(--pull,0px)))}
+.cable.tug::before{background:var(--acc)}
+.cable svg,.cable::before{transition-duration:.38s}
+.days{overflow-anchor:none}
 .cable-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .plan-days{margin:16px 0;gap:11px;overflow-anchor:none}
 .plan-hint{display:flex;align-items:center;gap:7px;margin-top:14px;color:var(--silver);font-size:.83rem}
@@ -315,8 +321,8 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .dcard.open .dbody{grid-template-rows:1fr}
 .dbody>div{overflow:hidden}
 .dbody ul{list-style:none;margin:0 14px;padding:0;border-top:1px solid var(--line)}
-.dbody li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.875rem}
-.dbody li b{font:700 .875rem var(--fh);letter-spacing:.05em;color:var(--mute);white-space:nowrap}
+.dbody ul li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.875rem}
+.dbody ul li b{font:700 .875rem var(--fh);letter-spacing:.05em;color:var(--mute);white-space:nowrap}
 .dbody .btn-p{width:calc(100% - 28px);margin:12px 14px 14px;height:50px;min-height:50px;border-radius:16px;font-size:1rem}
 .dn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font:800 1.125rem/1 var(--fh)}
 .dn .ic{width:18px;height:18px;stroke-width:3}
@@ -2777,7 +2783,7 @@ function wireDays(root){
    // Let the previous list contract before measuring the new position.
    const panel=button.nextElementSibling;
    const reveal=()=>{
-    if(panel.inert||!button.getClientRects().length)return;
+    if(drag||panel.inert||!button.getClientRects().length)return;
     const view=button.closest(".view"),top=button.getBoundingClientRect().top-view.getBoundingClientRect().top;
     const room=view.clientHeight-parseFloat(getComputedStyle(view).paddingBottom);
     if(top<0||top+button.offsetHeight+panel.offsetHeight>room)
@@ -2788,36 +2794,68 @@ function wireDays(root){
   }
  }
  root.addEventListener("click",e=>{
-  const b=e.target.closest("button.day");if(!b)return;
+  const b=e.target.closest("button.day");if(!b||drag)return;
   if(ignore===b&&e.detail){ignore=null;return}
   toggle(b);
  });
+ // Measure once at the start. A thumb-sized stroke reveals even a long list.
+ function travel(button,open){
+  const height=button.nextElementSibling.firstElementChild.scrollHeight;
+  const space=open?Math.min(100,button.getBoundingClientRect().bottom-32):Infinity;
+  return Math.max(48,Math.min(180,height*.45,space));
+ }
+ function track(e){
+  const d=drag,dy=e.clientY-d.y;
+  if(!d.moved&&Math.abs(dy)<5)return;
+  const dt=e.timeStamp-d.time;
+  if(dt>0){
+   const speed=(e.clientY-d.last)/dt;
+   d.speed=dt>90?0:dt>35?speed:.35*d.speed+.65*speed;
+   d.last=e.clientY;d.time=e.timeStamp;
+  }
+  d.moved=true;
+  const raw=d.start+dy/d.distance;
+  d.progress=Math.max(0,Math.min(1,raw));
+  const excess=(raw-d.progress)*d.distance;
+  const pull=dy-excess+14*Math.tanh(excess/28);
+  d.panel.style.transition="none";
+  d.panel.style.gridTemplateRows=d.progress+"fr";
+  d.grip.classList.add("tug");
+  d.grip.style.setProperty("--pull",pull+"px");
+ }
  root.addEventListener("pointerdown",e=>{
   if(!e.isPrimary||e.button!==0||drag)return;
   ignore=null;
   const grip=e.target.closest(".cable");if(!grip)return;
-  const button=grip.closest("button");
-  drag={grip,button,id:e.pointerId,y:e.clientY,open:button.getAttribute("aria-expanded")==="true",moved:false};
+  const button=grip.closest("button"),panel=button.nextElementSibling;
+  const open=button.getAttribute("aria-expanded")==="true";
+  const start=Math.min(1,panel.offsetHeight/Math.max(1,panel.firstElementChild.scrollHeight));
+  drag={grip,button,panel,id:e.pointerId,y:e.clientY,last:e.clientY,time:e.timeStamp,
+   open,start,progress:start,distance:travel(button,open),speed:0,moved:false};
   grip.setPointerCapture(e.pointerId);
  });
  root.addEventListener("pointermove",e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  const {grip,button,y}=drag,dy=e.clientY-y;
-  if(Math.abs(dy)<5&&!drag.moved)return;
-  drag.moved=true;
-  const pull=Math.min(36,Math.max(-9,dy*.7));
-  grip.classList.add("tug");
-  grip.style.setProperty("--pull",pull+"px");
-  button.style.setProperty("--pull-space",Math.max(0,pull)+"px");
+  if(drag&&drag.id===e.pointerId)track(e);
  });
  function release(e){
   if(!drag||drag.id!==e.pointerId)return;
-  const {grip,button,y,open,moved}=drag;drag=null;
-  grip.classList.remove("tug");grip.style.removeProperty("--pull");button.style.removeProperty("--pull-space");
-  if(!moved||e.type!=="pointerup")return;
-  ignore=button;
-  const dy=e.clientY-y;
-  if(dy>=22||open&&dy<=-18)toggle(button);
+  const d=drag,up=e.type==="pointerup";
+  if(up&&e.clientY!==d.last)track(e);
+  drag=null;
+  if(!d.moved)return;
+  const velocity=e.timeStamp-d.time<90?d.speed:0;
+  const flick=Math.abs(velocity)>.55&&Math.abs(e.clientY-d.y)>=12;
+  const open=up?(flick?velocity>0:d.progress>=.5):d.open;
+  // Commit the last partial frame before transitioning to the chosen end.
+  void d.panel.offsetHeight;
+  d.grip.classList.remove("tug");d.grip.style.removeProperty("--pull");
+  d.panel.style.removeProperty("transition");
+  d.panel.style.removeProperty("grid-template-rows");
+  ignore=d.button;
+  if(open!==d.open){
+   toggle(d.button);
+   try{if(prefs.vibration&&navigator.vibrate)navigator.vibrate(8)}catch{}
+  }
  }
  for(const event of ["pointerup","pointercancel","lostpointercapture"])root.addEventListener(event,release);
 }
@@ -2838,7 +2876,7 @@ function planDay(d,k){
 }
 function renderPlan(){const me=ME(),i=me&&me.info||{};
  $("#planBody").innerHTML=`<p class="lbl" style="margin-top:0">${me?esc(me.name)+"'s plan":"Your plan"}</p><h2 class="sec first">${P.length} days a week, ${LEN} min</h2><p class="mut">${me&&me.plan!=="builtin"?esc(goalName(i.goal)):"5-day muscle program"} · protein target ${ST.pt||155} g a day · this week: ${esc((W[ST.week-1]||W[0]).r.toLowerCase())}</p>`+
- `<p class="plan-hint">${ic("dn")}Pull a handle or tap a day to see the exercises.</p>
+ `<p class="plan-hint">${ic("dn")}Pull down to open, slide up to close or tap a day.</p>
  <div class="days plan-days">${P.map(planDay).join("")}</div>
  <p class="mut sm plan-notes">Use the same weight across sets. Once every set reaches the top of the rep range, increase the weight next time. ${P.some(day=>day.b.some(block=>block.length>1))?"For supersets, alternate the two exercises and rest after each set. ":""}Week 6 is a lighter week.</p>`;
 }
