@@ -3852,6 +3852,8 @@ function startLaunch(){
  }
 }
 
+// The whole log lives in this browser's storage. Once installed, ask the browser not to clear it when space runs low.
+try{if(!inClaude&&navigator.storage&&navigator.storage.persist&&(matchMedia("(display-mode: standalone)").matches||navigator.standalone))navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}catch(e){}
 saveStale();
 startLaunch();
 const boot=h=>{if(!inClaude&&!ME()){if(PROFILES.length)show("who");else startSetup();return}if(h&&h.D)D=h.D;if(h&&h.view==="work"&&D)openWork();else show(prefs.start)};
