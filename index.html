@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Personal Trainer</title>
-<meta name="claude:search" content="A phone-friendly gym workout logger for a five-day Upper, Lower, Push, Pull, Legs muscle-building program. Pick the day, step through one exercise or superset at a time, log weight and reps for each set, and a rest timer starts on its own. It shows last session's numbers with add-weight hints, tracks a 6-week block with a deload, keeps a workout history with CSV export, charts strength per lift, tracks personal bests and daily protein, and has a barbell plate calculator. Each person can set up their own profile and plan from a short questionnaire. Premium dark sport design: matte black and charcoal, one electric-lime accent, bold italic condensed type with a 3D workout title, animated rings and rest timer, per-person colours and a meal tracker; a training log or workout tracker app.">
+<title>BothPlates</title>
+<meta name="application-name" content="BothPlates">
+<meta name="description" content="Plan your workouts and meals, log sets and track progress with BothPlates.">
+<meta property="og:title" content="BothPlates">
+<meta property="og:description" content="One for the bar. One for the table. Track workouts and plan meals in one app.">
+<meta name="claude:search" content="BothPlates is a phone-friendly gym workout logger for a five-day Upper, Lower, Push, Pull, Legs muscle-building program. Pick the day, step through one exercise or superset at a time, log weight and reps for each set, and a rest timer starts on its own. It shows last session's numbers with add-weight hints, tracks a 6-week block with a deload, keeps a workout history with CSV export, charts strength per lift, tracks personal bests and daily protein, and has a barbell plate calculator. Each person can set up their own profile and plan from a short questionnaire. Premium dark sport design: matte black and charcoal, one electric-lime accent, bold italic condensed type with a 3D workout title, animated rings and rest timer, per-person colours and a meal tracker; a training log or workout tracker app.">
 <meta name="theme-color" content="#101214">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Personal Trainer">
+<meta name="apple-mobile-web-app-title" content="BothPlates">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>
 /* Appearance: each person's look is applied here, before first paint, so there is no colour flash. The app reuses it as window.GLA. */
@@ -62,7 +66,7 @@ apply(ap);
 </script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
-<link rel="manifest" href="manifest.webmanifest?v=7">
+<link rel="manifest" href="manifest.webmanifest?v=8">
 <link rel="preload" href="fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1151,10 +1155,10 @@ input,select,textarea{font-size:16px}
 </head>
 <body>
 <div id="splash">
-<div class="gl-phone" role="dialog" aria-modal="true" aria-label="Personal Trainer">
+<div class="gl-phone" role="dialog" aria-modal="true" aria-label="BothPlates">
  <div class="gl-stage">
   <button class="gl-replay" type="button" aria-label="Replay launch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 2.2 8.2"/></svg></button>
-  <div class="gl-word"><span>Personal</span><span>Trainer</span></div>
+  <div class="gl-word"><span>Both</span><span>Plates</span></div>
   <div class="gl-turntable">
    <button class="gl-weight" type="button" aria-label="Spin the 20 kilogram weight plate">
     <canvas class="gl-base" width="800" height="800" aria-hidden="true"></canvas>
@@ -1164,7 +1168,7 @@ input,select,textarea{font-size:16px}
   <div class="gl-tail">
    <div class="gl-greet">Welcome</div>
    <div class="gl-caption">Let’s build your training plan</div>
-   <button type="button" class="gl-slide" aria-label="Let’s go — enter Gym Log">
+   <button type="button" class="gl-slide" aria-label="Let’s go — enter BothPlates">
     <span class="gl-grip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
     <span class="gl-label">Let’s go</span>
     <span class="gl-end"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 6 6-6 6m8-12 6 6-6 6"/></svg></span>
@@ -1178,7 +1182,7 @@ input,select,textarea{font-size:16px}
 <header class="band">
   <div class="bar">
     <button id="back" class="back hide" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <h1 id="ttl" class="logo">PERSONAL <b>TRAINER</b></h1>
+    <h1 id="ttl" class="logo">BOTH<b>PLATES</b></h1>
     <span id="clock" class="clock hide">0:00</span>
     <button id="coachBtn" class="hb hide" aria-label="Ask coach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
     <button id="meBtn" class="me hide" aria-label="Profile and switch person">?</button>
@@ -1331,9 +1335,9 @@ function appleRelease(ua,touchPoints){
 }
 const deviceOS=appleRelease(navigator.userAgent,navigator.maxTouchPoints);
 if(deviceOS&&deviceOS.major<minimumIOS){
- document.body.innerHTML='<main id="iosUpdate"><section><header>PERSONAL TRAINER</header>'+
+ document.body.innerHTML='<main id="iosUpdate"><section><header>BOTHPLATES</header>'+
   '<h1>Update to '+deviceOS.name+' '+minimumIOS+' or later</h1>'+
-  '<p>Open <strong>Settings → General → Software Update</strong>, install the update, then reopen Personal Trainer.</p>'+
+  '<p>Open <strong>Settings → General → Software Update</strong>, install the update, then reopen BothPlates.</p>'+
   '<p class="mut">Keep this app installed and leave website data in place to keep your saved logs and photos.</p>'+
   '<form hidden><p>Moving to another device? Create a backup code for your workouts and meal log. Photos stay on this device.</p>'+
   '<label>Profile<select class="inp" name="profile"></select></label>'+
@@ -1488,7 +1492,7 @@ function saveState(){
  if(db&&dbOK){const v={week:ST.week,block:ST.block,next:ST.next,sw:ST.sw||{},pt:ST.pt||155,ts:Date.now()};stQ=stQ.then(()=>db.doc("meta/state").set(v)).catch(()=>{})}
 }
 
-function setTtl(t,c){const h=$("#ttl");h.className=c||"";if(c==="logo")h.innerHTML='PERSONAL <b>TRAINER</b>';else h.textContent=t}
+function setTtl(t,c){const h=$("#ttl");h.className=c||"";if(c==="logo")h.innerHTML='BOTH<b>PLATES</b>';else h.textContent=t}
 // Keep the viewport and cloning fallbacks for older non-Apple browsers.
 // The planner only copies JSON-compatible meal records and preferences.
 const clonePlan=value=>typeof window.structuredClone==="function"?window.structuredClone(value):JSON.parse(JSON.stringify(value));
@@ -1756,7 +1760,7 @@ function backupSheet(){const code=enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,P
 function restoreSheet(){sheet(`<h3>Restore from a backup code</h3><p class="mut">Paste a code from the other version. Workouts and reviews you don't already have are added. Your existing entries stay in place.</p><textarea id="bkPaste" class="inp" style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkgo">Restore</button></div>`)}
 async function restoreCode(code){
  let o;try{o=dec(code)}catch(e){return "That code didn't work. Copy the whole code and try again."}
- if(!o||o.app!=="gym-log")return "That isn't a Personal Trainer backup code.";
+ if(!o||o.app!=="gym-log")return "That isn't a BothPlates backup code.";
  const hs=new Set(S.map(x=>x.id)),addS=(Array.isArray(o.S)?o.S:[]).filter(x=>x&&x.id&&+x.ts&&Array.isArray(x.log)&&!hs.has(x.id));
  const hr=new Set(RV.map(x=>x.id)),addR=(Array.isArray(o.RV)?o.RV:[]).filter(x=>x&&x.id&&!hr.has(x.id));
  S=[...S,...addS].sort((a,b)=>b.ts-a.ts);RV=[...RV,...addR].sort((a,b)=>(b.ts||0)-(a.ts||0));ls.set(pk("gl-sessions"),S);ls.set(pk("gl-reviews"),RV);
@@ -2422,7 +2426,7 @@ $("#dHome").addEventListener("click",()=>show("home"));
 $("#rpe").addEventListener("click",ev=>{const b=ev.target.closest("[data-rpe]");if(!b)return;const n=+b.dataset.rpe;saveExtra({rpe:n});$("#rpe").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#rpeTxt").textContent=`Saved: ${n}/10, ${effL(n)}`});
 $("#noteSave").addEventListener("click",ev=>{saveExtra({note:$("#note").value.trim().slice(0,500)});flash(ev.currentTarget,"Saved")});
 $("#csvCp").addEventListener("click",ev=>{const b=ev.currentTarget;if(!S.length){flash(b,"Nothing to copy yet");return}try{navigator.clipboard.writeText(csv()).then(()=>flash(b,"Copied"),()=>flash(b,"Couldn't copy"))}catch(e){flash(b,"Couldn't copy")}});
-$("#csvDl").addEventListener("click",ev=>{const b=ev.currentTarget;if(!S.length){flash(b,"Nothing to save yet");return}if(dl){dl.save({filename:"gym-log.csv",data:csv()}).catch(e=>{if(!e||e.code!=="declined")flash(b,"Couldn't save")});return}if(!inClaude){try{const u=URL.createObjectURL(new Blob([csv()],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="gym-log.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch(e){flash(b,"Couldn't save")}}});
+$("#csvDl").addEventListener("click",ev=>{const b=ev.currentTarget;if(!S.length){flash(b,"Nothing to save yet");return}if(dl){dl.save({filename:"BothPlates.csv",data:csv()}).catch(e=>{if(!e||e.code!=="declined")flash(b,"Couldn't save")});return}if(!inClaude){try{const u=URL.createObjectURL(new Blob([csv()],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="BothPlates.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch(e){flash(b,"Couldn't save")}}});
 $("#hList").addEventListener("click",ev=>{
  const b=ev.target.closest("button");if(!b)return;
  if(b.dataset.h){const c=b.closest(".sess"),o=c.classList.toggle("open");b.setAttribute("aria-expanded",String(o))}
@@ -3403,7 +3407,7 @@ async function shareText(text,name){try{const f=new File([text],name,{type:"text
  try{if(navigator.clipboard){await navigator.clipboard.writeText(text);toast("Copied to clipboard")}}catch(e){}
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2500)}
 function printWeek(){const s=st(),p=document.createElement("div");p.id="mpPrint";
- p.innerHTML=`<h1>Meal plan · week of ${esc(s.mon)}</h1><p>Estimates from ${esc(SOURCE)}. General guidance, not medical advice.</p>`+s.week.map((d,i)=>`<section><h2>${DAYS[i]} ${dateOf(s.mon,i).getDate()}</h2>${d?`<p>${esc(describe(d.c))}</p>`+d.items.map(m=>`<h3>${esc(m.meal)} — ${num(m.n[0])} kcal</h3><p>${Object.entries(m.parts).map(([k,g])=>qty(g)+" "+esc(FD[k][0])+" ("+esc(ST8[k]||"")+")").join(" · ")}</p><p>${esc(m.method)}</p>`).join("")+`<p><b>Day: ${esc(ntext(dayN(d)))}</b></p>`:"<p>Not planned</p>"}</section>`).join("")+`<section><h2>Shopping list</h2><pre>${esc(shopText(true))}</pre></section>`;
+ p.innerHTML=`<h1>BothPlates · Meal plan · week of ${esc(s.mon)}</h1><p>Estimates from ${esc(SOURCE)}. General guidance, not medical advice.</p>`+s.week.map((d,i)=>`<section><h2>${DAYS[i]} ${dateOf(s.mon,i).getDate()}</h2>${d?`<p>${esc(describe(d.c))}</p>`+d.items.map(m=>`<h3>${esc(m.meal)} — ${num(m.n[0])} kcal</h3><p>${Object.entries(m.parts).map(([k,g])=>qty(g)+" "+esc(FD[k][0])+" ("+esc(ST8[k]||"")+")").join(" · ")}</p><p>${esc(m.method)}</p>`).join("")+`<p><b>Day: ${esc(ntext(dayN(d)))}</b></p>`:"<p>Not planned</p>"}</section>`).join("")+`<section><h2>Shopping list</h2><pre>${esc(shopText(true))}</pre></section>`;
  document.body.appendChild(p);document.documentElement.classList.add("mp-printing");const done=()=>{p.remove();document.documentElement.classList.remove("mp-printing");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{window.print();setTimeout(done,1500)},50)}
 function logMeal(i){const s=st(),d=s.week[s.day],m=d&&d.items[i];if(!m)return;if(!(s.mon===monOf(0)&&s.day===todayIdx()))throw Error("You can only log today's meals.");
  const map={Breakfast:"breakfast",Lunch:"lunch","Meal 1":"lunch","Meal 2":"lunch","Meal 3":"lunch",Dinner:"dinner"};if(d.done.includes(i))return;let kcal=0,protein=0;for(const [k,g] of Object.entries(m.parts)){const n=calc({[k]:g});addMeal({meal:map[m.label]||"snacks",name:foodName(k)+" · "+gr(g),kcal:Math.round(kcal+n[0])-Math.round(kcal),p:Math.round(protein+n[1])-Math.round(protein)});kcal+=n[0];protein+=n[1]}
@@ -3436,8 +3440,8 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-mp]");if
  case "apply":{applyDraft(b.dataset.id);shut();break}
  case "shut":shut();break;
  case "shop":out(shopHTML(b.dataset.all==="1"));break;
- case "shopx":shareText(shopText(b.dataset.all==="1"),"Shopping list "+s.mon+".txt");break;
- case "export":shareText(weekText(),"Meal plan week of "+s.mon+".txt");break;
+ case "shopx":shareText(shopText(b.dataset.all==="1"),"BothPlates shopping list "+s.mon+".txt");break;
+ case "export":shareText(weekText(),"BothPlates meal plan week of "+s.mon+".txt");break;
  case "print":printWeek();break;
  case "save":save();break;
  case "undo":undo();break;
@@ -3721,12 +3725,12 @@ function startLaunch(){
   edge(67,['#17191a','#424548','#afb6b9','#fafafa']);edge(62,['#111314','#171a1c','#43484c','#93989a']);circle(a,51,'#080a0b');
   for(let i=0;i<120;i++){b.save();b.rotate(i*tau/120);b.fillStyle=i%5?'#ffffff43':'#ffffff90';b.fillRect(-1.3,-380,2.6,i%5?6:12);b.restore()}
   function curved(word,rot){
-   b.save();b.rotate(rot);b.textAlign='center';b.textBaseline='middle';b.font='900 69px Arial, Helvetica, sans-serif';
-   const delta=.177;
-   for(let i=0;i<word.length;i++){b.save();b.rotate((i-(word.length-1)/2)*delta);b.translate(0,-270);b.scale(.92,1.22);b.fillStyle='#08090a';b.fillText(word[i],1,3);b.fillStyle='#dfe2dd';b.fillText(word[i],0,0);b.restore()}
+   b.save();b.rotate(rot);b.textAlign='center';b.textBaseline='middle';b.font='900 51px Arial, Helvetica, sans-serif';
+   const delta=.124;
+   for(let i=0;i<word.length;i++){b.save();b.rotate((i-(word.length-1)/2)*delta);b.translate(0,-270);b.scale(.86,1.36);b.fillStyle='#08090a';b.fillText(word[i],1,3,33);b.fillStyle=i<4?'#e3e6e7':'#c0fa37';b.fillText(word[i],0,0,33);b.restore()}
    b.restore()
   }
-  curved('GYM LOG',0);curved('GYM LOG',pi);
+  curved('BOTHPLATES',0);curved('BOTHPLATES',pi);
   for(const sign of [-1,1]){
    b.save();b.translate(sign*270,0);b.textAlign='center';b.fillStyle='#c0fa37';b.font='900 73px Arial, Helvetica, sans-serif';b.fillText('20',0,9);b.font='bold 31px Arial, Helvetica, sans-serif';b.fillText('KG',0,50);b.restore();
    for(const quadrant of [1,-1]){

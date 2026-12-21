@@ -1,7 +1,7 @@
 {
- "name": "Personal Trainer",
- "short_name": "Personal Trainer",
- "description": "Five-day muscle-building workout logger: sets, rest timer, progress charts, personal bests, protein and meals.",
+ "name": "BothPlates",
+ "short_name": "BothPlates",
+ "description": "Plan your workouts and meals, log sets and track progress with BothPlates.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

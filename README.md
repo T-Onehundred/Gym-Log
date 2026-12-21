@@ -1,14 +1,16 @@
-# Gym log
+# BothPlates
 
-A phone-first workout logger for a five-day muscle-building program (Upper, Arms, Legs, Push, Pull): one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, progress charts, personal bests, a protein counter and a plate calculator.
+**One for the bar. One for the table.**
+
+BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, progress charts, personal bests, a protein counter and a plate calculator.
 
 This folder is the standalone version. It runs as a normal website, installs to a phone's Home Screen with its own icon, and works offline after the first visit.
 
 ## Put it online with GitHub Pages
-1. Create a new **public** repository on GitHub, for example `gym-log`.
+1. Create a new **public** repository on GitHub, for example `bothplates`.
 2. Upload every file in this folder (including `.nojekyll`) to the repository's main branch.
 3. In the repository, open **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
-4. After a minute or two the app is live at `https://<your-username>.github.io/gym-log/`.
+4. After a minute or two the app is live at `https://<your-username>.github.io/bothplates/`.
 
 ## Install it on an iPhone or iPad
 
