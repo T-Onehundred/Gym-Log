@@ -548,7 +548,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 #splash .gl-tail{width:100%;margin-top:0;text-align:center;overflow-wrap:anywhere}
 #splash .gl-greet{font-size:clamp(19px,5.9cqw,24px);font-weight:700;letter-spacing:-.045em}
 #splash .gl-caption{font-size:14px;color:var(--gl-dim);margin:6px 0 5cqw}
-#splash .gl-phone .gl-slide{height:60px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(115deg,#292d2e,#191b1d 75%);box-shadow:inset 0 1px 0 #ffffff17,inset 0 0 0 1px #ffffff0c;width:100%;border-radius:19px;touch-action:pan-y}
+#splash .gl-phone .gl-slide{height:60px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(115deg,#292d2e,#191b1d 75%);box-shadow:inset 0 1px 0 #ffffff17,inset 0 0 0 1px #ffffff0c;width:100%;border-radius:19px;touch-action:none}
 #splash .gl-grip{display:grid;position:absolute;left:5px;top:5px;height:50px;width:55px;border-radius:15px;place-items:center;color:#101508;background:linear-gradient(155deg,#d6ff7b,var(--gl-key) 60%,#9ad711);box-shadow:0 0 18px #baff2820,inset 0 1px #ffffff70;z-index:2;will-change:transform}
 #splash .gl-grip svg{height:24px;width:24px;stroke-width:2.3px}
 #splash .gl-label{font-size:15px;font-weight:600;letter-spacing:-.02em;margin-left:19px}
@@ -3833,15 +3833,20 @@ function startLaunch(){
  track.onpointerdown=e=>{
   if(leaving||swipe||e.button!==0)return;
   cancelAnimationFrame(frame);turn=null;skipClick=false;origin=rotation-360*progress;
-  track.setPointerCapture(e.pointerId);swipe={id:e.pointerId,x:e.clientX,start:progress,moved:false}
+  try{track.setPointerCapture(e.pointerId)}catch(x){}
+  const now=performance.now();swipe={id:e.pointerId,x:e.clientX,start:progress,moved:false,px:e.clientX,pt:now,v:0}
  };
  track.onpointermove=e=>{
   if(!swipe||swipe.id!==e.pointerId)return;
-  const dx=e.clientX-swipe.x;swipe.moved=swipe.moved||Math.abs(dx)>5;
+  const dx=e.clientX-swipe.x,now=performance.now();swipe.moved=swipe.moved||Math.abs(dx)>5;
+  // Rightward speed in px/ms, smoothed over the last few moves, so a quick flick counts.
+  if(now>swipe.pt){swipe.v=.6*(e.clientX-swipe.px)/(now-swipe.pt)+.4*swipe.v;swipe.px=e.clientX;swipe.pt=now}
   slide(swipe.start+dx/travel());
  };
- track.onpointerup=e=>{if(!swipe||swipe.id!==e.pointerId)return;track.onpointermove(e);const pass=progress>.72||!swipe.moved;swipe=null;skipClick=true;if(pass)enter();else settle(0)};
- track.onpointercancel=track.onlostpointercapture=e=>{if(swipe&&swipe.id===e.pointerId){swipe=null;skipClick=true;settle(0)}};
+ // Opens past 72% of the track, on a tap, or on a rightward flick past 25% that is still moving when the finger lifts.
+ const passes=()=>progress>.72||!swipe.moved||(progress>.25&&swipe.v>.4&&performance.now()-swipe.pt<100);
+ track.onpointerup=e=>{if(!swipe||swipe.id!==e.pointerId)return;if(e.clientX!==swipe.px)track.onpointermove(e);const pass=passes();swipe=null;skipClick=true;if(pass)enter();else settle(0)};
+ track.onpointercancel=track.onlostpointercapture=e=>{if(swipe&&swipe.id===e.pointerId){const pass=swipe.moved&&progress>.72;swipe=null;skipClick=true;if(pass)enter();else settle(0)}};
  track.onclick=e=>{if(!skipClick||e.detail===0)enter();skipClick=false};
  find('replay').onclick=()=>{if(!leaving&&!swipe&&!turn)replay()};
  replay();
