@@ -21,8 +21,20 @@ Open the address in Safari, tap **Share → Add to Home Screen**, and tap **Add*
 ## Sign in and your own plan
 The first time someone opens the app, a short questionnaire (age, height, weight, goal, experience, days a week, session length, equipment, focus areas, anything to go easy on) builds their plan and protein target. After that the app opens straight to their next workout. Each person gets their own profile with an optional 4-digit PIN, so two people can even share one phone. Use the round button at the top right to switch person, add a person, or redo the questions.
 
+## Customise navigation
+
+The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub opens Photos, History, Settings, Plate calculator, Coach and Rest timer.
+
+- Tap **Hub → Edit** or press and hold a shortcut. You can also open **Settings → Customise navigation**.
+- Tap any two shortcuts to swap them, including between the bar and the Hub.
+- Select a shortcut in the Hub and tap **Hide**. To hide a pinned shortcut, swap it into the Hub first. Today and Settings always remain available. Tap a hidden shortcut to bring it back.
+- Tap **Done** to save for this profile. The close button cancels the edits. **Reset → Done** restores the default layout.
+
 ## Your log
-Workouts are saved in the browser on each device, separately for each person. To move your log between devices or from the Claude version, use **History → Backup code**: copy the code on one device and paste it into **Restore** on the other.
+
+Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Create backup code**. Copy the code and paste it into **Settings → Your data → Restore from a code** on the other device. Photos stay on the original device.
+
+Run `node --test tools/hub.test.cjs` to check shortcut layouts and script syntax.
 
 ## Brand assets
 
