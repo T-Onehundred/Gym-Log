@@ -1083,6 +1083,17 @@ input,select,textarea{font-size:16px}
 @media(max-width:358px){.mp-wk{gap:3px}.mp-wk small{font-size:.7rem}.mp-top{gap:5px}.mp-sv{gap:6px}}
 @media(max-height:710px){.fp-banner{padding-top:12px;padding-bottom:12px;min-height:108px}.fp-banner h2{font-size:2.1rem}.fp-banner .lbl{margin-bottom:8px}.fp-intro .fp-copy{margin:10px 1px;font-size:.85rem}.fp-demo{margin-bottom:12px;padding:9px 12px 4px}.fp-line{margin-bottom:5px}.fp-demo .mp-ing li{padding:6px 0}.fp-demo .mp-ing small{font-size:.6875rem}.fp-intro .go{height:48px;min-height:48px}.fp-art{width:40%}}
 
+/* The update and backup screen must work on the previous iOS baseline. */
+#iosUpdate{height:100%;overflow:auto;display:flex;flex-direction:column;padding:max(28px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+#iosUpdate section{width:100%;max-width:26rem;margin:auto}
+#iosUpdate header{color:var(--acc);font:italic 800 1.25rem var(--fh);letter-spacing:.05em}
+#iosUpdate h1{font-size:clamp(2rem,11vw,3.5rem);margin:16px 0}
+#iosUpdate p{margin:14px 0}
+#iosUpdate form{border-top:1px solid var(--line-2);margin-top:24px;padding-top:8px}
+#iosUpdate .inp{background:var(--s1);margin:6px 0 10px}
+#iosUpdate textarea{height:6rem;padding:12px;font:1rem monospace;user-select:text;-webkit-user-select:text}
+#iosUpdate .btn-p{width:100%;margin-top:6px}
+#iosUpdate [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1229,7 +1240,65 @@ input,select,textarea{font-size:16px}
 </div>
 
 <script>
-{
+// Keep the minimum-version check independent of newer syntax in the main app.
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function hashPin(pin,id){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id+":"+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return "x"+btoa(id+":"+pin)}}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const minimumIOS=18;
+function appleRelease(ua,touchPoints){
+ const ipad=/\biPad\b/.test(ua)||(/\bMacintosh\b/.test(ua)&&touchPoints>1);
+ if(!ipad&&!/\b(iPhone|iPod)\b/.test(ua))return null;
+ // Desktop-mode iPads may report a Mac OS version. Only use Safari's
+ // Version token as a fallback, never the Mac OS or WebKit build number.
+ const match=ua.match(/\b(?:CPU (?:iPhone )?|iPhone )OS (\d+)(?=[_. ;)]|$)/i)
+   ||ua.match(/\bVersion\/(\d+)/);
+ return match?{name:ipad?"iPadOS":"iOS",major:Number(match[1])}:null;
+}
+const deviceOS=appleRelease(navigator.userAgent,navigator.maxTouchPoints);
+if(deviceOS&&deviceOS.major<minimumIOS){
+ document.body.innerHTML='<main id="iosUpdate"><section><header>PERSONAL TRAINER</header>'+
+  '<h1>Update to '+deviceOS.name+' '+minimumIOS+' or later</h1>'+
+  '<p>Open <strong>Settings → General → Software Update</strong>, install the update, then reopen Personal Trainer.</p>'+
+  '<p class="mut">Keep this app installed and leave website data in place to keep your saved logs and photos.</p>'+
+  '<form hidden><p>Moving to another device? Create a backup code for your workouts and meal log. Photos stay on this device.</p>'+
+  '<label>Profile<select class="inp" name="profile"></select></label>'+
+  '<label hidden>Profile PIN<input class="inp" type="password" inputmode="numeric" name="pin" maxlength="4" autocomplete="off"></label>'+
+  '<button class="btn-p" type="submit">Create backup code</button>'+
+  '<p role="status"></p><div hidden><textarea class="inp" readonly aria-label="Backup code"></textarea>'+
+  '<button type="button" class="btn-p">Copy code</button></div></form></section></main>';
+ const form=document.querySelector("#iosUpdate form"),select=form.elements.profile,pin=form.elements.pin;
+ const status=form.querySelector("[role=status]"),code=form.querySelector("textarea");
+ const profiles=ls.get("gym.profiles",[]);
+ if(Array.isArray(profiles)&&profiles.length){
+  profiles.forEach((p,i)=>select.add(new Option(p.name,String(i))));
+  const selected=()=>profiles[select.selectedIndex];
+  function resetBackup(){
+   pin.value="";pin.parentNode.hidden=!selected().pin;
+   code.value="";code.parentNode.hidden=true;status.textContent="";
+  }
+  form.hidden=false;select.onchange=resetBackup;resetBackup();
+  form.onsubmit=async event=>{
+   event.preventDefault();
+   const p=selected(),entered=pin.value;
+   resetBackup();
+   if(p.pin&&await hashPin(entered,p.id)!==p.pin){status.textContent="Check your profile PIN and try again.";return}
+   if(p!==selected())return;
+   const read=(key,fallback)=>ls.get("p."+p.id+".gl-"+key,fallback);
+   code.value=enc({app:"gym-log",v:1,at:Date.now(),S:read("sessions",[]),RV:read("reviews",[]),
+    ST:read("state"),PH:read("prot-hist",[]),PR:read("prot"),AP:read("appearance"),
+    ML:read("meals",{}),prefs:read("preferences")});
+   status.textContent="Paste this private code into Restore on your new device.";
+   code.parentNode.hidden=false;code.scrollIntoView({block:"nearest"});
+  };
+  form.querySelector('[type="button"]').onclick=async()=>{
+   try{await navigator.clipboard.writeText(code.value);status.textContent="Copied. Paste into Restore on your new device."}
+   catch(e){code.focus();code.select();status.textContent="Select and copy the code."}
+  };
+ }
+}
+</script>
+<script>
+if(!document.getElementById("iosUpdate")){
 const JOE=[
 {id:"upper",n:"Upper",f:"Heavier compounds, 6 to 10 reps",b:[
  [["inc-db","Incline dumbbell press",3,6,8,"90 s","Incline barbell press"],["cs-row","Chest-supported row",3,8,10,"90 s","T-bar row"]],
@@ -1272,7 +1341,6 @@ const ST1={"inc-db":50,"cs-row":40,"db-ohp":20,"ez-curl":25,"oh-ext":25,"c-crunc
 const COL=["#d7262b","#1e56c8","#f2c300","#1f9a4d","#e6e6e6","#9aa0a6"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let E={};
 const LEGACY=[["rev-curl","Reverse-grip EZ curl",2,12,15,"60 s","Reverse cable curl"],["smith-sq","Smith machine squat",3,6,10,"2.5–3 min","Hack squat"],["lp","Leg press",3,10,15,"75 s","Pendulum squat"],["lp-calf","Leg press calf raise",3,10,15,"60 s","Calf raise machine"],["cc-raise","Captain's chair knee raise",3,10,15,"60 s","Reverse crunch on a bench"],["ab-machine","Ab crunch machine",3,10,15,"60 s","Cable crunch"],["woodchop","Cable woodchop (each side)",3,12,15,"60 s","Pallof press"]];
 function buildE(){E={};P.forEach(d=>d.b.forEach(bl=>bl.forEach(e=>{E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:e[7]!==undefined?e[7]:ST0[e[0]],st1:e[8]!==undefined?e[8]:ST1[e[0]],each:e[9]!==undefined?!!e[9]:undefined}})));LEGACY.forEach(e=>{if(!E[e[0]])E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:ST0[e[0]]}})}
@@ -1346,7 +1414,7 @@ function saveState(){
 }
 
 function setTtl(t,c){const h=$("#ttl");h.className=c||"";if(c==="logo")h.innerHTML='PERSONAL <b>TRAINER</b>';else h.textContent=t}
-// iOS 15.0–15.3 have neither dynamic viewport units nor structuredClone.
+// Keep the viewport and cloning fallbacks for older non-Apple browsers.
 // The planner only copies JSON-compatible meal records and preferences.
 const clonePlan=value=>typeof window.structuredClone==="function"?window.structuredClone(value):JSON.parse(JSON.stringify(value));
 if(!window.CSS||!CSS.supports("height","100dvh")){
@@ -1608,7 +1676,6 @@ function drawChart(){
  const area=n>1?`<path d="${path}L${x(n-1).toFixed(1)},${H-pb}L${x(0).toFixed(1)},${H-pb}Z" fill="url(#cg)"/>`:"";
  svg.innerHTML=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>`+g+area+(n>1?`<path d="${path}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:"")+pts+last+lab;
 }
-const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=c=>JSON.parse(decodeURIComponent(escape(atob(String(c).replace(/\s+/g,"")))));
 function backupSheet(){const code=enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,PH,PR,AP,ML,prefs});sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${RV.length} review${RV.length===1?"":"s"}, settings, protein and meals. Photos are excluded. Copy it, then paste it into Restore on another device or version.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
 function restoreSheet(){sheet(`<h3>Restore from a backup code</h3><p class="mut">Paste a code from the other version. Workouts and reviews you don't already have are added. Your existing entries stay in place.</p><textarea id="bkPaste" class="inp" style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkgo">Restore</button></div>`)}
@@ -1690,7 +1757,6 @@ function buildPlan(A){
 const protFor=A=>Math.max(90,Math.round((+A.wt||65)*1.8/5)*5);
 const goalName=g=>(GOALS.find(x=>x[0]===g)||GOALS[4])[1];
 const planLine=q=>q.plan==="builtin"?"5-day muscle program":`${q.info&&q.info.days||3} days a week · ${goalName(q.info&&q.info.goal)}`;
-async function hashPin(pin,id){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id+":"+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return "x"+btoa(id+":"+pin)}}
 let A=null,stp=0;const STEPS=9;
 function startSetup(prev){A=Object.assign({name:"",pin:"",age:"",ht:"",wt:"",sex:"",goal:"muscle",exp:0,days:3,len:45,equip:"gym",focus:[],avoid:[]},prev||{});A.focus=(A.focus||[]).slice();A.avoid=(A.avoid||[]).slice();stp=0;show("setup");renderSetup()}
 const opt=(k,v,b,sm)=>`<button class="opt${String(A[k])===String(v)?" on":""}" data-k="${k}" data-v="${v}"><b>${b}</b>${sm?`<small>${sm}</small>`:""}</button>`;

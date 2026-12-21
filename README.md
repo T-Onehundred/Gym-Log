@@ -10,7 +10,10 @@ This folder is the standalone version. It runs as a normal website, installs to 
 3. In the repository, open **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
 4. After a minute or two the app is live at `https://<your-username>.github.io/gym-log/`.
 
-## Install it on an iPhone
+## Install it on an iPhone or iPad
+
+Requires **iOS 18 or later** on iPhone or **iPadOS 18 or later** on iPad. This is a web app. When the browser reports an older Apple mobile version, the app shows update instructions and lets existing users export a backup code for each profile. Photos are excluded. Browsers that hide the version can still open the app. Android and desktop browsers are unaffected.
+
 Open the address in Safari, tap **Share → Add to Home Screen**, and tap **Add**.
 
 ## Sign in and your own plan
