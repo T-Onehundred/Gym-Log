@@ -23,3 +23,10 @@ The first time someone opens the app, a short questionnaire (age, height, weight
 
 ## Your log
 Workouts are saved in the browser on each device, separately for each person. To move your log between devices or from the Claude version, use **History → Backup code**: copy the code on one device and paste it into **Restore** on the other.
+
+## Brand assets
+
+The app is static. No build or runtime dependency is needed to serve it.
+For a rebrand, edit `brand/identity.json` and run `node tools/brand.cjs` from the repo root (Node 22+ with Sharp 0.35.6 installed). The two name parts also drive the split launch title and curved plate lettering. The symbol and outlined wordmark are separate artwork. Replace both paths when changing names and review the header and plate at small sizes. The app header uses the active theme, while the installation icons always use the brand colours.
+
+Commit the generated SVGs, PNGs, HTML, manifest and service worker together. The generator versions the icon URLs and offline cache. Keep the app path, manifest start URL, profile storage keys, photo database names and backup identifiers stable across releases. No external marketing URL is configured.

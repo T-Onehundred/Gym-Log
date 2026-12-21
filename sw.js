@@ -1,6 +1,6 @@
 /* BothPlates offline support. Pages load from the network when online (so updates arrive) and from the cache when offline. */
-const CACHE='gym-log-v20';
-const FILES=['./','index.html','manifest.webmanifest?v=8','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4','fonts/barlow-condensed-600.woff2','fonts/barlow-condensed-700.woff2','fonts/barlow-condensed-800.woff2','fonts/barlow-condensed-800-italic.woff2'];
+const CACHE='gym-log-v21';
+const FILES=['./','index.html','manifest.webmanifest?v=22ddefb2ca','icon-32.png?v=22ddefb2ca','icon-maskable.png?v=22ddefb2ca','icon-180.png?v=22ddefb2ca','icon-192.png?v=22ddefb2ca','icon-512.png?v=22ddefb2ca','fonts/barlow-condensed-600.woff2','fonts/barlow-condensed-700.woff2','fonts/barlow-condensed-800.woff2','fonts/barlow-condensed-800-italic.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 // Other apps on this GitHub Pages host share the same Cache Storage.
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^gym-log-v\d+$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

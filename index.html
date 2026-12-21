@@ -72,9 +72,10 @@ var ap=null;try{var id=JSON.parse(localStorage.getItem("gym.active")||"null");ap
 apply(ap);
 })();
 </script>
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=4">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
-<link rel="manifest" href="manifest.webmanifest?v=8">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=22ddefb2ca">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=22ddefb2ca">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=22ddefb2ca">
+<link rel="manifest" href="manifest.webmanifest?v=22ddefb2ca">
 <link rel="preload" href="fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -158,8 +159,8 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .band{flex:none;background:transparent;color:var(--ink);padding:calc(6px + env(safe-area-inset-top)) var(--pad) 6px}
 .bar{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;min-height:52px}
 .bar h1{flex:1;font-size:2.75rem;line-height:1;padding:4px 4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar h1.logo{font-size:1.625rem;letter-spacing:.02em}
-.bar h1.logo b{color:var(--acc);font-weight:800}
+.bar h1.logo{min-width:0;padding:0}
+.bar h1.logo svg{display:block;width:min(100%,11.75rem,208px);height:auto;max-height:46px}
 .bar h1.sm{font:800 1.125rem/1 var(--fh);font-style:italic;letter-spacing:.12em;text-align:center;padding:0}
 .back,.hb,.me{width:42px;height:42px;min-height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink);background:linear-gradient(180deg,var(--s3),var(--s2));box-shadow:var(--sh-btn)}
 .me{font:800 1.125rem/1 var(--fh);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc),0 6px 18px -6px var(--glow)}
@@ -780,7 +781,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
  .fx .slash{right:-150px;top:-6px}.fx .slash2{right:-160px;top:50px}
  .next .in{padding-top:84px}
  .row.cur{padding:10px}.row.cur .fld{grid-template-columns:34px minmax(0,1fr) 34px;gap:3px}.stp{width:34px}.row.cur .fld input{font-size:1.375rem;padding:0 2px}
- .bar h1{font-size:2.375rem}.bar h1.logo{font-size:1.375rem}.hello h2{font-size:2.125rem}}
+ .bar h1{font-size:2.375rem}.hello h2{font-size:2.125rem}}
 
 /* food list rows: unit, amount picker, add */
 .fdhint{margin:14px 0 0}
@@ -1191,7 +1192,7 @@ input,select,textarea{font-size:16px}
 <header class="band">
   <div class="bar">
     <button id="back" class="back hide" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <h1 id="ttl" class="logo">BOTH<b>PLATES</b></h1>
+    <h1 id="ttl" class="logo"><svg role="img" aria-label="BothPlates" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 180" width="840" height="180" fill-rule="evenodd"><g transform="scale(.338)"><path fill="var(--acc)" d="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z"/></g><g transform="translate(205 54)"><g fill="var(--ink)" transform="translate(27 2) skewX(-21)"><path transform="translate(0)" d="M0 0H44Q66 0 66 17Q66 29 54 33Q69 36 69 49Q69 68 46 68H0ZM22 15V26H39Q45 26 45 20Q45 15 39 15ZM22 41V53H41Q48 53 48 47Q48 41 41 41Z"/><path transform="translate(73)" d="M32 13C53 13 64 22 64 41S53 69 32 69 0 60 0 41 11 13 32 13ZM32 29C24 29 21 33 21 41S24 53 32 53 43 49 43 41 40 29 32 29Z"/><path transform="translate(139)" d="M8 3H29V14H46V30H29V47Q29 53 36 53L46 52V67Q38 69 29 69Q8 69 8 50V30H0V14H8Z"/><path transform="translate(190)" d="M0 -2H21V20Q28 13 41 13Q61 13 61 34V68H40V39Q40 30 32 30Q21 30 21 42V68H0Z"/><path transform="translate(258)" d="M0 0H42Q69 0 69 24Q69 50 41 50H22V68H0ZM22 17V33H37Q47 33 47 25Q47 17 37 17Z"/><path transform="translate(332)" d="M0 -2H21V68H0Z"/><path transform="translate(358)" d="M5 16Q17 13 33 13Q59 13 59 35V68H39V63Q32 69 19 69Q0 69 0 52Q0 34 24 34H38Q38 26 25 27L5 29ZM38 45H28Q20 45 20 50Q20 55 27 55Q38 55 38 45Z"/><path transform="translate(420)" d="M8 3H29V14H46V30H29V47Q29 53 36 53L46 52V67Q38 69 29 69Q8 69 8 50V30H0V14H8Z"/><path transform="translate(469)" d="M21 46Q22 55 37 55Q48 55 58 52V66Q48 69 33 69Q0 69 0 41Q0 13 32 13Q64 13 61 46ZM21 35H41Q41 26 31 26Q22 26 21 35Z"/><path transform="translate(534)" d="M51 16V30Q42 27 30 27Q22 27 22 30Q22 33 35 34Q55 36 55 51Q55 69 26 69Q10 69 1 66V51Q12 55 25 55Q34 55 34 52Q34 49 21 48Q1 46 1 31Q1 13 29 13Q43 13 51 16Z"/></g></g></svg></h1>
     <span id="clock" class="clock hide">0:00</span>
     <button id="coachBtn" class="hb hide" aria-label="Ask coach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
     <button id="meBtn" class="me hide" aria-label="Profile and switch person">?</button>
@@ -1507,7 +1508,12 @@ function saveState(){
  if(db&&dbOK){const v={week:ST.week,block:ST.block,next:ST.next,sw:ST.sw||{},pt:ST.pt||155,ts:Date.now()};stQ=stQ.then(()=>db.doc("meta/state").set(v)).catch(()=>{})}
 }
 
-function setTtl(t,c){const h=$("#ttl");h.className=c||"";if(c==="logo")h.innerHTML='BOTH<b>PLATES</b>';else h.textContent=t}
+// Keep the original inline artwork for offline use and theme changes.
+const brandHeader=$("#ttl svg");
+function setTtl(t,c){
+ const h=$("#ttl");h.className=c||"";
+ if(c==="logo")h.replaceChildren(brandHeader);else h.textContent=t
+}
 // Keep the viewport and cloning fallbacks for older non-Apple browsers.
 // The planner only copies JSON-compatible meal records and preferences.
 const clonePlan=value=>typeof window.structuredClone==="function"?window.structuredClone(value):JSON.parse(JSON.stringify(value));
