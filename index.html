@@ -879,7 +879,6 @@ input,select,textarea{font-size:16px}
     <h1 id="ttl" class="logo">PERSONAL <b>TRAINER</b></h1>
     <span id="clock" class="clock hide">0:00</span>
     <button id="coachBtn" class="hb hide" aria-label="Ask coach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
-    <button id="lookBtn" class="hb hide" aria-label="Colours and appearance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></svg></button>
     <button id="meBtn" class="me hide" aria-label="Profile and switch person">?</button>
   </div>
   <div id="dots" class="dots hide"></div>
@@ -1120,7 +1119,6 @@ function show(v){
  $("#back").classList.toggle("hide",!(v==="work"||v==="rev"||v==="look"));
  $("#tabs").classList.toggle("hide",!["home","prog","hist","rev","plan","meals"].includes(v));
  $("#meBtn").classList.toggle("hide",inClaude||!ME()||!["home","prog","hist","plan","meals"].includes(v));if(ME())$("#meBtn").textContent=(ME().name||"?").trim().charAt(0).toUpperCase()||"?";
- $("#lookBtn").classList.toggle("hide",v!=="home");
  $("#coachBtn").classList.toggle("hide",inClaude||!ME()||["who","setup","look"].includes(v));
  document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===v||(v==="rev"&&b.dataset.tab==="home")));
  {const bs=[...document.querySelectorAll("#tabs [data-tab]")],k=bs.findIndex(b=>b.classList.contains("on"));if(k>=0)$("#tabs").style.setProperty("--ti",k)}
@@ -1724,7 +1722,6 @@ $("#v-meals").addEventListener("click",ev=>{const b=ev.target.closest("[data-ml]
  else if(a==="mode"){mlMode=b.dataset.v==="plan"?"plan":"log";renderMeals();$("#v-meals").scrollTop=0}
  else if(a==="del"){if(b.dataset.arm){delMeal(b.dataset.id);renderMeals()}else{b.dataset.arm="1";b.classList.add("arm");b.textContent="Remove";setTimeout(()=>{if(b.isConnected&&b.dataset.arm){delete b.dataset.arm;b.classList.remove("arm");b.innerHTML=ic("x")}},2500)}}
 });
-$("#lookBtn").addEventListener("click",()=>{show("look");$("#v-look").scrollTop=0});
 $("#coachBtn").addEventListener("click",()=>CO.open());
 
 /* ===== Motion and feedback: count-ups, progress rings, toasts, celebration, the big rest timer, set steppers ===== */
