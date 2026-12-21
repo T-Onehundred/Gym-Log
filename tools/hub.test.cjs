@@ -81,3 +81,23 @@ test("PB panels keep the best weighted set per lift, newest first within each gr
  assert.equal((list.match(/class="pr"/g)||[]).length,3);
  assert(!list.includes("Bodyweight"));
 });
+test("PB confetti plays once on entry, respects motion preferences and clears on exit or finish",()=>{
+ let layer=null,osReduced=false;
+ const document={
+  querySelector:()=>layer,body:{appendChild(el){layer=el}},
+  createElement:()=>({style:{},children:[],appendChild(el){this.children.push(el)},
+   setAttribute(k,v){this[k]=v},animate(){return this.animation={}},remove(){if(layer===this)layer=null}})
+ };
+ const ctx={document,innerWidth:440,reduced:false,matchMedia:()=>({matches:osReduced})};
+ const play=vm.runInNewContext(slice("function pbConfetti(","let bestsFromProgress=")+"\npbConfetti",ctx);
+ play("home","bests");
+ assert.equal(layer["aria-hidden"],"true");assert.equal(layer.children.length,88);
+ const first=layer;
+ play("bests","bests");assert.equal(layer,first);
+ play("bests","home");assert.equal(layer,null);
+ play("prog","bests");first.animation.onfinish();assert(layer);
+ layer.animation.onfinish();assert.equal(layer,null);
+ osReduced=true;play("home","bests");assert.equal(layer,null);
+ osReduced=false;ctx.reduced=true;play("prog","bests");assert.equal(layer,null);
+ assert(html.includes("pbConfetti(view,v);"));
+});

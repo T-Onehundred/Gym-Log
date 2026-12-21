@@ -1210,6 +1210,9 @@ input,select,textarea{font-size:16px}
 #mpPrint{display:none}
 @media print{html.mp-printing body>*:not(#mpPrint){display:none!important}html.mp-printing,html.mp-printing body{background:#fff!important;color:#000!important}#mpPrint{display:block;color:#000;font:11pt/1.4 Georgia,serif;padding:0}#mpPrint h1{font:700 18pt Arial,sans-serif}#mpPrint h2{font:700 13pt Arial,sans-serif;margin:14pt 0 4pt;border-bottom:1px solid #999}#mpPrint h3{font:700 11pt Arial,sans-serif;margin:8pt 0 2pt}#mpPrint p{margin:2pt 0}#mpPrint pre{white-space:pre-wrap;font:10pt/1.4 Arial,sans-serif}#mpPrint section{break-inside:avoid-page}}
 
+.pb-confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:65;contain:strict}
+.pb-confetti i{position:absolute;top:-22px;border-radius:1px;background:linear-gradient(130deg,#b87513,#ffd258 35%,#fff6cd 53%,#edac2c 76%,#ffdf84)}
+.pb-confetti i:nth-child(even){background:linear-gradient(130deg,#8995ac,#d7e2f3 35%,#fff 53%,#adb7ca 76%,#edf4ff)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.view.in .wrap>*,.view.in #hcards>*{opacity:1!important;transform:none!important}.ring .rp,.tring .rp{filter:none}.dchk>.ic path{stroke-dashoffset:0}}
 /* Profile and display preferences */
 .member-card{display:flex;align-items:center;text-align:left;gap:19px;padding:21px 18px 22px 22px;width:100%;background:radial-gradient(ellipse at 0% 100%,var(--acc-soft),transparent 70%),var(--card-bg)}
@@ -1723,6 +1726,30 @@ if(!window.CSS||!CSS.supports("height","100dvh")){
  fitScreen();window.addEventListener("resize",fitScreen);
  window.addEventListener("pageshow",fitScreen);
 }
+// A single decorative layer above the header and dock. Never capture touches.
+function pbConfetti(from,to){
+ if(from===to)return;
+ document.querySelector(".pb-confetti")?.remove();
+ if(to!=="bests"||reduced||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const layer=document.createElement("div");
+ layer.className="pb-confetti";
+ layer.setAttribute("aria-hidden","true");
+ const count=Math.min(144,Math.max(64,Math.round(innerWidth/5)));
+ const rand=Math.random;
+ for(let i=0;i<count;i++){
+  const foil=document.createElement("i");
+  const w=4+rand()*4,drift=rand()*100-50,spin=(rand()<.5?-1:1)*(360+rand()*480);
+  foil.style.cssText=`left:${100*(i+rand())/count}%;width:${w}px;height:${w*(1.3+rand())}px`;
+  layer.appendChild(foil);
+  const angle=rand()*180;
+  foil.animate([0,.25,.5,.75,1].map((t,j)=>{
+   const x=drift*t+Math.sin(j*Math.PI/2)*18;
+   return {transform:`translate(${x}px,calc(${100*t}dvh + ${44*t}px)) rotate(${angle+spin*t}deg) rotateY(${spin*1.7*t}deg)`};
+  }),{duration:1550+rand()*650,delay:rand()*550,easing:"cubic-bezier(.3,.18,.65,.65)"});
+ }
+ document.body.appendChild(layer);
+ layer.animate([{opacity:1,offset:.84},{opacity:0}],2750).onfinish=()=>layer.remove();
+}
 let bestsFromProgress=false;
 function show(v){
  hub.dismiss();
@@ -1732,6 +1759,7 @@ function show(v){
  }
  if(v==="look")lookReturn=view==="settings"?"settings":"home";
  if(v==="bests"&&view!==v)bestsFromProgress=view==="prog";
+ pbConfetti(view,v);
  view=v;$("#app").dataset.view=v;
  ["home","work","hist","prog","bests","meals","photos","settings","rev","done","who","setup","plan","look"].forEach(n=>$("#v-"+n).classList.toggle("hide",n!==v));
  $("#back").classList.toggle("hide",!(v==="work"||v==="rev"||v==="look"||(v==="bests"&&bestsFromProgress)));
