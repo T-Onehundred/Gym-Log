@@ -1734,7 +1734,7 @@ function pbConfetti(from,to){
  const layer=document.createElement("div");
  layer.className="pb-confetti";
  layer.setAttribute("aria-hidden","true");
- const count=Math.min(144,Math.max(64,Math.round(innerWidth/5)));
+ const count=2*Math.min(144,Math.max(64,Math.round(innerWidth/5)));
  const rand=Math.random;
  for(let i=0;i<count;i++){
   const foil=document.createElement("i");
@@ -1745,7 +1745,7 @@ function pbConfetti(from,to){
   foil.animate([0,.25,.5,.75,1].map((t,j)=>{
    const x=drift*t+Math.sin(j*Math.PI/2)*18;
    return {transform:`translate(${x}px,calc(${100*t}dvh + ${44*t}px)) rotate(${angle+spin*t}deg) rotateY(${spin*1.7*t}deg)`};
-  }),{duration:1550+rand()*650,delay:rand()*550,easing:"cubic-bezier(.3,.18,.65,.65)"});
+  }),{duration:1550+rand()*650,delay:((i%7+rand())*150)-500,easing:"cubic-bezier(.3,.18,.65,.65)"});
  }
  document.body.appendChild(layer);
  layer.animate([{opacity:1,offset:.84},{opacity:0}],2750).onfinish=()=>layer.remove();

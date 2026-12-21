@@ -86,13 +86,15 @@ test("PB confetti plays once on entry, respects motion preferences and clears on
  const document={
   querySelector:()=>layer,body:{appendChild(el){layer=el}},
   createElement:()=>({style:{},children:[],appendChild(el){this.children.push(el)},
-   setAttribute(k,v){this[k]=v},animate(){return this.animation={}},remove(){if(layer===this)layer=null}})
+   setAttribute(k,v){this[k]=v},animate(frames,timing){return this.animation={timing}},remove(){if(layer===this)layer=null}})
  };
  const ctx={document,innerWidth:440,reduced:false,matchMedia:()=>({matches:osReduced})};
  const play=vm.runInNewContext(slice("function pbConfetti(","let bestsFromProgress=")+"\npbConfetti",ctx);
  play("home","bests");
- assert.equal(layer["aria-hidden"],"true");assert.equal(layer.children.length,88);
+ assert.equal(layer["aria-hidden"],"true");assert.equal(layer.children.length,176);
  const first=layer;
+ assert.equal(layer.animation.timing,2750);
+ assert(layer.children.every(el=>el.animation.timing.delay+el.animation.timing.duration<=2750));
  play("bests","bests");assert.equal(layer,first);
  play("bests","home");assert.equal(layer,null);
  play("prog","bests");first.animation.onfinish();assert(layer);
