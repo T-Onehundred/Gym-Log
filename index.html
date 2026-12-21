@@ -1247,7 +1247,6 @@ input,select,textarea{font-size:16px}
 <section id="v-work" class="view hide"><div class="track" id="track"></div></section>
 
 <section id="v-hist" class="view hide"><div class="wrap">
-  <div class="hl"><button id="csvDl" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span>Download CSV</span></button><button id="csvCp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy CSV</span></button><button id="bkOut"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span>Backup code</span></button><button id="bkIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Restore</span></button></div>
   <div id="hList"></div>
 </div></section>
 
@@ -1375,7 +1374,7 @@ if(deviceOS&&deviceOS.major<minimumIOS){
    const read=(key,fallback)=>ls.get("p."+p.id+".gl-"+key,fallback);
    code.value=enc({app:"gym-log",v:1,at:Date.now(),S:read("sessions",[]),RV:read("reviews",[]),
     ST:read("state"),PH:read("prot-hist",[]),PR:read("prot"),AP:read("appearance"),
-    ML:read("meals",{}),prefs:read("preferences")});
+    ML:read("meals",{}),MPL:read("mealplan",null),prefs:read("preferences")});
    status.textContent="Paste this private code into Restore on your new device.";
    code.parentNode.hidden=false;code.scrollIntoView({block:"nearest"});
   };
@@ -1795,8 +1794,8 @@ function drawChart(){
  svg.innerHTML=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>`+g+area+(n>1?`<path d="${path}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:"")+pts+last+lab;
 }
 const dec=c=>JSON.parse(decodeURIComponent(escape(atob(String(c).replace(/\s+/g,"")))));
-function backupSheet(){const code=enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,PH,PR,AP,ML,prefs});sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${RV.length} review${RV.length===1?"":"s"}, settings, protein and meals. Photos are excluded. Copy it, then paste it into Restore on another device or version.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
-function restoreSheet(){sheet(`<h3>Restore from a backup code</h3><p class="mut">Paste a code from the other version. Workouts and reviews you don't already have are added. Your existing entries stay in place.</p><textarea id="bkPaste" class="inp" style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkgo">Restore</button></div>`)}
+function backupSheet(){const code=enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,PH,PR,AP,ML,MPL:ls.get(pk("gl-mealplan"),null),prefs});sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${RV.length} review${RV.length===1?"":"s"}, settings, protein, your food log and meal plans. Photos are excluded. Copy it, then paste it into Restore on another device or version.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
+function restoreSheet(){sheet(`<h3>Restore from a backup code</h3><p class="mut">Paste a backup code. Workouts, reviews, food log entries and meal-plan weeks you don't already have are added. Your existing entries stay in place.</p><textarea id="bkPaste" class="inp" style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkgo">Restore</button></div>`)}
 async function restoreCode(code){
  let o;try{o=dec(code)}catch(e){return "That code didn't work. Copy the whole code and try again."}
  if(!o||o.app!=="gym-log")return "That isn't a BothPlates backup code.";
@@ -1813,10 +1812,19 @@ async function restoreCode(code){
   setPrefs({...o.prefs,sharePortrait:prefs.sharePortrait,hidePhotos:prefs.hidePhotos||o.prefs.hidePhotos===true});
  }
  if(o.AP&&typeof o.AP==="object"){AP=GLA.apply(o.AP);ls.set(pk("gl-appearance"),AP)}
- if(o.ML&&typeof o.ML==="object"&&!Array.isArray(o.ML)){Object.keys(o.ML).forEach(k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(o.ML[k]))return;const have=new Set(mealsDay(k).map(x=>x.id)),add=o.ML[k].filter(x=>x&&x.id&&!have.has(String(x.id))).map(x=>({id:String(x.id),meal:MEALS.some(m=>m[0]===x.meal)?x.meal:"snacks",name:String(x.name||"Food").slice(0,60),kcal:Math.max(0,Math.round(+x.kcal||0)),p:Math.max(0,Math.round(+x.p||0)),ts:+x.ts||0}));if(add.length)ML[k]=[...mealsDay(k),...add]});saveMeals()}
+ let mlAdd=0,mpAdd=0,mpFoods=false;
+ if(o.ML&&typeof o.ML==="object"&&!Array.isArray(o.ML)){Object.keys(o.ML).forEach(k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(o.ML[k]))return;const have=new Set(mealsDay(k).map(x=>x.id)),add=o.ML[k].filter(x=>x&&x.id&&!have.has(String(x.id))).map(x=>({id:String(x.id),meal:MEALS.some(m=>m[0]===x.meal)?x.meal:"snacks",name:String(x.name||"Food").slice(0,60),kcal:Math.max(0,Math.round(+x.kcal||0)),p:Math.max(0,Math.round(+x.p||0)),ts:+x.ts||0}));if(add.length){ML[k]=[...mealsDay(k),...add];mlAdd+=add.length}});saveMeals()}
+ // Meal planner: add saved weeks this phone doesn't have; take the food choices only if none are set here. Both are checked again when read.
+ if(o.MPL&&typeof o.MPL==="object"&&o.MPL.v===1){const k=pk("gl-mealplan"),cur=ls.get(k,null),all=cur&&cur.v===1&&cur.weeks&&typeof cur.weeks==="object"?cur:{v:1,weeks:{}};
+  if(o.MPL.weeks&&typeof o.MPL.weeks==="object")Object.keys(o.MPL.weeks).forEach(m=>{if(/^\d{4}-\d{2}-\d{2}$/.test(m)&&Array.isArray(o.MPL.weeks[m])&&o.MPL.weeks[m].length===7&&!all.weeks[m]){all.weeks[m]=o.MPL.weeks[m];mpAdd++}});
+  if(!(all.foods&&Array.isArray(all.foods.likes)&&all.foods.likes.length)&&o.MPL.foods&&typeof o.MPL.foods==="object"&&Array.isArray(o.MPL.foods.likes)&&o.MPL.foods.likes.length){all.foods=o.MPL.foods;mpFoods=true}
+  const ks=Object.keys(all.weeks).sort();while(ks.length>26)delete all.weeks[ks.shift()];
+  if(mpAdd||mpFoods){ls.set(k,all);MP.reset()}}
  saveState();
  if(db&&dbOK){for(const x of addS){const b=Object.assign({},x);delete b.id;delete b.local;try{await db.collection("sessions").doc(x.id).set(b)}catch(e){}}for(const x of addR){const b=Object.assign({},x);delete b.id;try{await db.collection("reviews").doc(x.id).set(b)}catch(e){}}}
- return `Restored ${addS.length} workout${addS.length===1?"":"s"} and ${addR.length} review${addR.length===1?"":"s"}.`;
+ const pl=(n,one,many)=>n+" "+(n===1?one:many),got=[pl(addS.length,"workout","workouts"),pl(addR.length,"review","reviews"),pl(mlAdd,"food entry","food entries")];
+ if(mpAdd)got.push(pl(mpAdd,"meal-plan week","meal-plan weeks"));if(mpFoods)got.push("your planner food choices");
+ return "Restored "+got.slice(0,-1).join(", ")+" and "+got[got.length-1]+"."+(o.ML?"":" This code has no food log in it. Codes from the Claude version don't carry food, so make the code in BothPlates.");
 }
 const LIB={
 "leg-press":["Leg press","Goblet squat",40,"L","c"],"hack":["Hack squat","Leg press",20,"L","c"],"goblet-sq":["Goblet squat","Bodyweight squat",10,"L","c"],
@@ -2099,10 +2107,12 @@ function renderSettings(){
   </div>
   <p class="lbl">Your data</p>
   <div class="pref-group card">
-   ${row("backup","copy","Create backup code")}
+   ${row("backup","file","Create backup code")}
    ${row("restore","undo","Restore from a code")}
+   ${dl||!inClaude?row("csvSave","down","Download workouts as CSV","Every set, for a spreadsheet"):""}
+   ${row("csvCopy","copy","Copy workouts as CSV")}
   </div>
-  <p class="photo-info">${ic("phone")}<span>Backup codes include workouts, meals and preferences. Photos stay on this device and are excluded from backups.</span></p>`;
+  <p class="photo-info">${ic("phone")}<span>Backup codes include workouts, your food log, meal plans and preferences. Photos stay on this device and are excluded from backups.</span></p>`;
 }
 function changePref(key,value,focus){
  const saved=setPrefs({...prefs,[key]:value});
@@ -2134,6 +2144,8 @@ $("#v-settings").addEventListener("click",event=>{
   case "calories":ktSheet();break;
   case "backup":backupSheet();break;
   case "restore":restoreSheet();break;
+  case "csvSave":csvSave();break;
+  case "csvCopy":csvCopy();break;
  }
 });
 
@@ -2375,7 +2387,6 @@ function revHTML(r){
 }
 function renderRev(){$("#rList").innerHTML=RV.length?RV.map(revHTML).join(""):`<div class="empty"><span class="emi">${ic("clip")}</span><h3>No reviews yet</h3><p class="mut">After a workout, come back to Claude and ask for a review. It shows up here.</p></div>`}
 function renderHist(){
- $("#csvDl").classList.toggle("hide",!(dl||!inClaude));
  if(!S.length){$("#hList").innerHTML=`<div class="empty"><span class="emi">${ic("hist")}</span><h3>No workouts yet</h3><p class="mut">Finish your first session and it lands here with every set you logged.</p></div>`;return}
  const w0=wkStart(0),w1=wkStart(1);let gk=null;
  $("#hList").innerHTML=S.map((s,k)=>{
@@ -2409,8 +2420,6 @@ if(!inClaude){const pa=$("#tabs a");if(pa){pa.dataset.tab="plan";pa.removeAttrib
 $("#tabs").addEventListener("click",ev=>{const b=ev.target.closest("[data-tab]");if(b)show(b.dataset.tab)});
 $("#exSel").addEventListener("change",ev=>chartFor(ev.target.value));
 $("#plateOpen").addEventListener("click",()=>plateSheet("",20));
-$("#bkOut").addEventListener("click",backupSheet);
-$("#bkIn").addEventListener("click",restoreSheet);
 const chRO=new ResizeObserver(()=>{if(view==="prog")drawChart()});chRO.observe($("#chart"));
 $("#revCard").addEventListener("click",()=>show("rev"));
 $("#weekBtn").addEventListener("click",()=>sheet(`<h3>Which week of the block?</h3><p class="mut">Block ${ST.block}. The week moves on by itself once all ${P.length} days are done.</p><div class="wkl">${W.map((w,i)=>`<button data-s="week" data-i="${i+1}" class="${ST.week===i+1?"on":""}"><b>${i+1}</b><span>${w.r}</span><small>${w.s}</small></button>`).join("")}</div>`));
@@ -2466,8 +2475,9 @@ $("#tSkip").addEventListener("click",stopTimer);
 $("#dHome").addEventListener("click",()=>{const s=S.find(x=>x.id===lastSid),v=$("#note").value.trim().slice(0,500);if(s&&v!==(s.note||""))saveExtra({note:v});show("home")});
 $("#rpe").addEventListener("click",ev=>{const b=ev.target.closest("[data-rpe]");if(!b)return;const n=+b.dataset.rpe;saveExtra({rpe:n});$("#rpe").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#rpeTxt").textContent=`Saved: ${n}/10, ${effL(n)}`});
 $("#noteSave").addEventListener("click",ev=>{saveExtra({note:$("#note").value.trim().slice(0,500)});flash(ev.currentTarget,"Saved")});
-$("#csvCp").addEventListener("click",ev=>{const b=ev.currentTarget;if(!S.length){flash(b,"Nothing to copy yet");return}try{navigator.clipboard.writeText(csv()).then(()=>flash(b,"Copied"),()=>flash(b,"Couldn't copy"))}catch(e){flash(b,"Couldn't copy")}});
-$("#csvDl").addEventListener("click",ev=>{const b=ev.currentTarget;if(!S.length){flash(b,"Nothing to save yet");return}if(dl){dl.save({filename:"BothPlates.csv",data:csv()}).catch(e=>{if(!e||e.code!=="declined")flash(b,"Couldn't save")});return}if(!inClaude){try{const u=URL.createObjectURL(new Blob([csv()],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="BothPlates.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch(e){flash(b,"Couldn't save")}}});
+/* Workouts as CSV, from Settings › Your data */
+function csvCopy(){if(!S.length){toast("No workouts to copy yet");return}try{navigator.clipboard.writeText(csv()).then(()=>toast("Workouts copied as CSV"),()=>toast("Couldn't copy"))}catch(e){toast("Couldn't copy")}}
+function csvSave(){if(!S.length){toast("No workouts to save yet");return}if(dl){dl.save({filename:"BothPlates.csv",data:csv()}).catch(e=>{if(!e||e.code!=="declined")toast("Couldn't save")});return}if(!inClaude){try{const u=URL.createObjectURL(new Blob([csv()],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="BothPlates.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch(e){toast("Couldn't save")}}}
 $("#hList").addEventListener("click",ev=>{
  const b=ev.target.closest("button");if(!b)return;
  if(b.dataset.h){const c=b.closest(".sess"),o=c.classList.toggle("open");b.setAttribute("aria-expanded",String(o))}
@@ -3505,7 +3515,7 @@ document.addEventListener("change",ev=>{const t=ev.target,s=S;if(!s)return;
  else if(t.id==="mpBan"&&t.value){if(!s.cfg.ban.includes(t.value))s.cfg.ban.push(t.value);s.pending=true;redraw()}});
 
 /* ----- what the coach may use ----- */
-return {openFoods:()=>{st();if(!form)setupAction("begin")},steaks,ready:()=>!!prefs,itemText,FD,GROUPS,GLAB,PROF,DAYS,KMIN,KMAX,BOOK,valid,calc,totals,ntext,macro,num,gr,describe,constraints,choices,slots,fit,buildDay,weekOf,dayN,draft,previewHTML,openSwap,shopHTML,out,render,redraw,st,monOf,todayIdx,nextSeed,DEF};
+return {reset:()=>{S=null;PIDX=null},openFoods:()=>{st();if(!form)setupAction("begin")},steaks,ready:()=>!!prefs,itemText,FD,GROUPS,GLAB,PROF,DAYS,KMIN,KMAX,BOOK,valid,calc,totals,ntext,macro,num,gr,describe,constraints,choices,slots,fit,buildDay,weekOf,dayN,draft,previewHTML,openSwap,shopHTML,out,render,redraw,st,monOf,todayIdx,nextSeed,DEF};
 })();
 
 /* ===================================================================================================
