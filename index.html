@@ -279,9 +279,38 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .day{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;min-height:66px}
 .day b{display:block;font:800 1.5rem/1 var(--fh);font-style:italic;text-transform:uppercase;letter-spacing:.01em}
 .day small{display:block;color:var(--mute);font-size:.8125rem;margin-top:4px}
-.day .ld{display:flex;align-items:center;gap:6px;font:700 .75rem var(--fh);letter-spacing:.08em;text-transform:uppercase;text-align:right;margin:0}
-.day .ld .ic{width:18px;height:18px;transition:transform var(--t-med) var(--ease)}
-.dcard.open .day .ld .ic{transform:rotate(180deg)}
+/* The grip captures vertical drags. The rest of the day still scrolls normally. */
+.dcard>.day{gap:12px;padding:10px 12px 10px 14px}
+.dcard .day:active{transform:none}
+.dcard .day:focus-visible{outline-offset:-4px}
+.dcard .day small{line-height:1.32}
+.dcard .day .ld{display:block;color:var(--mute);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}
+.dcard.open{border-color:var(--acc-line)}
+.dcard.open .dn:not(.ok){background:var(--acc-soft);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc-line)}
+.cable{position:relative;display:block;width:66px;height:54px;align-self:center;touch-action:none;cursor:grab;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;color:var(--silver)}
+.cable::before{content:"";position:absolute;top:-30px;height:calc(45px + var(--pull,0px));left:calc(50% - 1px);width:2px;background:linear-gradient(90deg,var(--mute),var(--edge));transition:height .24s var(--spring)}
+.cable svg{width:100%;height:100%;overflow:visible;transform:translateY(var(--pull,0px));transition:transform .24s var(--spring);filter:drop-shadow(0 2px 2px #0003);pointer-events:none}
+.cable .arrow-tip{transform-origin:33px 45px;transition:transform .25s var(--ease);stroke:var(--acc)}
+.open .arrow-tip{transform:rotate(180deg)}
+.cable.tug{cursor:grabbing;color:var(--acc)}
+.cable.tug::before,.cable.tug svg{transition:none}
+.dcard>.day{padding-bottom:calc(10px + var(--pull-space,0px));transition:padding-bottom .22s var(--ease-out)}
+.dcard:has(.tug) .day{transition:none}
+.cable-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.plan-days{margin:16px 0;gap:11px;overflow-anchor:none}
+.plan-hint{display:flex;align-items:center;gap:7px;margin-top:14px;color:var(--silver);font-size:.83rem}
+.plan-hint .ic{width:16px;height:16px;color:var(--acc)}
+.plan-list{margin:0 15px;padding:0 0 6px;list-style:none}
+.plan-list>li{padding:12px 0;border-top:1px solid var(--line)}
+.plan-pair{border-left:2px solid var(--acc-line);padding-left:11px}
+.plan-pair>strong{display:block;font:700 .75rem/1.2 var(--fh);letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.plan-lift{display:flex;align-items:baseline;gap:10px;justify-content:space-between;font-size:.91rem;line-height:1.3}
+.plan-lift+.plan-lift{margin-top:10px}
+.plan-lift b{overflow-wrap:anywhere}
+.plan-lift span{flex:none;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.plan-lift small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+.plan-notes{line-height:1.55;margin:16px 2px 0}
+@media(max-width:360px){.dcard>.day{gap:9px;padding-left:10px}.cable{width:54px}.dcard .dn{width:36px;height:38px}}
 .dbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t-med) var(--ease-out)}
 .dcard.open .dbody{grid-template-rows:1fr}
 .dbody>div{overflow:hidden}
@@ -311,7 +340,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .slide>*{max-width:640px;margin-left:auto;margin-right:auto}
 .note{font-size:.8125rem;color:var(--mute);margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
 .ex .exl{margin:8px 0 0;display:flex;align-items:center;gap:8px;color:var(--acc)}
-.tag{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border-radius:7px;background:var(--acc);color:var(--acc-ink);letter-spacing:.06em}
+
 .ex h2{font-size:3rem;line-height:.9;margin:8px 0 12px -2px;overflow-wrap:anywhere}
 .tgt{display:flex;flex-wrap:wrap;gap:6px}
 .tgt span{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--line);font:700 .875rem var(--fh);letter-spacing:.07em;text-transform:uppercase}
@@ -493,7 +522,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .su{margin-top:24px}
 .err2{color:var(--danger);font-size:.8125rem;margin:12px 0 0;min-height:1em}
 .err2.ok{color:var(--acc)}
-.pday{padding:16px 18px;margin-bottom:10px}.pday h3{font-size:1.875rem}.pday .plist{margin-top:8px}.pday p{margin-top:4px}
+
 .mlist{display:grid;gap:8px;margin-top:14px}
 .mlist button{min-height:54px;text-align:left;padding:0 16px;border-radius:16px;font-weight:600;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,var(--s3),var(--s2));box-shadow:var(--sh-btn)}
 .mlist button .ic{color:var(--acc)}
@@ -887,8 +916,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 
 /* ===== Polish pass ===== */
 .row.hd{display:none}
-.pday,.rev{background:var(--card-bg);border-radius:var(--r-l);box-shadow:inset 0 0 0 1px var(--line),var(--sh-card)}
-.pday{padding:18px}
+.rev{background:var(--card-bg);border-radius:var(--r-l);box-shadow:inset 0 0 0 1px var(--line),var(--sh-card)}
 .plist li{color:var(--ink)}.plist li b{font-weight:600}
 .sheet .chips{flex-wrap:nowrap;overflow-x:auto;margin:10px calc(-1 * var(--pad)) 0;padding:2px var(--pad) 6px;scrollbar-width:none}
 .sheet .chips::-webkit-scrollbar{display:none}
@@ -1714,7 +1742,11 @@ function renderHome(){
  {const L=exl(d);$("#nPrev").innerHTML=L.slice(0,3).join("")+(L.length>3?`<li class="more"><span>+ ${L.length-3} more exercise${L.length-3>1?"s":""}</span><b></b></li>`:"")}
  $("#wPlates").innerHTML=P.map((p,i)=>{const ok=dn.has(p.id),nt=!ok&&i===nx;return `<span class="wp${ok?" on":nt?" nx":""}">${ok?ic("check"):""}<small>${dnum(i)}</small><b>${esc(p.n)}</b></span>`}).join("");
  $("#wNote").innerHTML=`<b>${esc(wk.r)}.</b> ${dn.size} of ${P.length} done · ${esc(wk.s)}.`;
- $("#days").innerHTML=P.map((p,i)=>{const l=lastDone(p.id);return `<div class="dcard card"><button class="day" data-dx="${i}" aria-expanded="false">${dbadge(i,dn.has(p.id)?"ok":i===nx?"nx":"")}<span><b>${esc(p.n)}</b><small>${esc(p.f)}</small></span><small class="ld">${l?esc(nd(l)):"New"}${ic("dn")}</small></button><div class="dbody"><div><ul>${exl(p).join("")}</ul><button class="btn-p" data-day="${i}">Start ${esc(p.n)}${ic("arrow")}</button></div></div></div>`}).join("");
+ $("#days").innerHTML=P.map((p,i)=>{
+  const l=lastDone(p.id);
+  return dayCard("today",i,p.n,`<small>${esc(p.f)}</small><small class="ld">${l?"Last "+esc(nd(l)):"New"}</small>`,dn.has(p.id)?"ok":i===nx?"nx":"",
+   `<ul>${exl(p).join("")}</ul><button class="btn-p" data-day="${i}">Start ${esc(p.n)}${ic("arrow")}</button>`);
+ }).join("");
  renderProt();
  const rc=$("#revCard");
  if(RV.length){const x=RV[0];rc.classList.remove("hide");$("#rcT").textContent=x.title||"Workout review";$("#rcS").textContent=(x.when?x.when+" · ":"")+"Tap to read positives, negatives and next targets"}else rc.classList.add("hide");
@@ -1726,7 +1758,7 @@ function renderHome(){
 
 function exCard(sl){
  const base=E[sl.id],e=getE(eid(sl.id)),last=lastFor(e.id),h=hint(e,last,D.week),pn=sl.partner?getE(eid(sl.partner)).n:"";
- return `<div class="ex"><p class="lbl exl">${sl.tag?`<span class="tag">${sl.tag}</span>Superset`:"Straight sets"}</p><h2>${esc(e.n)}</h2><p class="tgt"><span>${nSets(e,D.week)} × ${e.lo}–${e.hi} reps</span><span>${esc(restLabel(e.rest))}</span></p>${sl.partner?`<p class="ss">Pairs with <b>${sl.ptag} ${esc(pn)}</b>${prefs.advance?" · flips after each set":" · swipe to switch"}</p>`:""}<div class="info"><div><p class="lbl">Last time</p><b>${last?esc(last.map(x=>fw(x.w)+"×"+x.r).join(" · ")):"No log yet"}</b></div><div><p class="lbl">Today</p><b class="v">${h?esc(h):"Match or beat last time"}</b></div></div><div class="sets" id="sets-${e.id}"></div><div class="acts"><button data-swap="${sl.id}">${ic("swap")}${e.alt?"Undo swap":"Swap"}</button>${pbFor(e)!==undefined?`<button data-plates="${e.id}">${ic("disc")}Plates</button>`:""}<button data-rm="${e.id}" aria-label="Remove a set">${ic("minus")}Set</button><button data-add="${e.id}" aria-label="Add a set">${ic("plus")}Set</button></div>${gdHTML(e)}<p class="exmeta">${e.alt?`Swapped from ${esc(base.n)}`:`Equipment taken? ${altsOf(sl.id).length} swaps available`}</p></div>`;
+ return `<div class="ex"><p class="lbl exl">${sl.partner?"Superset":"Straight sets"}</p><h2>${esc(e.n)}</h2><p class="tgt"><span>${nSets(e,D.week)} × ${e.lo}–${e.hi} reps</span><span>${esc(restLabel(e.rest))}</span></p>${sl.partner?`<p class="ss">Pairs with <b>${esc(pn)}</b>${prefs.advance?" · flips after each set":" · swipe to switch"}</p>`:""}<div class="info"><div><p class="lbl">Last time</p><b>${last?esc(last.map(x=>fw(x.w)+"×"+x.r).join(" · ")):"No log yet"}</b></div><div><p class="lbl">Today</p><b class="v">${h?esc(h):"Match or beat last time"}</b></div></div><div class="sets" id="sets-${e.id}"></div><div class="acts"><button data-swap="${sl.id}">${ic("swap")}${e.alt?"Undo swap":"Swap"}</button>${pbFor(e)!==undefined?`<button data-plates="${e.id}">${ic("disc")}Plates</button>`:""}<button data-rm="${e.id}" aria-label="Remove a set">${ic("minus")}Set</button><button data-add="${e.id}" aria-label="Add a set">${ic("plus")}Set</button></div>${gdHTML(e)}<p class="exmeta">${e.alt?`Swapped from ${esc(base.n)}`:`Equipment taken? ${altsOf(sl.id).length} swaps available`}</p></div>`;
 }
 function renderSlide(k){const sec=$("#track").children[k];if(!sec||k<0)return;sec.innerHTML=(k===0?WN:"")+exCard(SL[k]);renderSets(eid(SL[k].id))}
 let JD="";
@@ -1746,10 +1778,12 @@ function renderSets(id){
  const rm=el.parentElement.querySelector(`[data-rm="${id}"]`);if(rm)rm.disabled=x.n<=1;
 }
 
+function workoutSlides(day){
+ return day.b.flatMap(block=>block.map(([id],i)=>({id,partner:block.length===2?block[1-i][0]:null})));
+}
 let SL=[],WN="";
 function openWork(){
- const di=dayIdx(D.day),d=P[di],wk=D.week;let L=0;SL=[];
- d.b.forEach(bl=>{const pair=bl.length>1,t=pair?String.fromCharCode(65+L++):"";bl.forEach((e,ei)=>SL.push({id:e[0],tag:pair?t+(ei+1):"",partner:pair?bl[1-ei][0]:null,ptag:pair?t+(2-ei):""}))});
+ const di=dayIdx(D.day),d=P[di],wk=D.week;SL=workoutSlides(d);
  let notes=`<p class="note">Warm-up: 3 min bike or rower, then ramp sets on this lift: 50% × 8, 70% × 5, 85% × 2–3. Don't log those. Log only your working sets, all at one weight.</p>`;
  if(wk===6)notes+=`<p class="note">Deload week: half the sets, about 10% lighter, easy effort.</p>`;
  if(wk===4||wk===5)notes+=`<p class="note">Week ${wk}: add a set to 2 priority exercises with +.</p>`;
@@ -2710,10 +2744,104 @@ const progressPhotos=(()=>{
  return {enter,leave};
 })();
 
-function renderPlan(){const me=ME(),i=me&&me.info||{};let L0=0;
+function dayCard(scope,k,title,summary,state,contents){
+ const id=scope+"-day-"+k;
+ return `<div class="dcard card"><button type="button" class="day" aria-expanded="false" aria-controls="${id}">
+  ${dbadge(k,state)}<span><b><span class="cable-sr">Day ${k+1}, </span>${esc(title)}</b>${summary}</span>
+  <span class="cable" aria-hidden="true"><svg viewBox="0 0 66 54" fill="none" stroke-linecap="round">
+   <circle cx="33" cy="12" r="3.5" fill="var(--s1)" stroke="currentColor" stroke-width="1.6"/>
+   <path d="M33 16v5M6 31l13-9h28l13 9" stroke="#080b10" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M33 16v5M6 31l13-9h28l13 9" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
+   <path d="M5 32l12-8M49 24l12 8" stroke="#10151b" stroke-width="7.4"/>
+   <path d="M5 31l12-8M49 23l12 8" stroke="#adb7c5" stroke-width="2.8" stroke-dasharray="1 2.2"/>
+   <path d="M5 31l12-8M49 23l12 8M21 21h24" stroke="#fff" stroke-opacity=".64"/>
+   <path class="arrow-tip" d="M28 43l5 4 5-4" stroke-width="2" stroke-linejoin="round"/>
+  </svg></span></button>
+  <div class="dbody" id="${id}" inert><div>${contents}</div></div></div>`;
+}
+function wireDays(root){
+ let drag=null,ignore=null;
+ function expand(button,open){
+  button.setAttribute("aria-expanded",String(open));
+  button.closest(".dcard").classList.toggle("open",open);
+  button.nextElementSibling.inert=!open;
+ }
+ function toggle(button){
+  const opening=button.getAttribute("aria-expanded")!=="true";
+  if(opening){
+   const previous=root.querySelector('.day[aria-expanded="true"]');
+   if(previous)expand(previous,false);
+  }
+  expand(button,opening);
+  if(opening){
+   // Let the previous list contract before measuring the new position.
+   const panel=button.nextElementSibling;
+   const reveal=()=>{
+    if(panel.inert||!button.getClientRects().length)return;
+    const view=button.closest(".view"),top=button.getBoundingClientRect().top-view.getBoundingClientRect().top;
+    const room=view.clientHeight-parseFloat(getComputedStyle(view).paddingBottom);
+    if(top<0||top+button.offsetHeight+panel.offsetHeight>room)
+     view.scrollBy({top:top-8,behavior:reduced?"auto":"smooth"});
+   };
+   if(reduced)requestAnimationFrame(reveal);
+   else setTimeout(reveal,270);
+  }
+ }
+ root.addEventListener("click",e=>{
+  const b=e.target.closest("button.day");if(!b)return;
+  if(ignore===b&&e.detail){ignore=null;return}
+  toggle(b);
+ });
+ root.addEventListener("pointerdown",e=>{
+  if(!e.isPrimary||e.button!==0||drag)return;
+  ignore=null;
+  const grip=e.target.closest(".cable");if(!grip)return;
+  const button=grip.closest("button");
+  drag={grip,button,id:e.pointerId,y:e.clientY,open:button.getAttribute("aria-expanded")==="true",moved:false};
+  grip.setPointerCapture(e.pointerId);
+ });
+ root.addEventListener("pointermove",e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const {grip,button,y}=drag,dy=e.clientY-y;
+  if(Math.abs(dy)<5&&!drag.moved)return;
+  drag.moved=true;
+  const pull=Math.min(36,Math.max(-9,dy*.7));
+  grip.classList.add("tug");
+  grip.style.setProperty("--pull",pull+"px");
+  button.style.setProperty("--pull-space",Math.max(0,pull)+"px");
+ });
+ function release(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const {grip,button,y,open,moved}=drag;drag=null;
+  grip.classList.remove("tug");grip.style.removeProperty("--pull");button.style.removeProperty("--pull-space");
+  if(!moved||e.type!=="pointerup")return;
+  ignore=button;
+  const dy=e.clientY-y;
+  if(dy>=22||open&&dy<=-18)toggle(button);
+ }
+ for(const event of ["pointerup","pointercancel","lostpointercapture"])root.addEventListener(event,release);
+}
+wireDays($("#days"));
+wireDays($("#planBody"));
+
+function planDay(d,k){
+ const count=d.b.flat().length;
+ const summary=`<small>${count} exercise${count===1?"":"s"} · ${daySets(d,ST.week)} sets</small>`;
+ const lifts=d.b.map(block=>{
+  const rows=block.map(([id])=>{
+   const e=getE(eid(id));
+   return `<div class="plan-lift"><b>${esc(e.n)}</b><span>${nSets(e,ST.week)} × ${e.lo}–${e.hi}<small>Rest ${esc(e.rest)}</small></span></div>`;
+  }).join("");
+  return "<li>"+(block.length>1?'<div class="plan-pair"><strong>Superset</strong>'+rows+'</div>':rows)+"</li>";
+ }).join("");
+ return dayCard("plan",k,d.n,summary,"",`<p class="mut sm" style="margin:0 15px 12px">${esc(d.f)}</p><ol class="plan-list">${lifts}</ol>`);
+}
+function renderPlan(){const me=ME(),i=me&&me.info||{};
  $("#planBody").innerHTML=`<p class="lbl" style="margin-top:0">${me?esc(me.name)+"'s plan":"Your plan"}</p><h2 class="sec first">${P.length} days a week, ${LEN} min</h2><p class="mut">${me&&me.plan!=="builtin"?esc(goalName(i.goal)):"5-day muscle program"} · protein target ${ST.pt||155} g a day · this week: ${esc((W[ST.week-1]||W[0]).r.toLowerCase())}</p>`+
- P.map((d,k)=>{L0=0;return `<div class="pday"><h3>Day ${k+1} · ${esc(d.n)}</h3><p class="mut sm">${esc(d.f)}</p><ul class="plist">${d.b.map(bl=>{const t=bl.length>1?String.fromCharCode(65+L0++):"";return bl.map((e,j)=>`<li><b>${t?t+(j+1)+" ":""}${esc(e[1])}</b> · ${e[2]} × ${e[3]}–${e[4]} · rest ${esc(e[5])}</li>`).join("")}).join("")}</ul></div>`}).join("")+
- `<p class="mut sm">Same weight for every set. When you hit the top of the rep range on all sets, add weight next time. Letters mark supersets: alternate them, resting after each. Week 6 of each block is an easy deload.</p>`}
+ `<p class="plan-hint">${ic("dn")}Pull a handle or tap a day to see the exercises.</p>
+ <div class="days plan-days">${P.map(planDay).join("")}</div>
+ <p class="mut sm plan-notes">Use the same weight across sets. Once every set reaches the top of the rep range, increase the weight next time. ${P.some(day=>day.b.some(block=>block.length>1))?"For supersets, alternate the two exercises and rest after each set. ":""}Week 6 is a lighter week.</p>`;
+}
 function revHTML(r){
  const L=a=>Array.isArray(a)&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
  const st=Array.isArray(r.stats)&&r.stats.length?`<div class="figs">${r.stats.slice(0,3).map(x=>`<div class="fig"><b>${esc(x.v)}</b><span>${esc(x.l)}</span></div>`).join("")}</div>`:"";
@@ -2759,7 +2887,6 @@ $("#v-home").addEventListener("click",ev=>{
  const b=ev.target.closest("button");if(!b)return;
  if(b.dataset.p){if(b.dataset.p==="other")mealSheet();else{const u=b.dataset.p==="undo",n0=protDay().adds.length;addProt(u?"undo":+b.dataset.p);if(!u)toast(`+${b.dataset.p} g protein · ${protDay().g} g today`);else if(n0)toast(`Undone · ${protDay().g} g today`)}}
  else if(b.id==="ptEdit")sheet(`<h3>Daily protein target</h3><p class="mut">${(()=>{const bw=+(ME()&&ME().info&&ME().info.wt)||78,r5=g=>Math.round(g/5)*5;return `About 1.8 to 2 g per kg of bodyweight. At ${fw(bw)} kg that's about ${r5(bw*1.8)} to ${r5(bw*2)} g.`})()}</p><div class="sb"><input id="ptIn" class="inp" inputmode="numeric" value="${ST.pt||155}" aria-label="Target in grams"><button class="red" data-s="pt">Save</button></div><div class="sb"><button data-s="close">Cancel</button></div>`);
- else if(b.dataset.dx){const c=b.closest(".dcard"),o=c.classList.toggle("open");b.setAttribute("aria-expanded",String(o))}
  else if(b.dataset.day)startDay(+b.dataset.day);
  else if(b.id==="nGo")startDay(P[ST.next]?ST.next:0);
  else if(b.id==="resGo")openWork();
