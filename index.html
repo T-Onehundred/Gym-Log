@@ -615,6 +615,8 @@ button.wp:active{transform:scale(.94)}
 #v-prog #chart{height:178px;-webkit-user-select:none;user-select:none;touch-action:pan-y;cursor:crosshair;margin-top:4px}
 #v-prog #chart:empty{display:none}
 @keyframes traceLift{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.mapChoice{display:flex;align-items:center;justify-content:space-between;font:600 1rem var(--fh);color:var(--mute);margin:-4px 0 8px}
+#mapStyle{background:var(--s3);color:var(--ink);border-radius:10px;border:0;padding:0 9px;min-height:44px;font:700 1rem var(--fh)}
 #heatMap{display:flex;justify-content:center;background:radial-gradient(ellipse,var(--acc-soft),transparent 72%),var(--bg);border-radius:16px;padding:10px 2px;gap:3%}
 #heatMap svg{width:46%;max-width:148px;overflow:visible}
 #heatMap path{stroke:var(--bg);stroke-width:1.35;stroke-linejoin:round;cursor:pointer;transition:fill .24s}
@@ -1687,6 +1689,7 @@ input,select,textarea{font-size:16px}
   </div>
   <div class="card">
     <div class="pHead"><h2>Muscle map</h2><div class="pSplit" id="muscleRange" role="group" aria-label="Muscle map range"><button data-span="7">7 days</button><button data-span="28">28 days</button></div></div>
+    <label class="mapChoice">Map style<select id="mapStyle"><option value="auto">Automatic</option><option value="f">Women</option><option value="m">Men</option></select></label>
     <div id="heatMap"></div><div class="heatKey" id="heatKey"></div>
     <div id="heatDetail"><select id="heatSel" aria-label="Muscle group"></select><b id="heatCount"></b></div>
     <div id="heatList"></div>
@@ -2720,8 +2723,33 @@ for(const id of ["#pRange","#pMetric"])$(id).onclick=e=>{
  };
 }
 // Each side is mirrored about the centre line. Neutral paths are anatomy only.
-function muscleFigure(back,colour){
- const parts=[
+function womenMuscles(back){
+ return [
+  ["Shoulders","M17 45Q34 42 35 62Q29 61 25 57Q21 50 17 45Z"],
+  [back?"Triceps":"Biceps","M25 58Q29 62 35 63L39 86Q34 85 30 79Q26 72 25 58Z"],
+  ["Forearms","M30 80L39 87Q44 94 47 119L42 121L32 99Q29 91 30 80Z"],
+  ["","M42 122L47 120L52 129L51 138L47 143L45 141L45 132L42 136L40 134Z"],
+  ["","M0 104L21 108L27 131L15 144L3 143L0 137Z"],
+  ["","M6 187L22 187L21 201L17 207L10 205L6 199Z"],
+  ["Calves","M7 202Q15 208 21 201Q26 215 21 230L17 251L11 251L8 232Q3 214 7 202Z"],
+  ["","M11 252H17L20 258L24 265Q22 269 8 267L8 261Z"],
+  ...(back?[
+   ["Back","M1 37L17 44L24 57L19 65L1 83Z"],
+   ["Back","M24 59Q24 72 19 82L16 94L4 83Z"],
+   ["Back","M1 85L16 96Q17 103 23 111L12 109L1 114Z"],
+   ["Glutes","M1 116Q13 106 24 113Q29 122 29 135Q24 148 10 146Q3 145 1 140Z"],
+   ["Hamstrings","M2 145Q15 153 29 139Q29 160 22 182L20 193L13 181L9 194Q3 181 3 160Z"]
+  ]:[
+   ["Chest","M1 48Q10 43 17 46L24 58Q24 70 14 71Q6 72 1 67Z"],
+   ["Core","M1 69L10 72L9 84L1 83Z M1 85L9 86L9 96L1 97Z M1 99L9 98L12 109L1 124Z"],
+   ["Core","M12 73Q20 72 23 68Q16 88 18 97L23 109L14 111Q9 94 12 73Z"],
+   ["Quads","M15 113L24 111Q33 129 28 157L22 185L18 176Q23 148 15 113Z"],
+   ["Quads","M14 114Q23 150 16 176L9 191Q3 176 3 148L2 130Z"]
+  ])
+ ];
+}
+function muscleFigure(back,colour,women){
+ const parts=women?womenMuscles(back):[
  
  ["Shoulders","M21 45Q39 41 42 66Q31 64 27 57Z"],
  [back?"Triceps":"Biceps","M29 62L42 67L47 89Q32 89 29 62Z"],
@@ -2745,7 +2773,8 @@ function muscleFigure(back,colour){
  ["Quads","M9 123Q18 146 14 173L11 184L5 193Q0 173 2 145Z"]
  ])];
  const half=parts.map(([group,d])=>'<path '+(group?'data-muscle="'+group+'" ':'')+'fill="'+(group?colour(group):"#656a70")+'" d="'+d+'"/>').join("");
- return '<svg viewBox="-65 0 130 290" aria-hidden="true"><path fill="#656a70" d="M0 3Q13 3 12 19L13 17Q15 23 11 26L8 32L8 38L25 45L0 54L-25 45L-8 38L-8 32L-11 26Q-15 23 -13 17L-12 19Q-13 3 0 3Z"/>'+half+'<g transform="scale(-1 1)">'+half+'</g><text y="286" text-anchor="middle" style="font:700 12px var(--fh);letter-spacing:2px" fill="var(--mute)">'+(back?"BACK":"FRONT")+'</text></svg>';
+ const head=women?'<circle cy="7" r="6" fill="#656a70"/><path fill="#656a70" d="M0 9Q12 9 10 23Q9 28 6 32L6 38Q9 41 20 45L0 51L-20 45Q-9 41 -6 38L-6 32Q-9 28 -10 23Q-12 9 0 9Z"/>':'<path fill="#656a70" d="M0 3Q13 3 12 19L13 17Q15 23 11 26L8 32L8 38L25 45L0 54L-25 45L-8 38L-8 32L-11 26Q-15 23 -13 17L-12 19Q-13 3 0 3Z"/>';
+ return '<svg viewBox="-65 0 130 290" aria-hidden="true">'+head+half+'<g transform="scale(-1 1)">'+half+'</g><text y="286" text-anchor="middle" style="font:700 12px var(--fh);letter-spacing:2px" fill="var(--mute)">'+(back?"BACK":"FRONT")+'</text></svg>';
 }
 function renderMuscles(){
  const groups=new Map(Object.keys(pbGroups).map(g=>[g,{total:0,lifts:new Map()}]));
@@ -2767,7 +2796,10 @@ function renderMuscles(){
   return n?'color-mix(in srgb,var(--acc) '+Math.round(24+76*n/peak)+'%,#343940)':'#41464d';
  };
  pressed("#muscleRange","span",mapDays);
- $("#heatMap").innerHTML=muscleFigure(false,colour)+muscleFigure(true,colour);
+ const women=prefs.mapStyle==="auto"?ME()?.info?.sex==="f":prefs.mapStyle==="f";
+ $("#mapStyle").value=prefs.mapStyle;
+ $("#heatMap").dataset.figure=women?"f":"m";
+ $("#heatMap").innerHTML=muscleFigure(false,colour,women)+muscleFigure(true,colour,women);
  $("#heatKey").innerHTML=peak?'0 sets '+[0,43,62,81,100].map(i=>'<i style="background:'+(i?'color-mix(in srgb,var(--acc) '+i+'%,#343940)':'#41464d')+'"></i>').join("")+peak+(peak===1?" set":" sets"):"No working sets in this period";
  sel.innerHTML=sorted.map(([name,g])=>'<option value="'+name+'">'+name+' · '+g.total+'</option>').join("");
  if(groups.has(prev))sel.value=prev;
@@ -2782,6 +2814,12 @@ function renderMuscles(){
  };
  sel.onchange();
 }
+$("#mapStyle").onchange=e=>{
+ if(!setPrefs({...prefs,mapStyle:e.target.value})){
+  e.target.value=prefs.mapStyle;toast("Couldn't save the map style");return;
+ }
+ renderMuscles();
+};
 $("#heatMap").onclick=e=>{if(e.target.dataset.muscle){const sel=$("#heatSel");sel.value=e.target.dataset.muscle;sel.onchange()}};
 $("#muscleRange").onclick=e=>{if(e.target.dataset.span){mapDays=+e.target.dataset.span;renderMuscles()}};
 $("#heatList").onclick=e=>{
@@ -2893,7 +2931,7 @@ function renderSetup(){
  bk.disabled=stp===0&&!ME()&&!A._redo&&!PROFILES.length;nx.textContent=stp===STEPS-1?"Start training":"Next";
  let h="";
  if(stp===0)h=`<h2>${A._redo?"Update your plan":"Let's build your plan"}</h2><p class="mut">A few quick questions, about two minutes. Your answers stay on this phone.</p>${fld("name","Your name",'autocomplete="given-name" maxlength="20"')}${A._redo?"":fld("pin","PIN, optional (4 digits)",'type="password" inputmode="numeric" maxlength="4" autocomplete="off"')+'<p class="mut sm">Only needed if you share a phone. It stops someone opening your log by accident.</p>'}${A._redo||PROFILES.some(q=>q.plan==="builtin")?"":`<button class="lnk" data-su="builtin" style="margin-top:14px">Skip the questions and use the 5-day muscle program instead</button>`}`;
- if(stp===1)h=`<h2>About you</h2><p class="mut">Used for your starting weights and protein target.</p><div class="g3">${fld("age","Age",'inputmode="numeric" maxlength="2"')}${fld("ht","Height (cm)",'inputmode="numeric" maxlength="3"')}${fld("wt","Weight (kg)",'inputmode="decimal" maxlength="5"')}</div><p class="lbl" style="margin-top:18px">Sex</p><div class="chips">${chip("sex","f","Female")}${chip("sex","m","Male")}${chip("sex","x","Prefer not to say")}</div>`;
+ if(stp===1)h=`<h2>About you</h2><p class="mut">Used for your starting weights and protein target.</p><div class="g3">${fld("age","Age",'inputmode="numeric" maxlength="2"')}${fld("ht","Height (cm)",'inputmode="numeric" maxlength="3"')}${fld("wt","Weight (kg)",'inputmode="decimal" maxlength="5"')}</div><p class="lbl" style="margin-top:18px">Sex (optional)</p><div class="chips">${chip("sex","f","Female")}${chip("sex","m","Male")}${chip("sex","x","Prefer not to say")}</div><p class="mut sm" style="margin-top:12px">This also sets your default muscle map. You can change the map style in Progress.</p>`;
  if(stp===2)h=`<h2>Your main goal</h2><div class="opts">${GOALS.map(g=>opt("goal",g[0],g[1],g[2])).join("")}</div>`;
  if(stp===3)h=`<h2>Lifting experience</h2><div class="opts">${EXPS.map((e,i)=>opt("exp",i,e[0],e[1])).join("")}</div>`;
  if(stp===4)h=`<h2>Your schedule</h2><p class="lbl">Days a week</p><div class="chips">${[2,3,4,5,6].map(d=>chip("days",d,d+" days")).join("")}</div><p class="lbl" style="margin-top:18px">Time per session</p><div class="chips">${[30,45,60].map(m=>chip("len",m,m+" min")).join("")}</div>`;
@@ -3057,7 +3095,7 @@ function shortcutLayout(data){
 function readPrefs(data){
  const p=data&&typeof data==="object"?data:{};
  const choice=(key,options,fallback)=>options.some(([value])=>p[key]===value)?p[key]:fallback;
- return {navigation:shortcutLayout(p.navigation),rest:choice("rest",restOptions,0),step:choice("step",stepOptions,2.5),
+ return {mapStyle:["f","m"].includes(p.mapStyle)?p.mapStyle:"auto",navigation:shortcutLayout(p.navigation),rest:choice("rest",restOptions,0),step:choice("step",stepOptions,2.5),
   start:choice("start",startOptions,"home"),mealsView:choice("mealsView",mealsOptions,"log"),trainingGoal:choice("trainingGoal",goalOptions,0),
   sharePortrait:p.sharePortrait===true,lessMotion:p.lessMotion===true,itemEnergy:p.itemEnergy===true,expandedNutrition:p.expandedNutrition===true,vibration:p.vibration!==false,
   camera:choice("camera",cameraOptions,"user"),sound:p.sound!==false,advance:p.advance!==false,hidePhotos:p.hidePhotos===true};
