@@ -410,9 +410,22 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .row.record .sn .ic{width:17px;height:17px}
 .ex:has(.record.pop) h2{animation:pbFlash .85s}
 @keyframes pbFlash{30%{color:#ffde86;text-shadow:0 0 22px #ffd15f66}}
-.row.pop{animation:rowPop .6s var(--ease-out)}
+ .setMeter{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.setMeter b{font:italic 800 14px var(--fh);text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+.setMeter span{display:flex;flex:1;gap:5px;height:5px}
+.setMeter i{border-radius:4px;flex:1;background:var(--s3)}
+.setMeter i.hit{background:var(--acc);box-shadow:0 0 10px var(--acc-line)}
+.setMeter i.fresh{animation:setFill .35s var(--ease-out);transform-origin:left}
+@keyframes setFill{from{transform:scaleX(.05)}}
+.row.cur .sn em{margin-left:auto;font:700 12px var(--fh);letter-spacing:.1em;padding:3px 9px;border-radius:12px;background:var(--acc);color:var(--acc-ink)}
+.row.pop{animation:rowPop .42s var(--ease-out);isolation:isolate}
+.row.pop:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 35%,var(--acc) 50%,transparent 65%) 150% 0/300% 100% no-repeat;animation:setSweep .55s ease-out both}
+@keyframes setSweep{0%{background-position:100% 0;opacity:0}30%{opacity:.29}100%{background-position:0 0;opacity:0}}
+.row.pop .tick:after{content:"";position:absolute;inset:2px;border-radius:inherit;box-shadow:0 0 0 2px var(--acc);animation:tickWave .46s .08s ease-out both;pointer-events:none}
+@keyframes tickWave{from{transform:scale(.8);opacity:.95}to{transform:scale(1.45);opacity:0}}
+.row.pop .tick{position:relative}
 .row.pop .tick{animation:tickPop .5s var(--spring)}
-.row.pop .tick path{animation:draw .45s .08s var(--ease-out) both}
+.row.pop .tick path{animation:draw .31s .05s var(--ease-out) both}
 .row.pop::after{content:"";position:absolute;inset:-2px;border-radius:18px;box-shadow:0 0 0 2px var(--acc),0 0 24px var(--glow);opacity:0;pointer-events:none;animation:halo .7s var(--ease-out)}
 @keyframes rowPop{0%{transform:scale(.98)}40%{transform:scale(1.01)}100%{transform:none}}
 @keyframes tickPop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:none}}
@@ -428,7 +441,16 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 @media (min-width:640px){.timer{margin-left:auto;margin-right:auto}}
 .timer .tr-w{position:relative;width:60px;height:60px;flex:none;display:grid;place-items:center}
 .timer .tr-w svg{position:absolute;inset:0}
-.timer .tr-w .ic{width:18px;height:18px;color:var(--acc)}
+#bigRing{width:min(75vw,32dvh,290px);height:auto;aspect-ratio:1;color:#f8f7f3}
+.restDisc{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px #0007)}
+#bigRing .ring-c b{font:italic 800 clamp(30px,min(14vw,6dvh),56px)/1 var(--fh);letter-spacing:-.03em}
+#bigRing .ring-c small{font-size:11px;color:#bfc5ca}
+#bigRing .ring-c{padding-top:9%}
+#bigRing .rp,#tRing .rp{transition:stroke-dashoffset .25s linear;stroke:var(--acc);stroke-linecap:round}
+.restBeat .restDisc{animation:plateBeat .52s ease-out}
+.restBeat .ring-c b,.timer:has(.restBeat) .t{color:var(--acc)}
+@keyframes plateBeat{35%{transform:scale(1.045);filter:drop-shadow(0 0 9px var(--glow))}}
+@media(max-width:360px){#timer{gap:7px}#timer button{padding:0 10px}#timer .t{font-size:1.875rem}}
 .tring .rt{fill:none;stroke:var(--s3)}
 .tring .rp{fill:none;stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .26s linear;filter:drop-shadow(0 0 5px var(--glow))}
 .timer .tl{display:flex;flex-direction:column;line-height:1.15;flex:1}
@@ -1586,6 +1608,7 @@ input,select,textarea{font-size:16px}
   </nav>
 </div>
 <div id="sheet" class="sheet hide"><div id="sheetIn"></div></div>
+<div id="setStatus" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <div id="liveBest" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </div>
@@ -1936,11 +1959,13 @@ let JD="";
 function renderSets(id,prior){
  const e=getE(id),x=getEx(id),last=lastFor(id),el=document.getElementById("sets-"+id);if(!el)return;
  const stp=(d,f,l)=>`<button class="stp" data-stp="${d}" data-f="${f}" aria-label="${l}">${ic(d==="+"?"plus":"minus")}</button>`;
- let fc=false,h=`<div class="row hd"><span>Set</span><span>kg</span><span>Reps</span><span></span></div>`;
+ const completed=x.s.slice(0,x.n).filter(s=>s?.done).length;
+ const meter=`<div class="setMeter"><b>${completed===x.n?"All sets logged":completed+" / "+x.n+" sets"}</b><span aria-hidden="true">${Array.from({length:x.n},(_,i)=>'<i class="'+(x.s[i]?.done?'hit':'')+(JD===id+":"+i?' fresh':'')+'"></i>').join("")}</span></div>`;
+ let fc=false,h=meter+`<div class="row hd"><span>Set</span><span>kg</span><span>Reps</span><span></span></div>`;
  for(let i=0;i<x.n;i++){
   const s=x.s[i]||{},p=pick(e,last),sg=!p&&e.st!==undefined,cu=!s.done&&!fc;if(cu)fc=true;
   const pw=p?(D.week===6&&+p.w&&last.wk!==6?r25(p.w*0.9):+p.w||0):sg?(D.week===6&&e.st?r25(e.st*0.9):e.st):"",pr=p?p.r:"";
-  h+=`<div class="row${s.done?" done":cu?" cur":""}${JD===id+":"+i?" pop":""}" data-fw="${esc(pw)}" data-fr="${esc(pr)}"><span class="sn">${cu?`Set ${i+1} of ${x.n}`:i+1}</span>`+
+  h+=`<div class="row${s.done?" done":cu?" cur":""}${JD===id+":"+i?" pop":""}" data-fw="${esc(pw)}" data-fr="${esc(pr)}"><span class="sn">${cu?`Set ${i+1} of ${x.n}${completed===x.n-1?"<em>Final set</em>":""}`:i+1}</span>`+
    `<div class="fld fw">${cu?stp("-","w","Less weight"):""}<input inputmode="decimal" autocomplete="off" id="w-${id}-${i}" data-ex="${id}" data-i="${i}" data-k="w" value="${esc(s.w??"")}" placeholder="${p||sg?esc(fw(pw)):"–"}" aria-label="Set ${i+1} weight in kg">${cu?stp("+","w","More weight")+"<small>kg</small>":""}</div>`+
    `<div class="fld fr">${cu?stp("-","r","One rep fewer"):""}<input inputmode="numeric" autocomplete="off" id="r-${id}-${i}" data-ex="${id}" data-i="${i}" data-k="r" value="${esc(s.r??"")}" placeholder="${p?esc(pr):e.lo+"–"+e.hi}" aria-label="Set ${i+1} reps">${cu?stp("+","r","One more rep")+"<small>reps</small>":""}</div>`+
    `<button class="tick" data-tick="${id}" data-i="${i}" aria-label="${s.done?"Undo":"Log"} set ${i+1}">${cu?`<span>Log set ${i+1}</span>`:""}<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
@@ -1982,7 +2007,7 @@ function go(i){const t=$("#track"),n=t.children.length;i=Math.max(0,Math.min(n-1
 function tick(id,i,btn){
  const x=getEx(id),s=x.s[i]||{},row=btn.closest(".row");
  D.at=Date.now();
- if(s.done){clearAward();s.done=false;renderSets(id);ls.set(pk("gl-draft"),D);updNav();return}
+ if(s.done){clearAward();$("#setStatus").textContent="Set "+(i+1)+" undone";s.done=false;renderSets(id);ls.set(pk("gl-draft"),D);updNav();return}
  const wi=document.getElementById(`w-${id}-${i}`),ri=document.getElementById(`r-${id}-${i}`);
  const w=numW(wi.value.trim()||row.dataset.fw);
  const r=parseInt(ri.value.trim()||row.dataset.fr,10);
@@ -1993,7 +2018,8 @@ function tick(id,i,btn){
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  JD=id+":"+i;renderSets(id,prior);JD="";
  if(previous&&e1(w,r)>previous.v+.01)showAward(id,{w,r},previous);
- try{if(prefs.vibration&&navigator.vibrate)navigator.vibrate(12)}catch(e){}ls.set(pk("gl-draft"),D);updNav();if(prefs.rest!==-1)startTimer(prefs.rest||secs(getE(id).rest));
+ $("#setStatus").textContent=getE(id).n+", set "+(i+1)+" logged"+(exDone(id)?", all sets complete":"");
+ try{if(prefs.vibration&&navigator.vibrate)navigator.vibrate(exDone(id)?[14,45,18]:12)}catch(e){}ls.set(pk("gl-draft"),D);updNav();if(prefs.rest!==-1)startTimer(prefs.rest||secs(getE(id).rest));
  const k=SL.findIndex(z=>z.id===baseId(id)),sl=SL[k];let to=-1;
  if(sl.partner&&!exDone(eid(sl.partner)))to=SL.findIndex(z=>z.id===sl.partner);
  else if(exDone(id)&&(!sl.partner||exDone(eid(sl.partner)))){const j=Math.max(k,sl.partner?SL.findIndex(z=>z.id===sl.partner):k)+1;if(j<SL.length)to=j}
@@ -2003,14 +2029,46 @@ function tick(id,i,btn){
 let T=null,tInt=null,ac=null;
 function initAudio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}}
 function beep(){try{if(prefs.vibration&&navigator.vibrate)navigator.vibrate([200,100,200]);if(!prefs.sound||!ac)return;const t0=ac.currentTime;[0,.28].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.2);o.connect(g);g.connect(ac.destination);o.start(t0+d);o.stop(t0+d+.22)})}catch(e){}}
-function startTimer(sec){if(prefs.sound)initAudio();T={end:Date.now()+sec*1000,total:sec};const tm=$("#timer");tm.classList.remove("hide","gone");$("#tRing").innerHTML=ringSVG(60,6,"tring")+ic("timer");setRing($("#tRing"),1,true);clearInterval(tInt);tInt=setInterval(tickT,250);tickT()}
+function restPlate(big){
+ const key=big?"restFace":"miniFace";
+ const grips=[0,180].map(a=>`<g transform="rotate(${a} 120 120)"><path d="M51 75 A82 82 0 0 0 51 165" stroke="#56595d" stroke-width="19"/><path d="M51 74 A82 82 0 0 0 51 164" stroke="#08090a" stroke-width="17"/></g>`).join("");
+ return `<svg class="restDisc" viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke-linecap="round">
+ <defs><linearGradient id="${key}" x2=".55" y2="1"><stop stop-color="#73777b"/><stop offset=".31" stop-color="#35393c"/><stop offset=".7" stop-color="#16181b"/><stop offset="1" stop-color="#44484b"/></linearGradient></defs>
+ <circle cx="120" cy="120" r="118" stroke="#696e74" fill="#121416"/>
+ <circle cx="120" cy="120" r="108" stroke="#35393d" stroke-width="10"/>
+ <circle class="rp" cx="120" cy="120" r="108" stroke-width="${big?7:12}" stroke-dasharray="${216*Math.PI}" transform="rotate(-90 120 120)"/>
+ <circle cx="120" cy="120" r="97" stroke="#777a7d" fill="url(#${key})"/>
+ ${grips}
+ <circle cx="120" cy="120" r="68" stroke="#08090b" stroke-width="7" fill="#111315"/>
+ <circle cx="120" cy="120" r="64" stroke="#5c6064"/>
+ ${big?'<g fill="#d5d9dc" font-family="var(--fh)" font-weight="800" font-size="12" text-anchor="middle" letter-spacing="1"><text x="120" y="42">BOTHPLATES</text><text x="120" y="207">20 KG</text></g>':""}
+ <path  fill="var(--acc)" d="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z" fill-rule="evenodd" transform="${big?'translate(110 72) scale(.041)':'translate(80 77) scale(.163)'}"/></svg>`;
+}
+function restState(end,total,now){
+ const ms=Math.max(0,end-now),left=Math.ceil(ms/1000);
+ return {left,f:Math.min(1,ms/(1000*total)),beat:left>0&&left<=3};
+}
+function updatePlate(root,f,left,beat){
+ setRing(root,f);
+ if(root.dataset.second===String(left))return;
+ root.dataset.second=String(left);
+ root.classList.remove("restBeat");
+ if(beat&&!reduced){void root.offsetWidth;root.classList.add("restBeat")}
+}
+function startTimer(sec){
+ if(prefs.sound)initAudio();
+ T={end:Date.now()+sec*1000,total:sec};
+ $("#timer").classList.remove("hide","gone");
+ const disc=$("#tRing");disc.innerHTML=restPlate(false);delete disc.dataset.second;
+ clearInterval(tInt);tInt=setInterval(tickT,250);tickT();
+}
 function stopTimer(){T=null;hub.timerLabel(0);clearInterval(tInt);$("#timer").classList.add("hide");if($("#bigT"))closeSheet()}
 function tickT(){
- if(!T)return;const ms=Math.max(0,T.end-Date.now()),left=Math.ceil(ms/1000),f=Math.min(1,ms/1000/T.total);
+ if(!T)return;const {left,f,beat}=restState(T.end,T.total,Date.now());
  hub.timerLabel(left);
  $("#tLeft").textContent=mmss(left);$("#tLab").textContent=left?"Rest":"Go";$("#tSub").textContent=left?"Next set in":"Next set now";
- setRing($("#tRing"),f);const bt=$("#bigT");if(bt){bt.textContent=left?mmss(left):"Go";setRing($("#bigRing"),f)}
- if(!left){clearInterval(tInt);T=null;if(view!=="work"&&!bt)toast("Rest complete");$("#timer").classList.add("gone");beep();if(bt)setTimeout(()=>{if($("#bigT")&&!T)closeSheet()},1400);setTimeout(()=>{if(!T)$("#timer").classList.add("hide")},5000)}
+ updatePlate($("#tRing"),f,left,beat);const bt=$("#bigT");if(bt){bt.textContent=left?mmss(left):"Go";bt.nextElementSibling.textContent=left?"Next set in":"Rest complete";updatePlate($("#bigRing"),f,left,beat)}
+ if(!left){clearInterval(tInt);T=null;if(view!=="work"&&!bt)toast("Rest complete");$("#timer").classList.add("gone");beep();if(bt)setTimeout(()=>{if($("#bigT")===bt&&!T)closeSheet()},1400);setTimeout(()=>{if(!T)$("#timer").classList.add("hide")},5000)}
 }
 
 let shT=0;
@@ -3400,9 +3458,9 @@ function burst(n){if(reduced)return;const b=document.createElement("div"),cs=["#
  document.body.appendChild(b);setTimeout(()=>b.remove(),1900)}
 /* gluestack-style big timer, opened by tapping the rest bar; never blocks logging */
 function timerSheet(){if(!T)return;sheet(`<h3>Rest</h3><div class="bigt"><div class="ring-w" id="bigRing"></div></div><div class="sb"><button data-s="tm15">−15 s</button><button data-s="tp15">+15 s</button><button class="red" data-s="tskip">Skip rest</button></div>`);
- const b=$("#bigRing");b.innerHTML=ringSVG(230,14,"tring")+`<div class="ring-c"><b id="bigT">0:00</b><small>Next set in</small></div>`;setRing(b,T?Math.max(0,(T.end-Date.now())/1000/T.total):0,true);tickT()}
+ const b=$("#bigRing");b.innerHTML=restPlate(true)+`<div class="ring-c"><b id="bigT">0:00</b><small>Next set in</small></div>`;setRing(b,T?Math.max(0,(T.end-Date.now())/1000/T.total):0,true);tickT()}
 function timerSheetClick(a){
- if(a==="tm15"){if(T){T.end=Math.max(Date.now()+1000,T.end-15000);tickT()}return true}
+ if(a==="tm15"){if(T){const now=Date.now(),cut=Math.min(15000,Math.max(0,T.end-now-1000));T.end-=cut;T.total-=cut/1000;tickT()}return true}
  if(a==="tp15"){if(T){T.end+=15000;T.total+=15;tickT()}return true}
  if(a==="tskip"){stopTimer();closeSheet();return true}
  return false}
