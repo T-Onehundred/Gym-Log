@@ -1042,6 +1042,88 @@ button.wp:active{transform:scale(.94)}
 }
 @keyframes pbShine{to{transform:translateX(120%)}}
 #dock .hub-grid [data-tab="bests"].picked{color:#301b04;outline:3px solid var(--acc);outline-offset:2px}
+/* Hub materials follow the shortcut when the user rearranges the grid. */
+#hubGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#hubGrid>button{
+ grid-column:span 2;min-width:0;overflow:hidden;isolation:isolate;
+ font:650 clamp(.74rem,3.28vw,.92rem)/1.17 var(--f);letter-spacing:-.018em;
+ transition:scale .18s var(--ease-out),filter .18s;
+}
+#hubGrid>button:nth-last-child(2):nth-child(3n+1),
+#hubGrid>button:last-child:nth-child(3n+2){grid-column:span 3}
+#hubGrid>button:last-child:nth-child(3n+1){grid-column:span 6}
+#hubGrid>button span{max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+#hubGrid>button .ic{width:30px;height:30px;stroke-width:1.8}
+#hubGrid>button:not([data-tab=bests]){
+ color:var(--metal-fg,#f4f7fc);
+ background:var(--surface,linear-gradient(142deg,#394555,#1b232d));
+ box-shadow:inset 0 1px 1px #ffffff47,inset 0 0 0 1px var(--edge-tint,#daedff38),inset 0 -2px 4px #0003,0 5px 12px -8px #000b
+}
+#hubGrid>button:not([data-tab=bests]) .ic{color:var(--glyph,currentColor);filter:drop-shadow(0 1px 1px #0002)}
+#hubGrid [data-tab=photos]{
+ --metal-fg:#172331;--edge-tint:#f7fdffbd;
+ --surface:repeating-linear-gradient(0deg,#ffffff0c 0 1px,#36405808 1px 2px,transparent 2px 4px),
+  linear-gradient(128deg,#a2b0c1,#e4ecf5 23%,#fafcfe 34%,#b0bdca 53%,#e4ebf3 76%,#a4afbd);
+ text-shadow:0 1px #ffffff70
+}
+#hubGrid [data-tab=timer]{
+ --metal-fg:#fcf8f3;--edge-tint:#e7d6c480;--glyph:#fff7e8;
+ --surface:repeating-linear-gradient(92deg,transparent 0 2px,#ffffff08 2px 3px),
+  linear-gradient(114deg,#877f76,#5f5b58 24%,#3b3939 55%,#605b56 81%,#807974);
+ text-shadow:0 1px 3px #141212aa
+}
+#hubGrid [data-tab=plates]{
+ --surface:linear-gradient(135deg,#64718344,transparent 55%,#10131744),
+  repeating-conic-gradient(from 45deg,#22272d 0 25%,#161a20 0 50%) 0 0/5px 5px;
+ --edge-tint:#8997a866;--glyph:#e9f0f8
+}
+#hubGrid [data-tab=settings]{
+ --surface:radial-gradient(ellipse at 12% -10%,#c3d4e435,transparent 60%),
+  linear-gradient(153deg,#445060,#1d2630 49%,#303a45 88%,#414e59);
+ --glyph:#e3ebf6
+}
+#hubGrid [data-tab=awards]{
+ --metal-fg:#ffdfb4;--edge-tint:#ffb87791;--glyph:#ffce91;
+ --surface:repeating-linear-gradient(5deg,#fff1c409 0 1px,transparent 1px 3px),
+  linear-gradient(128deg,#a96540,#69351f 27%,#422313 55%,#794128 85%,#9c6138);
+ text-shadow:0 1px 2px #351909
+}
+#hubGrid [data-tab=meals]{
+ --surface:radial-gradient(ellipse at 95% 110%,#82ffad44,transparent 68%),
+  linear-gradient(156deg,#7dffc040,transparent 40%),linear-gradient(135deg,#186345,#0b3428 70%,#155c42);
+ --glyph:#a5ffba;--metal-fg:#d9ffe6;--edge-tint:#84ffb875
+}
+#hubGrid [data-tab=prog]{
+ --surface:linear-gradient(140deg,#ffffff24,transparent 45%,#00000012),var(--acc);
+ --metal-fg:var(--acc-ink);--edge-tint:var(--acc-hi)
+}
+#hubGrid [data-tab=coach]{
+ --surface:radial-gradient(ellipse at top left,#8e94ff33,transparent 70%),linear-gradient(135deg,#353b5f,#191c35);
+ --glyph:#c9caff;--edge-tint:#a7aeff55
+}
+#hubGrid [data-tab=hist]{--glyph:#b5d8f6;--surface:linear-gradient(150deg,#334c64,#182534 68%,#233747)}
+#hubGrid [data-tab=plan]{--glyph:#d5ebff;--surface:linear-gradient(135deg,#416581,#172937 65%,#2f526c)}
+#hubGrid [data-tab=home]{--glyph:var(--acc-hi);--surface:radial-gradient(ellipse at 15% 0%,var(--acc-soft),transparent 76%),linear-gradient(135deg,#30382e,#141915)}
+.hub-panel.enter #hubGrid button:is([data-tab=photos],[data-tab=timer],[data-tab=awards],[data-tab=meals])::before{
+ content:"";pointer-events:none;position:absolute;inset:-20% 0;z-index:-1;transform:translateX(-120%);
+ background:linear-gradient(111deg,transparent 31%,#ffffff32 48%,transparent 65%);
+ animation:pbShine .94s ease-in-out calc(.15s + var(--i) * 55ms)
+}
+#hubGrid>button:active{scale:.955;filter:brightness(1.12)}
+#hubGrid>button[aria-current=page],#dock #hubGrid>button.picked{
+ outline:2px solid var(--acc);outline-offset:2px
+}
+#hubGrid>button[aria-current=page] span::after{
+ content:"";display:block;position:absolute;top:9px;right:9px;width:7px;height:7px;
+ background:currentColor;border-radius:50%
+}
+#dock #hubGrid>button.picked span::after{
+ content:"✓";position:absolute;right:5px;top:5px;width:19px;height:19px;display:grid;place-items:center;
+ background:var(--acc);color:var(--acc-ink);border-radius:50%;font:bold 13px var(--f);box-shadow:0 0 0 1px #0006
+}
+#hubGrid>button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:359px){#hubGrid>button{font-size:.72rem}#hubGrid>button .ic{width:25px;height:25px}}
+@media(max-height:470px){#hubGrid>button .ic{width:22px;height:22px}}
 #prList{overflow-anchor:none}
 .pb-cup{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,#3b3020,#201b12);color:#d7b679;box-shadow:inset 0 0 0 1px #a9895244}
 .pb-cup .ic{width:26px;height:26px}
@@ -3426,8 +3508,9 @@ const hub=(()=>{
  const launcher=()=>bar.querySelector('[data-tab="hub"]');
  function button(id,slot,i){
   const item=destinations[id],label=slot&&item.short?item.short:item.label;
+  const icon=!slot&&id==="plates"?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 0 1 10 0M7 17a7 7 0 0 0 10 0M5 11v2m14-2v2"/></svg>':ic(item.icon);
   const state=draft?' aria-pressed="'+(picked===id)+'"':id===current()?' aria-current="page"':'';
-  return '<button type="button" data-tab="'+id+'" style="--i:'+i+'" aria-label="'+item.label+'"'+state+'>'+ic(item.icon)+'<span>'+label+'</span></button>';
+  return '<button type="button" data-tab="'+id+'" style="--i:'+i+'" aria-label="'+item.label+'"'+state+'>'+icon+'<span>'+label+'</span></button>';
  }
  function timerLabel(left){
   const timer=bar.querySelector('[data-tab="timer"]')||launcher();
