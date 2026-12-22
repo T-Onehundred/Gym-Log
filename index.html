@@ -190,6 +190,45 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .sec{font-size:2.25rem;margin:30px 0 12px}.sec.first{margin-top:4px}
 
 /* ===== Today ===== */
+.hello{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hello>div:first-child{min-width:0;overflow-wrap:anywhere}
+#streak{display:flex;align-items:center;gap:7px;border-radius:16px;padding:9px 12px 9px 8px;background:radial-gradient(ellipse at bottom left,#ff7e2826,transparent 85%),var(--s1);box-shadow:inset 0 0 0 1px #ff943735;flex:none}
+#streak[hidden]{display:none}
+#streak svg{width:27px;filter:drop-shadow(0 0 5px #ff670555);transform-origin:50% 95%;animation:streakFlame 1.3s ease-in-out 3 alternate}
+#streak b{font:italic 800 21px/.98 var(--fh);display:block;text-transform:uppercase}
+#streak small{display:block;font:700 10px/1.2 var(--fh);letter-spacing:.16em;color:var(--mute);margin-top:3px}
+@keyframes streakFlame{0%,100%{transform:scale(.97,.94)}40%{transform:skewX(-5deg) scale(.94,1.08)}75%{transform:skewX(3deg) scale(1.04,.95)}}
+#todayDisc{position:absolute;width:clamp(88px,26vw,115px);right:14px;top:10px;filter:drop-shadow(0 7px 7px #000a)}
+#todayDisc .rp{stroke:var(--acc-x);stroke-dasharray:145 25;stroke-width:4}
+#todayDisc svg{animation:homeTurn 1.25s cubic-bezier(.18,.67,.17,1) both;filter:none}
+@keyframes homeTurn{from{transform:rotate(-355deg)}to{transform:rotate(0)}}
+.next .in{padding-top:94px}
+#nLbl{max-width:calc(100% - 106px)}
+#nName{font-size:min(var(--daySize),22vw)!important}
+#nGo .stackIcon{width:27px;height:30px;flex:none;position:absolute;left:18px}
+#nGo .ic{position:absolute;right:18px}
+@media(max-width:370px){#nGo .stackIcon{left:9px;width:21px}#nGo .ic{right:9px}#nGo{font-size:18px}#streak{padding:7px;gap:4px}#streak b{font-size:17px}#streak svg{width:20px}}
+#stackRise{position:fixed;inset:0;z-index:500;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,#262a2e,#08090b 72%);color:#f5f6f2;animation:stackReveal .84s cubic-bezier(.55,0,.35,1) forwards}
+#stackRise svg{width:min(72vw,340px,51vh);margin:auto;display:block}
+#stackRise .liftPack{animation:liftSteel .62s cubic-bezier(.21,.77,.22,1) both}
+#stackRise strong{font:italic 800 clamp(34px,11vw,62px)/1 var(--fh);text-transform:uppercase;margin-top:14px;max-width:92vw;overflow-wrap:anywhere}
+#stackRise small{font:700 13px var(--fh);letter-spacing:.23em;color:var(--acc-x)}
+@keyframes liftSteel{0%,13%{transform:translateY(0)}80%{transform:translateY(-66px)}100%{transform:translateY(-62px)}}
+@keyframes stackReveal{0%{clip-path:inset(92% 0 0)}18%,69%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%)}}
+@media(max-height:710px){
+ .next .in{padding:62px 16px 16px}
+ #todayDisc{width:76px;right:9px;top:5px}
+ #nLbl{max-width:calc(100% - 72px)}
+ .next .nprev li{padding:6px 0}
+ .next .nprev{margin-bottom:12px}
+ .next .nmeta{margin:10px 0}
+}
+@media(max-height:670px){
+ .next .in{padding-top:48px}
+ #todayDisc{width:66px}
+ #nName{font-size:min(var(--daySize),17vw)!important}
+ .next .nprev li{padding:5px 0}
+}
 .hello{padding:6px 2px 14px}
 .hello .lbl{margin:0 0 4px}
 .hello h2{font-size:2.5rem;line-height:.95}
@@ -1539,18 +1578,18 @@ input,select,textarea{font-size:16px}
     <button id="resGo" class="rgo">Resume</button>
     <button id="resX" class="rx">Discard it</button>
   </div>
-  <div class="hello"><p class="lbl" id="hDate"></p><h2 id="hHi">Let's train</h2></div>
+  <div class="hello"><div><p class="lbl" id="hDate"></p><h2 id="hHi">Let's train</h2></div><div id="streak" hidden role="img"><svg viewBox="0 0 32 40" aria-hidden="true"><defs><linearGradient id="flameTon" x2="0" y2="1"><stop stop-color="#ffdc75"/><stop offset=".52" stop-color="#ff8926"/><stop offset="1" stop-color="#ef4022"/></linearGradient></defs><path fill="url(#flameTon)" d="M16 1C17 12 6 13 9 23Q5 20 5 15C-5 30 7 40 16 39C30 39 35 23 24 11Q25 17 21 19C24 10 19 4 16 1"/><path fill="#ffec9b" d="M16 38C9 37 9 30 15 25L18 20C19 27 24 28 22 34Q21 38 16 38"/></svg><span><b></b><small>STREAK</small></span></div></div>
   <div id="hcards">
     <div id="welcome" class="welcome card hide" data-card="welcome"><div><b>Welcome Phoebe</b><span id="wlQ" class="wlq"></span><div id="wlJ" class="wlj"></div></div><button id="wlX" class="wlx" aria-label="Close the welcome message"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="next" data-card="next">
-      <div class="fx" aria-hidden="true"><i class="streaks"></i><i class="slash"></i><i class="slash2"></i><span class="big" id="nPlate"><b>01</b></span></div>
+      <div class="fx" aria-hidden="true"><i class="streaks"></i><i class="slash"></i><i class="slash2"></i><span class="big" id="nPlate"><b>01</b></span><span id="todayDisc"></span></div>
       <div class="in">
         <p class="lbl" id="nLbl">Up next</p>
         <h2 id="nName" class="t3d">Upper</h2>
         <p class="sub" id="nInfo"></p>
         <div class="nmeta" id="nMeta"></div>
         <ul class="nprev" id="nPrev"></ul>
-        <button id="nGo" class="go">Start workout<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button id="nGo" class="go"><svg class="stackIcon" viewBox="0 0 30 30" aria-hidden="true" fill="currentColor"><path d="M14 0H16V8H14ZM4 3H6V24H4ZM24 3H26V24H24Z"/><rect y="8" width="30" height="5" rx="2"/><rect y="14" width="30" height="5" rx="2"/><rect y="20" width="30" height="5" rx="2"/><circle cx="15" cy="16.5" r="1.7" fill="var(--acc)"/></svg>Start workout<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="wkc card" data-card="week">
@@ -1990,7 +2029,49 @@ $("#wPlates").addEventListener("click",ev=>{
  btn.focus({preventScroll:true});
 });
 
+function trainingStreak(history,now=new Date()){
+ const week=d=>Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000+3)/7);
+ const trained=new Set();
+ for(const s of history){
+  if(!Number.isFinite(s.ts)||s.ts>+now||!s.log?.some(x=>+x.r>0))continue;
+  trained.add(week(new Date(s.ts)));
+ }
+ let cursor=week(now),count=0;
+ if(!trained.has(cursor))cursor--;
+ while(trained.has(cursor--))count++;
+ return count;
+}
+function todayDetails(){
+ const n=trainingStreak(S),box=$("#streak");
+ box.hidden=!n;
+ box.querySelector("b").textContent=n+" week"+(n===1?"":"s");
+ box.setAttribute("aria-label",n+" consecutive training week"+(n===1?"":"s"));
+ const disc=$("#todayDisc");
+ if(!disc.firstChild)disc.innerHTML=restPlate(false).replaceAll("miniFace","todayFace");
+}
+function launchWorkout(i){
+ newDraft(i);openWork();
+ if(reduced||document.getElementById("stackRise"))return;
+ const cover=document.createElement("div");
+ cover.id="stackRise";cover.setAttribute("aria-hidden","true");
+ const slab=y=>`<g transform="translate(0 ${y})"><rect x="37" width="226" height="18" rx="5" fill="url(#steelBlock)" stroke="#07080a"/><path d="M43 2H257" stroke="#ffffff48"/><circle cx="150" cy="9" r="4" fill="#070809" stroke="#55595c"/></g>`;
+ cover.innerHTML=`<small>WORKOUT STARTED</small><strong>${esc(P[i].n)}</strong>
+ <svg viewBox="0 0 300 265" fill="none">
+ <defs><linearGradient id="steelBlock" x2="0" y2="1"><stop stop-color="#747981"/><stop offset=".28" stop-color="#383c42"/><stop offset=".88" stop-color="#181b1e"/><stop offset="1" stop-color="#090b0c"/></linearGradient>
+ <linearGradient id="steelRail"><stop stop-color="#222428"/><stop offset=".35" stop-color="#eee"/><stop offset=".7" stop-color="#757b81"/><stop offset="1" stop-color="#202224"/></linearGradient></defs>
+ <path d="M150 0V95" stroke="#9a9da0" stroke-width="3"/>
+ <g fill="url(#steelRail)"><rect x="65" y="14" width="10" height="219"/><rect x="225" y="14" width="10" height="219"/></g>
+ ${[167,186,205,224].map(slab).join("")}
+ <g class="liftPack"><rect x="143" y="77" width="14" height="22" rx="3" fill="url(#steelRail)"/>${[91,110,129,148].map(slab).join("")}
+ <rect x="38" y="149" width="224" height="16" rx="4" fill="var(--acc-x)"/><circle cx="150" cy="157" r="7" fill="#16181a"/><circle cx="150" cy="157" r="3" fill="#aaa"/></g></svg>`;
+ document.body.append(cover);
+ const clean=()=>cover.remove();
+ cover.addEventListener("animationend",e=>{if(e.target===cover)clean()});
+ setTimeout(clean,950);
+}
+
 function renderHome(){
+ todayDetails();
  layoutHome();
  {const me=ME(),on=!!(me&&/^phoebe\b/i.test(String(me.name||"").trim())&&!wlHide);$("#welcome").classList.toggle("hide",!on);if(on&&!$("#wlQ").textContent){const last=ls.get(pk("gl-quote"),-1);let i=Math.floor(Math.random()*QUOTES.length);if(i===last)i=(i+1)%QUOTES.length;if(!ls.get(pk("gl-q-p"),false)){i=QUOTES.indexOf("Come on P, you can do it!");ls.set(pk("gl-q-p"),true)}ls.set(pk("gl-quote"),i);wlAt=Date.now();$("#wlQ").textContent="“"+QUOTES[i]+"”";const lj=ls.get(pk("gl-joke"),-1);let j=Math.floor(Math.random()*JOKES.length);if(j===lj)j=(j+1)%JOKES.length;ls.set(pk("gl-joke"),j);$("#wlJ").innerHTML=`😄 <em>${esc(JOKES[j][0])}</em> <strong>${esc(JOKES[j][1])}</strong>`;const jp=$("#wlJ strong");setTimeout(()=>jp.classList.add("on"),reduced?0:2800);wlAnim()}}
  const wk=W[ST.week-1]||W[0],nx=P[ST.next]?ST.next:0,d=P[nx],nd=x=>String(x).replace(/^[A-Za-z]+,?\s+/,""),exl=p=>p.b.flat().map(x=>{const e=getE(eid(x[0]));return `<li><span>${esc(e.n)}</span><b>${nSets(e,ST.week)} × ${e.lo}–${e.hi}</b></li>`});
@@ -2004,7 +2085,7 @@ function renderHome(){
   $("#wStrip").innerHTML=["M","T","W","T","F","S","S"].map((l,i)=>{const dd=new Date(m0);dd.setDate(dd.getDate()+i);const t=dd.getTime(),tr=tset.has(t),isT=t===td.getTime(),fu=t>td.getTime();return `<span class="wd${tr?" tr":""}${isT?" td":""}${fu?" fu":""}" role="img" aria-label="${dd.toLocaleDateString("en-AU",{weekday:"long"})}${tr?", trained":""}${isT?", today":""}"><small>${l}</small><i style="animation-delay:${i*45}ms">${dd.getDate()}</i></span>`}).join("")}
  $("#nPlate").querySelector("b").textContent=dnum(nx);
  $("#nLbl").textContent=`Up next · Day ${dnum(nx)} of ${dnum(P.length-1)}`;
- {const nn=$("#nName");nn.textContent=d.n;nn.style.fontSize=Math.min(108,Math.floor(330/(.46*Math.max(3,d.n.length))))+"px"}
+ {const nn=$("#nName");nn.textContent=d.n;nn.style.setProperty("--daySize",Math.min(108,Math.floor(330/(.46*Math.max(3,d.n.length))))+"px")}
  const ld=lastDone(d.id);
  $("#nInfo").textContent=d.f;
  $("#nMeta").innerHTML=`<span>${daySets(d,ST.week)} sets</span><span>${LEN} min</span><span>${ld?"Last "+esc(nd(ld)):"First time"}</span>`;
@@ -2226,7 +2307,7 @@ function newDraft(i){D={day:P[i].id,week:ST.week,block:ST.block,start:Date.now()
 function startDay(i){
  if(D&&D.day===P[i].id){openWork();return}
  if(D&&doneCount(D)>0){sheet(`<h3>Unfinished ${P[dayIdx(D.day)].n} workout</h3><p class="mut">Starting ${P[i].n} discards the ${doneCount(D)} set${doneCount(D)===1?"":"s"} you logged there.</p><div class="sb"><button data-s="close">Cancel</button><button class="red" data-s="start" data-i="${i}">Discard and start</button></div>`);return}
- newDraft(i);openWork();
+ launchWorkout(i);
 }
 function askFinish(){
  const d=P[dayIdx(D.day)];let tot=0,dn=0;
@@ -3745,7 +3826,7 @@ $("#sheet").addEventListener("click",ev=>{
  else if(timerSheetClick(a)){}
  else if(a==="finish")finish();
  else if(a==="discard"){D=null;ls.set(pk("gl-draft"),null);stopTimer();closeSheet();renderHome()}
- else if(a==="start"){closeSheet();stopTimer();newDraft(+b.dataset.i);openWork()}
+ else if(a==="start"){closeSheet();stopTimer();launchWorkout(+b.dataset.i)}
  else if(a==="week"){ST.week=+b.dataset.i;saveState();closeSheet();renderHome()}
  else if(a==="pin"){const id=b.dataset.id,q=PROFILES.find(x=>x.id===id),v=$("#pinIn").value;hashPin(v,id).then(h=>{if(q&&h===q.pin){ls.set("gym.active",id);reloadProfile()}else{$("#pinMsg").textContent="That PIN doesn't match.";$("#pinIn").value=""}})}
  else if(a==="swpick"){const id=b.dataset.id,n=+b.dataset.n||0;ST.sw=ST.sw||{};if(!n)delete ST.sw[id];else ST.sw[id]=n===1?true:n;saveState();closeSheet();const k=SL.findIndex(z=>z.id===id);if(k>=0){renderSlide(k);if(SL[k].partner)renderSlide(SL.findIndex(z=>z.id===SL[k].partner))}updNav()}
