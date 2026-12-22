@@ -739,6 +739,7 @@ button.wp:active{transform:scale(.94)}
 #hList{display:grid;gap:10px;margin-top:8px}
 .hgrp{margin:16px 2px 0;font:700 .75rem var(--fh);letter-spacing:.16em;text-transform:uppercase;color:var(--silver)}
 .hgrp:first-child{margin-top:4px}
+.older{min-height:52px;border:1px solid var(--line);border-radius:14px;font-weight:700}.older small{margin-left:8px;color:var(--mute);font-weight:400}
 .sess{overflow:hidden}
 .sess>button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:12px 14px;min-height:70px}
 .sess>button b{display:block;font:800 1.5rem/1 var(--fh);font-style:italic;text-transform:uppercase}
@@ -2043,7 +2044,9 @@ input,select,textarea{font-size:16px}
 
 <script>
 // Keep the minimum-version check independent of newer syntax in the main app.
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const SEEN={},ls={get(k,d){try{const v=localStorage.getItem(k);SEEN[k]=v;return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{const t=JSON.stringify(v);localStorage.setItem(k,t);SEEN[k]=t;return true}catch(e){return false}}};
+// True when another tab has saved this key since this tab last read or wrote it. A failed save, or a cleared key, doesn't count.
+const moved=k=>{try{const v=localStorage.getItem(k);return v!==null&&v!==(SEEN[k]??null)}catch(e){return false}};
 async function hashPin(pin,id){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id+":"+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return "x"+btoa(id+":"+pin)}}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const minimumIOS=18;
@@ -2199,7 +2202,6 @@ function alignSwaps(list){
 let S=alignSwaps(cleanSessions(ls.get(pk("gl-sessions"),[])));
 let RV=ls.get(pk("gl-reviews"),[]);
 let PR=ls.get(pk("gl-prot"),{date:"",g:0,adds:[]}),PH=ls.get(pk("gl-prot-hist"),[]),pq=Promise.resolve(),chartData=[];
-const FOODS=[["Protein shake",25],["Chicken breast 150 g",45],["Greek yoghurt 250 g",25],["Lean beef 180 g",45],["Tin of tuna",25],["3 eggs",18],["Cottage cheese 200 g",22],["Milk 300 ml",10]];
 const PB={"bench":20,"rdl":20,"ez-curl":10,"smith-sq":0,"lp":0,"hack":0,"ht-machine":0,"seat-calf":0,"lp-calf":0,"leg-press":0,"rev-curl":10};
 // Swaps go by name: the first swap for an exercise differs between the built-in and questionnaire plans.
 const pbFor=e=>{if(!e)return undefined;if(!altN(e.id)&&PB[e.id]!==undefined)return PB[e.id];const n=e.n||"";return /leg press|hack squat|pendulum|belt squat|hip thrust machine|plate-loaded|smith machine|t-bar row/i.test(n)?0:/ez-bar/i.test(n)?10:/barbell|trap-bar|^close-grip bench press$/i.test(n)?20:undefined};
@@ -2419,7 +2421,7 @@ function renderHome(){
  {const me=ME(),on=!!(me&&/^phoebe\b/i.test(String(me.name||"").trim())&&!wlHide);$("#welcome").classList.toggle("hide",!on);if(on&&!$("#wlQ").textContent){const last=ls.get(pk("gl-quote"),-1);let i=Math.floor(Math.random()*QUOTES.length);if(i===last)i=(i+1)%QUOTES.length;if(!ls.get(pk("gl-q-p"),false)){i=QUOTES.indexOf("Come on P, you can do it!");ls.set(pk("gl-q-p"),true)}ls.set(pk("gl-quote"),i);wlAt=Date.now();$("#wlQ").textContent="“"+QUOTES[i]+"”";const lj=ls.get(pk("gl-joke"),-1);let j=Math.floor(Math.random()*JOKES.length);if(j===lj)j=(j+1)%JOKES.length;ls.set(pk("gl-joke"),j);$("#wlJ").innerHTML=`😄 <em>${esc(JOKES[j][0])}</em> <strong>${esc(JOKES[j][1])}</strong>`;const jp=$("#wlJ strong");setTimeout(()=>jp.classList.add("on"),reduced?0:2800);wlAnim()}}
  const wk=W[ST.week-1]||W[0],nx=P[ST.next]?ST.next:0,d=P[nx],nd=x=>String(x).replace(/^[A-Za-z]+,?\s+/,""),exl=p=>p.b.flat().map(x=>{const e=getE(eid(x[0]));return `<li><span>${esc(e.n)}</span><b>${nSets(e,ST.week)} × ${e.lo}–${e.hi}</b></li>`});
  {const h=new Date().getHours(),me=ME(),nm=me&&me.name?String(me.name).trim().split(/\s+/)[0]:"";$("#hDate").textContent=new Date().toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"});$("#hHi").innerHTML=`${h<12?"Morning":h<17?"Afternoon":"Evening"}${nm?`, <span>${esc(nm)}</span>`:""}`}
- $("#wkTxt").innerHTML=`Block ${ST.block} · Week ${ST.week}<span>/6</span>`;
+ $("#wkTxt").innerHTML=`Block ${ST.block} · Week ${ST.week}<span>/6</span>`;$("#weekBtn").setAttribute("aria-label",`Block ${ST.block} · Week ${ST.week}/6, change week`);
  $("#rirTxt").textContent=wk.r;
  const dn=trainingDays(P,S,ST.block,ST.week);
  $("#wkSeg").innerHTML=W.map((_,i)=>`<i class="${i<ST.week-1?"on":i===ST.week-1?"cur":""}"${i===ST.week-1?` style="--p:${Math.max(8,Math.round(100*dn.size/P.length))}%"`:""}></i>`).join("");
@@ -2842,7 +2844,6 @@ function renderProt(){const p=protDay(),t=ST.pt||155,left=t-p.g,pc=Math.min(100,
 function protSave(p){p.g=Math.max(0,p.g);ls.set(pk("gl-prot"),p);PH=[{date:p.date,g:p.g,t:ST.pt||155},...PH.filter(x=>x.date!==p.date)].sort((a,b)=>a.date<b.date?1:-1).slice(0,30);ls.set(pk("gl-prot-hist"),PH);renderProt();if(db&&dbOK){const v={date:p.date,g:p.g,adds:p.adds.slice(-60),t:ST.pt||155,ts:Date.now()};pq=pq.then(()=>db.doc("protein/"+p.date).set(v)).catch(()=>{})}}
 function addProt(n){const p=protDay();if(n==="undo"){if(!p.adds.length)return;p.g-=p.adds.pop()}else{n=Math.round(+n);if(!(n>0&&n<=300))return;p.adds.push(n);p.g+=n}protSave(p)}
 function subProt(n){const p=protDay(),i=p.adds.lastIndexOf(n);if(i<0)return;p.adds.splice(i,1);p.g-=n;protSave(p)}
-function protSheet(){sheet(`<h3>Add protein</h3><div class="foods">${FOODS.map(f=>`<button data-s="pf" data-g="${f[1]}"><span>${f[0]}</span><b>${f[1]} g</b></button>`).join("")}</div><label class="lbl" for="pfC" style="display:block">Or type grams</label><div class="sb" style="margin-top:6px"><input id="pfC" class="inp" inputmode="numeric" placeholder="e.g. 30"><button class="red" data-s="pfc">Add</button></div><p class="mut sm" id="pfMsg"></p><div class="sb"><button data-s="close">Done</button></div>`)}
 function plateSheet(w,bar){sheet(`<h3>Plate calculator</h3><div class="pc"><label class="lbl" for="pcW">Total weight (kg)</label><input id="pcW" class="inp" inputmode="decimal" value="${esc(w||"")}" placeholder="e.g. 80"><label class="lbl" for="pcB">Bar</label><select id="pcB" class="inp">${[[20,"Olympic bar, 20 kg"],[15,"15 kg bar"],[10,"EZ bar, 10 kg"],[0,"Machine: plates only"]].map(([v,t])=>`<option value="${v}"${+bar===v?" selected":""}>${t}</option>`).join("")}</select></div><div id="pcOut" class="pcout"></div><div class="sb"><button data-s="close">Done</button></div>`);calcPlates()}
 function calcPlates(){
  const W=parseFloat(($("#pcW").value||"").replace(",","."))||0,bar=+$("#pcB").value,o=$("#pcOut");
@@ -4769,15 +4770,20 @@ function openShareCard(session){
 }
 $("#shareDone").addEventListener("click",()=>openShareCard(S.find(x=>x.id===lastSid)));
 
+// Drawing years of workouts at once takes about a second on an older phone, so History shows the newest and adds older ones on request.
+const HPAGE=60;let histN=HPAGE;
 function renderHist(){
  if(!S.length){$("#hList").innerHTML=`<div class="empty"><span class="emi">${ic("hist")}</span><h3>No workouts yet</h3><p class="mut">Finish your first session and it lands here with every set you logged.</p></div>`;return}
- const w0=wkStart(0),w1=wkStart(1);let gk=null;
- $("#hList").innerHTML=S.map((s,k)=>{
+ $("#hList").innerHTML=histRows(0,histN);
+}
+function histRows(from,to){
+ const w0=wkStart(0),w1=wkStart(1),week=ts=>{const m=new Date(ts);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return m};let gk=from?week(S[from-1].ts).getTime():null;
+ return S.slice(from,to).map((s,i)=>{const k=from+i;
   const lg=s.log||[],vol=lg.reduce((a,x)=>a+(+x.w||0)*(+x.r||0),0),di=P.findIndex(p=>sameDay(s,p)),g={};
   lg.forEach(x=>{(g[x.ex]=g[x.ex]||{n:x.n,a:[]}).a.push(fw(x.w)+" × "+x.r)});
-  const m=new Date(s.ts);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));const key=m.getTime(),hd=key!==gk?`<p class="hgrp">${key>=w0?"This week":key>=w1?"Last week":"Week of "+esc(m.toLocaleDateString("en-AU",{day:"numeric",month:"short"}))}</p>`:"";gk=key;
+  const m=week(s.ts),key=m.getTime(),hd=key!==gk?`<p class="hgrp">${key>=w0?"This week":key>=w1?"Last week":"Week of "+esc(m.toLocaleDateString("en-AU",{day:"numeric",month:"short"}))}</p>`:"";gk=key;
   return hd+`<div class="sess card"><button data-h="${k}" aria-expanded="false">${dbadge(di)}<span><b>${esc(s.dayN||s.day)}</b><small>${esc(fdate(s.ts))} · Week ${esc(s.week)} · ${lg.length} set${lg.length===1?"":"s"} · ${esc(s.mins)} min${s.rpe?" · effort "+esc(s.rpe)+"/10":""}${Array.isArray(s.prs)&&s.prs.length?" · "+s.prs.length+" PR"+(s.prs.length>1?"s":""):""}${s.local?" · this device only":""}</small></span><span class="vol">${Math.round(vol).toLocaleString("en-AU")} kg</span></button><div class="det" id="det-${k}"><div>${Object.values(g).map(v=>`<p><b>${esc(v.n)}</b> ${esc(v.a.join(", "))}</p>`).join("")}${s.note?`<p class="mut">Note: ${esc(s.note)}</p>`:""}${RV.some(r=>r.sid===s.id)?`<button class="tb" data-rv="1">Read coach review</button>`:""}<button class="sharePast" data-card-share="${esc(s.id)}"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Share workout</button><button class="del" data-del="${esc(s.id)}">Delete workout</button></div></div></div>`;
- }).join("");
+ }).join("")+(S.length>to?`<button type="button" class="older" data-older="${to}">Show older workouts<small>${S.length-to} more</small></button>`:"");
 }
 function csv(){
  const q=v=>{v=String(v??"");return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
@@ -4844,7 +4850,6 @@ $("#sheet").addEventListener("click",ev=>{
  else if(a==="predo"){closeSheet();const me=ME();startSetup(Object.assign({},me.info||{},{name:me.name,_redo:true}))}
  else if(a==="bkcopy"){const t=$("#bkCode");try{navigator.clipboard.writeText(t.value).then(()=>{b.textContent="Copied"},()=>{t.select();b.textContent="Select and copy"})}catch(e){t.select();b.textContent="Select and copy"}}
  else if(a==="bkgo"){const v=$("#bkPaste").value;if(!v.trim()){$("#bkMsg").textContent="Paste a code first.";return}b.disabled=true;buttonBusy(b,true);$("#bkMsg").textContent="Restoring…";restoreCode(v).then(m=>{if(planChanged){try{sessionStorage.setItem("gym.note",m)}catch(e){}reloadProfile();return}$("#bkMsg").textContent=m;b.disabled=false;buttonBusy(b,false);if(view==="hist")renderHist();if(view==="settings")renderSettings()})}
- else if(a==="pf"||a==="pfc"){const g=a==="pf"?+b.dataset.g:parseInt($("#pfC").value,10);if(g>0&&g<=300){addProt(g);$("#pfMsg").textContent=`Added ${g} g · ${protDay().g} g today`;if(a==="pfc")$("#pfC").value=""}else $("#pfMsg").textContent="Enter 1 to 300 g."}
  else if(a==="pt"){const v=parseInt($("#ptIn").value,10);if(v>=50&&v<=400){ST.pt=v;saveState();renderProt();if(view==="settings")renderSettings();closeSheet()}else $("#ptIn").classList.add("err")}
 });
 const tr=$("#track");
@@ -4881,18 +4886,39 @@ function csvSave(){if(!S.length){toast("No workouts to save yet");return}if(dl){
 $("#hList").addEventListener("click",ev=>{
  const b=ev.target.closest("button");if(!b)return;
  if(b.dataset.h){const c=b.closest(".sess"),o=c.classList.toggle("open");b.setAttribute("aria-expanded",String(o))}
+ else if(b.dataset.older){const from=+b.dataset.older;histN=from+HPAGE;b.outerHTML=histRows(from,histN);$(`#hList [data-h="${from}"]`)?.focus({preventScroll:true})}
  else if(b.dataset.rv){show("rev")}
  else if(b.dataset.cardShare!==undefined)openShareCard(S.find(x=>String(x.id)===b.dataset.cardShare));
  else if(b.dataset.del){if(b.dataset.arm){delSess(b.dataset.del)}else{b.dataset.arm="1";b.textContent="Tap again to delete";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="Delete workout"}},3000)}}
 });
 document.addEventListener("keydown",ev=>{if(view!=="work"||ev.target.tagName==="INPUT")return;if(ev.key==="ArrowRight")go(cur+1);if(ev.key==="ArrowLeft")go(cur-1)});
+const redrawView=()=>({home:renderHome,hist:renderHist,prog:renderProg,bests:renderBests,awards:renderCabinet,meals:renderMeals,settings:renderSettings})[view]?.();
+// The same profile can be open in two tabs, and each keeps its own copy in memory. Take in what the other tab saved, so this one can't save over it.
+function syncTabs(){
+ if(inClaude)return;
+ if(moved("gym.profiles")){
+  const mine=JSON.stringify(ME()),list=ls.get("gym.profiles",[]);PROFILES=Array.isArray(list)?list:[];
+  if(PID&&JSON.stringify(ME())!==mine){D=null;clearTimeout(dT);reloadProfile();return}
+  if(view==="who")renderWho();
+ }
+ if(!PID)return;
+ const take=(k,f)=>{k=pk(k);const m=moved(k);if(m)f(k);return m};
+ const draft=take("gl-draft",k=>{clearTimeout(dT);D=ls.get(k,null);if(D&&!P.some(q=>q.id===D.day))D=null});
+ const other=[take("gl-sessions",k=>{S=alignSwaps(cleanSessions(ls.get(k,[])))}),take("gl-reviews",k=>{RV=ls.get(k,[])}),take("gl-state",k=>{ST=ls.get(k,null)||ST}),
+  take("gl-prot",k=>{PR=ls.get(k,null)||PR}),take("gl-prot-hist",k=>{PH=ls.get(k,[])}),take("gl-meals",k=>{ML=ls.get(k,null)||{}})].some(Boolean);
+ if(view==="work"){if(!D){stopTimer();closeSheet();show("home");toast("This workout was closed in another tab")}else if(draft)openWork()}
+ else if(draft||other)redrawView();
+}
+window.addEventListener("storage",e=>{if(e.key===null)return;
+ if(e.key===pk("gl-mealplan"))MP.refresh();
+ syncTabs();if(view!=="work"&&/\.gl-(water|mealplan|coachweek)$/.test(e.key))redrawView()});
 let shownDay=today();
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(D)ls.set(pk("gl-draft"),D);return}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(D&&!moved(pk("gl-draft")))ls.set(pk("gl-draft"),D);return}
+ syncTabs();
  // An installed app can stay open overnight: save a forgotten workout and refresh today's figures.
  const saved=saveStale(),newDay=shownDay!==today();shownDay=today();
  if(saved&&(view==="work"||view==="home"))show("home");
- else if(view==="home")renderHome();
- else if(saved||newDay)({hist:renderHist,prog:renderProg,bests:renderBests,awards:renderCabinet,meals:renderMeals})[view]?.()});
+ else if(view==="home"||((saved||newDay)&&view!=="settings"))redrawView()});
 /* Sheets: Enter in a field presses the sheet's main button; Escape closes the sheet. */
 $("#sheet").addEventListener("keydown",ev=>{const t=ev.target;
  if(ev.key==="Enter"&&t.tagName==="INPUT"&&t.parentElement&&t.parentElement.classList.contains("sb")){const b=t.parentElement.querySelector("button.red");if(b){ev.preventDefault();b.click()}}
@@ -5981,7 +6007,7 @@ function card(m,i,d,di){
  const s=st(),key=di+":"+i,open=s.open[key]===undefined?expandNutrition():!!s.open[key],pinned=(d.pin||[]).includes(i),done=(d.done||[]).includes(i),isToday=s.mon===monOf(0)&&di===todayIdx();
  const label=m.label!==m.meal?" · "+m.label:"";
  return `<article class="mp-card${done?" done":""}" data-slot="${i}">
- <button type="button" class="mp-ch" data-mp="toggle" data-k="${key}" aria-expanded="${open}" aria-label="${esc(m.meal)} nutrition details">
+ <button type="button" class="mp-ch" data-mp="toggle" data-k="${key}" aria-expanded="${open}">
  <span class="mp-lb">${esc(m.meal)}<small>${esc(label)}${pinned?" · kept":""}${done?" · logged":""}</small></span><span class="mp-mc">${macro(m.n)}</span>
  <span class="mp-kc"><b>${num(m.n[0])}</b><small>kcal</small></span>${ic("dn")}</button>
  <p class="mp-min" style="margin:0 16px 8px;color:var(--silver);font-size:.91rem;line-height:1.5">${esc(itemText(m))}</p>
@@ -6150,7 +6176,7 @@ document.addEventListener("change",ev=>{const t=ev.target,s=S;if(!s)return;
  else if(t.id==="mpBan"&&t.value){if(!s.cfg.ban.includes(t.value))s.cfg.ban.push(t.value);s.pending=true;redraw()}});
 
 /* ----- what the coach may use ----- */
-return {reset:()=>{S=null;PIDX=null},openFoods:()=>{st();if(!form)setupAction("begin")},steaks,ready:()=>!!prefs,itemText,FD,GROUPS,GLAB,PROF,DAYS,KMIN,KMAX,BOOK,valid,calc,totals,ntext,macro,num,gr,describe,constraints,choices,slots,fit,buildDay,weekOf,dayN,draft,previewHTML,openSwap,shopHTML,out,render,redraw,st,monOf,todayIdx,nextSeed,DEF};
+return {reset:()=>{S=null;PIDX=null},refresh:()=>{if(S&&!S.dirty&&!form)S=null;PIDX=null},openFoods:()=>{st();if(!form)setupAction("begin")},steaks,ready:()=>!!prefs,itemText,FD,GROUPS,GLAB,PROF,DAYS,KMIN,KMAX,BOOK,valid,calc,totals,ntext,macro,num,gr,describe,constraints,choices,slots,fit,buildDay,weekOf,dayN,draft,previewHTML,openSwap,shopHTML,out,render,redraw,st,monOf,todayIdx,nextSeed,DEF};
 })();
 
 /* ===================================================================================================
@@ -6191,8 +6217,20 @@ const FAQ=[
  ["What are good protein sources?",/sources? of protein|protein (ideas|options|foods|sources)|high protein foods/,"Try chicken, fish, eggs or cottage cheese if they fit your diet. Plant options include tofu, beans and lentils. Ask for a serving, for example “Protein in 150 g chicken”."],
  ["How can I track progress?",/track (my )?(progress|gains)|measure progress/,"Compare reps and load with consistent technique over several weeks, and note energy and recovery. Progress and History show your logged workouts. The coach itself doesn't read your workout history."],
  ["How do I save my plan?",/how.*save|where.*saved|save (my |the )?plan/,"In Meals › Planner, tap Save plan to keep the week on this phone. Undo steps back one change. Use Export or Print for a copy, and keep your app backup code too."]];
+// Questions about the app come before food and training ones, which share words such as "swap", "water" and "target".
+const APPQ=[
+ ["How do I back up my log?",/\bback(ing)? ?up\b|(new|different|another|change|switch) (phone|device)|lose my (log|data|workouts)/,"In Settings, under Your data, tap Create backup code and keep the code somewhere private. On a new phone, choose “I have a backup code” when BothPlates asks for your name. Photos and your PIN aren't included."],
+ ["How do I swap an exercise?",/\b(swap|change|replace|switch) (an? |my |the |this )?(exercise|lift|movement)s?\b/,"Open the workout, tap Swap on the exercise and pick an alternative. The app remembers your choice next time."],
+ ["How do I delete a workout?",/\b(delete|remove) (an? |my |the )?(last |old )?(workout|session)s?\b/,"Open History, tap the workout, then tap Delete workout twice."],
+ ["How do I delete my profile?",/\b(delete|remove) (an? |my |the |this )?(profile|account|person)\b/,"Tap your profile button at the top right, then Delete this profile. That removes the workouts, meals and photos on this device for good, so create a backup code first."],
+ ["How do I log water?",/\b(log|add|track|record)\b.*\bwater\b/,"In Meals, tap +250, +500 or +750 under Water, or Custom for another amount."],
+ ["How do I set my daily goals?",/\b(how|where)\b.*\b(set|change|edit|update)\b.*\b(target|goal)s?\b/,"In Meals, tap Edit goals to set water, calories, protein, carbs and fat."],
+ ["How do I add my own food?",/\b(how|where)\b.*\b(add|log|enter|track) (an? |my |some )?(own |custom |new )?(food|meal)s?\b/,"In Meals, tap Add food, then Enter food manually to use your own numbers."],
+ ["How do I lock my photos?",/\b(photo|picture)s?\b.*\b(pin|lock|hide|private|password)|\b(pin|lock|hide)\b.*\b(photo|picture)s?\b/,"Open Photos and tap Set photo PIN. There's no way to recover a forgotten photo PIN, so keep your original photos."],
+ ["How do I keep the screen on?",/\bscreen\b.*\b(on|awake|off)\b/,"In Settings, under Workouts, turn on Keep screen on. It works while a workout is open, on phones that support it."],
+ ["Where are my personal bests?",/\b(see|find|view|where|show)\b.*\b(personal bests?|pbs?|prs?)\b/,"Open Progress and look for Personal bests."]];
 const STARTER=["2,000 calories, two meals and a snack","Make me a vegan week","Give me 3 meals and 2 snacks","How much protein is in 150 g chicken?","Show today’s macros","What can I swap for chicken?","What’s for dinner?","Build my shopping list","I can train three days this week","How do I do a front squat?","What can I eat before training?","How long should I rest between sets?"];
-const QLIB=[...new Set([...STARTER,...FAQ.map(f=>f[0]),...PG.map(g=>"How do I do a "+g[0].toLowerCase()+"?")])];
+const QLIB=[...new Set([...STARTER,...APPQ.map(f=>f[0]),...FAQ.map(f=>f[0]),...PG.map(g=>"How do I do a "+g[0].toLowerCase()+"?")])];
 const AL={sirloin:"sirloin( steak)?",rump:"rump( steak)?",fillet:"fillet steak",thigh:"chicken thighs?",turkeymince:"turkey mince",eggwhite:"egg whites?",smokedsalmon:"smoked salmon",porkchop:"pork (loin )?chop",lamb:"lamb( leg steak)?",bakedbeans:"baked beans",greenbean:"green beans?",soyabean:"soya beans?",weet:"weetabix|wheat biscuits?",newpot:"new potatoes",fusilli:"fusilli( pasta)?",white:"long grain rice",whitebread:"white bread",darkchoc:"dark chocolate",skimmilk:"skimmed milk",wholemilk:"whole milk",stem:"tenderstem broccoli|tender stem broccoli|broccolini",pepper:"mixed peppers?|bell peppers?|peppers?",chicken:"chicken breast|chicken",rice:"basmati|white rice|rice",brown:"brown rice",sweet:"sweet potatoes|sweet potato",potato:"potatoes|potato",egg:"eggs?|boiled eggs?",bean:"kidney beans?",lentil:"lentils?",chickpea:"chickpeas?",whitebean:"white beans?|cannellini beans?",pasta:"pasta|spaghetti",greek:"greek (style )?yoghu?rt",yoghurt:"yoghu?rt|yogurt",beef:"beef|mince",peanut:"peanut butter",berry:"strawberr(y|ies)",blue:"blueberr(y|ies)",rasp:"raspberr(y|ies)",bread:"toast|bread",broc:"broccoli",avo:"avocado",soy:"soy(a)? milk",oil:"olive oil",cottage:"cottage cheese",pine:"pineapple",tom:"tinned tomatoes",tomato:"tomato(es)?",almonds:"almonds?",prawns:"shrimp|prawns?",mushroom:"mushrooms?",oats:"oats|porridge",onion:"onions?",carrot:"carrots?",banana:"bananas?",apple:"apples?",orange:"oranges?",peas:"peas",corn:"sweetcorn|corn"};
 const FD=MP.FD;
 function matchFoods(s){const f=Object.keys(FD).flatMap(k=>{const m=s.match(new RegExp("\\b("+(AL[k]||k+"s?")+")\\b"));return m?[{k,len:m[0].length,i:m.index}]:[]});return f.sort((a,b)=>b.len-a.len).filter((a,i,all)=>!all.slice(0,i).some(b=>a.i>=b.i&&a.i<b.i+b.len)).map(x=>x.k)}
@@ -6207,6 +6245,7 @@ function localAnswer(text,ctx){
  if(/\bpain|injur|hurts?\b|dizz|sprain|sharp ache/.test(q))return R("Stop the painful exercise and avoid loading the area. A physio or doctor can assess the cause and advise when to return. Get urgent care for severe or worsening symptoms.");
  if(/under 18|\b(1[0-7]|[5-9])\s*(years? old|yo\b)|pregnan|breastfeed|diabet|kidney disease|eating disorder|starv|purge|anorex|crash diet|lose .*fast|rapid weight|\b(500|600|700|800|900|1000|1100|1200)\s*(kcal|cal)/.test(q))return R("I can help with general food and training questions. For this situation, a doctor or registered dietitian should set personal targets. The planner starts at "+MP.num(MP.KMIN)+" kcal and isn't designed for very low-calorie or clinical diets.");
  if(/allerg|coeliac|celiac|anaphyla|intoleran/.test(q))return R("The Leave out filters are ingredient filters. They can't verify product labels, traces or cross-contact. Check every label and get individual advice before relying on a meal for an allergy or intolerance.");
+ for(const [,re,a] of APPQ)if(re.test(q))return R(a);
  // training week
  if(/(train|gym|workout|session|lift)/.test(q)&&(/\b([0-7])\s*(days?|times?|x|sessions?|workouts?)\b/.test(q)||/adjust my (training|workout)|change (my )?(training|workout)|plan my (training )?week/.test(q))&&!/meal|food|calorie|snack/.test(q)){
   const m=q.match(/\b([0-7])\s*(days?|times?|x|sessions?|workouts?)\b/);const n=m?+m[1]:null,named=[...new Set((q.match(/\b(mon(day)?|tue(s|sday)?|wed(s|nesday)?|thu(r|rs|rsday)?|fri(day)?|sat(urday)?|sun(day)?)\b/g)||[]).map(x=>DOW[x]))];

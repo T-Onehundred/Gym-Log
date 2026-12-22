@@ -2,7 +2,7 @@
 
 **One for the bar. One for the table.**
 
-BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, progress charts, personal bests, a protein counter and a plate calculator.
+BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, progress charts, personal bests, a food and water log, private progress photos and a plate calculator.
 
 This folder is the standalone version. It runs as a normal website, installs to a phone's Home Screen with its own icon, and works offline after the first visit.
 
@@ -33,6 +33,8 @@ The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub o
 ## Your log
 
 Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Create backup code**. On a new device, choose **I have a backup code** when BothPlates asks for your name: it sets up your profile, plan and history. If you already have a profile there, use **Settings → Your data → Restore from a code**. The code includes your setup answers, such as age and weight, so keep it private. Photos and your PIN stay on the original device.
+
+If BothPlates is open in two tabs, each one picks up what the other saves.
 
 To remove someone from a device, open their profile and choose **Delete this profile**.
 
