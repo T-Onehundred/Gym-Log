@@ -2946,10 +2946,6 @@ function showRecord(chain){
  ${chain.map((q,i)=>`<div class="recordEntry"><span>${recordDate(q)}<b>${recordSet(q)}</b></span><span>Est. max <b>${progressNum(q.v)} kg</b></span>
  <small>${i?"↑ "+recordDelta(q,chain[i-1]):"First record"}</small></div>`).reverse().join("")}</div>`);
 }
-$("#prList").addEventListener("click",e=>{
- const btn=e.target.closest("[data-record]");
- if(btn)showRecord(recordRuns(S).get(btn.dataset.record));
-});
 function renderBests(){
  const rows=[...recordRuns(S)].sort((a,b)=>b[1].at(-1).ts-a[1].at(-1).ts);
  const counts={Gold:0,Silver:0,Bronze:0};
@@ -3938,7 +3934,10 @@ const progressPhotos=(()=>{
  function release(){stopStudio();urls.forEach(url=>URL.revokeObjectURL(url));urls=[]}
  function imageURL(blob){const url=URL.createObjectURL(blob);urls.push(url);return url}
  const lockKey=pk("gl-photo-pin");
- let unlocked=false,pendingFile=null,stream=null,playback=0,cardBlob=null,cardName="",selectedPair=null;
+ // A new photo may exist nowhere else, so these outlast the cover and the PIN screen: a picked file not opened yet
+ // (pendingFile), one being prepared (preparing) and one waiting to be saved (held).
+ let pendingFile=null,preparing=null,held=null,loaded=false;
+ let unlocked=false,stream=null,playback=0,cardBlob=null,cardName="",selectedPair=null;
  const pinRecord=()=>ls.get(lockKey,null);
  const gated=()=>!!pinRecord()&&!unlocked;
  const phBack=title=>`<div class="photo-heading"><button class="photo-link" data-photo="back">${ic("left")}All photos</button><h2>${title}</h2></div>`;
@@ -3949,7 +3948,7 @@ const progressPhotos=(()=>{
   stream=null;cardBlob=null;selectedPair=null;
  }
  function lockPanel(mode="unlock"){
-  ++cycle;release();busy=false;items=[];draft=null;picks=null;
+  ++cycle;release();busy=false;items=[];loaded=false;draft=null;picks=null;
   const setting=mode==="set",remove=mode==="remove";
   const field=(id,title)=>`<label class="fl"><span>${title}</span><input class="inp" id="${id}" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" required></label>`;
   draw(`<form class="phPin card" id="phPinForm" data-mode="${mode}"><h2>${setting?"Set photo PIN":remove?"Remove photo PIN":"Photos locked"}</h2>
@@ -3988,7 +3987,6 @@ const progressPhotos=(()=>{
     else ls.set(lockKey,{salt,value});
    }
    unlocked=true;
-   if(pendingFile){const queued=pendingFile;pendingFile=null;await loadGallery(true);if(view==="photos"&&!gated())return prepareFile(queued.file,queued.field);return}
    return loadGallery(true);
   }catch{if(active===cycle)error("Couldn’t access the photo lock. Check site storage and try again.")}
   finally{if(active===cycle){busy=false;buttonBusy(form.querySelector("[type=submit]"),false)}}
@@ -4141,8 +4139,8 @@ const progressPhotos=(()=>{
   }catch{if(active===cycle){gallery();error("Capture failed. Try the regular camera.")}}
  }
  function leave(){
-  unlocked=false;pendingFile=null;
-  ++cycle;release();revealed=false;items=[];draft=null;picks=null;busy=false;
+  unlocked=false;pendingFile=preparing=held=null;
+  ++cycle;release();revealed=false;items=[];loaded=false;draft=null;picks=null;busy=false;
   root.replaceChildren();camera.value="";library.value="";
  }
  function draw(html){
@@ -4162,6 +4160,8 @@ const progressPhotos=(()=>{
  function gallery(){
   ++cycle;release();draft=null;busy=false;picks=null;
   if(gated())return lockPanel();
+  // Covering the screen clears the list, so read it again before showing it as empty.
+  if(!loaded)return loadGallery(revealed);
   const privacy=phButton("privacy",pinRecord()?"Photo PIN settings":"Set photo PIN","hiddenPhoto");
   if(!items.length){
    draw(`<div class="photo-intro card">
@@ -4190,7 +4190,8 @@ const progressPhotos=(()=>{
    <div class="photo-grid">${tiles}</div>${items.length===1?'<p class="cap">Add a second photo to compare them.</p>':''}${privacy}${localNote}`);
  }
  function enter(){
-  leave();
+  const file=pendingFile,shot=held;
+  leave();pendingFile=file;held=shot;
   if(gated())return lockPanel();
   return loadGallery(false);
  }
@@ -4203,7 +4204,9 @@ const progressPhotos=(()=>{
     const req=timeline.getAll();req.onsuccess=()=>done(req.result);
    });
    if(active!==cycle)return;
-   items=rows.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+   items=rows.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);loaded=true;
+   if(held){const {date,...shot}=held;held=null;draft=shot;return saveScreen(date)}
+   if(pendingFile){const {file,field}=pendingFile;pendingFile=null;return prepareFile(file,field)}
    gallery();
   }catch(e){
    if(active===cycle)draw('<h2 class="sec">Photos unavailable</h2><p>Allow site storage in your browser and try again.</p><button data-photo="retry" class="photo-link">Try again</button>');
@@ -4215,9 +4218,15 @@ const progressPhotos=(()=>{
   if(gated()){pendingFile={file,field};return lockPanel()}
   return prepareFile(file,field);
  }
+ function saveScreen(date){
+  release();busy=false;
+  draw(`<img class="photo-full" src="${imageURL(draft.full)}" alt="Photo ready to save">
+    <label class="photo-date">Photo date<input type="date" id="photoDate" class="inp" required value="${date||today()}" max="${today()}"></label>
+    <div class="photo-actions pair"><button class="btn-s" data-photo="back">Cancel</button><button class="btn-p" data-photo="save">Save photo</button></div>${localNote}`);
+ }
  async function prepareFile(file,field){
   const active=++cycle;
-  release();busy=true;
+  release();busy=true;preparing={file,field};
   draw(loadingBP("Preparing photo…"));
   try{
    if((file.type&&!file.type.startsWith("image/"))||file.type==="image/svg+xml"||/\.svgz?$/i.test(file.name))throw Error();
@@ -4226,13 +4235,10 @@ const progressPhotos=(()=>{
    const full=await resize(image,1600,.88),thumb=await resize(image,400,.80);
    image.removeAttribute("src");
    if(active!==cycle)return;
-   draft={full,thumb};busy=false;
-   const date=field===library&&file.lastModified>0&&file.lastModified<Date.now()?dstr(new Date(file.lastModified)):today();
-   draw(`<img class="photo-full" src="${imageURL(full)}" alt="Photo ready to save">
-    <label class="photo-date">Photo date<input type="date" id="photoDate" class="inp" required value="${date}" max="${today()}"></label>
-    <div class="photo-actions pair"><button class="btn-s" data-photo="back">Cancel</button><button class="btn-p" data-photo="save">Save photo</button></div>${localNote}`);
+   draft={full,thumb};preparing=null;
+   saveScreen(field===library&&file.lastModified>0&&file.lastModified<Date.now()?dstr(new Date(file.lastModified)):today());
   }catch(e){
-   if(active===cycle){gallery();error("This image could not be opened. Try a smaller JPEG or PNG.")}
+   if(active===cycle){preparing=null;await gallery();error("This image could not be opened. Try a smaller JPEG or PNG.")}
   }
  }
  async function displayRows(chosen){
@@ -4311,7 +4317,10 @@ const progressPhotos=(()=>{
   const active=cycle;
   busy=true;b.disabled=true;buttonBusy(b,true);
   try{
-   if(action==="save")await savePhoto(draft,date.value);
+   if(action==="save"){
+    const shot=draft;await savePhoto(shot,date.value);
+    if(held?.full===shot.full)held=null; // Covered while saving: it's stored, so don't offer it again.
+   }
    else await store("readwrite",(timeline,images)=>{timeline.delete(+b.dataset.id);images.delete(+b.dataset.id)});
    if(active!==cycle)return;
    toast(action==="save"?"Photo saved":"Photo deleted");loadGallery(revealed);
@@ -4324,8 +4333,11 @@ const progressPhotos=(()=>{
  // Cover the gallery again when the app leaves the foreground.
  function coverGallery(){
   if(view!=="photos")return;
-  if(pinRecord()){leave();lockPanel();return}
-  if(prefs.hidePhotos||stream||$("#phLive")||playback||cardBlob||busy||$("#phMoment")||root.querySelector(".bpWait")){leave();draw(phButton("retry","Return to photos","camera"))}
+  const pin=!!pinRecord();
+  if(!pin&&!(prefs.hidePhotos||stream||$("#phLive")||playback||cardBlob||busy||$("#phMoment")||root.querySelector(".bpWait")))return;
+  const file=pendingFile||preparing,shot=draft?{...draft,date:$("#photoDate")?.value}:held;
+  leave();pendingFile=file;held=shot;
+  if(pin)lockPanel();else draw(phButton("retry","Return to photos","camera"));
  }
  window.addEventListener("storage",e=>{if(e.key===lockKey&&view==="photos")enter()});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)coverGallery()});
@@ -4788,6 +4800,10 @@ $("#v-setup").addEventListener("click",ev=>{const b=ev.target.closest("button");
  else if(b.dataset.su==="builtin"){if(!suValid())return;saveProfile("builtin")}
  else if(b.id==="suNext"){if(!suValid())return;if(stp<STEPS-1){stp++;renderSetup();$("#v-setup").scrollTop=0}else{b.disabled=true;saveProfile(buildPlan(A))}}
  else if(b.id==="suBack"){if(stp>0){stp--;renderSetup()}else if(ME())show("home");else if(PROFILES.length)show("who")}});
+$("#prList").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-record]");
+ if(btn)showRecord(recordRuns(S).get(btn.dataset.record));
+});
 $("#exSel").addEventListener("change",ev=>chartFor(ev.target.value));
 let chartWidth=0;const chRO=new ResizeObserver(()=>{const w=$("#chart").clientWidth;if(view==="prog"&&w&&w!==chartWidth)drawChart(true);chartWidth=w});chRO.observe($("#chart"));
 $("#revCard").addEventListener("click",()=>show("rev"));
@@ -5148,7 +5164,7 @@ function mealSheet(m){mlType=MEALS.some(x=>x[0]===m)?m:curMealType();mlRec=recen
  <p class="err2" id="mfE"></p><div class="sb"><button class="red" data-s="mfadd" id="mfGo">Add to ${mealName(mlType)}</button></div></details><div id="mfBrowse">`+
  `<p class="lbl">Food list · approximate</p><input id="mfS" class="inp" type="search" placeholder="Search ${QF.length} foods" autocomplete="off" aria-label="Search the food list"><div class="chips" role="group" aria-label="Food type"><button class="chip on" data-s="mfc" data-c="-1" aria-pressed="true">All</button>${QCO.map(i=>`<button class="chip" data-s="mfc" data-c="${i}" aria-pressed="false">${QC[i]}</button>`).join("")}</div><p class="note alnote hide" id="mfAl">Swaps for common allergies. Brands and recipes change, and some foods are made near allergens, so always check the label. Lactose free is still dairy.</p>`+
  (mlRec.length?`<div id="mfR"><p class="lbl">Recent</p><div class="foods">${mlRec.map(rb).join("")}</div></div>`:"")+
- `<p class="cap fdhint">Pick how many (halves too), then tap +.</p><div class="fdl" id="mfL">${QF.map(row).join("")}</div><p class="ml-empty hide" id="mfNo">No match. Add it with your own numbers below.</p>`+`</div>`);
+ `<p class="cap fdhint">Pick how many (halves too), then tap +.</p><div class="fdl" id="mfL">${QF.map(row).join("")}</div><p class="ml-empty hide" id="mfNo">No match. Tap “Enter food manually” above to add it with your own numbers.</p>`+`</div>`);
  const bar=$("#sheetIn .shbar"),done=bar.querySelector(".shx");
  bar.prepend($("#sheetIn h3"));done.textContent="Done";done.setAttribute("aria-label","Done adding food");
 }

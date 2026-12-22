@@ -73,12 +73,13 @@ test("PB panels keep the best weighted set per lift, newest first within each gr
  assert.equal((empty.match(/icon-trophy/g)||[]).length,11);
  assert(!empty.includes("cable-sr"));
  S.push({ts:2000,prs:["bench"],log:[{ex:"bench",n:"Bench press",w:50,r:6},{ex:"curl",n:"Curl",w:10,r:3}]},
-  {ts:1000,log:[{ex:"m-chest",n:"Machine chest press",w:40,r:3},{ex:"curl",n:"Curl",w:30,r:5},{ex:"bw",n:"Bodyweight",w:0,r:10}]});
+  {ts:1000,log:[{ex:"m-chest",n:"Machine chest press",w:40,r:3},{ex:"bench",n:"Bench press",w:45,r:6},{ex:"curl",n:"Curl",w:30,r:5},{ex:"bw",n:"Bodyweight",w:0,r:10}]});
  render();
  const list=fields["#prList"].innerHTML;
  assert.equal(fields["#pbSummary"].textContent,"All time · 3 lifts");
- assert.match(list,/Chest.*2 best lifts.*Bench press.*New.*60 kg.*Machine chest press.*Biceps.*Curl.*35 kg/s);
- assert.equal((list.match(/class="pr"/g)||[]).length,3);
+ assert.match(list,/Chest.*2 best lifts.*Silver.*New.*Bench press.*45 kg × 6.*50 kg × 6.*\+6 kg estimated max.*Bronze.*Machine chest press.*First record.*Biceps.*Bronze.*Curl.*30 kg × 5/s);
+ assert.equal((list.match(/class="liftRecord"/g)||[]).length,3);
+ assert.equal((list.match(/class="new"/g)||[]).length,1);
  assert(!list.includes("Bodyweight"));
 });
 test("PB confetti plays once on entry, respects motion preferences and clears on exit or finish",()=>{
