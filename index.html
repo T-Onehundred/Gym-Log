@@ -388,6 +388,28 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .row.cur .tick svg{width:22px;height:22px}
 .bump{animation:bump .25s var(--spring)}
 @keyframes bump{50%{transform:scale(1.06)}}
+#liveBest{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:0;right:0;width:min(92%,440px);margin:auto;z-index:25;pointer-events:none}
+.pb-award{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;background:linear-gradient(115deg,#49361a,#211e19 45%,#16171a);box-shadow:inset 0 1px 1px #fff0b8a8,0 9px 30px #0009;border:1px solid #dcb45699;color:#fff6de;position:relative;overflow:hidden;animation:awardIn .37s var(--ease-out) both}
+.pb-award:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,#fff3c42b,transparent 62%);animation:pbGlint .94s .22s both}
+.pb-award>.ic{flex:none;width:46px;height:46px;padding:10px;border-radius:50%;color:#412703;background:linear-gradient(130deg,#c18424,#fff0af 42%,#e5a52a 78%,#ffe1a2);box-shadow:inset 0 0 0 2px #ffd476,0 2px 16px #ffbb3340;animation:pbMedal .58s var(--spring) both}
+.pb-award div{flex:1;min-width:0}
+.pb-award b{display:block;color:#ffdc83;font:italic 800 clamp(17px,5vw,23px)/1.15 var(--fh);text-transform:uppercase}
+.pb-award small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;margin-top:4px}
+.pb-award strong{font:800 clamp(19px,5.7vw,27px)/1 var(--fh);white-space:nowrap;text-align:right}
+.pb-award strong small{font:600 11px var(--f);color:#d7c7ad}
+@media(max-width:374px){.pb-award{padding:11px 10px;gap:7px}.pb-award>.ic{width:35px;height:35px;padding:7px}.pb-award small{font-size:11px}}
+.pb-award.out{animation:pbExit .25s both}
+@keyframes awardIn{from{opacity:0;transform:translateY(-28px) scale(.92)}}
+@keyframes pbGlint{from{transform:translateX(-90%)}to{transform:translateX(90%)}}
+@keyframes pbMedal{from{transform:scale(.3) rotate(-36deg)}}
+@keyframes pbExit{to{opacity:0;transform:translateY(-18px)}}
+.row.done.record{--acc:#ffdc81;--glow:#ffce5390;background:linear-gradient(105deg,#483515,#221e19 78%);box-shadow:inset 0 0 0 1px #e6b94785}
+.row.done.record input{color:#ffedbe}
+.row.done.record .tick{background:linear-gradient(140deg,#fff5bb,#ffce58 55%,#b77917);color:#251904}
+.row.record .sn{display:grid;justify-items:center;font-size:15px;gap:2px}
+.row.record .sn .ic{width:17px;height:17px}
+.ex:has(.record.pop) h2{animation:pbFlash .85s}
+@keyframes pbFlash{30%{color:#ffde86;text-shadow:0 0 22px #ffd15f66}}
 .row.pop{animation:rowPop .6s var(--ease-out)}
 .row.pop .tick{animation:tickPop .5s var(--spring)}
 .row.pop .tick path{animation:draw .45s .08s var(--ease-out) both}
@@ -1564,6 +1586,7 @@ input,select,textarea{font-size:16px}
   </nav>
 </div>
 <div id="sheet" class="sheet hide"><div id="sheetIn"></div></div>
+<div id="liveBest" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -1794,6 +1817,7 @@ function show(v){
  }
  if(v==="look")lookReturn=view==="settings"?"settings":"home";
  if(v==="bests"&&view!==v)bestsFromProgress=view==="prog";
+ if(view==="work"&&v!=="work")clearAward();
  pbConfetti(view,v);
  view=v;$("#app").dataset.view=v;
  ["home","work","hist","prog","bests","meals","photos","settings","rev","done","who","setup","plan","look"].forEach(n=>$("#v-"+n).classList.toggle("hide",n!==v));
@@ -1868,8 +1892,48 @@ function exCard(sl){
  return `<div class="ex"><p class="lbl exl">${sl.partner?"Superset":"Straight sets"}</p><h2>${esc(e.n)}</h2><p class="tgt"><span>${nSets(e,D.week)} × ${e.lo}–${e.hi} reps</span><span>${esc(restLabel(e.rest))}</span></p>${sl.partner?`<p class="ss">Pairs with <b>${esc(pn)}</b>${prefs.advance?" · flips after each set":" · swipe to switch"}</p>`:""}<div class="info"><div><p class="lbl">Last time</p><b>${last?esc(last.map(x=>fw(x.w)+"×"+x.r).join(" · ")):"No log yet"}</b></div><div><p class="lbl">Today</p><b class="v">${h?esc(h):"Match or beat last time"}</b></div></div><div class="sets" id="sets-${e.id}"></div><div class="acts"><button data-swap="${sl.id}">${ic("swap")}${e.alt?"Undo swap":"Swap"}</button>${pbFor(e)!==undefined?`<button data-plates="${e.id}">${ic("disc")}Plates</button>`:""}<button data-rm="${e.id}" aria-label="Remove a set">${ic("minus")}Set</button><button data-add="${e.id}" aria-label="Add a set">${ic("plus")}Set</button></div>${gdHTML(e)}<p class="exmeta">${e.alt?`Swapped from ${esc(base.n)}`:`Equipment taken? ${altsOf(sl.id).length} swaps available`}</p></div>`;
 }
 function renderSlide(k){const sec=$("#track").children[k];if(!sec||k<0)return;sec.innerHTML=(k===0?WN:"")+exCard(SL[k]);renderSets(eid(SL[k].id))}
+// Use the same Epley score and margin as the saved workout.
+function liveRecord(x,prior){
+ if(!prior)return null;
+ let best=null;
+ for(let i=0;i<x.n;i++){
+  const set=x.s[i];
+  if(!set?.done)continue;
+  const w=numW(set.w),r=parseInt(set.r,10),v=e1(w,r);
+  if(w>0&&r>0&&v>prior.v+.01&&(!best||v>best.v))best={i,w,r,v};
+ }
+ return best;
+}
+let awardTimer,awardExit;
+function clearAward(){
+ clearTimeout(awardTimer);clearTimeout(awardExit);
+ $("#liveBest").replaceChildren();
+}
+function showAward(id,set,previous){
+ clearAward();
+ const area=$("#liveBest");
+ area.innerHTML=`<div class="pb-award">${ic("trophy")}<div><b>New personal best</b><small>${esc(getE(id).n)}</small></div><strong>${fw(set.w)} kg × ${set.r}<small>Was ${fw(previous.w)} kg × ${previous.r}</small></strong></div>`;
+ awardTimer=setTimeout(()=>{
+  area.firstElementChild?.classList.add("out");
+  awardExit=setTimeout(clearAward,250);
+ },2450);
+}
+function markRecord(id,prior=bests(S)[id]){
+ const best=liveRecord(getEx(id),prior);
+ document.getElementById("sets-"+id)?.querySelectorAll(".row.done").forEach(row=>{
+  const btn=row.querySelector(".tick"),i=+btn.dataset.i,won=i===best?.i;
+  if(row.classList.toggle("record",won)){
+   row.querySelector(".sn").innerHTML=ic("trophy")+(i+1);
+   btn.setAttribute("aria-label","Undo set "+(i+1)+", personal best");
+  }else{
+   row.querySelector(".sn").textContent=i+1;
+   btn.setAttribute("aria-label","Undo set "+(i+1));
+  }
+ });
+ return best;
+}
 let JD="";
-function renderSets(id){
+function renderSets(id,prior){
  const e=getE(id),x=getEx(id),last=lastFor(id),el=document.getElementById("sets-"+id);if(!el)return;
  const stp=(d,f,l)=>`<button class="stp" data-stp="${d}" data-f="${f}" aria-label="${l}">${ic(d==="+"?"plus":"minus")}</button>`;
  let fc=false,h=`<div class="row hd"><span>Set</span><span>kg</span><span>Reps</span><span></span></div>`;
@@ -1882,6 +1946,7 @@ function renderSets(id){
    `<button class="tick" data-tick="${id}" data-i="${i}" aria-label="${s.done?"Undo":"Log"} set ${i+1}">${cu?`<span>Log set ${i+1}</span>`:""}<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
  }
  el.innerHTML=h;
+ if(x.s.some(s=>s?.done))markRecord(id,prior);
  const rm=el.parentElement.querySelector(`[data-rm="${id}"]`);if(rm)rm.disabled=x.n<=1;
 }
 
@@ -1917,15 +1982,18 @@ function go(i){const t=$("#track"),n=t.children.length;i=Math.max(0,Math.min(n-1
 function tick(id,i,btn){
  const x=getEx(id),s=x.s[i]||{},row=btn.closest(".row");
  D.at=Date.now();
- if(s.done){s.done=false;renderSets(id);ls.set(pk("gl-draft"),D);updNav();return}
+ if(s.done){clearAward();s.done=false;renderSets(id);ls.set(pk("gl-draft"),D);updNav();return}
  const wi=document.getElementById(`w-${id}-${i}`),ri=document.getElementById(`r-${id}-${i}`);
  const w=numW(wi.value.trim()||row.dataset.fw);
  const r=parseInt(ri.value.trim()||row.dataset.fr,10);
  if(!(w>=0)){wi.classList.add("err");wi.focus();toast("Weight must be between 0 and 999 kg");return}
  if(!(r>0&&r<=99)){ri.classList.add("err");ri.focus();return}
+ const prior=bests(S)[id],previous=liveRecord(x,prior)||prior;
  x.s[i]={w,r,done:true};
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
- JD=id+":"+i;renderSets(id);JD="";try{if(prefs.vibration&&navigator.vibrate)navigator.vibrate(12)}catch(e){}ls.set(pk("gl-draft"),D);updNav();if(prefs.rest!==-1)startTimer(prefs.rest||secs(getE(id).rest));
+ JD=id+":"+i;renderSets(id,prior);JD="";
+ if(previous&&e1(w,r)>previous.v+.01)showAward(id,{w,r},previous);
+ try{if(prefs.vibration&&navigator.vibrate)navigator.vibrate(12)}catch(e){}ls.set(pk("gl-draft"),D);updNav();if(prefs.rest!==-1)startTimer(prefs.rest||secs(getE(id).rest));
  const k=SL.findIndex(z=>z.id===baseId(id)),sl=SL[k];let to=-1;
  if(sl.partner&&!exDone(eid(sl.partner)))to=SL.findIndex(z=>z.id===sl.partner);
  else if(exDone(id)&&(!sl.partner||exDone(eid(sl.partner)))){const j=Math.max(k,sl.partner?SL.findIndex(z=>z.id===sl.partner):k)+1;if(j<SL.length)to=j}
@@ -3134,12 +3202,12 @@ $("#sheet").addEventListener("click",ev=>{
  else if(a==="pt"){const v=parseInt($("#ptIn").value,10);if(v>=50&&v<=400){ST.pt=v;saveState();renderProt();if(view==="settings")renderSettings();closeSheet()}else $("#ptIn").classList.add("err")}
 });
 const tr=$("#track");
-tr.addEventListener("input",ev=>{const t=ev.target;if(!t.dataset.k||!D)return;const x=getEx(t.dataset.ex),i=+t.dataset.i;x.s[i]=Object.assign({w:"",r:"",done:false},x.s[i]);x.s[i][t.dataset.k]=t.value;t.classList.remove("err");D.at=Date.now();saveDraft()});
+tr.addEventListener("input",ev=>{const t=ev.target;if(!t.dataset.k||!D)return;const x=getEx(t.dataset.ex),i=+t.dataset.i;x.s[i]=Object.assign({w:"",r:"",done:false},x.s[i]);x.s[i][t.dataset.k]=t.value;if(x.s[i].done){clearAward();markRecord(t.dataset.ex)}t.classList.remove("err");D.at=Date.now();saveDraft()});
 tr.addEventListener("click",ev=>{
  const b=ev.target.closest("button");if(!b||!D)return;
  if(b.dataset.tick)tick(b.dataset.tick,+b.dataset.i,b);
  else if(b.dataset.add){getEx(b.dataset.add).n++;renderSets(b.dataset.add);saveDraft();updNav()}
- else if(b.dataset.rm){const x=getEx(b.dataset.rm);if(x.n>1){x.n--;x.s.length=Math.min(x.s.length,x.n);renderSets(b.dataset.rm);saveDraft();updNav()}}
+ else if(b.dataset.rm){const x=getEx(b.dataset.rm);if(x.n>1){clearAward();x.n--;x.s.length=Math.min(x.s.length,x.n);renderSets(b.dataset.rm);saveDraft();updNav()}}
  else if(b.dataset.plates){const id=b.dataset.plates,x=getEx(id);let w="";for(let i=0;i<x.n;i++){const q=x.s[i];if(!q||!q.done){const wi=document.getElementById(`w-${id}-${i}`);w=wi?(wi.value||wi.placeholder):"";break}}if(!(parseFloat(w)>0))w="";plateSheet(w,pbFor(getE(id)))}
  else if(b.dataset.swap){const id=b.dataset.swap,b0=E[id];if(!b0)return;const c=curAlt(id),L=[b0.n,...altsOf(id)];sheet(`<h3>Swap exercise</h3><p class="mut">Same sets, reps and rest. Each exercise keeps its own log and suggested weights.</p><div class="mlist">${L.map((n,i)=>`<button data-s="swpick" data-id="${esc(id)}" data-n="${i}"${i===c?' style="box-shadow:inset 0 0 0 2px var(--red)"':""}>${esc(n)}${i===0?" (original)":""}${i===c?" · current":""}</button>`).join("")}</div><div class="sb"><button data-s="close">Cancel</button></div>`)}
 });
