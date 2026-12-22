@@ -469,6 +469,8 @@ button.wp:active{transform:scale(.94)}
 .row.cur.lastSet{box-shadow:inset 0 0 0 2px var(--acc),inset 0 0 22px var(--acc-soft),0 0 19px var(--acc-line)}
 .row.done .gain:not(:empty){grid-column:2/4;justify-self:center;font:700 .875rem/1.2 var(--fh);color:#7bf2a6;letter-spacing:.04em;padding:2px 9px 4px;border-radius:12px;background:#113826;margin:-6px 0 3px}
 .liftToggle{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:15px;margin:16px 0 0;background:linear-gradient(115deg,var(--acc-soft),transparent),var(--s1);box-shadow:inset 0 0 0 1px var(--acc-line);border-radius:19px;color:var(--ink)}
+.liftToggle>span{min-width:0}
+.liftToggle .liftGain{color:#7bf2a6;display:block;margin-top:5px;font:700 .92rem/1.25 var(--fh)}
 .liftToggle[hidden]{display:none}
 .liftToggle .ic{color:var(--acc);width:26px;height:26px}
 .liftToggle b{display:block;font:italic 800 1.35rem/1 var(--fh);text-transform:uppercase}
@@ -479,8 +481,7 @@ button.wp:active{transform:scale(.94)}
 .liftBody{display:grid;grid-template-rows:1fr;transition:grid-template-rows .33s var(--ease-out),opacity .24s}
 .liftBody[inert]{grid-template-rows:0fr;opacity:0}
 .liftBody>div{min-height:0;overflow:clip;margin:0 -18px;padding:0 18px}
-@media(prefers-reduced-motion:reduce){.liftBody,.liftToggle[aria-expanded=true]{margin-bottom:12px}
-.liftToggle:after{transition:none}}
+
 .row.pop{animation:rowPop .42s var(--ease-out);isolation:isolate}
 .row.pop:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 35%,var(--acc) 50%,transparent 65%) 150% 0/300% 100% no-repeat;animation:setSweep .55s ease-out both}
 @keyframes setSweep{0%{background-position:100% 0;opacity:0}30%{opacity:.29}100%{background-position:0 0;opacity:0}}
@@ -2156,9 +2157,18 @@ function foldLift(btn,closed){
 function updateLift(el,x,last,reset){
  const btn=el.closest(".ex").querySelector(".liftToggle"),sets=x.s.slice(0,x.n).filter(s=>s?.done);
  if(sets.length!==x.n){btn.hidden=true;btn.setAttribute("aria-expanded","true");el.closest(".liftBody").inert=false;return}
- const reps=sets.reduce((t,s)=>t+(+s.r||0),0),gains=sets.filter((s,i)=>setGain(s,last?.[i])).length;
- btn.dataset.summary=x.n+(x.n===1?" set":" sets")+" · "+reps+" reps"+(gains?" · ↑ "+gains+" improved":"");
+ const reps=sets.reduce((t,s)=>t+(+s.r||0),0);
+ const gains=sets.map((s,i)=>setGain(s,last?.[i]));
+ const improved=gains.filter(Boolean).length;
+ const finalGain=gains[x.n-1];
+ btn.dataset.summary=x.n+(x.n===1?" set":" sets")+" · "+reps+(reps===1?" rep":" reps");
  btn.innerHTML=ic("check")+'<span><b>Exercise complete</b><small></small></span>';
+ if(improved){
+  const badge=document.createElement("span");
+  badge.className="liftGain";
+  badge.textContent="↑ "+(finalGain?"Final set "+finalGain:improved+(improved===1?" set improved":" sets improved"))+" vs last time";
+  btn.querySelector("b").after(badge);
+ }
  btn.hidden=false;
  foldLift(btn,reset||btn.getAttribute("aria-expanded")==="false");
 }
@@ -2238,21 +2248,23 @@ function tick(id,i,btn){
  if(!(w>=0)){wi.classList.add("err");wi.focus();toast("Weight must be between 0 and 999 kg");return}
  if(!(r>0&&r<=99)){ri.classList.add("err");ri.focus();return}
  const prior=bests(S)[id],previous=liveRecord(x,prior)||prior;
- x.s[i]={w,r,done:true};
+ const logged={w,r,done:true};
+ x.s[i]=logged;
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  JD=id+":"+i;renderSets(id,prior);JD="";
  if(previous&&e1(w,r)>previous.v+.01)showAward(id,{w,r},previous);
- $("#setStatus").textContent=getE(id).n+", set "+(i+1)+" logged"+(exDone(id)?", all sets complete":"");
+ const gain=setGain(logged,lastFor(id)?.[i]);
+ $("#setStatus").textContent=getE(id).n+", set "+(i+1)+" logged"+(gain?", "+gain+" vs last time":"")+(exDone(id)?", all sets complete":"");
  try{if(prefs.vibration&&navigator.vibrate)navigator.vibrate(exDone(id)?[14,45,18]:12)}catch(e){}ls.set(pk("gl-draft"),D);updNav();if(prefs.rest!==-1)startTimer(prefs.rest||secs(getE(id).rest));
  const k=SL.findIndex(z=>z.id===baseId(id)),sl=SL[k];let to=-1;
  if(sl.partner&&!exDone(eid(sl.partner)))to=SL.findIndex(z=>z.id===sl.partner);
  else if(exDone(id)&&(!sl.partner||exDone(eid(sl.partner)))){const j=Math.max(k,sl.partner?SL.findIndex(z=>z.id===sl.partner):k)+1;if(j<SL.length)to=j}
  if(prefs.advance&&to>=0)setTimeout(()=>{
-  if(view!=="work"||!prefs.advance||cur!==k||D?.ex[id]!==x||!x.s[i]?.done||eid(sl.id)!==id)return;
+  if(view!=="work"||!prefs.advance||cur!==k||D?.ex[id]!==x||x.s[i]!==logged||!logged.done||eid(sl.id)!==id)return;
   const summary=document.getElementById("sets-"+id)?.closest(".ex").querySelector(".liftToggle");
   if(summary&&!summary.hidden&&summary.getAttribute("aria-expanded")==="true")return;
   if(sl.partner===SL[to]?.id||exDone(id))go(to);
- },500);
+ },exDone(id)?1500:500);
 }
 
 let T=null,tInt=null,ac=null;
