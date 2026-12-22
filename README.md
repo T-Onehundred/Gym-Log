@@ -34,7 +34,7 @@ The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub o
 
 Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Create backup code**. Copy the code and paste it into **Settings → Your data → Restore from a code** on the other device. Photos stay on the original device.
 
-Run `node --test tools/hub.test.cjs` to check shortcut layouts and script syntax.
+Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout logic, history, shortcut layouts and script syntax.
 
 ## Brand assets
 

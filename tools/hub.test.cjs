@@ -66,7 +66,7 @@ test("all built-in and legacy lift IDs map to a muscle, including swapped lifts"
 test("PB panels keep the best weighted set per lift, newest first within each group",()=>{
  const fields={},S=[];
  const code=["const e1=","const fw=","const esc=","const fdate=","function bests("].map(k=>slice(k,"\n")).join("\n");
- const render=vm.runInNewContext(code+"\n"+slice("function dayCard(","function wireDays(")+slice("const pbGroups=","function chartFor(")+"renderBests",{S,$:id=>fields[id]??={},ic:n=>"icon-"+n});
+ const render=vm.runInNewContext(code+"\n"+slice("function dayCard(","function wireDays(")+slice("const pbGroups=","function chartFor(")+"renderBests",{S,$:id=>fields[id]??={},ic:n=>"icon-"+n,IntersectionObserver:class{observe(){}unobserve(){}}});
  render();
  const empty=fields["#prList"].innerHTML;
  assert.equal((empty.match(/No records yet/g)||[]).length,11);
