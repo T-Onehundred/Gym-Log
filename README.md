@@ -2,7 +2,7 @@
 
 **One for the bar. One for the table.**
 
-BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, progress charts, personal bests, a food and water log, private progress photos and a plate calculator.
+BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, cardio sessions with a live timer, progress charts, personal bests, a food and water log, private progress photos and a plate calculator.
 
 This folder is the standalone version. It runs as a normal website, installs to a phone's Home Screen with its own icon, and works offline after the first visit.
 
@@ -23,12 +23,24 @@ The first time someone opens the app, a short questionnaire (age, height, weight
 
 ## Customise navigation
 
-The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub opens Photos, History, Settings, Plate calculator, Coach and Rest timer.
+The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub opens Cardio, Photos, History, Settings, Plate calculator, Coach, Rest timer, Personal bests and Achievements.
 
 - Tap **Hub → Edit** or press and hold a shortcut. You can also open **Settings → Customise navigation**.
 - Tap any two shortcuts to swap them, including between the bar and the Hub.
 - Select a shortcut in the Hub and tap **Hide**. To hide a pinned shortcut, swap it into the Hub first. Today and Settings always remain available. Tap a hidden shortcut to bring it back.
 - Tap **Done** to save for this profile. The close button cancels the edits. **Reset → Done** restores the default layout.
+
+## Cardio
+
+Open **Cardio** from the Hub or the card on Today.
+
+- **Start cardio** times a session: open, to a time, to a distance or in intervals. The clock stays right if the phone locks or the app closes.
+- **Log one you've already done** saves a session without the timer.
+- In **Plan**, pull a lifting day down and tap **Add cardio** for a warm-up or a finisher. **Cardio week** holds single sessions and training plans.
+- **Progress** has Strength, Cardio and Combined views. Cardio bests sit under your lifting bests.
+- To leave cardio out, use **Settings → Cardio**: turn off **Cardio on Today** and **Cardio in workouts**.
+
+Cardio never changes lifting volume, bests or streaks. On iPhone, GPS distance needs the screen on, and Apple Health, Apple Watch and Bluetooth straps need a native app. [docs/cardio.md](docs/cardio.md) has the details.
 
 ## Your log
 
@@ -38,7 +50,7 @@ If BothPlates is open in two tabs, each one picks up what the other saves.
 
 To remove someone from a device, open their profile and choose **Delete this profile**.
 
-Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout logic, history, backups, shortcut layouts and script syntax. GitHub runs the same tests on every push and pull request.
+Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout logic, cardio, history, backups, shortcut layouts and script syntax. GitHub runs the same tests on every push and pull request.
 
 ## Brand assets
 

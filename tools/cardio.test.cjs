@@ -188,3 +188,8 @@ test("saved Today layouts keep their order and gain the cardio card after the ne
  assert.deepEqual(o(null),["welcome","next","cardio","week","prot"]);assert.deepEqual(o({v:2,order:["prot","next","week","welcome"]}),["prot","next","cardio","week","welcome"]);assert.deepEqual(o({v:2,order:["cardio","prot","week","next","welcome"]}),["cardio","prot","week","next","welcome"]);
  assert.deepEqual(Array.from(window.GLA.norm({v:2,hide:["week"]}).hide),["week"],"what was hidden stays hidden");
 });
+test("coach knows where cardio lives and leaves training questions alone",()=>{
+ const from=html.indexOf("const APPQ=["),APPQ=vm.runInNewContext(html.slice(from,html.indexOf("const STARTER=",from))+";APPQ"),hit=q=>APPQ.find(([,re])=>re.test(q))?.[0];
+ for(const q of ["how do i log cardio?","where can i add cardio to my workout?","log a run","track my swim","start cardio"])assert.equal(hit(q),"How do I log cardio?",q);assert.equal(hit("how do i change my heart rate zones?"),"How do I set my heart rate zones?");
+ for(const q of ["add a seated cable row to my plan","should i do cardio before weights?","is cardio bad for muscle?","what should i eat after a run?","how do i do a bent-over row?","give me a rest day walk"])assert.equal(hit(q),undefined,q);
+});
