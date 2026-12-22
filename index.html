@@ -4515,7 +4515,7 @@ const QF=[
 ["Banana","1 medium",105,1,3],["Apple","1 medium",95,0,3],["Orange","1 medium",60,1,3],["Mandarin","1 mandarin",45,1,3],["Pear","1 medium",100,1,3],["Kiwi fruit","1 kiwi fruit",42,1,3],["Grapes","1 cup",105,1,3],
 ["Strawberries","1 cup",50,1,3],["Blueberries","1 cup",85,1,3],["Mango","1 cup, sliced",100,1,3],["Watermelon","1 cup",45,1,3],["Medjool date","1 date",66,0,3,10],["Avocado","½ avocado",160,2,3],
 ["Broccoli","1 cup, cooked",55,4,3],["Mixed vegetables","1 cup, cooked",115,5,3],["Green salad","1 bowl, no dressing",30,2,3],["Corn","1 cob",90,3,3],["Peas","½ cup",60,4,3],["Carrot","1 medium",25,1,3],["Tomato","1 medium",20,1,3],
-["Almonds","1 handful (30 g)",175,6,4],["Cashews","1 handful (30 g)",165,5,4],["Mixed nuts","1 handful (30 g)",180,5,4],["Peanut butter","1 tbsp",95,4,4],["Hummus","1 tbsp",35,1,4],["Rice cake","1 plain rice cake",35,1,4,10],
+["Almonds","1 handful (30 g)",175,6,4],["Cashews","1 handful (30 g)",165,5,4],["Mixed nuts","1 handful (30 g)",180,5,4],["Peanut butter","1 tbsp",95,4,4],["Hummus","1 tbsp (≈15 g)",35,1,4],["Rice cake","1 plain rice cake",35,1,4,10],
 ["Muesli bar","1 bar",130,2,4],["Popcorn","1 cup, air-popped",30,1,4,10],["Potato chips","1 small bag (45 g)",240,3,4],["Dark chocolate","1 square (10 g)",55,1,4,10],["Milk chocolate","1 row (25 g)",135,2,4],
 ["Chocolate biscuit","1 biscuit",95,1,4,10],["Honey","1 tsp",21,0,4,10],["Jam","1 tbsp",55,0,4],["Banana bread","1 café slice",320,6,4],["Croissant","1 croissant",230,5,4],["Doughnut","1 glazed doughnut",240,4,4],
 ["Flat white, full cream","1 regular",120,7,5],["Latte, full cream","1 regular",170,9,5],["Latte, skim","1 regular",100,10,5],["Cappuccino, full cream","1 regular",130,7,5],["Black coffee","1 cup",5,0,5],
@@ -4537,15 +4537,44 @@ const mealsDay=d=>Array.isArray(ML[d])?ML[d]:[];
 const mealName=k=>(MEALS.find(m=>m[0]===k)||MEALS[3])[1];
 const kfmt=n=>Math.round(+n||0).toLocaleString("en-AU");
 const fq=q=>(Math.floor(q)||"")+(q%1?"½":"");
-const fqLine=(f,q)=>`${q!==1?fq(q)+" × ":""}${f[1]} · ${kfmt(f[2]*q)} kcal · ${Math.round(f[3]*q)} g protein`;
+function portionLabel(f,q){
+ const size=f[1].match(/(≈?)(\d+(?:\.\d+)?)\s*(g|ml)\b/i);
+ if(size)return size[1]+progressNum(+size[2]*q)+" "+size[3];
+ return (q===1?"":fq(q)+" × ")+f[1];
+}
+function loggedPortion(item){
+ if(typeof item.portion==="string")return item.portion;
+ // Older logs stored the quantity prefix and nutrition, but no serving field.
+ const planned=String(item.name).match(/ · (\d+(?:\.\d+)? g)$/);
+ if(planned)return planned[1];
+ const prefix=String(item.name).match(/^(\d*½|\d+) × /);
+ const q=prefix?parseInt(prefix[1],10)||0:1;
+ const count=q+(prefix?.[1].includes("½") ? 0.5 : 0);
+ const name=String(item.name).slice(prefix?.[0].length||0);
+ const food=QF.find(f=>f[0]===name&&Math.round(count*f[2])===item.kcal&&Math.round(count*f[3])===item.p);
+ return food?portionLabel(food,count):"";
+}
+function foodCaption(item){
+ const amount=loggedPortion(item);
+ return [item.kcal?kfmt(item.kcal)+" kcal":"kcal not set",amount?esc(amount):"",item.p+" g protein"].filter(Boolean).join(" · ");
+}
+function foodTitle(item){
+ const amount=loggedPortion(item);
+ if(!amount)return item.name;
+ const name=String(item.name);
+ if(name.endsWith(" · "+amount))return name.slice(0,-amount.length-3);
+ return name.replace(/^(?:\d*½|\d+) × /,"");
+}
+const fqLine=(f,q)=>`${q!==1?fq(q)+" × ":""}${f[1]}${q!==1&&/\d+ (?:g|ml)\b/.test(f[1])?" · "+portionLabel(f,q)+" total":""} · ${kfmt(f[2]*q)} kcal · ${Math.round(f[3]*q)} g protein`;
 function saveMeals(){Object.keys(ML).sort().reverse().slice(60).forEach(k=>delete ML[k]);ls.set(pk("gl-meals"),ML)}
 function curMealType(){const h=new Date().getHours();return h<11?"breakfast":h<15?"lunch":h<17?"snacks":h<21?"dinner":"snacks"}
-function recentMeals(){const seen=new Set(),out=[];Object.keys(ML).sort().reverse().forEach(k=>[...mealsDay(k)].reverse().forEach(x=>{const n=String(x.name||"").trim(),l=n.toLowerCase();if(n&&!seen.has(l)&&out.length<6){seen.add(l);out.push(x)}}));return out}
+function recentMeals(){const seen=new Set(),out=[];Object.keys(ML).sort().reverse().forEach(k=>[...mealsDay(k)].reverse().forEach(x=>{const n=String(x.name||"").trim(),l=n.toLowerCase()+"|"+loggedPortion(x);if(n&&!seen.has(l)&&out.length<6){seen.add(l);out.push(x)}}));return out}
 function addMeal(m){const d=today(),it={id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...optionalMacros(m),meal:MEALS.some(x=>x[0]===m.meal)?m.meal:"snacks",name:String(m.name||"Food").trim().slice(0,60)||"Food",kcal:Math.max(0,Math.round(+m.kcal||0)),p:Math.max(0,Math.round(+m.p||0)),ts:Date.now()};
  ML[d]=[...mealsDay(d),it];saveMeals();if(it.p>0)addProt(Math.min(300,it.p));return it}
 function delMeal(id){const d=today(),it=mealsDay(d).find(x=>x.id===id);if(!it)return;ML[d]=mealsDay(d).filter(x=>x.id!==id);if(!ML[d].length)delete ML[d];saveMeals();if(it.p>0)subProt(Math.min(300,it.p))}
 function optionalMacros(x){
  const values={};
+ if(typeof x.portion==="string")values.portion=x.portion.slice(0,80);
  for(const k of ["carb","fat"])if(Number.isFinite(x[k])&&x[k]>=0&&x[k]<=5000)values[k]=x[k];
  return values;
 }
@@ -4678,7 +4707,7 @@ function renderMeals(){
  const wasWater=$("#waterBox")?.dataset.date===d?drinkTotal(data,d):0;
  const secs=MEALS.filter(([key])=>items.some(x=>x.meal===key)).map(([k,n])=>{const L=items.filter(x=>x.meal===k),sk=L.reduce((a,x)=>a+(+x.kcal||0),0);
   return `<section class="ml-sec"><div class="ml-h"><h3>${n}</h3><span class="k">${L.length?kfmt(sk)+" kcal":""}</span><button class="ml-add" data-ml="add" data-m="${k}" aria-label="Add to ${n}">${ic("plus")}Add</button></div>`+
-  (L.length?L.map(x=>`<div class="ml-it"><span>${esc(x.name)}<small>${x.kcal?kfmt(x.kcal)+" kcal":"kcal not set"} · ${x.p} g protein</small></span><button class="ml-del" data-ml="del" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic("x")}</button></div>`).join(""):`<p class="ml-empty">Nothing logged yet.</p>`)+`</section>`}).join("");
+  (L.length?L.map(x=>`<div class="ml-it"><span>${esc(foodTitle(x))}<small>${foodCaption(x)}</small></span><button class="ml-del" data-ml="del" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic("x")}</button></div>`).join(""):`<p class="ml-empty">Nothing logged yet.</p>`)+`</section>`}).join("");
  $("#mealBody").innerHTML=mseg+top+`<div class="drinkCard card" id="waterBox" data-date="${d}">${waterCard(data)}</div>
  ${nextMealLink()}<section class="foodJournal card"><header><h3>Today’s food</h3><span class="mealLabel">${items.length} ${items.length===1?"item":"items"}</span></header>${secs||'<p class="ml-empty">Add your first food above or use Planner to build your week.</p>'}</section>
  <details class="card weekFood" id="weekLog">${foodWeek(data)}</details>`;
@@ -4688,10 +4717,10 @@ function renderMeals(){
  if(!reduced&&p.g)$(".shakeIcon").style.animation="drinkShake .6s ease-out";
 }
 function mealSheet(m){mlType=MEALS.some(x=>x[0]===m)?m:curMealType();mlRec=recentMeals();mlCat=-1;
- const rb=(r,i)=>`<button data-s="mfq" data-src="r" data-i="${i}"><span>${esc(r.name)}</span><b>${r.p} g</b><small>${r.kcal?kfmt(r.kcal)+" kcal":"kcal not set"}</small></button>`;
+ const rb=(r,i)=>`<button data-s="mfq" data-src="r" data-i="${i}"><span>${esc(foodTitle(r))}</span><b>${r.p} g protein</b><small>${esc([r.kcal?kfmt(r.kcal)+" kcal":"kcal not set",loggedPortion(r)].filter(Boolean).join(" · "))}</small></button>`;
  const row=(f,i)=>{const mx=f[5]||5;return `<div class="fdr" data-i="${i}" data-c="${f[4]}"><div class="fdn"><b>${esc(f[0])}</b>${f[6]?`<small class="fdtag">${esc(f[6])}</small>`:""}<small id="fdt-${i}">${esc(fqLine(f,1))}</small></div><label class="fdq"><select data-q="${i}" aria-label="How many: ${esc(f[1])}">${Array.from({length:mx*2},(_,k)=>`<option value="${(k+1)/2}"${k===1?" selected":""}>${fq((k+1)/2)}</option>`).join("")}</select>${ic("dn")}</label><button class="fda" data-s="mfq" data-src="q" data-i="${i}" aria-label="Add ${esc(f[0])}">${ic("plus")}</button></div>`};
  sheet(`<h3>Add food</h3><div class="seg" style="margin-top:14px" role="group" aria-label="Meal">${MEALS.map(([k,n])=>`<button data-s="mt" data-m="${k}" aria-pressed="${k===mlType}">${n}</button>`).join("")}</div>`+
- `<details class="mfCustom"><summary>Enter food manually</summary><label class="fl" style="margin-top:0"><span>Food</span><input id="mfN" class="inp" maxlength="60" placeholder="e.g. Mum's lasagne" autocomplete="off"></label>`+
+ `<details class="mfCustom"><summary>Enter food manually</summary><label class="fl" style="margin-top:0"><span>Food</span><input id="mfN" class="inp" maxlength="60" placeholder="e.g. Mum's lasagne" autocomplete="off"></label><label class="fl"><span>Portion weight (g, optional)</span><input id="mfGrams" class="inp" inputmode="decimal" maxlength="7" placeholder="e.g. 150"></label>`+
  `<div class="g2"><label class="fl"><span>Calories (kcal)</span><input id="mfK" class="inp" inputmode="numeric" maxlength="4" placeholder="0"></label><label class="fl"><span>Protein (g)</span><input id="mfP" class="inp" inputmode="numeric" maxlength="3" placeholder="0"></label></div>`+
  `<div class="g2"><label class="fl"><span>Carbs (g, optional)</span><input class="inp" id="mfC" inputmode="decimal" maxlength="6"></label><label class="fl"><span>Fat (g, optional)</span><input class="inp" id="mfF" inputmode="decimal" maxlength="6"></label></div>
  <p class="err2" id="mfE"></p><div class="sb"><button class="red" data-s="mfadd" id="mfGo">Add to ${mealName(mlType)}</button></div></details><div id="mfBrowse">`+
@@ -4714,7 +4743,12 @@ function mealSheetClick(a,b){
  if(a==="mfadd"){let n=$("#mfN").value.trim();const k=$("#mfK").value.trim(),p=$("#mfP").value.trim(),kv=k===""?0:parseInt(k,10),pv=p===""?0:parseInt(p,10);
   if(!/^\d*$/.test(k)||!(kv>=0&&kv<=5000)){mealMsg("Calories need to be a number up to 5,000.");return true}
   if(!/^\d*$/.test(p)||!(pv>=0&&pv<=300)){mealMsg("Protein needs to be a number up to 300 g.");return true}
-  const extra={};
+  const extra={portion:""};
+  const grams=$("#mfGrams").value.trim().replace(",",".");
+  if(grams){
+   if(!/^\d+(?:\.\d{1,2})?$/.test(grams)||+grams<=0){mealMsg("Enter a positive portion weight in grams.");return true}
+   extra.portion=progressNum(+grams)+" g";
+  }
   for(const [id,key] of [["mfC","carb"],["mfF","fat"]]){
    const value=$("#"+id).value.trim().replace(",",".");if(!value)continue;
    if(!/^\d+(\.\d+)?$/.test(value)||+value>5000){mealMsg("Check the grams of carbs and fat.");return true}
@@ -4722,11 +4756,11 @@ function mealSheetClick(a,b){
   }
   if(!n&&!kv&&!pv&&!extra.carb&&!extra.fat){mealMsg("Add what you ate, or its calories or protein.");$("#mfN").focus();return true}
   if(!n)n="Quick add";
-  addMeal({meal:mlType,name:n,kcal:kv,p:pv,...extra});["mfN","mfK","mfP","mfC","mfF"].forEach(i=>{$("#"+i).value=""});mealMsg(`Added ${n} to ${mealName(mlType)}.`,true);toast(`${n} added to ${mealName(mlType)}`);if(view==="meals")renderMeals();return true}
+  addMeal({meal:mlType,name:n,kcal:kv,p:pv,...extra});["mfN","mfK","mfP","mfC","mfF","mfGrams"].forEach(i=>{$("#"+i).value=""});mealMsg(`Added ${n} to ${mealName(mlType)}.`,true);toast(`${n} added to ${mealName(mlType)}`);if(view==="meals")renderMeals();return true}
  if(a==="mfc"){mlCat=+b.dataset.c;document.querySelectorAll('#sheetIn [data-s="mfc"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});filterFoods();return true}
  if(a==="mfq"){let m;
   if(b.dataset.src==="r"){const r=mlRec[+b.dataset.i];if(!r)return true;m={name:r.name,kcal:r.kcal,p:r.p,...optionalMacros(r)}}
-  else{const i=+b.dataset.i,f=QF[i];if(!f)return true;const sel=document.querySelector(`#sheetIn select[data-q="${i}"]`),q=Math.max(.5,Math.min(f[5]||5,Math.round((parseFloat(sel&&sel.value)||1)*2)/2));m={name:(q!==1?fq(q)+" × ":"")+f[0],kcal:Math.round(f[2]*q),p:Math.round(f[3]*q)};
+  else{const i=+b.dataset.i,f=QF[i];if(!f)return true;const sel=document.querySelector(`#sheetIn select[data-q="${i}"]`),q=Math.max(.5,Math.min(f[5]||5,Math.round((parseFloat(sel&&sel.value)||1)*2)/2));m={name:f[0],portion:portionLabel(f,q),kcal:Math.round(f[2]*q),p:Math.round(f[3]*q)};
    const row=b.closest(".fdr");if(row){row.classList.remove("added");void row.offsetWidth;row.classList.add("added")}}
   addMeal(Object.assign({meal:mlType},m));toast(`${m.name} · ${kfmt(m.kcal)} kcal · ${Math.round(m.p)} g protein`);if(view==="meals")renderMeals();return true}
  if(a==="kt"){
@@ -5623,7 +5657,7 @@ function mealMotion(i,name){
  if(el&&!reduced)el.style.animation=name+" .45s ease-out";
 }
 function logMeal(i){const s=st(),d=s.week[s.day],m=d&&d.items[i];if(!m)return;if(!(s.mon===monOf(0)&&s.day===todayIdx()))throw Error("You can only log today's meals.");
- const map={Breakfast:"breakfast",Lunch:"lunch","Meal 1":"lunch","Meal 2":"lunch","Meal 3":"lunch",Dinner:"dinner"};if(d.done.includes(i))return;const ids=[];let kcal=0,protein=0;for(const [k,g] of Object.entries(m.parts)){const n=calc({[k]:g});const it=addMeal({carb:n[2],fat:n[3],meal:map[m.label]||"snacks",name:foodName(k)+" · "+gr(g),kcal:Math.round(kcal+n[0])-Math.round(kcal),p:Math.round(protein+n[1])-Math.round(protein)});ids.push(it.id);kcal+=n[0];protein+=n[1]}
+ const map={Breakfast:"breakfast",Lunch:"lunch","Meal 1":"lunch","Meal 2":"lunch","Meal 3":"lunch",Dinner:"dinner"};if(d.done.includes(i))return;const ids=[];let kcal=0,protein=0;for(const [k,g] of Object.entries(m.parts)){const n=calc({[k]:g});const it=addMeal({carb:n[2],fat:n[3],meal:map[m.label]||"snacks",name:foodName(k),portion:gr(g),kcal:Math.round(kcal+n[0])-Math.round(kcal),p:Math.round(protein+n[1])-Math.round(protein)});ids.push(it.id);kcal+=n[0];protein+=n[1]}
  // The food log is saved straight away, so save the tick too. Otherwise a reload offers the same meal again.
  const tidy=!s.dirty&&!s.bad,w=clonePlan(s.week);w[s.day].done=[...new Set([...(w[s.day].done||[]),i])];change(w,s.day,"Logged "+m.meal+(tidy?"":". Save the plan to keep the tick."));s.undo[s.undo.length-1].log={i,day:today(),ids,tidy};
  if(tidy){const all=store();all.weeks[s.mon]=packWeek(s.week);writeStore(all);s.dirty=false;redraw()}}
