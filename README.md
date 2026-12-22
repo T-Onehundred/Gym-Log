@@ -35,12 +35,12 @@ The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub o
 Open **Cardio** from the Hub or the card on Today.
 
 - **Start cardio** times a session: open, to a time, to a distance or in intervals. The clock stays right if the phone locks or the app closes.
-- **Log one you've already done** saves a session without the timer.
+- **Log one you've already done** saves a session without the timer. It can also import activity files from Garmin Connect and other watch apps (`.fit`, `.tcx`, `.gpx` or `.zip`).
 - In **Plan**, pull a lifting day down and tap **Add cardio** for a warm-up or a finisher. **Cardio week** holds single sessions and training plans.
 - **Progress** has Strength, Cardio and Combined views. Cardio bests sit under your lifting bests.
 - To leave cardio out, use **Settings → Cardio**: turn off **Cardio on Today** and **Cardio in workouts**.
 
-Cardio never changes lifting volume, bests or streaks. On iPhone, GPS distance needs the screen on, and Apple Health, Apple Watch and Bluetooth straps need a native app. [docs/cardio.md](docs/cardio.md) has the details.
+Cardio never changes lifting volume, bests or streaks. On iPhone, GPS distance needs the screen on, and Apple Health, Apple Watch and Bluetooth straps need a native app. [docs/cardio.md](docs/cardio.md) has the details, and the plan for Garmin and Apple Watch.
 
 ## Your log
 

@@ -1,7 +1,7 @@
 const {test}=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm");
 const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"../index.html"),"utf8");
 const start=html.indexOf("const CARDIO=(()=>{"),end=html.indexOf("\n})();",start)+6;
-const K=new Function(html.slice(start,end)+"return CARDIO")();
+const files=html.indexOf("const WATCH=(()=>{",end),{K,W}=new Function(html.slice(start,end)+html.slice(files,html.indexOf("\n})();",files)+6)+"return {K:CARDIO,W:WATCH}")();
 const screens=html.slice(html.indexOf("CARDIO SCREENS:"),html.indexOf("let mlMode=prefs.mealsView;"));
 const DAY=864e5,at=(d,h=12,m=0)=>+new Date(2026,2,d,h,m); // March 2026: the 2nd is a Monday
 let n=0;const S=(act,ts,secs,x={})=>K.cleanOne({id:"c"+(++n),act,n:"x",ts,secs,src:"live",...x});
@@ -37,6 +37,8 @@ test("belt distance and climb follow every change of speed and slope",()=>{
  assert.equal(Math.round(K.beltDist([[0,6],[600,12]],1200)),3000);assert.equal(Math.round(K.beltDist([[0,6],[600,12]],300)),500);
  assert.equal(Math.round(K.beltClimb([[0,6]],[[0,10]],3600)),600);assert.equal(Math.round(K.beltClimb([[0,6]],[[0,0],[1800,10]],3600)),300);
  assert.equal(K.beltClimb([[0,6]],[[0,-3]],3600),0,"downhill is not a climb");
+ // typed in for the first time ten minutes into the session: nothing is claimed for the time before
+ assert.equal(Math.round(K.beltDist([[600,6]],1200)),1000);assert.equal(K.meanStep([[600,10]],1200),10,"an average over the time it was known");assert.equal(K.meanStep([[0,4],[600,8]],1200),6);assert.equal(K.meanStep([],1200),0);assert.equal(K.meanStep([[600,10]],600),10);
 });
 const walk=(speed,secs,o={})=>{let g=K.gpsNew(),x=0;for(let t=0;t<=secs;t+=o.every||1){if(o.skip?.(t))continue;x=speed*t;const j=o.jitter?o.jitter*Math.sin(t*2.1):0;g=K.gpsStep(g,{t:1e6+t*1000,at:t,lat:51.5+(x+j)/111195,lon:-.1,acc:o.acc||8,alt:null,altAcc:99},o.cap||8)}return g};
 test("GPS adds up a run and ignores a phone standing still",()=>{
@@ -46,8 +48,16 @@ test("GPS adds up a run and ignores a phone standing still",()=>{
 test("GPS refuses jumps, old fixes and impossible speeds, and admits a gap",()=>{
  let g=walk(3,60);const d=g.d,fix=(t,m,x={})=>({t:1e6+t*1000,at:t,lat:51.5+m/111195,lon:-.1,acc:8,alt:null,altAcc:99,...x});
  assert.equal(K.gpsStep(g,fix(61,900)).d,d,"700 m in a second");assert.equal(K.gpsStep(g,fix(30,90)).d,d,"a fix from the past");assert.equal(K.gpsStep(g,fix(62,NaN)).d,d);
- const locked=walk(3,600,{skip:t=>t>200&&t<400});assert(locked.gap>=195,"the silence is reported");assert(Math.abs(locked.d-1800)<20,"joined in a straight line");
- assert.equal(walk(3,60).gap,0);
+ const locked=walk(3,600,{skip:t=>t>200&&t<400});assert(K.gpsGap(locked,600)>=195,"the silence is reported");assert.equal(K.gpsGap(locked,150),0,"but not for the part before it");assert(Math.abs(locked.d-1800)<20,"joined in a straight line");
+ assert.equal(K.gpsGap(walk(3,60),60),0);
+ // locked at the end, with no fix after it: the gap is still there
+ g=walk(3,300);assert.equal(K.gpsGap(g,320),0);assert.equal(Math.round(K.gpsGap(g,1800)),1500);const q=K.gpsQuiet(g,1800);assert.equal(K.gpsGap(q,1800),K.gpsGap(g,1800));assert.equal(K.gpsQuiet(q,1800),q,"counted once");
+ assert.equal(Math.round(K.gpsGap(K.gpsStep(K.gpsNew(),fix(40,0)),40)),40,"waiting for the first fix counts too");
+});
+test("a session that ran on is cut back to what had been measured by then",()=>{
+ const log=[[60,180,0,60,7200,130,0,60,0,0,0],[120,360,5,120,15600,150,0,60,60,0,0],[600,400,5,600,54000,150,300,60,60,0,0]],r=t=>K.logAt(log,t).map(x=>Math.round(x));
+ assert.deepEqual(r(120),log[1]);assert.deepEqual(r(90).slice(0,5),[90,270,3,90,11400],"halfway between two notes");assert.deepEqual(r(30).slice(0,5),[30,90,0,30,3600],"before the first");assert.deepEqual(r(900),log[2]);
+ assert.equal(r(120)[4]/r(120)[3],130,"the average heart rate it had then, not the one with the walk home in it");assert.equal(K.logAt([],50),null);
 });
 test("GPS climb needs a real rise, not altitude noise",()=>{
  let g=K.gpsNew();for(let t=0;t<=600;t++)g=K.gpsStep(g,{t:1e6+t*1000,at:t,lat:51.5+3*t/111195,lon:0,acc:6,alt:50+2*Math.sin(t),altAcc:6},8);assert.equal(g.up,0);
@@ -77,6 +87,18 @@ test("a distance best needs a session of about that length, or recorded splits",
 test("impossible speeds never become bests",()=>{
  assert.equal(top([S("run",at(2),300,{dist:5000})],"5k"),undefined);assert.equal(top([S("run",at(2),300,{dist:50000})],"far"),undefined);
  assert.equal(K.tooFast("run",5000,300),true);assert.equal(K.tooFast("run",5000,1200),false);
+ // quicker than anyone has ever been, over that distance
+ for(const [act,m,secs,k] of [["run",5000,640,"5k"],["run",10000,1260,"10k"],["run",1000,125,"1k"],["row",2000,272,"2k"],["row",500,62,"500"]])assert.equal(top([S(act,at(2),secs,{dist:m})],k),undefined,m+" m in "+secs);
+ // the records themselves are possible
+ for(const [act,m,secs] of [["run",200,19.19],["run",400,43.03],["run",800,100.91],["run",1000,131.96],["run",1500,206],["run",3000,437.55],["run",5000,755.36],["run",10000,1571],["run",21097.5,3402],["run",42195,7235],["row",500,70.5],["row",2000,335.8]])assert.equal(K.tooFast(act,m,secs),false,m+" m");
+});
+test("splits in miles do not cost anyone a 1, 5 or 10 km best",()=>{
+ const secs=m=>m*.3,mi=[1,2,3,4,5,6].map(k=>[Math.round(k*K.MI),secs(k*K.MI)]),km=Array.from({length:10},(_,i)=>secs(1000*(i+1))),run=S("run",at(2),3300,{dist:11000,laps:mi,km});
+ assert.equal(run.km.length,10);assert.equal(top([run],"1k"),300);assert.equal(top([run],"5k"),1500);assert.equal(top([run],"10k"),3000);assert.equal(top([S("run",at(2),3300,{dist:11000,laps:mi})],"5k"),undefined,"never worked out from miles");
+ for(const bad of [[300,200],["x"],[],5,[0]])assert.equal(S("run",at(2),3300,{dist:11000,km:bad}).km,undefined);
+});
+test("a climb worked out from a treadmill is kept, but it is not the highest climb",()=>{
+ const a=S("incline-walk",at(2),3600,{dist:5000,elev:600,elevSrc:"belt"}),b=S("hike",at(3),3600,{elev:150});assert.equal(a.elevSrc,"belt");assert.equal(top([b,a],"climb"),150);assert.equal(top([S("incline-walk",at(2),3600,{elev:600})],"climb"),600,"a figure read off the machine counts");
 });
 test("a first record is a starting point, ties are not bests, and deleting one brings the old one back",()=>{
  const a=S("run",at(2),1600,{dist:5000}),b=S("run",at(4),1550,{dist:5000}),c=S("run",at(6),1550,{dist:5000}),l=[c,b,a];
@@ -113,6 +135,12 @@ test("settings survive damage, and a backup adds without replacing",()=>{
  const m=K.mergeSet(mine,{goals:[{id:"g9",t:"wses",v:4},{id:"g2",t:"run",v:5000}],plan:{id:"p2",focus:"ride",days:[2],start:"2026-03-02"},rhr:[{d:"2026-03-01",b:70},{d:"2026-02-01",b:60}],hr:{max:170},fav:["row"]});
  assert.deepEqual(m.goals.map(g=>g.id),["g1","g2"],"still one weekly goal");assert.equal(m.plan.id,"p1");assert.equal(m.hr.max,190);assert.deepEqual(m.rhr.map(x=>x.b),[55,60]);assert.deepEqual(m.fav,["row"]);
 });
+test("words JavaScript already uses are not activities, goals or plans",()=>{
+ for(const w of ["constructor","toString","__proto__","hasOwnProperty","valueOf"]){
+  assert.equal(K.act(w).n,"Cardio");assert.equal(K.cleanOne({id:"a",act:w,ts:1e12,secs:60}),null,w);assert.equal(K.cleanOne({id:w,act:"run",ts:1e12,secs:60}),null,w);assert.equal(K.cleanGoal({id:"g",t:w,v:100}),null,w);assert.equal(K.checkPlan({id:"p",focus:w,days:[1],start:"2026-03-02"}),null,w);
+  const s=K.cleanSet({goals:[{id:"g",t:w,v:9}],own:[{id:"o",n:"x",m:[w,"dist"],pace:w}],fav:[w],sched:[{id:"s",act:w,wd:1,secs:600}],days:{[w]:{n:"x",warm:[{id:"i",act:"run",secs:300}]}},last:{[w]:{secs:60}}});assert.deepEqual([s.goals,s.own[0].m,s.fav,s.sched,Object.keys(s.days),Object.keys(s.last)],[[],["dist"],[],[],[],[]],w);
+ }
+});
 test("a spreadsheet export quotes text and cannot smuggle in a formula",()=>{
  const l=[S("run",at(2,8),1800,{dist:5000,note:'=HYPERLINK("x"), wow'}),S("tread-walk",at(3,8),600,{inc:-2})],rows=K.csv(l).split("\n");
  assert.equal(rows.length,3);assert.equal(rows[0].split(",").length,18);assert(K.csv(l).includes(`"'=HYPERLINK(""x""), wow"`));assert(rows[1].includes(",-2,"));
@@ -146,6 +174,16 @@ test("a planned session is ticked by itself or a real equivalent, once, and not 
  const done=l=>K.matchDue(due,l,at(3)).map(x=>!!x.done);
  assert.deepEqual(done([S("tread-run",at(3),1800)]),[true,false]);assert.deepEqual(done([S("run",at(3),300)]),[false,false]);assert.deepEqual(done([S("run",at(4),1800)]),[false,false]);
  assert.deepEqual(done([S("row",at(3),300,{plan:due[0].key})]),[true,false]);assert.deepEqual(done([S("walk",at(3),1300)]),[false,true]);
+ // begun at 23:40 and finished the next day: it belongs to the day it was planned for, and to no other
+ const late=S("run",at(4,0,10),1800,{plan:due[0].key,start:at(3,23,40)}),next=K.cleanSet({sched:[{id:"w9",act:"run",secs:1800,wd:2}],plan:p});
+ assert.deepEqual(done([late]),[true,false]);assert.deepEqual(done([S("run",at(4,0,10),1800,{start:at(3,23,40)})]),[true,false],"also when it was not started from the plan");assert.deepEqual(K.matchDue(K.dueOn(next,at(4)),[late],at(4),next).map(x=>!!x.done),[false]);
+ // the plan was changed after today's session: it is not asked for twice, while a session from another day of the same plan stays there
+ const p2=K.cleanSet({plan:{...p,id:"p2"}}),old=S("run",at(3),1800,{plan:due[0].key}),again=c=>K.matchDue(K.dueOn(c,at(3)),[old],at(3),c).map(x=>!!x.done);assert.deepEqual(again(p2),[true]);
+ assert.deepEqual(K.matchDue(K.dueOn(cfg,at(10)),[S("run",at(10),1800,{plan:due[0].key})],at(10),cfg).map(x=>!!x.done),[false,false]);
+});
+test("a plan started mid-week has not missed anything yet",()=>{
+ const p=K.checkPlan({id:"p",focus:"base",level:1,mix:0,days:[0,3,5],mins:30,act:"run",start:"2026-03-02",from:"2026-03-05"}),days=[2,3,4,5,6,7,8,9].map(d=>K.dueOn({plan:p,sched:[]},at(d)).length);
+ assert.deepEqual(days,[0,0,0,1,0,1,0,1]);assert.equal(K.checkPlan({...p,from:"soon"}).from,undefined);assert.equal(K.checkPlan({...p,from:"2026-03-02"}).from,undefined);
 });
 test("streaks count weeks, so a rest day costs nothing, and survive New Year",()=>{
  const l=[S("run",+new Date(2025,11,24,9),600),S("run",+new Date(2025,11,31,9),600),S("run",+new Date(2026,0,8,9),600)];
@@ -175,7 +213,14 @@ test("energy is active calories only, needs a body weight, and rises with work",
 test("cardio has its own storage and never touches the lifting log",()=>{
  for(const k of ["gl-cardio\"","gl-cardio-set\"","gl-cardio-live\""])assert(screens.includes(`pk("${k}`),k);
  assert(!/gl-sessions|gl-state|gl-prot|gl-meals/.test(screens),"no lifting or food key in the cardio code");assert(!/[^.\w]S\s*=[^=]|S\.(push|unshift|splice)/.test(screens),"the lifting list is only read");
+ assert(!html.includes("cmins"),"no cardio figure is written into a workout");
  assert(html.includes("...CV.pack(),prefs"),"backups carry it");assert(html.includes("CV.unpack(o)"),"and bring it back");
+});
+test("cardio styles only reach cardio screens",()=>{
+ const from=html.indexOf("/* ===== Cardio ===== */"),css=html.slice(from,html.indexOf("/* The update and backup screen must work",from)).replace(/\/\*.*?\*\//gs,"").replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g,"");
+ const ours=/\.cv-|#cv|#lv|#(cardio|live|cdone)Body|#v-(cardio|clive|cdone)\b|data-view=(clive|cdone)|data-tab=cardio|\.wd\.ca\b/;const list=s=>{const out=[""];let d=0;for(const c of s){if(c==="(")d++;if(c===")")d--;if(c===","&&!d)out.push("");else out[out.length-1]+=c}return out};let rules=0;assert(from>0&&css.length>9000);
+ for(const [,sel,body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))for(const s of list(sel.trim())){rules++;if(!ours.test(s))assert.match(body,/^(--[\w-]+:[^;]+;?)+$/,s+" may only name a colour, not restyle what other screens use")}
+ assert(rules>200);
 });
 test("every activity has an icon, a short name and only metrics the app can show",()=>{
  for(const [id,a] of Object.entries(K.ACTS)){assert(html.includes(`"c-${id}":`)||html.includes(`'c-${id}':`)||new RegExp(`["']?c-${id}["']?:`).test(html),id);assert(a[1].length<=10,id);for(const m of a[6].split(" "))assert(K.METRICS[m],id+" "+m);assert.equal(a[5].length,3)}
@@ -192,4 +237,48 @@ test("coach knows where cardio lives and leaves training questions alone",()=>{
  const from=html.indexOf("const APPQ=["),APPQ=vm.runInNewContext(html.slice(from,html.indexOf("const STARTER=",from))+";APPQ"),hit=q=>APPQ.find(([,re])=>re.test(q))?.[0];
  for(const q of ["how do i log cardio?","where can i add cardio to my workout?","log a run","track my swim","start cardio"])assert.equal(hit(q),"How do I log cardio?",q);assert.equal(hit("how do i change my heart rate zones?"),"How do I set my heart rate zones?");
  for(const q of ["add a seated cable row to my plan","should i do cardio before weights?","is cardio bad for muscle?","what should i eat after a run?","how do i do a bent-over row?","give me a rest day walk"])assert.equal(hit(q),undefined,q);
+});
+
+/* ---- activity files from Garmin Connect and other watch apps ---- */
+const FE=631065600,T0=Date.UTC(2026,2,3,6,30,0); // files count seconds from the end of 1989
+/* Builds a small FIT file: messages are [number, [[field, base type, value], ...]]. */
+function fitFile(msgs){
+ const size={0:1,2:1,12:4,132:2,134:4},out=[];
+ for(const [g,f] of msgs){out.push(Buffer.from([64,0,0,g&255,g>>8,f.length,...f.flatMap(([n,t])=>[n,size[t],t])]));const d=Buffer.alloc(1+f.reduce((n,x)=>n+size[x[1]],0));let p=1;for(const [,t,v] of f){size[t]===1?d.writeUInt8(v,p):size[t]===2?d.writeUInt16LE(v,p):d.writeUInt32LE(v>>>0,p);p+=size[t]}out.push(d)}
+ const body=Buffer.concat(out),head=Buffer.alloc(14);head[0]=14;head[1]=32;head.writeUInt32LE(body.length,4);head.write(".FIT",8,"latin1");return Buffer.concat([head,body,Buffer.alloc(2)]);
+}
+const ft=s=>Math.round(T0/1000)-FE+s,fileID=[0,[[0,0,4]]],session=(sport,sub,secs,el,dist,x=[])=>[18,[[253,134,ft(el)],[2,134,ft(0)],[5,0,sport],[6,0,sub],[7,134,el*1000],[8,134,secs*1000],...(dist?[[9,134,dist*100]]:[]),...x]];
+/* 5 km at 3 m/s with a two minute stop at 1,500 m. */
+const watchRun=()=>{const m=[fileID,[21,[[253,134,ft(0)],[0,0,0],[1,0,0]]]];let t=0;for(let d=0;d<=5000;d+=30,t+=10){m.push([20,[[253,134,ft(t)],[5,134,d*100],[3,2,d<2500?140:165]]]);if(d===1500){m.push([21,[[253,134,ft(t)],[0,0,0],[1,0,4]]]);t+=120;m.push([21,[[253,134,ft(t)],[0,0,0],[1,0,0]]])}}
+ m.push(session(1,0,1660,1780,4980,[[11,132,420],[16,2,150],[17,2,171],[22,132,33]]));return fitFile(m)};
+test("a Garmin run comes in with its totals, splits without the pause, and time in zones",async()=>{
+ const [x]=await W.read(watchRun()),h=K.heart({max:190},0),s=W.session(x,{kg:80,zone:b=>K.zoneOf(b,h)});
+ assert.deepEqual([s.act,s.secs,s.dist,s.elev,s.hr.avg,s.hr.max,s.start,s.src,s.distSrc],["run",1660,4980,33,150,171,T0,"file","device"]);
+ assert.deepEqual(s.laps.map(l=>l[0]),[1000,2000,3000,4000]);for(const [i,l] of s.laps.entries())assert(Math.abs(l[1]-1000*(i+1)/3)<4,"split "+(i+1)+" "+l[1]);
+ assert.equal(s.cont,1160,"the longest stretch, not the whole run");assert.equal(s.kcal,420-Math.round(3.5*80/200*1660/60),"resting calories are taken off");assert.equal(s.kcalSrc,"device");
+ assert(Math.abs(s.zones.reduce((a,b)=>a+b)-1660)<=12);assert.deepEqual(s.zones.map(z=>z>0),[false,false,true,true,false]);assert.deepEqual(K.cleanOne(s),s);
+ const sp=(await W.read(watchRun(),K.MI))[0].laps;assert.deepEqual(sp.map(l=>l[0]),[1609,3219,4828],"miles for people who use miles");
+ const m=W.session((await W.read(watchRun(),K.MI))[0],{est:true,zone:b=>K.zoneOf(b,h)});assert.deepEqual(m.km,s.laps.map(l=>l[1]),"with the whole kilometres kept for the bests");assert.equal(m.zest,true);assert.equal(s.zest,undefined);assert.equal(s.km,undefined);
+});
+test("sports map to activities, strength work is left out and the rest is asked",()=>{
+ for(const [a,b,want] of [[1,0,"run"],[1,1,"tread-run"],[1,3,"trail"],[2,0,"cycle"],[2,6,"bike"],[2,5,"spin"],[5,17,"swim"],[11,0,"walk"],[17,0,"hike"],[4,14,"row"],[4,16,"stair"],[4,15,"ellip"],[10,26,"steady"],[62,70,"hiit"],[84,0,"skip"],[10,20,null],[10,43,null],[25,0,null],[8,0,null],[2,28,""],[15,0,""],[10,0,""]])assert.equal(W.sportOf(a,b),want,a+"/"+b);
+ for(let a=0;a<90;a++)for(let b=0;b<130;b++){const x=W.sportOf(a,b);assert(x===null||x===""||K.ACTS[x],a+"/"+b)}
+});
+const isoAt=s=>new Date(T0+s*1000).toISOString().replace(".000",""),tcxRun=(sport="Running")=>`<?xml version="1.0"?><TrainingCenterDatabase xmlns:ns3="x"><Activities><Activity Sport="${sport}"><Id>${isoAt(0)}</Id>${[0,1,2].map(k=>`<Lap StartTime="${isoAt(k*300)}"><TotalTimeSeconds>300.0</TotalTimeSeconds><DistanceMeters>1000.0</DistanceMeters><Calories>70</Calories><AverageHeartRateBpm><Value>${140+k*10}</Value></AverageHeartRateBpm><MaximumHeartRateBpm><Value>${145+k*10}</Value></MaximumHeartRateBpm><Track>${[0,100,200,300].map(s=>`<Trackpoint><Time>${isoAt(k*300+s)}</Time><AltitudeMeters>${10+k*6}</AltitudeMeters><DistanceMeters>${k*1000+s*10/3}</DistanceMeters><HeartRateBpm><Value>${140+k*10}</Value></HeartRateBpm></Trackpoint>`).join("")}</Track></Lap>`).join("")}</Activity></Activities></TrainingCenterDatabase>`;
+const gpxRun=()=>`<?xml version="1.0"?><gpx version="1.1"><metadata><time>${isoAt(0)}</time></metadata><trk><name>Run</name><type>running</type><trkseg>${Array.from({length:301},(_,i)=>`<trkpt lat="${51.5+i*10/111195}" lon="-0.1"><ele>12</ele><time>${isoAt(i*3)}</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>150</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions></trkpt>`).join("")}</trkseg></trk></gpx>`;
+test("TCX and GPX say the same as FIT, and the same activity is never added twice",async()=>{
+ const [t]=await W.read(Buffer.from(tcxRun())),a=W.session(t);assert.deepEqual([a.act,a.secs,a.dist,a.hr.avg,a.hr.max,a.elev,a.cont],["run",900,3000,150,165,12,900]);assert.deepEqual(a.laps.map(l=>l[1]),[300,600,900]);
+ const [g]=await W.read(Buffer.from(gpxRun())),b=W.session(g);assert.equal(b.secs,900);assert(Math.abs(b.dist-3000)<6);assert.equal(b.hr.avg,150);
+ const f=W.session((await W.read(watchRun()))[0]);assert.equal(new Set([a.id,b.id,f.id]).size,1);assert.equal(K.merge([],[a,b,f]).added.length,1);
+ const hand=S("run",T0+960e3,900,{start:T0+60e3,src:"log"}),health=K.fromHealth({uuid:"G1",type:"running",start:T0,end:T0+900e3,duration:900,distance:3000});
+ assert.equal(K.merge([hand],[a]).added.length,0,"already logged by hand");assert.equal(K.merge([health],[a]).added.length,0,"already here through Apple Health");
+ assert.equal((await W.read(Buffer.from(tcxRun("Other"))))[0].act,"","an unnamed sport is asked, not guessed");
+});
+test("zipped files open, and anything that is not a finished activity is refused",async()=>{
+ const z=require("node:zlib"),fit=watchRun(),c=z.deflateRawSync(fit),n=Buffer.from("1_ACTIVITY.fit"),l=Buffer.alloc(30),d=Buffer.alloc(46),e=Buffer.alloc(22);
+ l.writeUInt32LE(0x04034b50,0);l.writeUInt16LE(8,8);l.writeUInt16LE(n.length,26);d.writeUInt32LE(0x02014b50,0);d.writeUInt16LE(8,10);d.writeUInt32LE(c.length,20);d.writeUInt32LE(fit.length,24);d.writeUInt16LE(n.length,28);e.writeUInt32LE(0x06054b50,0);e.writeUInt16LE(1,10);e.writeUInt32LE(30+n.length+c.length,16);
+ assert.equal((await W.read(Buffer.concat([l,n,c,d,n,e])))[0].dist,4980);assert.equal((await W.read(z.gzipSync(fit)))[0].dist,4980);
+ const no=async(b,why)=>assert.rejects(()=>W.read(Buffer.from(b)),{message:why});
+ await no("hello","type");await no("","type");await no("<gpx></gpx>","cut");await no(fitFile([[0,[[0,0,2]]]]),"other");await no(fitFile([fileID]),"cut");await no(fit.subarray(0,400),"cut");
+ for(let i=0;i<200;i++){const b=Buffer.from(fit);for(let k=0;k<8;k++)b[14+(i*7919+k*104729)%(b.length-14)]=(i*31+k*17)&255;const r=await W.read(b).catch(x=>x);if(r instanceof Error)assert(["type","other","cut"].includes(r.message),r.message);else for(const x of r){const s=W.session(x);assert(s===null||s.secs>0)}}
 });

@@ -1836,7 +1836,7 @@ input,select,textarea{font-size:16px}
 .cv-go.ghost{background:linear-gradient(180deg,var(--s3),var(--s2));color:var(--ink);box-shadow:var(--sh-btn)}
 .cv-ok{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink)}.cv-ok .ic{width:18px;height:18px;stroke-width:3}
 .cv-x{display:grid;place-items:center;flex:none;width:44px;height:44px;color:var(--mute)}.cv-x .ic{width:18px;height:18px}
-.cv-two{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cv-two .tb{flex:1 1 auto;min-height:46px}.tb.danger{color:var(--danger)}
+.cv-two{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cv-two .tb{flex:1 1 auto;min-height:46px}.cv-two .tb.danger{color:var(--danger)}
 .cv-add{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;margin-top:10px;border:1px dashed var(--edge);border-radius:14px;color:var(--silver);font-weight:600;font-size:.9rem}
 .cv-add .ic{width:17px;height:17px;color:var(--acc)}.cv-add.dim{border:0;color:var(--mute)}
 .sheet .cv-add{margin-top:12px}
@@ -1887,6 +1887,8 @@ input,select,textarea{font-size:16px}
 
 /* Library and forms */
 .cv-q{margin-top:14px;height:50px}
+.cv-steps{margin:14px 0 16px;padding:0;list-style:none;counter-reset:s}.cv-steps li{position:relative;padding:11px 0 11px 46px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.4;counter-increment:s}.cv-steps li:first-child{border-top:0}.cv-steps li::before{content:counter(s);position:absolute;left:0;top:7px;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--acc-soft);color:var(--acc);font:800 1.1rem var(--fh)}
+.cv-isel{display:block;margin:0 0 12px 56px}.cv-sel.err{box-shadow:inset 0 0 0 2px var(--danger)}
 .cv-lib .lbl{margin:18px 0 4px}
 .cv-lr{display:flex;align-items:center;border-top:1px solid var(--line)}.cv-lib .lbl+.cv-lr{border-top:0}
 .cv-lb{flex:1;display:flex;align-items:center;gap:12px;min-height:64px;text-align:left}
@@ -1912,7 +1914,7 @@ input,select,textarea{font-size:16px}
 .cv-st>small{position:absolute;right:12px;top:10px;font:700 .72rem var(--fh);letter-spacing:.05em;color:var(--mute)}#cvF>.cv-st>small{right:2px;top:0}
 .cv-tog{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
 .cv-tog .ic:first-child{flex:none}
-#sheetIn .g2 .fl{margin-top:12px}
+.cv-g .fl{margin-top:12px}
 .cv-opts .opt{padding:11px 14px}
 
 #app[data-view=clive] .bar{padding-right:52px}
@@ -1926,7 +1928,7 @@ input,select,textarea{font-size:16px}
 .cv-live[data-ph=work] .cv-dial::before{opacity:.3}.cv-live[data-ph=pause] .cv-dial::before{opacity:.05}
 .cv-disc{position:relative;display:block;width:100%;height:100%}
 .cv-ring{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
-.rp{stroke:var(--pc);stroke-width:13;stroke-linecap:round;transition:stroke .5s}.rp.cv-h1{stroke-width:25;stroke-opacity:.07}.rp.cv-h2{stroke-width:18;stroke-opacity:.16}
+.cv-ring .rp{stroke:var(--pc);stroke-width:13;stroke-linecap:round;transition:stroke .5s}.cv-ring .cv-h1{stroke-width:25;stroke-opacity:.07}.cv-ring .cv-h2{stroke-width:18;stroke-opacity:.16}
 .cv-arc{stroke:#fff;stroke-opacity:.2;stroke-width:5;transition:stroke .4s,stroke-opacity .4s}
 .cv-arc.work{stroke:var(--acc-x);stroke-width:9;stroke-opacity:.34}.cv-arc.rest{stroke:var(--rec-x);stroke-opacity:.3}
 .cv-arc.past{stroke-opacity:.7}.cv-arc.now{stroke-opacity:1}
@@ -1950,7 +1952,7 @@ input,select,textarea{font-size:16px}
 [data-b] .cv-bpm .ic{animation:cvBeat .3s ease-out}@keyframes cvBeat{40%{transform:scale(1.22)}}
 .cv-zn{position:relative;display:flex;gap:3px;height:14px;align-items:center}.cv-zn i{flex:1;height:7px;border-radius:4px;background:color-mix(in srgb,var(--zc) 35%,var(--s3));transition:height .35s var(--ease-out),background-color .35s}.cv-zn i.on{height:14px;background:var(--zc)}
 .cv-zn u{position:absolute;top:-3px;width:3px;height:20px;margin-left:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--s1);transition:left .6s var(--ease-out)}
-[data-z]{--zc:var(--acc)}[data-z="1"]{--zc:color-mix(in srgb,var(--acc) 28%,var(--s3))}[data-z="2"]{--zc:color-mix(in srgb,var(--acc) 46%,var(--s3))}[data-z="3"]{--zc:color-mix(in srgb,var(--acc) 64%,var(--s3))}[data-z="4"]{--zc:color-mix(in srgb,var(--acc) 82%,var(--s3))}
+:is(.cv-zn,.cv-zb,.cv-zt){--zc:var(--acc)}:is(.cv-zn,.cv-zb,.cv-zt) [data-z="1"]{--zc:color-mix(in srgb,var(--acc) 28%,var(--s3))}:is(.cv-zn,.cv-zb,.cv-zt) [data-z="2"]{--zc:color-mix(in srgb,var(--acc) 46%,var(--s3))}:is(.cv-zn,.cv-zb,.cv-zt) [data-z="3"]{--zc:color-mix(in srgb,var(--acc) 64%,var(--s3))}:is(.cv-zn,.cv-zb,.cv-zt) [data-z="4"]{--zc:color-mix(in srgb,var(--acc) 82%,var(--s3))}:is(.cv-zn,.cv-zb,.cv-zt) [data-z="5"]{--zc:var(--acc)}
 .cv-hr p{grid-column:1/-1;font-size:.8125rem;color:var(--mute)}
 .cv-more{display:flex;justify-content:center;gap:8px}.cv-more:empty,.cv-hint:empty{display:none}.cv-hint{margin:0;text-align:center}
 .cv-ctl{position:sticky;bottom:0;display:flex;gap:10px;width:100%;margin-top:auto;padding:8px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 14px)}
@@ -1972,7 +1974,7 @@ input,select,textarea{font-size:16px}
 #v-cdone{--acc-d:var(--acc-x);background:radial-gradient(ellipse 85% 50% at 85% 0,var(--acc-soft),transparent),#0c0e10;color:#f6f6f2}
 #cdoneBody{padding-top:calc(14px + env(safe-area-inset-top))}#cdoneBody>.card,#cdoneBody>.next{margin-top:14px}
 #v-cdone .dbrand .lbl{color:var(--acc-x)}
-.cv-title{font:italic 800 clamp(36px,11.4vw,67px)/1 var(--fh);letter-spacing:-.025em}.cv-title span{color:var(--acc-x)}
+.cv-title{font:italic 800 clamp(36px,11.4vw,67px)/1 var(--fh);letter-spacing:-.025em}.cv-title:focus{outline:none}.cv-title span{color:var(--acc-x)}
 .cv-when{margin:10px 0 20px;letter-spacing:.12em;color:#C4C9CF}
 .cv-figs{isolation:isolate;overflow:hidden;padding:20px;background:linear-gradient(125deg,#262a2e,#15181b 65%);border-color:#ffffff21}.cv-figs .lbl{margin:0;color:#C4C9CF}.cv-figs .dload small{color:var(--acc-x)}
 .dbrand{--ink:#f6f6f2}
@@ -1989,6 +1991,7 @@ input,select,textarea{font-size:16px}
 /* Cardio inside workouts, the Plan tab, Today, History and Meals */
 .cv-ex .exl .ic{width:18px;height:18px}
 .cv-ex .cv-start{margin-top:16px;height:62px;min-height:62px}
+.cv-rec{margin:26px 0 0}.cv-rec+.cv-dl{margin-top:8px}
 .cv-done::after{display:none}.cv-done.liftToggle{margin-bottom:0}
 .cv-slot{max-width:640px;margin-top:18px}
 .cv-inl{position:relative;display:inline;min-height:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;text-underline-offset:3px}.cv-inl::after{content:"";position:absolute;inset:-14px -10px}
@@ -2394,8 +2397,9 @@ let E={};
 const CARDIO=(()=>{
 const MI=1609.344,FT=.3048;
 /* Name, short name, place (in, out, con), family, pace style, METs at easy/moderate/hard effort, and only the
-   metrics that make sense for it, in display order. Where the Compendium has two values, the middle one is between them. */
-const ACTS={
+   metrics that make sense for it, in display order. Where the Compendium has two values, the middle one is between them.
+   Tables that are looked up by an ID from a file have no prototype, so "constructor" finds nothing. */
+const ACTS={__proto__:null,
 "tread-run":["Treadmill running","Treadmill","in","run","km",[7.5,9.3,11],"dist pace speed inc hr kcal"],
 "tread-walk":["Treadmill walking","Tread walk","in","walk","km",[2.9,3.4,3.9],"dist speed inc hr kcal"],
 "incline-walk":["Incline walking","Incline","in","walk","km",[5,5.3,6],"inc speed dist elev hr kcal"],
@@ -2420,7 +2424,7 @@ const ACTS={
 "zone2":["Zone 2 training","Zone 2","con","mix","speed",[5,5.8,6.8],"hr dist speed kcal"]
 };
 const PLACES=[["in","Indoor"],["out","Outdoor"],["con","Conditioning"],["own","Yours"]];
-const METRICS={dist:"Distance",pace:"Pace",speed:"Speed",inc:"Incline",res:"Resistance",elev:"Elevation gain",floors:"Floors",hr:"Heart rate",kcal:"Calories"};
+const METRICS={__proto__:null,dist:"Distance",pace:"Pace",speed:"Speed",inc:"Incline",res:"Resistance",elev:"Elevation gain",floors:"Floors",hr:"Heart rate",kcal:"Calories"};
 const PACES=["km","500","100","speed",""];
 /* One activity as an object. Custom ones carry their own settings; an unknown ID (from a newer version) still opens. */
 function act(id,own=[]){
@@ -2457,9 +2461,9 @@ const weekNo=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear()
 
 /* ---- saved sessions: check every field, because they can arrive from a backup, another tab or (later) a native app ---- */
 const inside=(v,lo,hi)=>{if(v===""||v==null||typeof v==="boolean")return undefined;v=+v;return Number.isFinite(v)&&v>=lo&&v<=hi?v:undefined};
-const DAY=86400,KINDS=["warm","post"],SRC=["live","log","health"];
+const DAY=86400,KINDS=["warm","post"],SRC=["live","log","health","file"];
 const str=(v,n)=>typeof v==="string"&&v.trim()?v.trim().slice(0,n):undefined;
-const idOK=v=>typeof v==="string"&&/^[\w.:-]{1,60}$/.test(v);
+const idOK=v=>typeof v==="string"&&/^[\w.:-]{1,60}$/.test(v)&&!(v in {});
 function cleanIv(v){
  if(!v||typeof v!=="object")return undefined;
  const work=inside(v.work,5,3600),rest=inside(v.rest,0,3600),rounds=inside(v.rounds,1,99);
@@ -2474,15 +2478,18 @@ function cleanOne(x){
  const o={id:x.id,act:x.act,n:str(x.n,60)||act(x.act).n,ts:Math.round(ts),start:Math.round(inside(x.start,1,ts)||ts-secs*1000),secs:Math.round(secs)};
  const put=(k,lo,hi,d=0)=>{const v=inside(x[k],lo,hi);if(v!==undefined)o[k]=round(v,d)};
  put("dist",1,1e6);put("spd",.1,120,2);put("inc",-20,45,1);put("res",0,100,1);put("elev",0,2e4);put("floors",0,5000);put("kcal",1,2e4);put("rpe",1,10);put("cont",1,DAY);
- if(["gps","speed","typed"].includes(x.distSrc)&&o.dist)o.distSrc=x.distSrc;
+ if(o.elev&&x.elevSrc==="belt")o.elevSrc="belt";
+ if(["gps","speed","typed","device"].includes(x.distSrc)&&o.dist)o.distSrc=x.distSrc;
  if(o.kcal)o.kcalSrc=["typed","device"].includes(x.kcalSrc)?x.kcalSrc:"est";
  if(x.hr&&typeof x.hr==="object"){const avg=inside(x.hr.avg,30,240),max=inside(x.hr.max,30,240);
   if(avg||max)o.hr={...(avg?{avg:Math.round(avg)}:{}),...(max?{max:Math.round(Math.max(max,avg||0))}:{}),src:["strap","device"].includes(x.hr.src)?x.hr.src:"typed"}}
- if(Array.isArray(x.zones)&&x.zones.length===5&&x.zones.every(v=>inside(v,0,DAY)!==undefined)&&x.zones.some(v=>+v>0))o.zones=x.zones.map(v=>Math.round(+v));
+ if(Array.isArray(x.zones)&&x.zones.length===5&&x.zones.every(v=>inside(v,0,DAY)!==undefined)&&x.zones.some(v=>+v>0)){o.zones=x.zones.map(v=>Math.round(+v));if(x.zest===true)o.zest=true}
  const iv=cleanIv(x.iv);if(iv)o.iv=iv;
  if(Array.isArray(x.laps)){const L=x.laps.filter(l=>Array.isArray(l)&&inside(l[0],0,1e6)!==undefined&&inside(l[1],.1,DAY)).map(l=>[Math.round(+l[0]),round(+l[1],1)]).slice(0,400);
   if(L.length&&L.every((l,i)=>!i||(l[0]>=L[i-1][0]&&l[1]>L[i-1][1])))o.laps=L}
+ if(Array.isArray(x.km)){const M=x.km.slice(0,400).map(v=>inside(v,.1,DAY));if(M.length&&M.every((v,i)=>v!==undefined&&(!i||v>M[i-1])))o.km=M.map(v=>round(v,1))}
  for(const k of ["sid","plan","ext"])if(idOK(x[k]))o[k]=x[k];
+ if(o.sid)put("wsecs",0,DAY);
  if(KINDS.includes(x.slot))o.slot=x.slot;
  o.src=SRC.includes(x.src)?x.src:"log";
  const note=str(x.note,500);if(note)o.note=note;
@@ -2493,11 +2500,13 @@ function clean(list){
  return (Array.isArray(list)?list:[]).map(cleanOne).filter(x=>x&&!seen.has(x.id)&&seen.add(x.id)).sort((a,b)=>b.ts-a.ts);
 }
 /* The same workout can arrive twice: from a backup, or from a health app as well as from here. The ID decides first, then
-   the health app's own ID. An imported session also counts as a copy when the same kind of activity overlaps at least half of
-   the shorter one. Two sessions a person logged by hand are never merged without asking. */
+   the source's own ID. Otherwise, sessions from two different places (this app, a health app, a watch file) are copies when they
+   are the same kind of activity and overlap for at least half of the shorter one. Two sessions a person logged by hand are never
+   merged without asking. */
+const cameFrom=s=>s.src==="health"||s.src==="file"?s.src:"app";
 function sameSession(a,b){
  if(a.id===b.id||(a.ext&&a.ext===b.ext))return true;
- if((a.src==="health")===(b.src==="health"))return false;
+ if(cameFrom(a)===cameFrom(b))return false;
  const over=Math.min(a.ts,b.ts)-Math.max(a.start,b.start);
  return ACTS[a.act]?.[3]===ACTS[b.act]?.[3]&&over>=.5*Math.min(a.ts-a.start,b.ts-b.start);
 }
@@ -2508,7 +2517,7 @@ function merge(mine,theirs){
 }
 /* A workout as a health app describes it, turned into a session. Types follow Apple's HKWorkoutActivityType names; anything that
    isn't cardio is left alone. duration in seconds, distance and elevation in metres, energy in active kilocalories. */
-const HEALTH={running:["run","tread-run"],walking:["walk","tread-walk"],hiking:["hike"],cycling:["cycle","bike"],rowing:["row"],swimming:["swim"],elliptical:["ellip"],stairClimbing:["stair"],stairs:["stair"],highIntensityIntervalTraining:["hiit"],jumpRope:["skip"],crossCountrySkiing:["skierg"],mixedCardio:["steady"]};
+const HEALTH={__proto__:null,running:["run","tread-run"],walking:["walk","tread-walk"],hiking:["hike"],cycling:["cycle","bike"],rowing:["row"],swimming:["swim"],elliptical:["ellip"],stairClimbing:["stair"],stairs:["stair"],highIntensityIntervalTraining:["hiit"],jumpRope:["skip"],crossCountrySkiing:["skierg"],mixedCardio:["steady"]};
 function fromHealth(w){
  const t=w&&Object.hasOwn(HEALTH,w.type)?HEALTH[w.type]:null,start=+new Date(w?.start),end=+new Date(w?.end);if(!t||!idOK(w.uuid)||!(end>start))return null;
  return cleanOne({id:"h-"+w.uuid,ext:w.uuid,src:"health",act:w.indoor&&t[1]||t[0],start,ts:end,secs:Math.round(inside(w.duration,1,DAY)||(end-start)/1000),dist:w.distance,distSrc:w.indoor?"typed":"gps",elev:w.elevation,kcal:w.energy,kcalSrc:"device",hr:{avg:w.avgHeartRate,max:w.maxHeartRate,src:"device"}});
@@ -2537,7 +2546,8 @@ function phaseAt(v,t){
 function ivSplit(v,t){let at=0;const o={work:0,rest:0};for(const p of phases(v)){const s=Math.max(0,Math.min(p.len,t-at));if(p.k==="work")o.work+=s;if(p.k==="rest")o.rest+=s;at+=p.len}return o}
 /* Settings the person changes on a machine, as [seconds, value] steps. */
 function stepped(steps,t){let sum=0;steps.forEach(([a,v],i)=>{const b=i+1<steps.length?steps[i+1][0]:t;sum+=Math.max(0,Math.min(t,b)-Math.min(t,a))*(+v||0)});return sum}
-const meanStep=(steps,t)=>steps.length&&t>0?stepped(steps,t)/t:0;
+/* The average over the time the setting was known for, which may start part of the way in. */
+const meanStep=(steps,t)=>!steps.length?0:t>steps[0][0]?stepped(steps,t)/(t-steps[0][0]):+steps[0][1]||0;
 const beltDist=(steps,t)=>stepped(steps,t)/3.6;
 function beltClimb(speeds,slopes,t){
  const cuts=[...new Set([0,t,...speeds.map(s=>s[0]),...slopes.map(s=>s[0])].filter(x=>x<=t))].sort((a,b)=>a-b),at=(S,x)=>{let v=0;for(const [a,b] of S)if(a<=x)v=+b||0;return v};
@@ -2545,25 +2555,35 @@ function beltClimb(speeds,slopes,t){
  return up;
 }
 
-/* ---- GPS: one fix at a time. Weak fixes and impossible jumps are dropped, and a silence is counted as a gap. ---- */
-const CAP={run:8,walk:4,ride:27,row:7.4,ski:7.4,swim:2.6};
+/* ---- GPS: one fix at a time. Weak fixes and impossible jumps are dropped. A silence of more than 25 seconds is kept as a gap,
+   [from, to] in session seconds, so a session can say how much of it GPS missed. ---- */
+const CAP={__proto__:null,run:8,walk:4,ride:27,row:7.4,ski:7.4,swim:2.6};
 function metresBetween(a,b){const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2),y=Math.sin((b.lon-a.lon)*r/2);return 2*6371008.8*Math.asin(Math.min(1,Math.sqrt(x*x+Math.cos(a.lat*r)*Math.cos(b.lat*r)*y*y)))}
-const gpsNew=()=>({d:0,up:0,gap:0,last:null,seen:0,alt:null,recent:[]});
+const gpsNew=()=>({d:0,up:0,at:0,gaps:[],last:null,seen:0,alt:null,recent:[]});
+const gpsQuiet=(g,t)=>t-g.at>25?{...g,gaps:[...g.gaps,[g.at,t]],at:t}:g;
+/* Seconds without GPS up to time t, counting a silence that is still going on. */
+const gpsGap=(g,t)=>gpsQuiet(g,t).gaps.reduce((n,[a,b])=>n+Math.max(0,Math.min(b,t)-a),0);
 function gpsStep(g,p,cap=8){
  if(!(p.acc<=35)||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||p.t<=g.seen)return g;
- const o={...g,acc:p.acc,seen:p.t},trail=()=>[...g.recent.filter(r=>p.at-r[0]<=30),[p.at,o.d]];
+ const silent=p.at-g.at>25,o={...gpsQuiet(g,p.at),acc:p.acc,seen:p.t,at:p.at},trail=()=>[...g.recent.filter(r=>p.at-r[0]<=30),[p.at,o.d]];
  if(!g.last){o.last=p;o.alt=p.altAcc<=12&&Number.isFinite(p.alt)?p.alt:null;o.recent=trail();return o}
- const dt=(p.t-g.last.t)/1000,d=metresBetween(g.last,p),silent=(p.t-g.seen)/1000;
- if(silent>25)o.gap=g.gap+silent;
+ const dt=(p.t-g.last.t)/1000,d=metresBetween(g.last,p);
  // A phone standing still wanders by a few metres. Wait until it has clearly moved.
  if(d<Math.max(4,Math.min(12,p.acc*.4))){o.recent=trail();return o}
- if(d/dt>cap)return silent>25?{...o,last:p}:g;
+ if(d/dt>cap)return silent?{...o,last:p}:g;
  o.d=g.d+d;o.last=p;o.recent=trail();
  if(p.altAcc<=12&&Number.isFinite(p.alt)){if(g.alt===null)o.alt=p.alt;else if(p.alt-g.alt>=5){o.up=g.up+p.alt-g.alt;o.alt=p.alt}else if(g.alt-p.alt>=5)o.alt=p.alt}
  return o;
 }
 /* Pace over about the last 30 seconds; nothing until there is enough to go on. */
 function gpsPace(g){const r=g.recent;if(!r||r.length<3)return null;const [a,b]=[r[0],r.at(-1)];return b[0]-a[0]>=8&&b[1]-a[1]>=10?{secs:b[0]-a[0],m:b[1]-a[1]}:null}
+
+/* Running totals at time t, from notes taken along the way: [seconds, metres, climb, heart rate seconds, their sum, highest, zones...].
+   Between two notes they are taken to have grown evenly. */
+function logAt(log,t){
+ const i=log.findLastIndex(r=>r[0]<=t),b=log[i+1],a=log[i]||(b||[]).map(()=>0);if(!b||!a.length)return a.length?a:null;
+ const f=(t-a[0])/(b[0]-a[0]);return a.map((v,k)=>k===5?v||b[k]:v+(b[k]-v)*f);
+}
 
 /* ---- energy ---- */
 const RUN=[[5.1,3.3],[6.4,6.5],[7.3,7.8],[8.2,8.5],[9.1,9],[9.9,9.3],[10.8,10.5],[11.3,11],[12.1,11.8],[12.9,12],[13.8,12.5],[14.5,13],[16.1,14.8],[17.7,16.8],[19.3,18.5],[20.9,19.8],[22.5,23]];
@@ -2596,7 +2616,10 @@ const PBS=[
  {k:"far",n:"Longest run",fam:"run",by:"dist"},{k:"ride",n:"Longest ride",fam:"ride",by:"secs"},{k:"long",n:"Longest non-stop session",by:"cont"},
  {k:"500",n:"Fastest 500 m row",fam:"row",m:500},{k:"2k",n:"Fastest 2,000 m row",fam:"row",m:2000},{k:"climb",n:"Highest elevation gain",by:"elev"}
 ];
-const tooFast=(id,m,secs)=>{const c=CAP[act(id).fam];return !!c&&m>0&&secs>0&&m/secs>c};
+/* The quickest average speed that is believable over a distance, as [metres, metres a second]. Each point is a little above the world
+   record, so a slip of the finger, a lift home or a GPS jump cannot become a best. Other sports use one figure for every distance. */
+const LIMIT={__proto__:null,run:[[200,10.6],[400,9.5],[1000,7.7],[5000,6.75],[10000,6.5],[21098,6.35],[42195,6],[1e5,4.8]],row:[[100,8.2],[500,7.25],[2000,6.1],[5000,5.8],[10000,5.6],[42195,5.1]]};LIMIT.ski=LIMIT.row;
+const tooFast=(id,m,secs)=>{const f=act(id).fam,c=LIMIT[f]?curve(LIMIT[f],m):CAP[f];return !!c&&m>0&&secs>0&&m/secs>c};
 /* The value a session scores for one best, or null when its data cannot support a claim.
    A distance time needs either recorded splits, or a session of about that distance (up to 10% over, where the whole time counts).
    Splits are only ever read at recorded points. 0.25% under is allowed, so 3.1 miles counts as 5 km. */
@@ -2604,13 +2627,14 @@ function scoreFor(s,pb){
  const fam=ACTS[s.act]?.[3];if(pb.fam&&fam!==pb.fam)return null;
  if(s.dist&&tooFast(s.act,s.dist,s.secs))return null;
  if(pb.m){
-  const lo=pb.m*.9975,hi=pb.m*1.1,pts=[[0,0],...(s.laps||[])];let best=null;
+  const lo=pb.m*.9975,hi=pb.m*1.1;let best=null;
   const take=(m,t)=>{if(m>=lo&&m<=hi&&!tooFast(s.act,m,t)&&(best===null||t<best))best=t};
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const m=pts[j][0]-pts[i][0];if(m>=lo){take(m,pts[j][1]-pts[i][1]);break}}
+  for(const pts of [s.laps||[],(s.km||[]).map((t,i)=>[1000*(i+1),t])].map(l=>[[0,0],...l]))for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const m=pts[j][0]-pts[i][0];if(m>=lo){take(m,pts[j][1]-pts[i][1]);break}}
   if(s.dist)take(s.dist,s.secs);
   return best;
  }
- if(pb.by==="cont")return s.iv?null:s.cont||(s.src==="live"?null:s.secs);
+ if(pb.by==="cont")return s.iv?null:s.cont||(s.src==="log"?s.secs:null);
+ if(pb.by==="elev"&&s.elevSrc==="belt")return null; // worked out from a belt's slope, not climbed or recorded
  return s[pb.by]>0?s[pb.by]:null;
 }
 /* Every improvement in order, one per session: the same chain the lifting bests use. Each entry is {v, ts, s}. */
@@ -2651,7 +2675,7 @@ function buckets(list,days,now){
 }
 
 /* ---- goals ---- */
-const GOALS={wmin:"min a week",wses:"sessions a week",wdist:"a week",cond:"conditioning sessions a week",run:"in one run",ride:"in one ride",long:"without stopping",pace:"5 km time"};
+const GOALS={__proto__:null,wmin:"min a week",wses:"sessions a week",wdist:"a week",cond:"conditioning sessions a week",run:"in one run",ride:"in one ride",long:"without stopping",pace:"5 km time"};
 const WEEKLY=["wmin","wses","wdist"];
 function cleanGoal(g){
  if(!g||!idOK(g.id)||!GOALS[g.t])return null;
@@ -2674,7 +2698,7 @@ function goalState(g,list,now){
 
 /* ---- plans: only the answers are saved; the weeks are worked out from them ---- */
 const LEVELS=["Beginner","Intermediate","Advanced"],MIXES=["Easy","Balanced","Hard"];
-const FOCUS={
+const FOCUS={__proto__:null,
 "5k":["Run a 5K","Run and walk in turns. The walks shrink until you can run it all.",["run","tread-run"],8],
 "pace":["Run a faster 5K","Easy running, one longer run and some quick repeats.",["run","tread-run"],6],
 "base":["Build endurance","Mostly easy sessions that slowly get longer.",["zone2","run","tread-run","cycle","bike","row","ellip","swim","incline-walk","walk"],8],
@@ -2688,7 +2712,7 @@ function checkPlan(p){
  if(!p||typeof p!=="object"||!idOK(p.id)||!FOCUS[p.focus]||!/^\d{4}-\d\d-\d\d$/.test(p.start||""))return null;
  const days=[...new Set(Array.isArray(p.days)?p.days.map(Number):[])].filter(d=>d>=0&&d<=6&&Number.isInteger(d)).sort((a,b)=>a-b);
  const level=[0,1,2].includes(p.level)?p.level:0;if(!days.length||days.length>maxDays(level))return null;
- return {id:p.id,focus:p.focus,level,mix:[0,1,2].includes(p.mix)?p.mix:1,days,mins:Math.round(inside(p.mins,10,120)||30),act:idOK(p.act)?p.act:FOCUS[p.focus][2][0],weeks:Math.round(inside(p.weeks,2,16)||FOCUS[p.focus][3]),rec:p.rec===true,start:p.start};
+ return {id:p.id,focus:p.focus,level,mix:[0,1,2].includes(p.mix)?p.mix:1,days,mins:Math.round(inside(p.mins,10,120)||30),act:idOK(p.act)?p.act:FOCUS[p.focus][2][0],weeks:Math.round(inside(p.weeks,2,16)||FOCUS[p.focus][3]),rec:p.rec===true,start:p.start,...(/^\d{4}-\d\d-\d\d$/.test(p.from||"")&&p.from>p.start?{from:p.from}:{})};
 }
 const gapDays=(a,b)=>{const d=Math.abs(a-b);return Math.min(d,7-d)};
 /* Hard days sit as far as possible from the long day and from each other, and never back to back. */
@@ -2734,16 +2758,17 @@ function cleanItem(x){
 /* Everything planned for one date: the training plan first, then the weekly repeats. */
 function dueOn(cfg,t){
  const d=new Date(t),wd=(d.getDay()+6)%7,out=[];
- if(cfg.plan){const w=planIndex(cfg.plan,t);if(w>=0&&w<cfg.plan.weeks)out.push(...planWeek(cfg.plan,w).filter(x=>x.wd===wd).map(x=>({...x,from:"plan"})))}
+ if(cfg.plan&&!(cfg.plan.from>iso(t))){const w=planIndex(cfg.plan,t);if(w>=0&&w<cfg.plan.weeks)out.push(...planWeek(cfg.plan,w).filter(x=>x.wd===wd).map(x=>({...x,from:"plan"})))}
  for(const x of cfg.sched||[])if(x.wd===wd)out.push({...x,key:iso(t)+":"+x.id,from:"week"});
  return out;
 }
-/* A session ticks off a planned one when it was started from it, or when it was the same kind of activity on the same day and
-   covered at least half of what was planned. */
-function matchDue(due,list,t){
- const day=iso(t),mine=list.filter(s=>iso(s.ts)===day),used=new Set();
- const out=due.map(x=>{const s=mine.find(s=>s.plan===x.key);if(s)used.add(s.id);return {...x,done:s||null}});
- for(const x of out)if(!x.done){const s=mine.find(s=>!used.has(s.id)&&!s.plan&&(x.dist?s.dist>=x.dist*.5:s.secs>=itemSecs(x)*.5)&&(s.act===x.act||(ACTS[s.act]&&ACTS[s.act][3]===ACTS[x.act]?.[3]&&ACTS[s.act][3]!=="mix")));if(s){used.add(s.id);x.done=s}}
+/* A session ticks off a planned one when it was started from it, even if it ended after midnight, or when it was the same kind of
+   activity, begun on the same day, and covered at least half of what was planned. One that was started from another day of the plan or
+   the week belongs to that day. One from a plan that has since been changed is free to count here. */
+function matchDue(due,list,t,cfg){
+ const day=iso(t),used=new Set(),taken=k=>!!k&&((!!cfg?.plan&&k.startsWith(cfg.plan.id+":"))||(cfg?.sched||[]).some(x=>k.slice(11)===x.id)||due.some(x=>x.key===k)),mine=list.filter(s=>iso(s.start)===day&&!taken(s.plan));
+ const out=due.map(x=>{const s=list.find(s=>s.plan===x.key);if(s)used.add(s.id);return {...x,done:s||null}});
+ for(const x of out)if(!x.done){const s=mine.find(s=>!used.has(s.id)&&(x.dist?s.dist>=x.dist*.5:s.secs>=itemSecs(x)*.5)&&(s.act===x.act||(ACTS[s.act]&&ACTS[s.act][3]===ACTS[x.act]?.[3]&&ACTS[s.act][3]!=="mix")));if(s){used.add(s.id);x.done=s}}
  return out;
 }
 
@@ -2757,7 +2782,7 @@ function cleanSet(raw){
  const days={};if(r.days&&typeof r.days==="object")for(const [k,v] of Object.entries(r.days)){if(!idOK(k)||!v)continue;const o={n:str(v.n,40)||"",warm:list(v.warm,cleanItem,4),post:list(v.post,cleanItem,4)};if(o.warm.length||o.post.length)days[k]=o}
  const last={};if(r.last&&typeof r.last==="object")for(const [k,v] of Object.entries(r.last)){if(!idOK(k)||!v||typeof v!=="object")continue;const x=cleanItem({...v,id:"l",act:k});if(x){delete x.id;delete x.act;last[k]={...x,mode:["open","time","dist","iv"].includes(v.mode)?v.mode:"open"}}}
  const adj={};if(r.adj&&typeof r.adj==="object")for(const [k,v] of Object.entries(r.adj))if(/^\d{4}-\d\d-\d\d$/.test(k)&&inside(v,1,3000))adj[k]=Math.round(v);
- return {v:1,fav:ids(r.fav).slice(0,60),own,goals:list(r.goals,cleanGoal,12),days,last,adj,plan:checkPlan(r.plan),
+ return {v:1,fav:ids(r.fav).slice(0,99),own,goals:list(r.goals,cleanGoal,12),days,last,adj,plan:checkPlan(r.plan),
   sched:list(r.sched,x=>{const o=cleanItem(x);if(!o||!Number.isInteger(x.wd)||x.wd<0||x.wd>6)return null;return {...o,wd:x.wd,kind:["cardio","cond","rec"].includes(x.kind)?x.kind:"cardio"}},28),
   hr:{max:Math.round(inside(r.hr?.max,100,240)||0),b:heart(r.hr,0).b},rhr:list(r.rhr,x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&inside(x.b,25,150)?{d:x.d,b:Math.round(x.b)}:null,400),
   wt:inside(r.wt,30,300)||0,gps:r.gps===true,incl:typeof r.incl==="boolean"?r.incl:null,seen:r.seen===true};
@@ -2777,8 +2802,134 @@ function csv(list){
  return rows.map(r=>r.map(q).join(",")).join("\n");
 }
 return {ACTS,PLACES,METRICS,PBS,GOALS,WEEKLY,FOCUS,LEVELS,MIXES,RANGES,ZONES,ZB,MI,FT,act,outdoor,clock,mins,num,round,dist,pace,speed,elev,txt,iso,midnight,monday,weekNo,inside,clean,cleanOne,cleanIv,merge,sameSession,fromHealth,overlaps,
- elapsed,wallAt,longest,running,ivTotal,phases,phaseAt,ivSplit,stepped,meanStep,beltDist,beltClimb,CAP,metresBetween,gpsNew,gpsStep,gpsPace,metOf,energy,heart,zoneOf,tooFast,scoreFor,records,newBests,pbText,pbGain,
+ elapsed,wallAt,longest,running,ivTotal,phases,phaseAt,ivSplit,stepped,meanStep,beltDist,beltClimb,CAP,metresBetween,gpsNew,gpsStep,gpsPace,gpsQuiet,gpsGap,logAt,metOf,energy,heart,zoneOf,tooFast,scoreFor,records,newBests,pbText,pbGain,
  between,sum,weekRun,bestRun,since,buckets,isCond,goalState,cleanGoal,maxDays,checkPlan,hardDays,planWeek,planIndex,itemSecs,cleanItem,dueOn,matchDue,cleanSet,mergeSet,csv};
+})();
+/* ===================================================================================================
+   ACTIVITY FILES: reads what Garmin Connect and most other watch apps export (.fit, .tcx, .gpx, also inside a .zip),
+   so a watch can be used without a native app. It all happens on the phone. Only totals, splits and time in heart rate
+   zones are kept. The route is never saved. Field and sport numbers come from Garmin's FIT SDK.
+   =================================================================================================== */
+const WATCH=(()=>{
+const K=CARDIO,EPOCH=631065600,LIMIT=6e7,OK=v=>Number.isFinite(v);
+/* FIT sport and sub-sport to an activity here. "" is cardio the person has to name; null is not cardio, so it is left out. */
+const BYSUB={1:"tread-run",5:"spin",6:"bike",14:"row",15:"ellip",16:"stair",25:"skierg",26:"steady",27:"tread-walk",45:"tread-run",70:"hiit",73:"hiit",74:"hiit",75:"hiit"};
+function sportOf(sp,sub){
+ if([19,20,22,43,44,62,68,69].includes(sub))return null;
+ if(sp===1)return sub===1||sub===45?"tread-run":sub===3||sub===67?"trail":"run";
+ if(sp===2)return sub===5?"spin":sub===6||sub===58?"bike":[28,47,127].includes(sub)?"":"cycle";
+ if(sp===11)return sub===1||sub===27?"tread-walk":"walk";
+ if(sp===0||sp===4||sp===10)return BYSUB[sub]??"";
+ if(sp===15)return sub===14?"row":"";if(sp===12)return sub===25?"skierg":"";
+ return {5:"swim",17:"hike",48:"stair",62:"hiit",84:"skip",19:"",21:"",30:"",33:"",35:"",37:"",41:""}[sp]??null;
+}
+
+/* ---- one activity from its parts. points: {t, d, hr, alt} with t in ms; stops: [from, to] pauses in ms ---- */
+function piece(o,step){
+ const stops=o.stops.filter(s=>s[1]>s[0]),off=t=>stops.reduce((n,[a,b])=>n+Math.max(0,Math.min(t,b)-a),0),timer=t=>Math.max(0,(t-o.start-off(t))/1000),P=o.points.filter(p=>p.t>=o.start-1e3&&p.t<=o.end+2e3);
+ const out={act:o.act,start:o.start,ts:o.end,secs:Math.round(o.secs),dist:o.dist,elev:o.elev,total:o.kcal,rest:o.rest,beats:[]};
+ // The longest stretch without a pause, but only when the pauses add up to what the watch says.
+ const cuts=[o.start,...stops.flat(),o.end],runs=[];for(let i=0;i<cuts.length;i+=2)runs.push((cuts[i+1]-cuts[i])/1000);
+ if(Math.abs((o.end-o.start-off(o.end))/1000-o.secs)<=5)out.cont=Math.round(Math.min(o.secs,Math.max(...runs)));
+ // Splits are worked out from the track. If the track and the totals disagree, the watch's own laps are used instead.
+ const D=P.filter(p=>OK(p.d)),end=D.at(-1),laps=[],marks=(size,out)=>{for(let i=1,k=1;i<D.length;i++){const a=D[i-1],b=D[i];for(;b.d>a.d&&b.d>=k*size;k++)out.push([Math.round(k*size),K.round(timer(a.t)+(timer(b.t)-timer(a.t))*Math.max(0,(k*size-a.d)/(b.d-a.d)),1)])}return out};
+ if(out.cont&&end&&o.dist&&Math.abs(end.d-o.dist)<=Math.max(30,o.dist*.02)){
+  marks(step,laps);if(step!==1000)out.km=marks(1000,[]).map(l=>l[1]).filter(t=>t<=o.secs+1); // the 1, 5 and 10 km bests need whole kilometres
+ }else if(o.laps?.length>1){let m=0,s=0;for(const [d,t] of o.laps){m+=d||0;s+=t||0;if(d>0)laps.push([Math.round(m),K.round(s,1)])}}
+ if(laps.length)out.laps=laps.filter(l=>l[1]<=o.secs+1);
+ const H=P.filter(p=>p.hr>=30&&p.hr<=240);let sum=0,n=0,max=0;
+ H.forEach((p,i)=>{const dt=Math.min(10,i+1<H.length?timer(H[i+1].t)-timer(p.t):1);if(dt>0){out.beats.push([dt,p.hr]);n+=dt;sum+=dt*p.hr}max=Math.max(max,p.hr)});
+ out.avg=o.avg||(n?Math.round(sum/n):undefined);out.max=o.max||max||undefined;
+ return out;
+}
+/* Climb from altitude alone: a rise counts once it passes 5 m, so noise does not add up. */
+function climb(P){let up=0,ref=null;for(const {alt} of P){if(!OK(alt))continue;if(ref===null||alt<ref-5)ref=alt;else if(alt-ref>=5){up+=alt-ref;ref=alt}}return Math.round(up)||undefined}
+
+/* ---- FIT: a list of small records, each described by a definition earlier in the file ---- */
+const SIZE={0:1,1:1,2:1,3:2,4:2,5:4,6:4,8:4,9:8,10:1,11:2,12:4,13:1};
+function fit(b,step){
+ const v=new DataView(b.buffer,b.byteOffset,b.length),M={0:[],18:[],19:[],20:[],21:[]};let p=0,good=false;
+ const num=(at,t,le)=>{switch(t){case 0:case 2:case 13:{const x=v.getUint8(at);return x===255?undefined:x}case 10:return v.getUint8(at)||undefined;case 1:{const x=v.getInt8(at);return x===127?undefined:x}case 3:{const x=v.getInt16(at,le);return x===32767?undefined:x}case 4:{const x=v.getUint16(at,le);return x===65535?undefined:x}case 11:return v.getUint16(at,le)||undefined;case 5:{const x=v.getInt32(at,le);return x===2147483647?undefined:x}case 6:{const x=v.getUint32(at,le);return x===4294967295?undefined:x}case 12:return v.getUint32(at,le)||undefined;case 8:{const x=v.getFloat32(at,le);return OK(x)?x:undefined}}};
+ while(p+12<=b.length&&(b[p]===12||b[p]===14)&&String.fromCharCode(...b.subarray(p+8,p+12))===".FIT"){
+  let q=p+b[p],last=0,near=0,far=0;const end=Math.min(b.length,q+v.getUint32(p+4,true)),defs={};good=true;p=end+2;
+  while(q<end){
+   const h=b[q++];let id=h&15,at;
+   if(h&128){id=h>>5&3;const o=h&31;last+=(o-(last&31)+32)%32;at=last}
+   else if(h&64){
+    if(q+5>end)break;const le=!b[q+1],d={g:v.getUint16(q+2,le),le,f:[],n:0};let c=b[q+4];q+=5;
+    if(q+3*c>end)break;while(c--){d.f.push([b[q],b[q+1],b[q+2]&31,d.n]);d.n+=b[q+1];q+=3}
+    if(h&32){c=b[q++];while(c--){d.n+=b[q+1];q+=3}}
+    defs[id]=d;continue;
+   }
+   const d=defs[id];if(!d||q+d.n>end)break;const m={};
+   for(const [f,size,t,o] of d.f)if(size===SIZE[t])m[f]=num(q+o,t,d.le);else if(d.g===20&&f===8&&size===3){const x=(b[q+o+1]>>4)|(b[q+o+2]<<4);far+=x-near&4095;near=x;m.far=far/16}
+   if(OK(m[253]))last=m[253];else if(at!==undefined)m[253]=at;
+   if(M[d.g])M[d.g].push(m);q+=d.n;
+  }
+ }
+ if(!good)throw Error("type");
+ if(M[0].length&&!M[0].some(m=>m[0]===4))throw Error("other");
+ if(!M[18].length)throw Error("cut");
+ const ms=t=>(t+EPOCH)*1000,points=M[20].filter(m=>OK(m[253])).map(m=>({t:ms(m[253]),d:OK(m[5])?m[5]/100:m.far,hr:m[3],alt:OK(m[78])?m[78]/5-500:OK(m[2])?m[2]/5-500:undefined}));
+ const ev=M[21].filter(m=>m[0]===0&&OK(m[253])),halts=[];let from=0;for(const m of ev){const t=ms(m[253]);if(m[1]===0){if(from)halts.push([from,t]);from=0}else if([1,4,8,9].includes(m[1])&&!from)from=t}
+ return M[18].filter(s=>s[5]!==3&&OK(s[2])).map(s=>{
+  const start=ms(s[2]),secs=(s[8]??s[7])/1000,end=start+(s[7]??s[8])*1,P=points.filter(x=>x.t>=start&&x.t<=end+2e3),act=sportOf(s[5]??0,s[6]??0);
+  return piece({act,start,end,secs,dist:s[9]?Math.round(s[9]/100):undefined,elev:s[22]||undefined,kcal:s[11],rest:s[196],avg:s[16],max:s[17],points:P,stops:halts.filter(h=>h[0]>=start&&h[0]<end).map(h=>[h[0],Math.min(h[1],end)]),laps:M[19].filter(l=>OK(l[2])&&ms(l[2])>=start-1e3&&ms(l[2])<end).map(l=>[l[9]/100,l[8]/1000])},step);
+ });
+}
+
+/* ---- TCX and GPX: XML with a fixed shape ---- */
+const el=(s,n)=>{const m=s.match(new RegExp("<(?:\\w+:)?"+n+"(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?"+n+">"));return m?m[1].trim():""},els=(s,n)=>[...s.matchAll(new RegExp("<(?:\\w+:)?"+n+"(\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?"+n+">","g"))].map(m=>[m[2],m[1]||""]);
+const val=s=>s===""?undefined:OK(+s)?+s:undefined,attr=(s,n)=>(s.match(new RegExp(n+'="([^"]*)"'))||[])[1]||"";
+function tcx(s,step){
+ return els(s,"Activity").map(([a,at])=>{
+  const L=els(a,"Lap").map(([x,h])=>{const head=x.split(/<(?:\w+:)?Track[\s>]/)[0];return {x,start:+new Date(attr(h,"StartTime")),secs:val(el(head,"TotalTimeSeconds"))||0,dist:val(el(head,"DistanceMeters"))||0,kcal:val(el(head,"Calories"))||0,avg:val(el(el(head,"AverageHeartRateBpm"),"Value")),max:val(el(el(head,"MaximumHeartRateBpm"),"Value"))}}).filter(l=>OK(l.start));
+  if(!L.length)return null;
+  const tracks=L.flatMap(l=>els(l.x,"Track").map(([t])=>els(t,"Trackpoint").map(([p])=>({t:+new Date(el(p,"Time")),d:val(el(p,"DistanceMeters")),alt:val(el(p,"AltitudeMeters")),hr:val(el(el(p,"HeartRateBpm"),"Value"))})).filter(p=>OK(p.t)))).filter(t=>t.length),points=tracks.flat(),stops=[];
+  // A pause ends one track and starts another, so the time between two tracks is a pause unless the watch was only starting a new lap.
+  for(let i=1;i<tracks.length;i++){const a=tracks[i-1].at(-1).t,b=tracks[i][0].t;if(b-a>1e4)stops.push([a,b])}
+  const start=L[0].start,secs=L.reduce((n,l)=>n+l.secs,0),last=L.at(-1),end=Math.max(points.at(-1)?.t||0,last.start+last.secs*1000),dist=L.reduce((n,l)=>n+l.dist,0),hr=L.filter(l=>l.avg&&l.secs);
+  return piece({act:{Running:"run",Biking:"cycle"}[attr(at,"Sport")]||"",start,end,secs,dist:Math.round(dist)||undefined,elev:climb(points),kcal:L.reduce((n,l)=>n+l.kcal,0)||undefined,avg:hr.length?Math.round(hr.reduce((n,l)=>n+l.avg*l.secs,0)/hr.reduce((n,l)=>n+l.secs,0)):undefined,max:Math.max(0,...L.map(l=>l.max||0))||undefined,points,stops,laps:L.map(l=>[l.dist,l.secs])},step);
+ }).filter(Boolean);
+}
+const NAMES=[[/treadmill/,"tread-run"],[/trail/,"trail"],[/run/,"run"],[/hik/,"hike"],[/walk/,"walk"],[/indoor.*(cycl|bik)|virtual/,"bike"],[/cycl|bik|ride/,"cycle"],[/swim/,"swim"],[/indoor.*row/,"row"]];
+function gpx(s,step){
+ return els(s,"trk").map(([a])=>{
+  const type=el(a.split(/<(?:\w+:)?trkseg/)[0],"type").toLowerCase(),segs=els(a,"trkseg").map(([g])=>els(g,"trkpt").map(([p,h])=>({t:+new Date(el(p,"time")),lat:+attr(h,"lat"),lon:+attr(h,"lon"),alt:val(el(p,"ele")),hr:val(el(p,"hr"))})).filter(p=>OK(p.t)&&OK(p.lat)&&OK(p.lon))),P=segs.flat();
+  if(P.length<2)return null;let d=0;const stops=[];P[0].d=0;
+  for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];if(b.t-a.t>3e4)stops.push([a.t,b.t]);else d+=K.metresBetween(a,b);b.d=d}
+  const start=P[0].t,end=P.at(-1).t,act=(NAMES.find(n=>n[0].test(type))||[])[1]||"";
+  return piece({act,start,end,secs:(end-start-stops.reduce((n,[a,b])=>n+b-a,0))/1000,dist:Math.round(d)||undefined,elev:climb(P),points:P.map(({t,d,hr,alt})=>({t,d,hr,alt})),stops},step);
+ }).filter(Boolean);
+}
+
+/* ---- containers ---- */
+const inflate=async(b,kind)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream(kind))).arrayBuffer());
+async function unzip(b){
+ const v=new DataView(b.buffer,b.byteOffset,b.length),out=[];let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error("type");
+ for(let i=0,p=v.getUint32(e+16,true),n=v.getUint16(e+10,true);i<n&&i<200&&p+46<=b.length&&v.getUint32(p,true)===0x02014b50;i++){
+  const how=v.getUint16(p+10,true),size=v.getUint32(p+20,true),full=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),at=v.getUint32(p+42,true),name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+  if(!/\.(fit|tcx|gpx)$/i.test(name)||full>LIMIT||at+30>b.length)continue;const s=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true),raw=b.subarray(s,s+size);out.push(how===8?await inflate(raw,"deflate-raw"):raw);
+ }
+ return out;
+}
+/* Everything in one file. step is the split length in metres. Throws "type", "other", "cut" or "big" when there is nothing to read. */
+async function read(buf,step=1000,deep=0){
+ let b=buf instanceof Uint8Array?buf:new Uint8Array(buf);if(b.length>LIMIT)throw Error("big");
+ if(b[0]===31&&b[1]===139)b=await inflate(b,"gzip");
+ if(b[0]===80&&b[1]===75){if(deep)throw Error("type");const out=[];for(const f of await unzip(b))out.push(...await read(f,step,1));if(!out.length)throw Error("type");return out}
+ if(b.length>=14&&String.fromCharCode(...b.subarray(8,12))===".FIT")return fit(b,step);
+ const s=new TextDecoder().decode(b),head=s.slice(0,3000),l=/<(\w+:)?TrainingCenterDatabase/.test(head)?tcx(s,step):/<gpx[\s>]/i.test(head)?gpx(s,step):null;
+ if(!l)throw Error("type");if(!l.length)throw Error("cut");return l;
+}
+/* A session record. The start second is the ID, so the same activity is recognised whether it comes as FIT, TCX or GPX.
+   Watches report total calories. Rest is taken off, because cardio here counts active calories only. */
+function session(x,{act=x.act,name,zone,est=false,kg=0}={}){
+ const z=[0,0,0,0,0];if(zone)for(const [dt,bpm] of x.beats){const i=zone(bpm);if(i)z[i-1]+=dt}
+ const id=String(Math.round(x.start/1000)),kcal=x.total?Math.round(x.total-(x.rest??(kg?3.5*kg/200*x.secs/60:0))):0;
+ return K.cleanOne({id:"f-"+id,ext:"file-"+id,src:"file",act,n:name||K.act(act).n,start:x.start,ts:Math.max(x.ts,x.start+x.secs*1000),secs:x.secs,dist:x.dist,distSrc:"device",elev:x.elev,laps:x.laps,km:x.km,cont:x.cont,hr:{avg:x.avg,max:x.max,src:"device"},zones:z,zest:est,...(kcal>0?{kcal,kcalSrc:"device"}:{})});
+}
+return {read,session,sportOf};
 })();
 const LEGACY=[["rev-curl","Reverse-grip EZ curl",2,12,15,"60 s","Reverse cable curl"],["smith-sq","Smith machine squat",3,6,10,"2.5–3 min","Hack squat"],["lp","Leg press",3,10,15,"75 s","Pendulum squat"],["lp-calf","Leg press calf raise",3,10,15,"60 s","Calf raise machine"],["cc-raise","Captain's chair knee raise",3,10,15,"60 s","Reverse crunch on a bench"],["ab-machine","Ab crunch machine",3,10,15,"60 s","Cable crunch"],["woodchop","Cable woodchop (each side)",3,12,15,"60 s","Pallof press"]];
 function buildE(){E={};P.forEach(d=>d.b.forEach(bl=>bl.forEach(e=>{E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:e[7]!=null?e[7]:ST0[e[0]],st1:e[8]!=null?e[8]:P===JOE?ST1[e[0]]:undefined,each:e[9]!=null?!!e[9]:undefined}})));LEGACY.forEach(e=>{if(!E[e[0]])E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:ST0[e[0]]}})}
@@ -3333,10 +3484,10 @@ function startDay(i){
 function askFinish(){
  const d=P[dayIdx(D.day)];let tot=0,dn=0;
  d.b.flat().forEach(e=>{tot+=getEx(eid(e[0])).n});dayKeys(d).forEach(k=>{const x=D.ex[k];if(x)dn+=x.s.slice(0,x.n).filter(s=>s&&s.done).length});
- const cl=CV.cxLeft(),cd=(D.cx||[]).length-cl.length;
+ const cl=CV.cxLeft(),cd=(D.cx||[]).length-cl.length,on=cl.find(CV.isLive),lost=cl.filter(x=>x!==on),cn=x=>esc(CARDIO.act(x.act).n);
  if(!dn&&cd){sheet(`<h3>No sets logged</h3><p class="mut">Your cardio is already saved. Close this workout without any lifting?</p><div class="sb"><button data-s="close">Keep going</button><button class="red" data-s="discard">Close workout</button></div>`);return}
  if(!dn){sheet(`<h3>Nothing logged yet</h3><p class="mut">Tick at least one set before finishing.</p><div class="sb"><button data-s="close">OK</button></div>`);return}
- if(dn<tot||cl.length){sheet(`<h3>${dn<tot?`Finish with ${dn} of ${tot} sets?`:"Finish without your cardio?"}</h3><p class="mut">${dn<tot?"Sets you haven't ticked won't be saved. ":""}${cl.length?"Cardio not done: "+esc(cl.map(x=>CARDIO.act(x.act).n).join(", "))+".":""}</p><div class="sb"><button data-s="close">Keep going</button><button class="red" data-s="finish">Finish</button></div>`);return}
+ if(dn<tot||cl.length){sheet(`<h3>${dn<tot?`Finish with ${dn} of ${tot} sets?`:lost.length?"Finish without your cardio?":"Finish while your cardio is running?"}</h3><p class="mut">${dn<tot?"Sets you haven't ticked won't be saved. ":""}${lost.length?"Cardio not done: "+lost.map(cn).join(", ")+". ":""}${on?cn(on)+" is still being timed. It joins this workout when you finish it.":""}</p><div class="sb"><button data-s="close">Keep going</button><button class="red" data-s="finish">Finish</button></div>`);return}
  finish();
 }
 /* Saves the open draft as a session and moves the plan on. end: when the workout ended (default now).
@@ -3344,13 +3495,13 @@ function askFinish(){
 function commitDraft(end){
  const di=dayIdx(D.day),d=P[di],log=[];
  dayKeys(d).forEach(k=>{const x=D.ex[k];if(x)x.s.slice(0,x.n).forEach(s=>{if(!s||!s.done)return;const r=parseInt(s.r,10)||0,w=numW(s.w);if(r>0)log.push({ex:k,n:getE(k).n,w:w>=0?w:0,r})})});
- const ts=Math.round(end||Date.now()),id="s"+ts,prevB=bests(S),nb=bests([{ts,log}]),prs=Object.keys(nb).filter(k=>prevB[k]&&nb[k].v>prevB[k].v+0.01),cmins=CV.workoutMins(D.start);
+ const ts=Math.round(end||Date.now()),id="s"+ts,prevB=bests(S),nb=bests([{ts,log}]),prs=Object.keys(nb).filter(k=>prevB[k]&&nb[k].v>prevB[k].v+0.01);
  // Duration runs to the last logged set plus 10 minutes, so a late tap on Finish doesn't inflate it.
  const stop=Math.min(ts,(+D.at||ts)+10*60e3);
- const sess={ts,date:dstr(new Date(ts)),day:d.id,dayN:d.n,week:D.week,block:D.block,mins:Math.max(1,Math.round((stop-D.start)/60000)),log,prs,...(cmins?{cmins}:{})};
+ const sess={ts,date:dstr(new Date(ts)),day:d.id,dayN:d.n,week:D.week,block:D.block,mins:Math.max(1,Math.round((stop-D.start)/60000)),log,prs};
  const all=[{id,...sess},...S].sort((a,b)=>b.ts-a.ts);
  if(!ls.set(pk("gl-sessions"),all))return null;
- S=all;CV.attach(D.start,id);
+ S=all;CV.attach(D.start,id,stop);
  const before=ST.week;
  if(D.week===ST.week&&D.block===ST.block){const dd=trainingDays(P,S,ST.block,ST.week);if(dd.size===P.length){ST.week++;if(ST.week>6){ST.week=1;ST.block++}ST.next=0}else ST.next=nextDay()}else ST.next=(di+1)%P.length;
  saveState();
@@ -3495,7 +3646,7 @@ function calcPlates(){
 const wkStart=off=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)-7*off);return d.getTime()};
 function renderProg(){
  const a=wkStart(0),b=wkStart(1),tw=S.filter(s=>s.ts>=a&&s.ts<=Date.now()),lw=S.filter(s=>s.ts>=b&&s.ts<a);
- const sum=l=>{const r=l.filter(s=>s.rpe);return {n:l.length,sets:l.reduce((t,s)=>t+(s.log||[]).length,0),vol:l.reduce((t,s)=>t+(s.log||[]).reduce((u,x)=>u+(+x.w||0)*(+x.r||0),0),0),rpe:r.length?r.reduce((t,s)=>t+(+s.rpe),0)/r.length:0,mins:l.length?l.reduce((t,s)=>t+Math.max(0,(+s.mins||0)-(+s.cmins||0)),0)/l.length:0}};
+ const sum=l=>{const r=l.filter(s=>s.rpe);return {n:l.length,sets:l.reduce((t,s)=>t+(s.log||[]).length,0),vol:l.reduce((t,s)=>t+(s.log||[]).reduce((u,x)=>u+(+x.w||0)*(+x.r||0),0),0),rpe:r.length?r.reduce((t,s)=>t+(+s.rpe),0)/r.length:0,mins:l.length?l.reduce((t,s)=>t+CV.liftMins(s),0)/l.length:0}};
  const T=sum(tw),prw=tw.reduce((t,s)=>t+(Array.isArray(s.prs)?s.prs.length:0),0);
  const priorTime=new Date();priorTime.setDate(priorTime.getDate()-7);const LP=sum(lw.filter(s=>s.ts<=+priorTime));
  progressOverview(T,LP);
@@ -3886,7 +4037,7 @@ async function restoreCode(code){
  if(o.PR&&o.PR.date===today()&&+o.PR.g>protDay().g){PR={date:o.PR.date,g:+o.PR.g,adds:Array.isArray(o.PR.adds)?o.PR.adds.map(Number):[]};ls.set(pk("gl-prot"),PR)}
  if(o.prefs&&typeof o.prefs==="object"&&!Array.isArray(o.prefs)){
   // A backup must never take down a cover already selected on this phone.
-  setPrefs({...o.prefs,navigation:o.prefs.navigation||prefs.navigation,sharePortrait:prefs.sharePortrait,hidePhotos:prefs.hidePhotos||o.prefs.hidePhotos===true});
+  const {distUnit,cardioWork,cardioCues,cardioEnergy}=prefs;setPrefs({distUnit,cardioWork,cardioCues,cardioEnergy,...o.prefs,navigation:o.prefs.navigation||prefs.navigation,sharePortrait:prefs.sharePortrait,hidePhotos:prefs.hidePhotos||o.prefs.hidePhotos===true});
  }
  if(o.AP&&typeof o.AP==="object"){AP=GLA.apply(o.AP);ls.set(pk("gl-appearance"),AP)}
  let mlAdd=0,mpAdd=0,mpFoods=false;
@@ -3907,8 +4058,8 @@ async function restoreCode(code){
  saveState();
  if(db&&dbOK){for(const x of addS){const b=Object.assign({},x);delete b.id;delete b.local;try{await db.collection("sessions").doc(x.id).set(b)}catch(e){}}for(const x of addR){const b=Object.assign({},x);delete b.id;try{await db.collection("reviews").doc(x.id).set(b)}catch(e){}}}
  const pl=(n,one,many)=>n+" "+(n===1?one:many),got=[pl(addS.length,"workout","workouts"),pl(addR.length,"review","reviews"),pl(mlAdd,"food entry","food entries")];
- if(mpAdd)got.push(pl(mpAdd,"meal-plan week","meal-plan weeks"));if(mpFoods)got.push("your planner food choices");if(cxAdd)got.push(pl(cxAdd,"cardio session","cardio sessions"));
- return "Restored "+got.slice(0,-1).join(", ")+" and "+got[got.length-1]+"."+(planSaved?" Your plan came across too.":takePlan?" Your plan couldn't be saved because this device is out of storage.":differs?" Your current plan was kept.":"")+(o.ML?"":" This code has no food log in it. Codes from the Claude version don't carry food, so make the code in BothPlates.");
+ if(mpAdd)got.push(pl(mpAdd,"meal-plan week","meal-plan weeks"));if(mpFoods)got.push("your planner food choices");if(cxAdd>0)got.push(pl(cxAdd,"cardio session","cardio sessions"));
+ return "Restored "+got.slice(0,-1).join(", ")+" and "+got[got.length-1]+"."+(planSaved?" Your plan came across too.":takePlan?" Your plan couldn't be saved because this device is out of storage.":differs?" Your current plan was kept.":"")+(cxAdd<0?" Your cardio couldn't be saved because this device is out of storage. Free up some space, then restore this code again.":"")+(o.ML?"":" This code has no food log in it. Codes from the Claude version don't carry food, so make the code in BothPlates.");
 }
 const LIB={
 "leg-press":["Leg press","Goblet squat",40,"L","c"],"hack":["Hack squat","Leg press",20,"L","c"],"goblet-sq":["Goblet squat","Bodyweight squat",10,"L","c"],
@@ -4244,6 +4395,7 @@ Object.assign(ICP,{
  "flag":'<path d="M5 21.5V3.8h13.6L16 8.4l2.6 4.6H5"/>',
  "skipf":'<path d="M5.5 5.6v12.8L15 12z" fill="currentColor"/><path d="M18.5 5.4v13.2"/>',
  "pin":'<path d="M12 21.4S5 15.4 5 10a7 7 0 0 1 14 0c0 5.4-7 11.4-7 11.4z"/><circle cx="12" cy="10" r="2.4"/>',
+ "watch":'<rect x="6.8" y="6.8" width="10.4" height="10.4" rx="3.2"/><path d="M9 6.8l.6-3.8h4.8l.6 3.8M9 17.2l.6 3.8h4.8l.6-3.8M12 9.8v2.4l1.6 1"/>',
  "strap":'<path d="M7 7.6 17 16l-5 4.6V3.4L17 8 7 16.4"/>',
  "star":'<path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.9l-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/>',
  "pencil":'<path d="m4 20 1-4.3L16.6 4.1a1.6 1.6 0 0 1 2.3 0l1 1a1.6 1.6 0 0 1 0 2.3L8.3 19z"/>',
@@ -4453,7 +4605,7 @@ function renderSettings(){
    ${toggle("sound","speaker","Timer sound",prefs.rest===-1?"Turn on the timer to use sound.":"Play a tone when rest ends.",prefs.rest===-1)}
    ${toggle("advance","swap","Auto-advance","Move to the next exercise automatically.")}
    ${choose("step","dumb","Weight increment",stepOptions)}
-   ${toggle("awake","sun","Keep screen on",navigator.wakeLock?"While a workout is open.":"Not supported on this device.",!navigator.wakeLock)}
+   ${toggle("awake","sun","Keep screen on",navigator.wakeLock?"While a workout or cardio session is open.":"Not supported on this device.",!navigator.wakeLock)}
   </div>
   ${CV.settings(choose,toggle)}
   <p class="lbl">Interaction feedback</p>
@@ -5466,7 +5618,7 @@ function histRows(from,to){
   const lg=s.log||[],vol=lg.reduce((a,x)=>a+(+x.w||0)*(+x.r||0),0),di=P.findIndex(p=>sameDay(s,p)),g={};
   lg.forEach(x=>{(g[x.ex]=g[x.ex]||{n:x.n,a:[]}).a.push(fw(x.w)+" × "+x.r)});
   const m=week(s.ts),key=m.getTime(),hd=key!==gk?`<p class="hgrp">${key>=w0?"This week":key>=w1?"Last week":"Week of "+esc(m.toLocaleDateString("en-AU",{day:"numeric",month:"short"}))}</p>`:"";gk=key;
-  if(s.act)return hd+CV.histRow(s);
+  if(s.act)return hd+CV.histRow(s,k);
   return hd+`<div class="sess card"><button data-h="${k}" aria-expanded="false">${dbadge(di)}<span><b>${esc(s.dayN||s.day)}</b><small>${esc(fdate(s.ts))} · Week ${esc(s.week)} · ${lg.length} set${lg.length===1?"":"s"} · ${esc(s.mins)} min${s.rpe?" · effort "+esc(s.rpe)+"/10":""}${Array.isArray(s.prs)&&s.prs.length?" · "+s.prs.length+" PR"+(s.prs.length>1?"s":""):""}${CV.linkedText(s.id)}${s.local?" · this device only":""}</small></span><span class="vol">${Math.round(vol).toLocaleString("en-AU")} kg</span></button><div class="det" id="det-${k}"><div>${Object.values(g).map(v=>`<p><b>${esc(v.n)}</b> ${esc(v.a.join(", "))}</p>`).join("")}${CV.linkedLines(s.id)}${s.note?`<p class="mut">Note: ${esc(s.note)}</p>`:""}${RV.some(r=>r.sid===s.id)?`<button class="tb" data-rv="1">Read coach review</button>`:""}<button class="sharePast" data-card-share="${esc(s.id)}"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Share workout</button><button class="del" data-del="${esc(s.id)}">Delete workout</button></div></div></div>`;
  }).join("")+(H.length>to?`<button type="button" class="older" data-older="${to}">Show older workouts<small>${H.length-to} more</small></button>`:"");
 }
@@ -5571,7 +5723,7 @@ function csvSave(){if(!S.length){toast("No workouts to save yet");return}if(dl){
 $("#hList").addEventListener("click",ev=>{
  const b=ev.target.closest("button");if(!b)return;
  if(b.dataset.h){const c=b.closest(".sess"),o=c.classList.toggle("open");b.setAttribute("aria-expanded",String(o))}
- else if(b.dataset.older){const from=+b.dataset.older;histN=from+HPAGE;b.outerHTML=histRows(from,histN);$(`#hList [data-h="${from}"]`)?.focus({preventScroll:true})}
+ else if(b.dataset.older){const from=+b.dataset.older;histN=from+HPAGE;b.outerHTML=histRows(from,histN);$(`#hList [data-h="${from}"],#hList [data-n="${from}"]`)?.focus({preventScroll:true})}
  else if(b.dataset.rv){show("rev")}
  else if(b.dataset.cardShare!==undefined)openShareCard(S.find(x=>String(x.id)===b.dataset.cardShare));
  else if(b.dataset.del){if(b.dataset.arm){delSess(b.dataset.del)}else{b.dataset.arm="1";b.textContent="Tap again to delete";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="Delete workout"}},3000)}}
@@ -6909,12 +7061,13 @@ const APPQ=[
  ["How do I delete a workout?",/\b(delete|remove) (an? |my |the )?(last |old )?(workout|session)s?\b/,"Open History, tap the workout, then tap Delete workout twice."],
  ["How do I delete my profile?",/\b(delete|remove) (an? |my |the |this )?(profile|account|person)\b/,"Tap your profile button at the top right, then Delete this profile. That removes the workouts, meals and photos on this device for good, so create a backup code first."],
  ["How do I log cardio?",/\b(how|where)\b.*\b(log|add|track|record|start|time)\b.*\bcardio\b|^(log|track|record|start) (some |my )?cardio\b|\b(log|track|record|time) (an? |my |the )?(run|ride|bike ride|swim|walk|hike)\b/,"Open Cardio from the Hub or the card on Today. Tap Start cardio to time a session, or Log one you’ve already done to type it in. Each lifting day can have its own cardio too: open Plan, pull the day down and tap Add cardio."],
+ ["How do I add my Garmin workouts?",/\b(garmin|polar|suunto|coros|wahoo|fitbit)\b|\b(import|sync|connect|link)\b.*\bwatch\b/,"BothPlates can read activity files from Garmin Connect and most other watch apps. Open Cardio, tap Log one you’ve already done, then Import from a watch. On connect.garmin.com, open the activity, tap the gear and choose Export File. Apple Watch needs a BothPlates iPhone app, which doesn’t exist yet."],
  ["How do I set my heart rate zones?",/\b(heart ?rate|hr) zones?\b|\bmax(imum)? heart ?rate\b/,"Open Cardio, then Heart rate zones. Enter your maximum if you know it. Otherwise the app estimates it from your age, and says so."],
  ["How do I log water?",/\b(log|add|track|record)\b.*\bwater\b/,"In Meals, tap +250, +500 or +750 under Water, or Custom for another amount."],
  ["How do I set my daily goals?",/\b(how|where)\b.*\b(set|change|edit|update)\b.*\b(target|goal)s?\b/,"In Meals, tap Edit goals to set water, calories, protein, carbs and fat."],
  ["How do I add my own food?",/\b(how|where)\b.*\b(add|log|enter|track) (an? |my |some )?(own |custom |new )?(food|meal)s?\b/,"In Meals, tap Add food, then Enter food manually to use your own numbers."],
  ["How do I lock my photos?",/\b(photo|picture)s?\b.*\b(pin|lock|hide|private|password)|\b(pin|lock|hide)\b.*\b(photo|picture)s?\b/,"Open Photos and tap Set photo PIN. There's no way to recover a forgotten photo PIN, so keep your original photos."],
- ["How do I keep the screen on?",/\bscreen\b.*\b(on|awake|off)\b/,"In Settings, under Workouts, turn on Keep screen on. It works while a workout is open, on phones that support it."],
+ ["How do I keep the screen on?",/\bscreen\b.*\b(on|awake|off)\b/,"In Settings, under Workouts, turn on Keep screen on. It works while a workout or cardio session is open, on phones that support it."],
  ["Where are my personal bests?",/\b(see|find|view|where|show)\b.*\b(personal bests?|pbs?|prs?)\b/,"Open Progress and look for Personal bests."]];
 const STARTER=["2,000 calories, two meals and a snack","Make me a vegan week","Give me 3 meals and 2 snacks","How much protein is in 150 g chicken?","Show today’s macros","What can I swap for chicken?","What’s for dinner?","Build my shopping list","I can train three days this week","How do I do a front squat?","What can I eat before training?","How long should I rest between sets?"];
 const QLIB=[...new Set([...STARTER,...APPQ.map(f=>f[0]),...FAQ.map(f=>f[0]),...PG.map(g=>"How do I do a "+g[0].toLowerCase()+"?")])];
@@ -7099,6 +7252,8 @@ let C=K.clean(ls.get(CK,[])),CS=K.cleanSet(ls.get(SK,null)),L=cleanLive(ls.get(L
 let mode="lift",range=30,metric="secs",paceAct="",histOf="all",lastID=null,from="cardio",liveFrom="cardio";
 const now=()=>Date.now(),U=()=>prefs.distUnit,A=id=>K.act(id,CS.own),DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],DL=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 const kg=()=>+ME()?.info?.wt||CS.wt||0,HZ=()=>K.heart(CS.hr,ME()?.info?.age);
+/* Imported sessions can be years old, so a date from another year says which. */
+const fday=t=>{const y=new Date(t).getFullYear();return fdate(t)+(y===new Date(now()).getFullYear()?"":" "+y)};
 const plural=(n,one,many=one+"s")=>n+" "+(n===1?one:many);
 const dt=(m,id)=>K.txt(K.dist(m,U(),A(id).pace)),sum=K.sum;
 const tile=(id,x="")=>`<span class="cv-i${x}" aria-hidden="true">${ic(A(id).ic)}</span>`;
@@ -7120,13 +7275,18 @@ function set(patch){
  toast("Storage is full, so this wasn't saved");return false;
 }
 /* If another tab has finished or changed the session, take its version. Writing this one back would bring a finished session to life. */
-function saveLive(){if(moved(LK)){sync();return true}if(L)L.seen=stale||now();return ls.set(LK,L)}
+function saveLive(){if(moved(LK)){sync();return true}if(L)L.seen=stale||now();wrote=true;return ls.set(LK,L)}
+/* Before a tap changes the session: catch up with other tabs first, so the change lands on the latest copy instead of being lost. */
+const fresh=()=>{if(moved(LK))sync();return !!L};
+/* Did this tab save the session last? Only one tab keeps saving a running session (see beat). */
+let wrote=false;
 /* When the app was last open, kept from a restart until the person has said whether they were still going. */
 let stale=0;
 function cleanLive(x){
- const seg=s=>Array.isArray(s)&&s[0]>0&&(s[1]===0||s[1]>=s[0]),steps=a=>(Array.isArray(a)?a:[]).filter(s=>Array.isArray(s)&&s.every(Number.isFinite));
+ const seg=s=>Array.isArray(s)&&s[0]>0&&(s[1]===0||s[1]>=s[0]),steps=a=>(Array.isArray(a)?a:[]).filter(s=>Array.isArray(s)&&s.every(Number.isFinite)),ok=(o,...ks)=>!!o&&typeof o==="object"&&ks.every(k=>Number.isFinite(o[k])),g=x?.gps,h=x?.hr;
  if(!x||x.v!==1||typeof x.id!=="string"||typeof x.act!=="string"||!Array.isArray(x.segs)||!x.segs.length||!x.segs.every(seg))return null;
- return {...x,iv:K.cleanIv(x.iv),mode:x.mode==="iv"&&!K.cleanIv(x.iv)?"open":x.mode,skip:+x.skip||0,cut:+x.cut||0,sk:{work:+x.sk?.work||0,rest:+x.sk?.rest||0},spd:steps(x.spd),inc:steps(x.inc),laps:steps(x.laps),read:steps(x.read),seen:+x.seen||x.segs.at(-1)[1]||x.segs.at(-1)[0]};
+ return {...x,iv:K.cleanIv(x.iv),mode:x.mode==="iv"&&!K.cleanIv(x.iv)?"open":x.mode,skip:+x.skip||0,cut:+x.cut||0,sk:{work:+x.sk?.work||0,rest:+x.sk?.rest||0},spd:steps(x.spd),inc:steps(x.inc),laps:steps(x.laps),read:steps(x.read),log:steps(x.log),km:(Array.isArray(x.km)?x.km:[]).filter(Number.isFinite),
+  gps:ok(g,"d","up","at","seen")?{...g,gaps:steps(g.gaps),recent:steps(g.recent),last:ok(g.last,"t","lat","lon")?g.last:null,alt:Number.isFinite(g.alt)?g.alt:null}:null,hr:ok(h,"n","sum","max")&&Array.isArray(h.z)&&h.z.length===5&&h.z.every(Number.isFinite)?h:null,seen:+x.seen||x.segs.at(-1)[1]||x.segs.at(-1)[0]};
 }
 
 /* ---- small shared pieces ---- */
@@ -7143,7 +7303,10 @@ function stepper(k,label,val,o={}){
  return `<div class="cv-st"><span class="cv-l" id="cvl-${k}">${label}</span><div><button type="button" class="stp" data-c="step" data-f="${k}" data-d="-1" aria-label="Less ${label.toLowerCase()}">${ic("minus")}</button><input inputmode="${o.whole?"numeric":"decimal"}" autocomplete="off" data-cf="${k}" value="${esc(val??"")}" placeholder="–" aria-labelledby="cvl-${k}"><button type="button" class="stp" data-c="step" data-f="${k}" data-d="1" aria-label="More ${label.toLowerCase()}">${ic("plus")}</button></div>${o.unit?`<small>${o.unit}</small>`:""}</div>`;
 }
 const seg=(name,opts,cur,label)=>`<div class="seg" role="group" aria-label="${label}">${opts.map(([v,t])=>`<button type="button" data-c="${name}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join("")}</div>`;
-const parse=v=>{const s=String(v??"").trim().replace(",",".");return s===""?undefined:Number(s)};
+/* What a person typed. A comma is a decimal comma, except in whole numbers such as 2,000 m, where it only groups the digits. */
+const parse=(v,whole)=>{let s=String(v??"").replace(/\s/g,"");if(whole)s=s.replace(/[,.](?=\d{3}(?!\d))/g,"");s=s.replace(",",".");return s===""?undefined:Number(s)};
+/* An element of the open sheet. A closed sheet keeps its old contents, so being on the page is not enough. */
+const inSheet=q=>$("#sheet").classList.contains("hide")?null:$("#sheetIn "+q);
 function count(el,to,o){if(el)countUp(el,to,o)}
 /* Two extra colours beside the person's accent: recovery is blue or amber, whichever is further from it. */
 function tones(){
@@ -7196,7 +7359,7 @@ const QUICK=["tread-walk","run","bike","row"];
 const recentActs=()=>[...new Set([...C.map(s=>s.act),...CS.fav])].filter(id=>K.ACTS[id]||CS.own.some(c=>c.id===id));
 function sessRow(s){
  const d=s.dist?K.dist(s.dist,U(),A(s.act).pace):null;
- return `<button type="button" class="cv-row" data-c="detail" data-id="${esc(s.id)}">${tile(s.act)}<span class="cv-tx"><b>${esc(s.n)}</b><small>${esc(fdate(s.ts))}${d?" · "+K.clock(s.secs):s.iv?" · "+plural(s.iv.done??s.iv.rounds,"round"):""}${s.rpe?" · effort "+s.rpe+"/10":""}</small></span><span class="cv-n">${d?d.v+"<em>"+d.u+"</em>":K.clock(s.secs)}</span></button>`;
+ return `<button type="button" class="cv-row" data-c="detail" data-id="${esc(s.id)}">${tile(s.act)}<span class="cv-tx"><b>${esc(s.n)}</b><small>${esc(fday(s.ts))}${d?" · "+K.clock(s.secs):s.iv?" · "+plural(s.iv.done??s.iv.rounds,"round"):""}${s.rpe?" · effort "+s.rpe+"/10":""}</small></span><span class="cv-n">${d?d.v+"<em>"+d.u+"</em>":K.clock(s.secs)}</span></button>`;
 }
 function hero(W){
  const g=W.g,[v,of,unit]=g?goalText(g,W.v):[Math.round(W.t.secs/60),"","min"],d=K.dist(W.t.dist,U());
@@ -7212,7 +7375,7 @@ function hero(W){
  </div></div>`;
 }
 function todayCard(){
- const due=K.matchDue(K.dueOn(CS,now()),C,now()),next=due.length?null:upcoming(),planned=due.length||next;
+ const due=K.matchDue(K.dueOn(CS,now()),C,now(),CS),next=due.length?null:upcoming(),planned=due.length||next;
  return `<section class="card cv-card"><div class="cv-h"><h2>Today</h2><button type="button" class="cv-lk" data-c="week">My week${ic("right")}</button></div>${due.map(dueRow).join("")||`<p class="cv-none">${next?`Nothing planned today. Next is <b>${esc(titleOf(next.x[0]))}</b> on ${DL[(next.d.getDay()+6)%7]}, ${esc(itemLine(next.x[0]))}.`:"Nothing planned. Add sessions to your week, or follow a plan that builds up for you."}</p>`}${planned?"":`<div class="cv-two"><button type="button" class="tb" data-c="week">${ic("cal")}Plan my week</button><button type="button" class="tb" data-c="planNew">${ic("flag")}Follow a plan</button></div>`}</section>`;
 }
 function pbTiles(n){
@@ -7226,7 +7389,7 @@ function render(){
  (C.length?`<section class="card cv-card"><div class="cv-h"><h2>Recent</h2><button type="button" class="cv-lk" data-c="allHist">All sessions${ic("right")}</button></div>${C.slice(0,3).map(sessRow).join("")}<button type="button" class="cv-add" data-c="logNew">${ic("plus")}Log one you’ve already done</button></section>`:
   `<section class="card cv-card"><div class="cv-h"><h2>Recent</h2></div><p class="cv-none">Your sessions show up here, in History and in Progress.</p><button type="button" class="cv-add" data-c="logNew">${ic("plus")}Log one you’ve already done</button></section>`)+
  (pb?`<section class="card cv-card"><div class="cv-h"><h2>Personal bests</h2><button type="button" class="cv-lk" data-c="bests">All${ic("right")}</button></div><div class="cv-pbs">${pb}</div></section>`:"")+
- `<div class="pref-group card">${row("goals","target","Goals",active?plural(active,"goal")+" set":"Weekly time, a first 5K, a longer ride")}${row("plan","flag","Training plan",P1?K.FOCUS[P1.focus][0]+(w<0?" · starts "+fdate(P1.start+"T12:00:00"):w>=P1.weeks?" · finished":` · week ${w+1} of ${P1.weeks}`):"Follow a plan next to your lifting")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Add your age or your max")}${row("charts","hubProgress","Cardio progress","Time, distance, pace and trends")}</div>`;
+ `<div class="pref-group card">${row("goals","target","Goals",active?plural(active,"goal")+" set":"Weekly time, a first 5K, a longer ride")}${row("plan","flag","Training plan",P1?K.FOCUS[P1.focus][0]+(w<0?" · starts "+fday(P1.start+"T12:00:00"):w>=P1.weeks?" · finished":` · week ${w+1} of ${P1.weeks}`):"Follow a plan next to your lifting")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Add your age or your max")}${row("charts","hubProgress","Cardio progress","Time, distance, pace and trends")}</div>`;
  runLap($("#cardioBody"),0,W.f);
  const n=$("#cvWk");if(n&&W.g?.t!=="wdist")count(n,+n.textContent,{d:900});
 }
@@ -7249,7 +7412,7 @@ function libDraw(){
 }
 function library(o={}){
  LB={q:"",cat:"all",pick:id=>setup(id),title:"Start cardio",...o};
- sheet(`<h3>${esc(LB.title)}</h3><input id="cvQ" class="inp cv-q" type="search" placeholder="Search activities" aria-label="Search activities" autocomplete="off" enterkeyhint="search"><div class="chips cv-cats" role="group" aria-label="Activity type">${[["all","All"],["fav","Favourites"],...K.PLACES.filter(p=>p[0]!=="own"||CS.own.length)].map(([k,t])=>`<button type="button" class="chip${k==="all"?" on":""}" data-c="cat" data-v="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}</div><div id="cvLib" class="cv-lib"></div>`);
+ sheet(`<h3>${esc(LB.title)}</h3>${LB.top||""}<input id="cvQ" class="inp cv-q" type="search" placeholder="Search activities" aria-label="Search activities" autocomplete="off" enterkeyhint="search"><div class="chips cv-cats" role="group" aria-label="Activity type">${[["all","All"],["fav","Favourites"],...K.PLACES.filter(p=>p[0]!=="own"||CS.own.length)].map(([k,t])=>`<button type="button" class="chip${k==="all"?" on":""}" data-c="cat" data-v="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}</div><div id="cvLib" class="cv-lib"></div>`);
  libDraw();
 }
 $("#sheet").addEventListener("input",ev=>{if(ev.target.id==="cvQ"){LB.q=ev.target.value;libDraw()}});
@@ -7267,11 +7430,12 @@ function ownForm(id){
  ownDraw();
 }
 function ownDraw(){
- $("#cvOwnB").innerHTML=`<p class="lbl">Icon</p><div class="cv-ics">${OWNICONS.map(i=>`<button type="button" data-c="ownIc" data-v="${i}" aria-pressed="${OW.ic===i}" aria-label="Icon ${OWNICONS.indexOf(i)+1}">${ic(i)}</button>`).join("")}</div>
+ $("#cvOwnB").innerHTML=`<p class="lbl">Icon</p><div class="cv-ics">${OWNICONS.map(i=>`<button type="button" data-c="ownIc" data-v="${i}" aria-pressed="${OW.ic===i}" aria-label="${i==="c-custom"?"General":K.act(i.slice(2)).n} icon">${ic(i)}</button>`).join("")}</div>
  <p class="lbl">What to track besides time</p><div class="cv-wrap">${Object.entries(OWNMET).map(([k,t])=>`<button type="button" class="chip${OW.m.includes(k)?" on":""}" data-c="ownM" data-v="${k}" aria-pressed="${OW.m.includes(k)}">${t}</button>`).join("")}</div>
  <p class="lbl">Usual effort</p>${seg("ownE",EFF.map((e,i)=>[i,e[1]]),EFF.findIndex(e=>String(e[0])===String(OW.met)),"Usual effort")}<p class="cap">Only used to estimate calories.</p>`;
 }
-DO.ownNew=()=>ownForm();DO.ownEdit=b=>ownForm(b.dataset.id);
+const FULL={own:40,goals:12,sched:28,day:4};
+DO.ownNew=()=>{if(CS.own.length>=FULL.own)toast(`You have ${FULL.own} activities of your own. Delete one first`);else ownForm()};DO.ownEdit=b=>ownForm(b.dataset.id);
 DO.ownIc=b=>{OW.ic=b.dataset.v;ownDraw()};DO.ownE=b=>{OW.met=EFF[+b.dataset.v][0];ownDraw()};
 DO.ownM=b=>{const k=b.dataset.v;OW.m=OW.m.includes(k)?OW.m.filter(x=>x!==k):[...OW.m,k];ownDraw()};
 DO.ownSave=()=>{
@@ -7349,13 +7513,14 @@ function nudge(k,d,cur,id){
  if(cur===undefined||!Number.isFinite(cur)){const s=k==="spd"?START.spd[id]||5:k==="inc"?START.inc[id]??0:START.res;return k==="spd"&&U()==="mi"?K.round(s/1.609344,0):s}
  const s=STEP[k](d<0?cur-.001:cur,id),n=cur/s;return Math.max(0,K.round((d>0?Math.floor(n+1e-6)+1:Math.ceil(n-1e-6)-1)*s,2));
 }
-const target=()=>$("#cvF")?F:view==="clive"?L:null;
-function applyStep(k,v){const o=target();if(!o)return;if(o===L)liveSetting(k,v);else{putValue(F,k,v);setupSync()}}
-const stepBy=b=>{const o=target(),i=b.parentElement.querySelector("input");if(o)applyStep(b.dataset.f,nudge(b.dataset.f,+b.dataset.d,parse(i.value),o.act))};
+/* The same steppers set up a session and steer the one in progress. Where the control sits decides which one it changes. */
+const target=el=>el.closest("#cvF")?F:el.closest("#liveBody")?L:null,stepVal=(i,o)=>parse(i.value,!["spd","inc","res"].includes(i.dataset.cf)&&(i.dataset.cf!=="dist"||["500","100"].includes(A(o.act).pace)));
+function applyStep(o,k,v){if(!o)return;if(o===L)liveSetting(k,v);else{putValue(F,k,v);setupSync()}}
+const stepBy=b=>{const o=target(b),i=b.parentElement.querySelector("input");if(o)applyStep(o,b.dataset.f,nudge(b.dataset.f,+b.dataset.d,stepVal(i,o),o.act))};
 let hold=0,holding=false;
 const letGo=()=>{clearTimeout(hold);clearInterval(hold)};
 DO.step=b=>{if(holding){holding=false;return}stepBy(b)};
-document.addEventListener("change",ev=>{const k=ev.target.dataset?.cf;if(k)applyStep(k,parse(ev.target.value))});
+document.addEventListener("change",ev=>{const i=ev.target,k=i.dataset?.cf,o=k&&target(i);if(o)applyStep(o,k,stepVal(i,o))});
 /* Hold a stepper to keep going. The click that follows the release is ignored. */
 document.addEventListener("pointerdown",ev=>{const b=ev.target.closest('[data-c="step"]');letGo();holding=false;if(!b||ev.button)return;hold=setTimeout(()=>{holding=true;hold=setInterval(()=>b.isConnected?stepBy(b):letGo(),110)},420)});
 for(const e of ["pointerup","pointercancel","blur"])window.addEventListener(e,letGo);
@@ -7364,7 +7529,8 @@ DO.fmin=b=>{F.secs=b.dataset.v*60;setupSync()};DO.fdist=b=>{F.dist=+b.dataset.v;
 DO.fiv=b=>{const p=IVS[+b.dataset.v];F.iv={...F.iv,work:p[1],rest:p[2],rounds:p[3]};setupSync()};
 DO.gps=b=>{if(set({gps:!CS.gps}))b.setAttribute("aria-checked",String(CS.gps))};
 DO.setup=b=>setup(b.dataset.id);
-DO.due=b=>{const x=K.dueOn(CS,now()).find(x=>x.key===b.dataset.key);if(x)setup(x.act,x)};
+/* Today's list may still be on screen after midnight, so yesterday's sessions can be started too. */
+DO.due=b=>{const y=new Date(now());y.setDate(y.getDate()-1);const x=[...K.dueOn(CS,now()),...K.dueOn(CS,+y)].find(x=>x.key===b.dataset.key);if(x)setup(x.act,x);else refresh()};
 
 /* ---- live session. The clock is worked out from wall time (see elapsed), so ticks only redraw it. ---- */
 let tick=0,counting=0,watch=null,beatAt=-1,wasPhase="";
@@ -7385,14 +7551,16 @@ DO.begin=()=>{
  // What was set last time comes back next time. Planned targets don't replace the person's own.
  if(!f.plan&&!f.link)set({last:{...CS.last,[f.act]:f.mode==="iv"?{mode:"iv",iv:f.iv,spd:f.spd,inc:f.inc,res:f.res}:f.mode==="dist"?{...keep,iv:undefined,secs:undefined}:{...keep,iv:undefined,dist:undefined}}});
  if(prefs.cardioCues||prefs.sound)initAudio();
- L={v:1,id:"c"+now(),act:f.act,n:A(f.act).n,title:f.title,mode:f.mode,secs:f.mode==="time"?f.secs:0,dist:f.mode==="dist"?f.dist:0,iv:f.mode==="iv"?K.cleanIv(f.iv):undefined,segs:[],skip:0,cut:0,sk:{work:0,rest:0},
+ L={v:1,id:"c"+now(),log:[],km:[],act:f.act,n:A(f.act).n,title:f.title,mode:f.mode,secs:f.mode==="time"?f.secs:0,dist:f.mode==="dist"?f.dist:0,iv:f.mode==="iv"?K.cleanIv(f.iv):undefined,segs:[],skip:0,cut:0,sk:{work:0,rest:0},
   spd:f.spd?[[0,f.spd]]:[],inc:f.inc!==undefined?[[0,f.inc]]:[],res:f.res,gps:K.outdoor(f.act)&&CS.gps&&navigator.geolocation?K.gpsNew():null,laps:[],read:[],hr:null,plan:f.plan,link:f.link,seen:now()};
  closeSheet();liveFrom=f.link?"work":["home","cardio","plan"].includes(view)?view:"cardio";gpsOn();
  counting=3;show("clive");cue("tick");clearTimeout(tick);tick=setTimeout(countDown,1000);
 };
 function countDown(){if(!L||!counting)return;counting--;if(!counting){startClock();return}const b=$("#lvT");if(b){b.textContent=counting;if(!reduced)b.animate([{transform:"scale(1.35)",opacity:.2},{transform:"none",opacity:1}],{duration:320,easing:"ease-out"})}cue("tick");tick=setTimeout(countDown,1000)}
+/* A quick second tap lands on the button that took the first one's place, so it is ignored. */
+let flip=0;const bounced=b=>!!b&&now()-flip<500;
 function startClock(){
- clearTimeout(tick);counting=0;if(!L)return;
+ clearTimeout(tick);counting=0;if(!L)return;flip=now();
  L.segs=[[now(),0]];if(L.gps)L.gps=K.gpsNew();wasPhase="";beatAt=-1;
  if(!saveLive())toast("Storage is full. Keep the app open until you finish");
  cue("work");say("Session started");renderLive();beat(true);keepAwake();
@@ -7401,19 +7569,26 @@ DO.startNow=()=>startClock();
 const goBack=v=>{if(v==="work"&&D)openWork();else show(v==="work"?"home":v)};
 DO.cancelStart=()=>{endLive();goBack(liveFrom)};
 function endLive(){clearTimeout(tick);counting=0;gpsOff();strapOff();L=null;ls.set(LK,null);keepAwake()}
-DO.pause=()=>{if(!run())return;L.segs.at(-1)[1]=now();if(L.gps)L.gps={...L.gps,last:null,recent:[]};gpsOff();saveLive();say("Paused");renderLive();beat(true);keepAwake()};
-DO.resume=()=>{if(!L||run())return;L.segs.push([now(),0]);beatTime=0;saveLive();gpsOn();cue("tick");say("Resumed");renderLive();beat(true);keepAwake()};
+DO.pause=b=>{if(bounced(b)||!fresh()||!run())return;const t=secsNow();flip=now();L.segs.at(-1)[1]=flip;if(L.gps)L.gps={...K.gpsQuiet(L.gps,t),last:null,recent:[]};jot(t);gpsOff();saveLive();say("Paused");renderLive();beat(true);keepAwake()};
+DO.resume=b=>{if(bounced(b)||!fresh()||run())return;flip=now();L.segs.push([flip,0]);beatTime=0;saveLive();gpsOn();cue("tick");say("Resumed");renderLive();beat(true);keepAwake()};
 DO.live=()=>{closeSheet();if(!L)return;if(view!=="clive")liveFrom=["work","home","cardio","plan"].includes(view)?view:"cardio";show("clive")};
 /* Skipping moves the plan on, not the clock. Skipped seconds never count as work, and a round cut before halfway isn’t a round done. */
-DO.skipPhase=()=>{const p=K.phaseAt(L.iv,secsNow()+L.skip);if(p.k==="done")return;if(L.sk[p.k]!==undefined)L.sk[p.k]+=p.left;if(p.k==="work"&&p.into<p.len/2)L.cut++;L.skip+=p.left;saveLive();beat(true);const q=K.phaseAt(L.iv,secsNow()+L.skip);if(run())cue(q.k==="work"?"work":q.k==="done"?"end":"rest")};
-DO.lap=()=>{const t=secsNow(),d=liveDist(t);if(!d||!run())return;const last=L.laps.at(-1)||[0,0];if(d.m-last[0]<10)return;L.laps.push([Math.round(d.m),K.round(t,1)]);saveLive();const p=K.pace(t-last[1],d.m-last[0],A(L.act).pace,U());toast(`Lap ${L.laps.length} · ${K.clock(t-last[1])}${p?" · "+K.txt(p):""}`)};
+DO.skipPhase=()=>{if(!fresh()||!L.iv)return;const p=K.phaseAt(L.iv,secsNow()+L.skip);if(p.k==="done")return;if(L.sk[p.k]!==undefined)L.sk[p.k]+=p.left;if(p.k==="work"&&p.into<p.len/2)L.cut++;L.skip+=p.left;saveLive();beat(true);const q=K.phaseAt(L.iv,secsNow()+L.skip);if(run())cue(q.k==="work"?"work":q.k==="done"?"end":"rest")};
+DO.lap=()=>{if(!fresh())return;const t=secsNow(),d=liveDist(t);if(!d||!run())return;const last=L.laps.at(-1)||[0,0];if(d.m-last[0]<10)return;L.laps.push([Math.round(d.m),K.round(t,1)]);saveLive();const p=K.pace(t-last[1],d.m-last[0],A(L.act).pace,U());toast(`Lap ${L.laps.length} · ${K.clock(t-last[1])}${p?" · "+K.txt(p):""}`)};
 function liveSetting(k,v){
- const o={act:L.act,iv:{},spd:L.spd.at(-1)?.[1],inc:L.inc.at(-1)?.[1],res:L.res};putValue(o,k,v);
+ if(!fresh())return;const o={act:L.act,iv:{},spd:L.spd.at(-1)?.[1],inc:L.inc.at(-1)?.[1],res:L.res};putValue(o,k,v);
  if(k==="res")L.res=o.res;
- else{const t=L.segs.length?K.round(secsNow(),1):0,last=L[k].at(-1),x=o[k]??0;if(last&&(t-last[0]<4||last[1]===x))last[1]=x;else L[k].push([L[k].length?t:0,x])}
+ else{const t=L.segs.length?K.round(secsNow(),1):0,last=L[k].at(-1),x=o[k]??0;if(last&&(t-last[0]<4||last[1]===x))last[1]=x;else L[k].push([L[k].length||t>60?t:0,x])}
  for(const i of document.querySelectorAll("#liveBody [data-cf]"))i.value=shown(i.dataset.cf,L);
  clearTimeout(liveSetting.t);liveSetting.t=setTimeout(()=>{if(L?.segs.length)saveLive()},400);if(L.segs.length)paint(secsNow());
 }
+/* When the planned time is up. Skipped parts bring it forward. */
+const planOf=()=>L.mode==="time"?L.secs:L.iv?Math.max(0,K.ivTotal(L.iv)-L.skip):0;
+/* Notes the totals so far, once a minute and when the planned time is up. If the clock runs on after the person stops, the session can
+   then be cut back to any moment, with the distance and heart rate it had there. */
+function jot(t){const g=L.gps,h=L.hr;if(g||h)L.log.push([t,g?.d||0,g?.up||0,h?.n||0,h?.sum||0,h?.max||0,...(h?.z||[0,0,0,0,0])].map(x=>K.round(x,1)))}
+/* When a belt setting was first known. The first minute counts as the start: that is how long it takes to type it in. */
+const known=steps=>steps.find(s=>s[1]>0)?.[0]??Infinity;
 /* Distance only ever comes from GPS or from a belt speed the person set. With neither, there is no live distance. */
 function liveDist(t){if(L.gps&&L.gps.seen)return {m:L.gps.d,src:"gps"};if(belt(L.act)&&L.spd.some(s=>s[1]>0))return {m:K.beltDist(L.spd,t),src:"speed"};return null}
 
@@ -7422,11 +7597,21 @@ function gpsOn(){
  if(!L?.gps||watch!==null||!navigator.geolocation)return;
  watch=navigator.geolocation.watchPosition(p=>{
   if(!L?.gps||!run())return;
-  const c=p.coords,at=secsNow(),step=U()==="mi"?K.MI:1000,was=L.gps.d,t0=L.gps.recent.at(-1)?.[0]??at;
+  const c=p.coords,at=secsNow(),was=L.gps.d,t0=L.gps.recent.at(-1)?.[0]??at,cross=(step,f)=>{for(let k=Math.floor(was/step)+1;k*step<=L.gps.d;k++)f(k,K.round(t0+(at-t0)*(k*step-was)/Math.max(1,L.gps.d-was),1))},step=U()==="mi"?K.MI:1000;
   L.gps=K.gpsStep(L.gps,{t:p.timestamp||now(),at,lat:c.latitude,lon:c.longitude,acc:c.accuracy,alt:c.altitude,altAcc:c.altitudeAccuracy??99},K.CAP[A(L.act).fam]);
-  for(let k=Math.floor(was/step)+1;k*step<=L.gps.d;k++){const s=t0+(at-t0)*(k*step-was)/Math.max(1,L.gps.d-was),prev=L.laps.at(-1);if(!prev||(k*step>prev[0]&&s>prev[1])){L.laps.push([Math.round(k*step),K.round(s,1)]);cue("tick");say(`${k} ${U()}, ${K.clock(s)}`)}}
- },e=>{if(e.code===1){gpsOff();if(L){L.gps=null;saveLive()}toast("Location is off. Add your distance when you finish");if(view==="clive"&&L?.segs.length)renderLive()}},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  L.gps.lost=false;
+  cross(step,(k,s)=>{const prev=L.laps.at(-1);if(!prev||(k*step>prev[0]&&s>prev[1])){L.laps.push([Math.round(k*step),s]);cue("tick");say(`${k} ${U()}, ${K.clock(s)}`)}});
+  // The 1, 5 and 10 km bests need times at whole kilometres, whatever the splits are in.
+  if(step!==1000)cross(1000,(k,s)=>{if(L.km.length===k-1&&s>(L.km.at(-1)||0))L.km.push(s)});
+ },e=>{
+  if(e.code!==1)return;gpsOff();if(!L?.gps)return;
+  // Some phones withdraw permission while they are locked. What was measured is kept, and the app asks again when it is back in view.
+  if(L.gps.seen){if(!L.gps.lost)toast("Location stopped. Your distance so far is kept");L.gps.lost=true}else{L.gps=null;toast("Location is off. Add your distance when you finish")}
+  saveLive();if(view==="clive"&&L?.segs.length)renderLive();
+ },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
 }
+/* Back in view: a watch that went quiet behind a locked screen does not always wake up by itself, so start it again. */
+function gpsWake(){if(run()&&L.gps&&(watch===null||now()-L.gps.seen>5e3)){gpsOff();gpsOn()}}
 function gpsOff(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}}
 /* One way in for any live heart rate: a Bluetooth strap here, or a native app later. Readings more than 5 seconds apart leave a gap. */
 let beatTime=0;
@@ -7452,7 +7637,7 @@ DO.strap=async()=>{
  }catch(e){if(e.name!=="NotFoundError")toast("Couldn’t connect. Wet the strap, wear it and try again")}
 };
 DO.hr=()=>{sheet(`<h3>Heart rate now</h3><p class="mut">Type the number on your watch or the machine.</p><div class="sb"><input id="cvBpm" class="inp" inputmode="numeric" maxlength="3" placeholder="e.g. 135" aria-label="Beats per minute"><button type="button" class="red" data-c="hrSave">Add</button></div><p class="err2" id="cvErr" role="alert"></p>`);setTimeout(()=>$("#cvBpm")?.focus(),60)};
-DO.hrSave=()=>{const v=parse($("#cvBpm").value);if(!L)return closeSheet();if(!(v>=30&&v<=240)){$("#cvErr").textContent="Enter 30 to 240 beats per minute.";return}L.read.push([Math.round(secsNow()),Math.round(v)]);saveLive();closeSheet();if(view==="clive"){renderLive();beat(true)}};
+DO.hrSave=()=>{const v=parse($("#cvBpm").value);if(!L)return closeSheet();if(!(v>=30&&v<=240)){$("#cvErr").textContent="Enter 30 to 240 beats per minute.";return}if(!fresh())return closeSheet();L.read.push([Math.round(secsNow()),Math.round(v)]);saveLive();closeSheet();if(view==="clive"){renderLive();beat(true)}};
 
 /* ---- drawing it. The dial is a machined stopwatch cut from the same steel and rubber as the rest plate. ---- */
 const DR=131,DL2=2*Math.PI*DR;
@@ -7521,13 +7706,13 @@ function paint(t){
  }
  root.dataset.ph=ph;ringTo(part(t),on?part(t+1):part(t));
  const lp=$("#lvLap");if(lp)lp.disabled=!d||d.m<10;
- const o=[],p=d&&d.m>=50?K.pace(t,d.m,a.pace,U()):null,up=d?.src==="gps"?L.gps.up:belt(L.act)&&L.inc.some(s=>s[1]>0)?K.beltClimb(L.spd,L.inc,t):0;
+ const from=d?.src==="speed"?known(L.spd):0,late=from>60,o=[],p=d&&d.m>=50?K.pace(t-(late?from:0),d.m,a.pace,U()):null,up=d?.src==="gps"?L.gps.up:d?K.beltClimb(L.spd,L.inc,t):0;
  if(L.iv){const s=worked(t);o.push(["work","Work",K.clock(s.work)],["rest","Recover",K.clock(s.rest)],["tot","Total",K.clock(t)])}
- if(L.gps||d){const v=d?K.dist(d.m,U(),a.pace):{v:"–",u:""};o.push(["dist","Distance",v.v,v.u,!d?"Finding GPS":d.src==="gps"?L.gps.gap>25?"GPS had a gap":"GPS":"From belt speed"])}
- if(d?.src==="gps"){const g=K.gpsPace(L.gps),n=g&&K.pace(g.secs,g.m,a.pace,U());o.push(["now",a.pace==="speed"?"Speed now":"Pace now",n?n.v:"–",n?.u])}
+ if(L.gps||d){const v=d?K.dist(d.m,U(),a.pace):{v:"–",u:""};o.push(["dist","Distance",v.v,v.u,!d?"Finding GPS":d.src==="gps"?on&&t-L.gps.at>25?"No GPS signal":K.gpsGap(L.gps,t)>25?"GPS had a gap":"GPS":late?"Since "+K.clock(from):"From belt speed"])}
+ if(d?.src==="gps"){const g=t-L.gps.at<=15?K.gpsPace(L.gps):null,n=g&&K.pace(g.secs,g.m,a.pace,U());o.push(["now",a.pace==="speed"?"Speed now":"Pace now",n?n.v:"–",n?.u])}
  if(d)o.push(["avg",a.pace==="speed"?"Avg speed":"Avg pace",p?p.v:"–",p?.u]);
- if(up>=1&&a.m.includes("elev")||up>=1&&belt(L.act))o.push(["up","Climbed",K.elev(up,U()).v,K.elev(up,U()).u,d.src==="gps"?"GPS":"From incline"]);
- if(kg()&&a.m.includes("kcal")){const e=K.energy({act:L.act,secs:Math.max(1,t),dist:d?.m,inc:K.meanStep(L.inc,t)},kg(),CS.own);o.push(["kcal","Active kcal",String(e),"","Estimate"])}
+ if(up>=1&&a.m.includes("elev"))o.push(["up","Climbed",K.elev(up,U()).v,K.elev(up,U()).u,d.src==="gps"?"GPS":"From incline"]);
+ if(kg()&&a.m.includes("kcal")){const e=K.energy({act:L.act,secs:Math.max(1,t),...(d?.src==="speed"?{spd:K.meanStep(L.spd,t)}:{dist:d?.m}),inc:K.meanStep(L.inc,t)},kg(),CS.own);o.push(["kcal","Active kcal",String(e),"","Estimate"])}
  tiles(o.slice(0,6));paintHR();
  const lack=[a.m.includes("dist")&&!d&&!L.gps?"distance":"",a.m.includes("floors")?"floors":"",a.m.includes("elev")&&!d&&!L.gps?"climb":""].filter(Boolean);txt("#lvHint",lack.length?`Add your ${lack.join(" and ")} when you finish.`:"");
 }
@@ -7540,12 +7725,16 @@ function beat(snap=false){
  if(on&&L.iv){
   const p=K.phaseAt(L.iv,t+L.skip),key=String(p.i);
   if(key!==wasPhase){if(wasPhase!==""&&!snap&&p.into<3)cue(p.k==="work"?"work":p.k==="done"?"end":"rest");if(!snap||wasPhase==="")say(p.k==="done"?"All rounds done":PH[p.k]+(p.k==="work"?`, round ${p.round} of ${L.iv.rounds}`:""));wasPhase=key}
-  else if(!snap&&p.k!=="done"&&p.left<=3.1&&p.left>.2)cue("tick");
+  else if(!snap&&p.k!=="done"&&p.left<=3.1&&p.left>.2){cue("tick");if(view==="clive"&&!reduced)$("#lvT")?.animate([{transform:"scale(1.09)"},{transform:"none"}],{duration:300,easing:"ease-out"})}
  }
+ if(on&&(L.gps||L.hr)){const was=L.log.at(-1)?.[0]||0,end=planOf();if(t-was>=60||(end&&was<end&&t>=end))jot(t)}
  const d=L.mode==="dist"?liveDist(t):null;
  if(on&&!L.hit&&((L.mode==="time"&&t>=L.secs)||(d&&d.m>=L.dist))){L.hit=true;saveLive();if(!snap&&(d||t-L.secs<4)){cue("end");say("Target reached");if(view!=="clive")toast(L.n+": target reached")}}
  if(view==="clive"&&!counting)paint(t);
- bar(t);if(on&&Math.floor(t/10)!==beatAt){beatAt=Math.floor(t/10);saveLive()}
+ bar(t);
+ // Saved every ten seconds, by one tab: the one with the GPS or the strap, or the one that saved last. A second open tab only takes over
+ // when the first goes quiet. Its copy of the heart rate is always a little behind.
+ if(on&&Math.floor(t/10)!==beatAt){beatAt=Math.floor(t/10);if(watch!==null||strap||wrote||now()-beatTime<15e3||now()-L.seen>15e3)saveLive()}
 }
 /* The strip under the header while a session is open and another screen is showing. */
 function bar(t){
@@ -7555,97 +7744,193 @@ function bar(t){
 }
 
 /* ---- finishing, and typing in a session by hand: one form for both ---- */
-let FM=null,sure="";
+let FM=null,sure=new Set(),warnedAt=0;
+/* A warning is passed by saving again, once the person has had time to read it. Each one is asked separately. */
+const passed=k=>{if(sure.has(k))return true;sure.add(k);warnedAt=now();return false},tooSoon=()=>now()-warnedAt<700,noWarnings=()=>{sure.clear();warnedAt=0};
 const FIELDS={dist:["Distance",0],elev:["Elevation gain",0],floors:["Floors",1],inc:["Average incline",0],res:["Level",0],avg:["Average heart rate",1],max:["Highest heart rate",1],kcal:["Machine calories",1]};
 const fieldUnit=k=>{const mi=U()==="mi",m=["500","100"].includes(A(FM.act).pace);return k==="dist"?m?"m":mi?"mi":"km":k==="elev"?mi?"ft":"m":k==="inc"?"%":k==="avg"||k==="max"?"bpm":k==="kcal"?"kcal":""};
 const toShow=(k,v)=>v===undefined?"":k==="dist"?fieldUnit("dist")==="m"?v:K.round(v/(U()==="mi"?K.MI:1000),3):k==="elev"&&U()==="mi"?Math.round(v/K.FT):v;
 const fromShow=(k,v)=>v===undefined?undefined:k==="dist"?fieldUnit("dist")==="m"?v:v*(U()==="mi"?K.MI:1000):k==="elev"&&U()==="mi"?v*K.FT:v;
-function fieldsOf(id){const m=A(id).m;return [m.includes("dist")&&"dist",m.includes("elev")&&id!=="incline-walk"&&"elev",m.includes("floors")&&"floors",m.includes("inc")&&"inc",m.includes("res")&&"res",m.includes("hr")&&"avg",m.includes("hr")&&"max",m.includes("kcal")&&"kcal"].filter(Boolean)}
+function fieldsOf(id){const m=A(id).m;return [m.includes("dist")&&"dist",m.includes("elev")&&"elev",m.includes("floors")&&"floors",m.includes("inc")&&"inc",m.includes("res")&&"res",m.includes("hr")&&"avg",m.includes("hr")&&"max",m.includes("kcal")&&"kcal"].filter(Boolean)}
+const whole=k=>["min","sec","done","elev"].includes(k)||!!FIELDS[k]?.[1]||(k==="dist"&&fieldUnit("dist")==="m");
+/* What the boxes started with. A distance in miles is shown rounded, so a box nobody touched gives back the exact figure, not the rounded one. */
 function formHTML(v){
- const w=Math.floor(v.secs/60)||"",s=v.secs?v.secs%60:"",f=k=>`<label class="fl"><span>${k==="res"&&["row","skierg"].includes(FM.act)?"Damper":FIELDS[k][0]}${fieldUnit(k)?` (${fieldUnit(k)})`:""}</span><input class="inp" inputmode="${FIELDS[k][1]?"numeric":"decimal"}" autocomplete="off" maxlength="8" data-fk="${k}" value="${esc(toShow(k,v[k]))}"></label>`,L1=fieldsOf(FM.act);
- return `<div class="g2"><label class="fl"><span>Minutes</span><input class="inp" inputmode="numeric" autocomplete="off" maxlength="4" data-fk="min" value="${w}"></label><label class="fl"><span>Seconds</span><input class="inp" inputmode="numeric" autocomplete="off" maxlength="2" data-fk="sec" value="${s}"></label>${L1.map(f).join("")}</div>`;
+ FM.was={...v};
+ const w=Math.floor(v.secs/60)||"",s=v.secs?v.secs%60:"",f=k=>`<label class="fl"><span>${k==="res"&&["row","skierg"].includes(FM.act)?"Damper":FIELDS[k][0]}${fieldUnit(k)?` (${fieldUnit(k)})`:""}</span><input class="inp" inputmode="${whole(k)?"numeric":"decimal"}" autocomplete="off" maxlength="8" data-fk="${k}" value="${esc(toShow(k,v[k]))}"></label>`,L1=fieldsOf(FM.act);
+ return `<div class="g2 cv-g"><label class="fl"><span>Minutes</span><input class="inp" inputmode="numeric" autocomplete="off" maxlength="4" data-fk="min" value="${w}"></label><label class="fl"><span>Seconds</span><input class="inp" inputmode="numeric" autocomplete="off" maxlength="2" data-fk="sec" value="${s}"></label>${L1.map(f).join("")}</div>`;
 }
+const box=k=>$(`#sheetIn [data-fk="${k}"]`),untouched=e=>e.value===e.defaultValue;
 /* Reads the form. Returns {v} or {err, el}. Nothing is guessed: an empty box is left out of the session. */
 function readForm(){
- const g=k=>$(`#sheetIn [data-fk="${k}"]`),n=k=>parse(g(k)?.value),bad=(k,err)=>({err,el:g(k)}),v={};
+ const g=box,n=k=>parse(g(k)?.value,whole(k)),bad=(k,err)=>({err,el:g(k)}),v={};
  const mi=n("min")??0,se=n("sec")??0;
  if(!Number.isInteger(mi)||mi<0||mi>1440)return bad("min","Enter whole minutes.");if(!Number.isInteger(se)||se<0||se>59)return bad("sec","Seconds go from 0 to 59.");
  v.secs=mi*60+se;if(v.secs<10)return bad("min","Enter how long it took.");if(v.secs>86400)return bad("min","That’s more than a day.");
  const lim={dist:[1,1e6,"distance"],elev:[0,2e4,"climb"],floors:[0,5000,"number of floors"],inc:[0,45,"incline"],res:[0,100,"level"],avg:[30,240,"heart rate"],max:[30,240,"heart rate"],kcal:[1,2e4,"number of calories"]};
- for(const k of fieldsOf(FM.act)){const x=fromShow(k,n(k));if(x===undefined)continue;const [lo,hi,t]=lim[k];if(!(x>=lo&&x<=hi))return bad(k,"Check the "+t+".");v[k]=["dist","elev","floors","avg","max","kcal"].includes(k)?Math.round(x):K.round(x,1)}
+ for(const k of fieldsOf(FM.act)){const e=g(k),x=untouched(e)?FM.was[k]:fromShow(k,n(k));if(x===undefined)continue;const [lo,hi,t]=lim[k];if(!(x>=lo&&x<=hi))return bad(k,"Check the "+t+".");v[k]=["dist","elev","floors","avg","max","kcal"].includes(k)?Math.round(x):K.round(x,1)}
  if(v.avg&&v.max&&v.max<v.avg)return bad("max","The highest heart rate can’t be below the average.");
- if(v.dist&&K.tooFast(FM.act,v.dist,v.secs)&&sure!=="fast"){sure="fast";return bad("dist","That works out at "+K.txt(K.speed(v.dist/v.secs*3.6,U()))+", which looks too fast. Fix it, or tap save again to keep it. It won’t count towards bests.")}
+ if(v.dist&&K.tooFast(FM.act,v.dist,v.secs)&&!passed("fast"))return bad("dist","That works out at "+K.txt(K.speed(v.dist/v.secs*3.6,U()))+", which looks too fast. Fix it, or tap save again to keep it. It won’t count towards bests.");
  return {v};
 }
-const roundsBox=n=>`<div class="g2"><label class="fl"><span>Rounds done</span><input class="inp" inputmode="numeric" maxlength="2" data-fk="done" value="${n}"></label></div>`,roundsOf=iv=>Math.max(0,Math.min(iv.rounds,Math.round(parse($('#sheetIn [data-fk="done"]')?.value))||0));
+const roundsBox=n=>`<div class="g2 cv-g"><label class="fl"><span>Rounds done</span><input class="inp" inputmode="numeric" maxlength="2" data-fk="done" value="${n}"></label></div>`,roundsOf=iv=>Math.max(0,Math.min(iv.rounds,Math.round(parse(box("done")?.value))||0));
 const formErr=r=>{$("#cvErr").textContent=r.err;if(r.el){r.el.classList.add("err");r.el.focus()}};
-$("#sheet").addEventListener("input",ev=>{if(ev.target.dataset.fk){ev.target.classList.remove("err");if($("#cvErr"))$("#cvErr").textContent="";sure=""}});
-/* Builds a session record from form values. Energy is the person's own figure if they typed one, otherwise an estimate. */
+$("#sheet").addEventListener("input",ev=>{
+ const k=ev.target.dataset.fk;if(!k)return;ev.target.classList.remove("err");if($("#cvErr"))$("#cvErr").textContent="";noWarnings();
+ if(k!=="min"&&k!=="sec")return;const len=60*(parse(box("min").value,true)||0)+(parse(box("sec").value,true)||0),w=$("#cvWhen");if(!(len>0&&len<=86400))return;
+ if(FM.live)cutTo(len);
+ // A session logged just now started that long ago. Making an old one longer keeps its start, unless it would then end in the future: in
+ // that case it began earlier. Either way the box shows it, so what is saved is what was on screen.
+ else if(w&&w.value===FM.when){const e=FM.edit;FM.start=!e?0:e.start+len*1000>now()?e.ts-len*1000:e.start;w.value=FM.when=stamp(FM.start||now()-len*1000)}
+});
+/* Builds a session record from form values. A figure with no box on this form stays as it was: the activity may have been deleted, or the
+   session may have come from a watch. Calories are the person's own if they typed some, otherwise an estimate made afterwards. */
 function build(base,v){
- const s={...base,secs:v.secs};for(const k of ["dist","elev","floors","inc","res"]){if(v[k]===undefined||v[k]==="")delete s[k];else s[k]=v[k]}
- const same=base.hr&&base.hr.avg===v.avg&&base.hr.max===v.max;if(v.avg||v.max)s.hr=same?base.hr:{avg:v.avg,max:v.max,src:"typed"};else delete s.hr;
- if(v.kcal&&(v.kcal!==base.kcal||base.kcalSrc!=="est")){s.kcal=v.kcal;s.kcalSrc=base.kcal===v.kcal&&base.kcalSrc==="device"?"device":"typed"}else{delete s.kcal;delete s.kcalSrc;estimate(s)}
+ const s={...base,secs:v.secs},on=fieldsOf(FM.act);
+ for(const k of ["dist","elev","floors","inc","res"])if(on.includes(k)){if(v[k]===undefined)delete s[k];else s[k]=v[k]}
+ if(s.elev!==base.elev)delete s.elevSrc;
+ if(on.includes("avg")){const same=base.hr&&base.hr.avg===v.avg&&base.hr.max===v.max;if(v.avg||v.max)s.hr=same?base.hr:{avg:v.avg,max:v.max,src:"typed"};else delete s.hr}
+ if(on.includes("kcal")){if(v.kcal){s.kcal=v.kcal;s.kcalSrc=base.kcal===v.kcal&&base.kcalSrc==="device"?"device":"typed"}else{delete s.kcal;delete s.kcalSrc}}
  return s;
 }
 function estimate(s){if(s.kcalSrc&&s.kcalSrc!=="est")return s;const e=A(s.act).m.includes("kcal")?K.energy(s,kg(),CS.own):0;if(e){s.kcal=e;s.kcalSrc="est"}else{delete s.kcal;delete s.kcalSrc}return s}
 
+/* What was measured up to time t: all of it, or the part before the person stopped if the clock ran on. A target is never taken as a result,
+   and a distance that only covers part of the session is left out, because the pace worked out from it would be wrong. */
+function figures(t){
+ const part=t<secsNow()-1,r=part?K.logAt(L.log,t):null,o={secs:Math.round(t),res:L.res},g=L.gps?.seen?L.gps:null,h=r?{n:r[3],sum:r[4],max:r[5],z:r.slice(6)}:part?null:L.hr;
+ if(g&&(r||!part)){
+  const d=r?r[1]:g.d,up=r?r[2]:g.up;o.gap=K.gpsGap(g,t);
+  if(d>=1&&o.gap<=t*.25){o.dist=Math.round(d);o.distSrc="gps";if(up>=1)o.elev=Math.round(up)}else o.caught=d;
+ }else if(belt(L.act)){
+  const from=known(L.spd),up=K.beltClimb(L.spd,L.inc,t);
+  if(from<=60){o.dist=Math.round(K.beltDist(L.spd,t));o.distSrc="speed";if(up>=1&&L.inc[0][0]<=60){o.elev=Math.round(up);o.elevSrc="belt"}}else if(from<t)o.late=from;
+ }
+ const slope=K.meanStep(L.inc,t),said=L.read.filter(x=>x[0]<=t).map(x=>x[1]);if(slope)o.inc=K.round(slope,1);
+ if(h?.n>=1){o.avg=Math.round(h.sum/h.n);o.max=Math.round(h.max);o.hrSrc=L.hr.src;if(h.z.some(x=>x>=1))o.zones=h.z}
+ // One number typed in is that moment's heart rate. It takes two to say which was highest.
+ else if(said.length){o.avg=Math.round(said.reduce((a,b)=>a+b)/said.length);o.hrSrc="typed";if(said.length>1)o.max=Math.max(...said)}
+ if(L.iv)o.done=worked(t).done;
+ return o;
+}
+const fullChip=m=>`<button type="button" class="chip" data-c="fullDist">I did the full ${dt(m,FM.act)}</button>`;
 DO.finish=()=>{
- if(!L)return;if(run())DO.pause();
- const t=Math.round(secsNow()),d=liveDist(secsNow()),plan=L.mode==="time"?L.secs:L.iv?K.ivTotal(L.iv):0;
+ if(!fresh())return;if(run())DO.pause();
+ const all=secsNow(),t=Math.round(all),plan=Math.round(planOf());
  if(t<15){sheet(`<h3>That was ${plural(t,"second")}</h3><p class="mut">Too short to save. Keep going, or discard it.</p><div class="sb"><button type="button" class="danger" data-c="discard">Discard</button><button type="button" class="red" data-s="close">Keep going</button></div>`);return}
- const h=L.hr&&L.hr.n>0?{avg:Math.round(L.hr.sum/L.hr.n),max:L.hr.max}:L.read.length?{avg:Math.round(L.read.reduce((a,r)=>a+r[1],0)/L.read.length),max:Math.max(...L.read.map(r=>r[1]))}:{};
- const climb=d?.src==="gps"?L.gps.up:0,slope=L.inc.length?K.meanStep(L.inc,secsNow()):undefined;
- FM={act:L.act,live:true,plan,base:{hr:h.avg?{...h,src:L.hr?L.hr.src:"typed"}:undefined,dist:d?Math.round(d.m):undefined,distSrc:d?.src}};sure="";
- const v={secs:t,dist:d&&d.m>=1?Math.round(d.m):L.mode==="dist"?L.dist:undefined,elev:climb>=1?Math.round(climb):undefined,inc:slope?K.round(slope,1):undefined,res:L.res,avg:h.avg,max:h.max};
- const gap=L.gps&&L.gps.gap>25?`<p class="note">GPS was off for ${K.clock(L.gps.gap)}, most likely while the screen was locked, so the distance may be short.</p>`:"";
- sheet(`<h3>Check and save</h3><p class="mut">${esc(L.n)}. Add what you know and leave the rest blank.</p>${gap}${plan&&t>plan+30?`<div class="cv-wrap"><button type="button" class="chip" data-c="usePlan">Use the planned ${K.clock(plan)}</button></div>`:""}${formHTML(v)}${L.iv?roundsBox(worked(secsNow()).done):""}<p class="err2" id="cvErr" role="alert"></p><div class="sb"><button type="button" data-s="close">Back</button><button type="button" class="red" data-c="save">Save session</button></div><button type="button" class="cv-add dim" data-c="discard">Discard this session</button>`);
+ noWarnings();const v=figures(all);FM={act:L.act,live:true,plan,all,now:v,full:L.mode==="dist"?L.dist:0};
+ const chips=[plan&&t>plan+30?`<button type="button" class="chip" data-c="usePlan">Use the planned ${K.clock(plan)}</button>`:"",FM.full&&!v.dist?fullChip(FM.full):""].join("");
+ sheet(`<h3>Check and save</h3><p class="mut">${esc(L.n)}. Add what you know and leave the rest blank.</p><div id="cvTip" role="status">${tips(v)}</div>${chips?`<div class="cv-wrap">${chips}</div>`:""}${formHTML(v)}${L.iv?roundsBox(v.done):""}<p class="err2" id="cvErr" role="alert"></p><div class="sb"><button type="button" data-s="close">Back</button><button type="button" class="red" data-c="save">Save session</button></div><button type="button" class="cv-add dim" data-c="discard">Discard this session</button>`);
 };
-DO.usePlan=()=>{$('#sheetIn [data-fk="min"]').value=Math.floor(FM.plan/60);$('#sheetIn [data-fk="sec"]').value=FM.plan%60};
+/* Says what is missing, or was cut, and why. */
+function tips(v,cut=[]){
+ const o=[],names=[cut.includes("dist")?"distance":cut.includes("elev")?"climb":"",cut.includes("avg")||cut.includes("max")?"heart rate":"",cut.includes("done")?"rounds":""].filter(Boolean).join(" and ");
+ if(names)o.push(`${names[0].toUpperCase()+names.slice(1)} now ${/ and |rounds/.test(names)?"stop":"stops"} at ${K.clock(v.secs)} too.`);
+ if(v.gap>25)o.push(`GPS was off for ${K.clock(v.gap)}, most likely while the screen was locked${v.dist?", so the distance may be short.":`. It only caught ${dt(v.caught,L.act)}, so add the distance yourself.`}`);
+ if(v.late)o.push(`The belt speed was only set from ${K.clock(v.late)}, so add the distance from the machine.`);
+ return o.map(t=>`<p class="note">${t}</p>`).join("");
+}
+/* The time was changed, so what was measured stops there too. A box the person has typed in is left alone. */
+function cutTo(secs){
+ const v=figures(secs>FM.all-30?FM.all:secs),cut=[];
+ for(const k of ["dist","elev","inc","avg","max","done"]){
+  const e=box(k);if(!e||!untouched(e))continue;const t=String(k==="done"?v.done:toShow(k,v[k]));
+  if(e.value!==t){e.value=e.defaultValue=t;cut.push(k)}FM.was[k]=v[k];
+ }
+ FM.now=v;if(cut.length||!$("#cvTip").firstChild)$("#cvTip").innerHTML=tips(v,v.secs<FM.all-30?cut:[]);
+}
+DO.usePlan=()=>{box("min").value=Math.floor(FM.plan/60);box("sec").value=FM.plan%60;cutTo(FM.plan)};
+DO.fullDist=()=>{const e=box("dist");e.value=e.defaultValue=String(toShow("dist",FM.full));FM.was.dist=FM.full;e.classList.remove("err");noWarnings()};
 DO.discard=b=>{if(!arm(b,"Tap again to discard"))return;const link=L?.link;endLive();closeSheet();toast("Session discarded");goBack(link&&D?.start===link.w?"work":liveFrom)};
 DO.save=b=>{
- if(!L)return;const r=readForm();if(r.err){formErr(r);return}b.disabled=true;
- const v=r.v,all=secsNow(),end=v.secs<all-60?Math.round(K.wallAt(L,v.secs,now())):L.segs.at(-1)[1]||now(),start=L.segs[0][0],B=FM.base,linked=L.link&&D&&D.start===L.link.w&&D.cx?.some(x=>x.u===L.link.u),before=weekView(end),old=CS.goals.map(g=>K.goalState(g,C,now()).done);
- const s=build({id:L.id,act:L.act,n:L.n,ts:end,start,src:"live",cont:Math.min(v.secs,Math.round(K.longest(L,now()))),hr:B.hr},v);
+ if(tooSoon()||!fresh())return;const r=readForm();if(r.err){formErr(r);return}b.disabled=true;
+ const v=r.v,f=FM.now,all=secsNow(),end=v.secs<all-60?Math.round(K.wallAt(L,v.secs,now())):L.segs.at(-1)[1]||now(),start=L.segs[0][0],k=L.link,linked=k&&D&&D.start===k.w&&D.cx?.some(x=>x.u===k.u),before=weekView(end),old=CS.goals.map(g=>K.goalState(g,C,now()).done);
+ const s=build({id:L.id,act:L.act,n:L.n,ts:end,start,src:"live",cont:Math.min(v.secs,Math.round(K.longest(L,now()))),elev:f.elev,elevSrc:f.elevSrc,...(f.avg?{hr:{avg:f.avg,max:f.max,src:f.hrSrc}}:{})},v);
  if(L.iv)s.iv={...L.iv,done:roundsOf(L.iv),did:worked(Math.min(v.secs,all)).work};
- if(v.dist){s.distSrc=v.dist===B.dist?B.distSrc:"typed";if(s.distSrc!=="typed"&&L.laps.length)s.laps=L.laps.filter(l=>l[0]<=v.dist&&l[1]<=v.secs)}
- if(L.hr&&L.hr.z.some(x=>x>=1))s.zones=L.hr.z;
- if(L.plan)s.plan=L.plan;if(linked){s.sid="w"+D.start;s.slot=D.cx.find(x=>x.u===L.link.u).slot}
- const rec=K.cleanOne(s);if(!rec||!put(rec)){b.disabled=false;return}
- native("saved",rec);const u=L.link?.u;endLive();closeSheet();
- if(linked){cxDone(u,rec.id);return}
- lastID=rec.id;doneView(rec,before,old);
+ if(v.dist){s.distSrc=v.dist===f.dist?f.distSrc:"typed";if(s.distSrc!=="typed"){s.laps=L.laps.filter(l=>l[0]<=v.dist&&l[1]<=v.secs);s.km=L.km.filter((x,i)=>1000*(i+1)<=v.dist&&x<=v.secs)}}
+ if(f.zones){s.zones=f.zones;s.zest=HZ().est}
+ if(L.plan)s.plan=L.plan;if(linked){s.sid="w"+D.start;s.slot=D.cx.find(x=>x.u===k.u).slot}
+ // The workout it belongs to was finished first: it still belongs to it.
+ else if(k?.sid&&S.some(x=>x.id===k.sid)){s.sid=k.sid;s.slot=k.slot;s.wsecs=Math.min(k.wsecs,v.secs)}
+ const rec=K.cleanOne(estimate(s));if(!rec||!put(rec)){b.disabled=false;return}
+ native("saved",rec);endLive();closeSheet();
+ if(linked){cxDone(k.u,rec.id);return}
+ summary(rec,before,old);
 };
+/* The session is safe by now. If its summary cannot be drawn, that must not leave anyone on a dead timer. */
+function summary(s,before,old){lastID=s.id;try{doneView(s,before,old)}catch(e){console.error(e);show("cardio");toast("Session saved")}}
 
 /* ---- log or correct a session by hand ---- */
 const stamp=t=>{const d=new Date(t);return K.iso(t)+"T"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 function logForm(id,s,o={}){
- FM={act:id,edit:s||null,when:stamp(s?s.start:now()-1800e3),link:o.link||null,base:s||{},iv:s?.iv?{...s.iv}:o.iv?{...o.iv}:null,rpe:s?.rpe||0};sure="";
- const a=A(id),v=s?{...s,avg:s.hr?.avg,max:s.hr?.max,kcal:s.kcalSrc==="est"?undefined:s.kcal}:{secs:o.secs||0,dist:o.dist,inc:o.inc,res:o.res};
- sheet(`<div class="cv-sh">${tile(id," big")}<div><h3>${s?"Edit session":"Log a session"}</h3><p class="mut">${esc(s?s.n:a.n)}</p></div></div>${o.link?"":`<label class="fl"><span>Started</span><input class="inp" type="datetime-local" id="cvWhen" value="${FM.when}" max="${stamp(now())}"></label>`}${formHTML(v)}${FM.iv?roundsBox(FM.iv.done??FM.iv.rounds):""}
+ FM={act:id,edit:s||null,start:s?s.start:0,when:stamp(s?s.start:now()-(o.secs||0)*1000),link:o.link||null,base:s||{},full:o.dist||0,iv:s?.iv?{...s.iv}:o.iv?{...o.iv}:null,rpe:s?.rpe||0};noWarnings();
+ const a=A(id),v=s?{...s,avg:s.hr?.avg,max:s.hr?.max,kcal:s.kcalSrc==="est"?undefined:s.kcal}:{secs:o.secs||0,inc:o.inc,res:o.res};
+ sheet(`<div class="cv-sh">${tile(id," big")}<div><h3>${s?"Edit session":"Log a session"}</h3><p class="mut">${esc(s?s.n:a.n)}</p></div></div>${o.link?"":`<label class="fl"><span>Started</span><input class="inp" type="datetime-local" id="cvWhen" value="${FM.when}" max="${stamp(now())}"></label>`}${FM.full?`<div class="cv-wrap">${fullChip(FM.full)}</div>`:""}${formHTML(v)}${FM.iv?roundsBox(FM.iv.done??FM.iv.rounds):""}
  <p class="lbl">How hard was it?</p><div class="rpe" id="cvRpe">${rpeButtons(FM.rpe,"formRpe")}</div><label class="fl"><span>Notes (optional)</span><input class="inp" id="cvNote" maxlength="500" value="${esc(s?.note||"")}" autocomplete="off"></label>
  <p class="err2" id="cvErr" role="alert"></p><div class="sb"><button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="logSave">Save session</button></div>`);
 }
 const rpeButtons=(on,c)=>[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" class="${n===on?"on":""}" data-c="${c}" data-v="${n}" aria-pressed="${n===on}" aria-label="Effort ${n} out of 10">${n}</button>`).join("");
 DO.formRpe=b=>{const n=+b.dataset.v;FM.rpe=FM.rpe===n?0:n;$("#cvRpe").querySelectorAll("button").forEach(x=>{const on=+x.dataset.v===FM.rpe;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))})};
-DO.logNew=()=>library({title:"Log a session",pick:id=>logForm(id)});DO.logThis=()=>logForm(F.act);
+DO.logNew=()=>library({title:"Log a session",top:`<button type="button" class="cv-add cv-imp" data-c="importHelp">${ic("watch")}Import from a watch</button>`,pick:id=>logForm(id)});DO.logThis=()=>logForm(F.act);
 DO.logSave=b=>{
- const r=readForm();if(r.err){formErr(r);return}
- const e=FM.edit,v=r.v,w=$("#cvWhen"),start=w&&(e||w.value!==FM.when)?+new Date(w.value):now()-v.secs*1000;
- if(!(start>0)){formErr({err:"Choose when it started.",el:w});return}if(start+v.secs*1000>now()+6e4){formErr({err:"That would end in the future. Check the start time.",el:w});return}
- const keep=e&&Math.abs(start-e.start)<6e4&&v.secs===e.secs,s=build({...(e||{id:"c"+now(),act:FM.act,n:A(FM.act).n,src:"log"})},v);
- s.start=keep?e.start:start;s.ts=keep?e.ts:Math.min(now(),start+v.secs*1000);
- if(e&&v.dist!==e.dist){s.distSrc="typed";delete s.laps}else if(!e&&v.dist)s.distSrc="typed";
- if(e&&v.secs!==e.secs){delete s.cont;delete s.laps;if(s.src==="live")s.src="log"}
+ if(tooSoon())return;const r=readForm();if(r.err){formErr(r);return}
+ // The box holds minutes, and an hour that happens twice when the clocks go back. Untouched, it means the exact time already on record.
+ const e=FM.edit,v=r.v,w=inSheet("#cvWhen"),start=w&&w.value!==FM.when?+new Date(w.value):FM.start||now()-v.secs*1000,kept=e&&start===e.start&&v.secs===e.secs;
+ if(!(start>0)){formErr({err:"Choose when it started.",el:w});return}if(!kept&&start+v.secs*1000>now()+6e4){formErr({err:"That would end in the future. Check the start time.",el:w});return}
+ const s=build(e||{id:"c"+now(),act:FM.act,n:A(FM.act).n,src:"log"},v);
+ // A session with a pause in it ends later than its start plus its time, so the end moves by as much as the start and the time did.
+ s.start=start;s.ts=kept?e.ts:Math.min(now(),Math.max(start+v.secs*1000,e?e.ts+start-e.start+(v.secs-e.secs)*1000:0));
+ if(e?s.dist!==e.dist:v.dist){s.distSrc="typed";delete s.laps;delete s.km}
+ if(e&&v.secs!==e.secs){
+  // Splits belong to the old time. The longest stretch is still what was measured, unless there was no pause at all.
+  delete s.laps;delete s.km;if(e.cont)s.cont=e.cont>=e.secs-1?v.secs:Math.min(e.cont,v.secs);if(e.wsecs)s.wsecs=Math.min(e.wsecs,v.secs);
+  if(s.zones&&s.zones.reduce((a,z)=>a+z,0)>v.secs+60){delete s.zones;delete s.zest}
+ }
  if(FM.iv){s.iv={...FM.iv,done:roundsOf(FM.iv)};if(!e||s.iv.done!==e.iv?.done||v.secs!==e.secs)delete s.iv.did}
- s.rpe=FM.rpe||undefined;s.note=$("#cvNote").value.trim()||undefined;estimate(s);
+ s.rpe=FM.rpe||undefined;s.note=$("#cvNote").value.trim()||undefined;
+ // An estimate is only made again when something it was made from has changed.
+ const real=x=>x.kcalSrc==="typed"||x.kcalSrc==="device";
+ if(!real(s)){if(e&&!real(e)&&["secs","dist","elev","inc"].every(k=>s[k]===e[k])&&(s.rpe||0)===(e.rpe||0)){s.kcal=e.kcal;s.kcalSrc=e.kcalSrc}else estimate(s)}
  const link=FM.link&&D&&D.start===FM.link.w?FM.link:null;if(link){s.sid="w"+D.start;s.slot=D.cx.find(x=>x.u===link.u)?.slot}
  const rec=K.cleanOne(s),twin=!e&&K.overlaps(C,rec);if(!rec)return;
- if(twin&&sure!=="twin"){sure="twin";$("#cvErr").textContent=`You already have ${twin.n} at ${new Date(twin.start).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})} that day. Tap save again if this is a different session.`;return}
+ if(twin&&!passed("twin")){$("#cvErr").textContent=`You already have ${twin.n} at ${new Date(twin.start).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})} that day. Tap save again if this is a different session.`;return}
  b.disabled=true;const before=weekView(rec.ts),old=CS.goals.map(g=>K.goalState(g,C,now()).done);if(!put(rec)){b.disabled=false;return}
  native("saved",rec);closeSheet();
  if(link){cxDone(link.u,rec.id);return}
  if(e){toast("Session updated");refresh();return}
- lastID=rec.id;doneView(rec,before,old);
+ summary(rec,before,old);
+};
+
+/* ---- activity files from Garmin Connect and other watch apps. The file is read here and never leaves the phone. ---- */
+let IMP=[];
+const FILEBAD={type:"isn’t an activity file. Use .fit, .tcx, .gpx or the .zip from Garmin Connect.",other:"is a settings or health file, not an activity.",cut:"has no finished activity in it.",big:"is too large to read here."};
+DO.importHelp=()=>sheet(`<h3>Import from a watch</h3><ol class="cv-steps"><li>On <b>connect.garmin.com</b>, open the activity.</li><li>Tap the gear and choose <b>Export File</b>.</li><li>Choose that file here. A .zip is fine.</li></ol><p class="mut">Other watch apps work too, if they export .fit, .tcx or .gpx files. Files are read on this phone, not uploaded, and your route isn’t saved.</p><div class="sb"><button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="importFile">Choose files</button></div>`);
+DO.importFile=()=>{
+ $("#cvFile")?.remove();const i=document.createElement("input");i.type="file";i.multiple=true;i.hidden=true;i.id="cvFile";
+ // No list of accepted types: iPhones grey out .fit files when there is one.
+ i.onchange=()=>{const f=[...i.files];i.remove();if(f.length)importFiles(f)};document.body.append(i);i.click();
+};
+async function importFiles(files){
+ sheet(`<h3>Import from a watch</h3><p class="mut" role="status">Reading ${plural(files.length,"file")}…</p>`);
+ const bad=[],h=HZ();IMP=[];
+ for(const f of files.slice(0,40)){try{for(const x of await WATCH.read(await f.arrayBuffer(),U()==="mi"?K.MI:1000))IMP.push(x)}catch(e){bad.push([f.name,FILEBAD[e.message]||"couldn’t be read."])}}
+ if(!$("#sheetIn h3")||$("#sheet").classList.contains("hide"))return;
+ IMP=IMP.filter((x,i,a)=>x.secs>=10&&a.findIndex(y=>y.start===x.start)===i).sort((a,b)=>b.start-a.start).map(x=>({x,act:x.act,zone:h.max?b=>K.zoneOf(b,h):null}));
+ for(const m of IMP)m.twin=m.act===null?null:C.find(y=>K.sameSession(rec(m)||{},y))||null;
+ const add=IMP.filter(m=>m.act!==null&&!m.twin),left=IMP.filter(m=>m.act===null).length,opts=sel=>(sel?"":'<option value="">Choose the activity</option>')+K.PLACES.map(([k,t])=>{const l=[...Object.keys(K.ACTS),...CS.own.map(c=>c.id)].filter(id=>A(id).g===k);return l.length?`<optgroup label="${t}">${l.map(id=>`<option value="${esc(id)}"${id===sel?" selected":""}>${esc(A(id).n)}</option>`).join("")}</optgroup>`:""}).join("");
+ const line=x=>[K.clock(x.secs),x.dist?K.txt(K.dist(x.dist,U())):"",x.avg?x.avg+" bpm":""].filter(Boolean).join(" · "),when=x=>`${esc(fday(x.start))}, ${new Date(x.start).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}`;
+ sheet(`<h3>Import from a watch</h3>${add.length?`<p class="mut">Check the activity type, then add ${add.length===1?"it":"them"}.</p>`:""}${IMP.map((m,i)=>m.act===null?"":`<div class="cv-row">${m.twin?tile(m.twin.act):`<span class="cv-i" aria-hidden="true">${ic(m.act?A(m.act).ic:"watch")}</span>`}<span class="cv-tx"><b>${when(m.x)}</b><small>${esc(line(m.x))}</small></span>${m.twin?`<em class="cv-st2">Already here</em>`:""}</div>${m.twin?"":`<label class="selw cv-isel"><select class="cv-sel" data-imp="${i}" aria-label="Activity on ${when(m.x)}">${opts(m.act)}</select>${ic("dn")}</label>`}`).join("")}
+ ${left?`<p class="note">${left===1?"One activity wasn’t":left+" activities weren’t"} cardio, so ${left===1?"it was":"they were"} left out.</p>`:""}${bad.map(([n,t])=>`<p class="note"><b>${esc(n)}</b> ${t}</p>`).join("")}
+ <p class="err2" id="cvErr" role="alert"></p><div class="sb">${add.length?`<button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="impAdd">Add ${add.length===1?"session":add.length+" sessions"}</button>`:`<button type="button" data-c="importHelp">How to export</button><button type="button" class="red" data-s="close">Done</button>`}</div>`);
+}
+const rec=m=>WATCH.session(m.x,{act:m.act||"steady",name:A(m.act||"steady").n,zone:m.zone,est:HZ().est,kg:kg()});
+$("#sheet").addEventListener("change",ev=>{const i=ev.target.dataset?.imp;if(i===undefined)return;const m=IMP[+i];m.act=ev.target.value;$("#cvErr").textContent="";ev.target.classList.remove("err");const t=ev.target.closest(".selw").previousElementSibling.querySelector(".cv-i");if(t)t.innerHTML=ic(m.act?A(m.act).ic:"watch")});
+DO.impAdd=b=>{
+ const add=IMP.filter(m=>m.act!==null&&!m.twin),miss=IMP.findIndex(m=>m.act===""&&!m.twin);
+ if(miss>=0){const e=$(`#sheetIn [data-imp="${miss}"]`);$("#cvErr").textContent="Choose what this activity was.";e.classList.add("err");e.focus();return}
+ b.disabled=true;let got=[];if(!change(have=>{const m=K.merge(have,add.map(rec).filter(Boolean));got=m.added;return m.list})){b.disabled=false;return}
+ IMP=[];closeSheet();const best=[...new Set(got.flatMap(s=>K.newBests(C,s.id).filter(x=>!x.first).map(x=>x.pb.n)))];
+ toast(got.length?`${plural(got.length,"session")} added${best.length?", "+plural(best.length,"new best"):""}`:"Nothing new to add");
+ show("cardio");if(got.length===1)detail(got[0].id);
 };
 
 /* ---- one session in full ---- */
@@ -7655,12 +7940,13 @@ function zoneBars(z){
 }
 function facts(s){
  const a=A(s.act),o=[["Time",K.clock(s.secs)]],p=s.dist?K.pace(s.secs,s.dist,a.pace,U()):null,add=(k,v)=>{if(v)o.push([k,v])};
- add("Distance",s.dist&&dt(s.dist,s.act)+(s.distSrc==="speed"?" · from belt speed":s.distSrc==="gps"?" · GPS":""));add(a.pace==="speed"?"Average speed":"Average pace",p&&K.txt(p));
+ add("Distance",s.dist&&dt(s.dist,s.act)+(({speed:" · from belt speed",gps:" · GPS",device:" · from your watch"}[s.distSrc]||"")));add(a.pace==="speed"?"Average speed":"Average pace",p&&K.txt(p));
  if(a.pace!=="speed"&&s.dist&&belt(s.act))add("Average speed",K.txt(K.speed(s.dist/s.secs*3.6,U())));
- add("Incline",s.inc&&s.inc+"%");add(["row","skierg"].includes(s.act)?"Damper":"Level",s.res&&String(s.res));add("Elevation gain",s.elev&&K.txt(K.elev(s.elev,U())));add("Floors",s.floors&&String(s.floors));
+ add("Incline",s.inc&&s.inc+"%");add(["row","skierg"].includes(s.act)?"Damper":"Level",s.res&&String(s.res));add("Elevation gain",s.elev&&K.txt(K.elev(s.elev,U()))+(s.elevSrc==="belt"?" · from incline":""));add("Floors",s.floors&&String(s.floors));
  if(s.iv){add("Rounds",`${s.iv.done??s.iv.rounds} of ${s.iv.rounds}`);add("Work / recover",`${K.clock(s.iv.work)} / ${K.clock(s.iv.rest)}`);add("Time working",K.clock(s.iv.did??(s.iv.done??s.iv.rounds)*s.iv.work))}
  add("Average heart rate",s.hr?.avg&&s.hr.avg+" bpm");add("Highest heart rate",s.hr?.max&&s.hr.max+" bpm");
- add("Active calories",s.kcal&&`${s.kcal} kcal · ${{est:"estimate",typed:"typed in",device:"measured by your device"}[s.kcalSrc]}`);add("Effort",s.rpe&&`${s.rpe}/10, ${effL(s.rpe)}`);
+ add("Active calories",s.kcal&&`${s.kcal} kcal · ${{est:"estimate",typed:"typed in",device:"from your device"}[s.kcalSrc]}`);add("Effort",s.rpe&&`${s.rpe}/10, ${effL(s.rpe)}`);
+ add("Source",{file:"Watch file",health:"Health app"}[s.src]);
  return o;
 }
 const factRows=o=>`<dl class="cv-dl">${o.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
@@ -7670,8 +7956,8 @@ function lapTable(s){
 }
 function detail(id){
  const s=C.find(x=>x.id===id);if(!s)return;const won=K.newBests(C,s.id),w=S.find(x=>x.id===s.sid);
- sheet(`<div class="cv-sh">${tile(s.act," big")}<div><h3>${esc(s.n)}</h3><p class="mut">${esc(fdate(s.ts))}, ${new Date(s.start).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}${w?` · part of ${esc(w.dayN||"a workout")}`:""}</p></div></div>
- ${won.length?`<div class="cv-wrap">${won.map(x=>`<span class="cv-won">${ic("trophy")}${x.pb.n}</span>`).join("")}</div>`:""}${factRows(facts(s))}${s.zones?`<p class="lbl">Time in zones${HZ().est?" (estimated)":""}</p>${zoneBars(s.zones)}`:""}${lapTable(s)}${s.note?`<p class="note">${esc(s.note)}</p>`:""}
+ sheet(`<div class="cv-sh">${tile(s.act," big")}<div><h3>${esc(s.n)}</h3><p class="mut">${esc(fday(s.ts))}, ${new Date(s.start).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}${w?` · part of ${esc(w.dayN||"a workout")}`:""}</p></div></div>
+ ${won.length?`<div class="cv-wrap">${won.map(x=>`<span class="cv-won">${ic("trophy")}${x.pb.n}</span>`).join("")}</div>`:""}${factRows(facts(s))}${s.zones?`<p class="lbl">Time in zones${s.zest?" (estimated)":""}</p>${zoneBars(s.zones)}`:""}${lapTable(s)}${s.note?`<p class="note">${esc(s.note)}</p>`:""}
  <div class="acts"><button type="button" data-c="again" data-id="${esc(s.id)}">${ic("reset")}Do it again</button><button type="button" data-c="edit" data-id="${esc(s.id)}">${ic("pencil")}Edit</button><button type="button" data-c="share" data-id="${esc(s.id)}">${ic("share")}Share</button><button type="button" class="del" data-c="del" data-id="${esc(s.id)}">${ic("bin")}Delete</button></div>`);
 }
 DO.detail=b=>detail(b.dataset.id);DO.edit=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)logForm(s.act,s)};
@@ -7682,7 +7968,7 @@ DO.del=b=>{if(!arm(b,"Tap again to delete"))return;const id=b.dataset.id;if(!dro
 /* ---- the summary after a session: the week's lap moves on, then any bests ---- */
 function versus(s){
  const p=C.find(x=>x.act===s.act&&x.ts<s.ts&&x.id!==s.id);if(!p)return `First ${esc(s.n.toLowerCase())} session logged`;
- if(s.dist&&p.dist&&!s.iv&&!p.iv){const a=s.secs/s.dist,b=p.secs/p.dist,st=A(s.act).pace;if(st==="speed"){const d=(1/a-1/b)*3.6;return `<strong>${d>=0?"+":"−"}${K.txt(K.speed(Math.abs(d),U()))}</strong> against last time`}if(st){const x=K.pace(Math.abs(b-a)*1000,1000,st,U()),d=Math.round((b-a)*1000);return Math.abs(d)<1?"Same pace as last time":`<strong>${x.v} ${d>0?"faster":"slower"}</strong> ${x.u.replace("/","per ")} than last time`}}
+ if(s.dist&&p.dist&&!s.iv&&!p.iv){const a=s.secs/s.dist,b=p.secs/p.dist,st=A(s.act).pace;if(st==="speed"){const d=(1/a-1/b)*3.6;return `<strong>${d>=0?"+":"−"}${K.txt(K.speed(Math.abs(d),U()))}</strong> against last time`}if(st){const x=K.pace(Math.abs(b-a)*1000,1000,st,U()),d=Math.round((b-a)*1000);if(Math.abs(d)<1)return "Same pace as last time";if(x)return `<strong>${x.v} ${d>0?"faster":"slower"}</strong> ${x.u.replace("/","per ")} than last time`}}
  const d=s.secs-p.secs;return Math.abs(d)<30?"Same length as last time":`<strong>${K.mins(Math.abs(d))} ${d>0?"longer":"shorter"}</strong> than last time`;
 }
 function wonCard(won){return won.length?`<div class="dpr card cv-dpr"><p class="lbl">${ic("trophy")}${plural(won.length,"new personal best","new personal bests")}</p>${won.map(x=>`<div class="r"><span>${x.pb.n}<small>${x.old?"Was "+K.pbText(x.pb,x.old.v,U()):"First record"}</small></span><b>${K.pbText(x.pb,x.v,U())}</b></div>`).join("")}</div>`:""}
@@ -7691,15 +7977,15 @@ function doneView(s,before,old){
  const goals=CS.goals.filter((q,i)=>!old?.[i]&&K.goalState(q,C,now()).done),st=[d?["Time",K.clock(s.secs)]:s.iv?["Rounds",String(s.iv.done??s.iv.rounds)]:null,p&&!s.iv?[a.pace==="speed"?"Avg speed":"Avg pace",p.v,p.u]:null,s.hr?.avg?["Avg heart rate",String(s.hr.avg),"bpm"]:null,s.kcal?["Active kcal",String(s.kcal),s.kcalSrc==="est"?"estimate":""]:null,s.floors?["Floors",String(s.floors)]:null,s.elev?["Climbed",...Object.values(K.elev(s.elev,U()))]:null,s.res?["Level",String(s.res)]:null].filter(Boolean).slice(0,3);
  const [v,of,unit]=g?goalText(g,W.v):[];
  $("#cdoneBody").innerHTML=`<div class="dbrand">${brandHeader.outerHTML}<p class="lbl">${ic("check")} Saved</p></div>
- <h2 class="cv-title">Session <span>complete</span></h2><p class="lbl cv-when">${esc(s.n)} · ${esc(fdate(s.ts))}</p>
+ <h2 class="cv-title" tabindex="-1">Session <span>complete</span></h2><p class="lbl cv-when">${esc(s.n)} · ${esc(fday(s.ts))}</p>
  <div class="card cv-figs"><span class="cv-ghost" aria-hidden="true">${ic(a.ic)}</span><p class="lbl">${d?"Distance":"Time"}</p><div class="dload"><span id="cvBig">${d?d.v:K.clock(s.secs)}</span>${d?` <small>${d.u}</small>`:""}</div><p class="cv-vs">${versus(s)}</p>${st.length?`<div class="cv-stats">${st.map(([k,x,u2])=>`<div><b>${x}${u2?`<em>${u2}</em>`:""}</b><span>${k}</span></div>`).join("")}</div>`:""}</div>
  ${wonCard(won)}${big?`<p class="note">That’s a big jump on your last best. Give yourself an easy day before the next hard one.</p>`:""}${first.length?`<p class="cap cv-first">${ic("trophy")}First record for ${first.map(x=>x.pb.n.replace(/^(Fastest|Longest|Highest)/,m=>m.toLowerCase())).join(", ")}: ${first.length>1?"these are now your bests to beat":"now it’s your best to beat"}.</p>`:""}
  ${goals.map(q=>`<div class="card cv-hit">${ic("target")}<span><small>Goal reached</small>${esc(goalName2(q))}</span></div>`).join("")}
- ${g?`<div class="next cv-hero cv-wk"><div class="in"><div class="cv-top"><p class="lbl">This week</p></div><div class="cv-lapbox" role="img" aria-label="Weekly goal: ${v} of ${of.slice(2)} ${unit}">${track(W.parts,W.f)}<div class="cv-in"><b><span class="t3d">${v}</span><small>${of}</small></b><span>${W.f>=1?"Goal reached":unit}</span></div></div></div></div>`:""}
- ${s.zones?`<div class="card cv-card"><div class="cv-h"><h2>Time in zones</h2></div>${zoneBars(s.zones)}${HZ().est?`<p class="cap">Zones use an estimated maximum heart rate.</p>`:""}</div>`:""}
+ ${g?`<div class="next cv-hero cv-wk"><div class="in"><div class="cv-top"><p class="lbl">${K.monday(s.ts)===K.monday(now())?"This week":"Week of "+dateOf(K.monday(s.ts))}</p></div><div class="cv-lapbox" role="img" aria-label="Weekly goal: ${v} of ${of.slice(2)} ${unit}">${track(W.parts,W.f)}<div class="cv-in"><b><span class="t3d">${v}</span><small>${of}</small></b><span>${W.f>=1?"Goal reached":unit}</span></div></div></div></div>`:""}
+ ${s.zones?`<div class="card cv-card"><div class="cv-h"><h2>Time in zones</h2></div>${zoneBars(s.zones)}${s.zest?`<p class="cap">Zones use an estimated maximum heart rate.</p>`:""}</div>`:""}
  <div class="rate card"><p class="lbl">How hard was that overall?</p><div class="rpe" id="cvDRpe">${rpeButtons(s.rpe||0,"doneRpe")}</div><p class="cap" id="cvDTxt">1 = very easy, 10 = all out</p><label class="lbl" for="cvDNote" style="display:block;margin-top:18px">Notes (optional)</label><textarea id="cvDNote" rows="2" maxlength="500" placeholder="Energy, weather, anything that felt off">${esc(s.note||"")}</textarea></div>
  <button type="button" class="cv-share" data-c="share" data-id="${esc(s.id)}">${ic("share")}Share ${won.length?"your best":"session"}</button><button type="button" class="go" data-c="doneBack">Back to Cardio</button>`;
- show("cdone");$("#v-cdone").scrollTop=0;
+ show("cdone");$("#v-cdone").scrollTop=0;$("#cdoneBody .cv-title").focus({preventScroll:true});
  const e=$("#cvBig");if(d)count(e,+K.round(s.dist/(d.u==="mi"?K.MI:d.u==="m"?1:1000),2),{d:1000,fmt:x=>d.u==="m"?K.num(Math.round(x),0):x.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})});else count(e,s.secs,{d:1000,fmt:K.clock});
  const f0=before.g&&g&&before.g.id===g.id?before.f:0;setTimeout(()=>{if(view==="cdone")runLap($("#cdoneBody"),f0,W.f,1500)},reduced?0:650);
  if(!reduced&&!big&&(won.length||goals.length||(g&&W.f>=1&&f0<1)))setTimeout(()=>{if(view==="cdone"&&lastID===s.id)burst(46)},goals.length||won.length?620:2050);
@@ -7719,12 +8005,13 @@ const cxLeft=()=>(D?.cx||[]).filter(x=>!cxGot(x));
 function slides(list){const cx=(D?.cx||[]).map(x=>({cx:x.u,slot:x.slot}));return [...cx.filter(x=>x.slot==="warm"),...list,...cx.filter(x=>x.slot==="post")]}
 const SLOT={warm:"Before weights",post:"After weights"};
 function lastLine(id){const p=C.find(s=>s.act===id);return p?bits(p).join(" · "):"No log yet"}
+function recentLines(id){const l=C.filter(s=>s.act===id).slice(0,4);return l.length>1?`<p class="lbl cv-rec">Recent sessions</p><dl class="cv-dl">${l.map(s=>`<div><dt>${esc(fday(s.ts))}</dt><dd>${esc(bits(s).join(" · "))}</dd></div>`).join("")}</dl>`:""}
 function slide(u){
  const x=cxOf(u);if(!x)return "";const a=A(x.act),s=cxGot(x),live=L?.link?.u===u&&L.link.w===D.start;
  const chips=[targetText(x),x.iv?K.mins(K.ivTotal(x.iv)):"",x.spd?K.txt(K.speed(x.spd,U())):"",x.inc?x.inc+"% incline":"",x.res?"Level "+x.res:""].filter(Boolean);
  return `<div class="ex cv-ex" data-cx="${esc(u)}"><p class="lbl exl">${ic(a.ic)}${x.slot==="warm"?"Warm-up":"Cardio"}</p><h2>${esc(a.n)}</h2>${s?`<div class="liftToggle cv-done">${ic("check")}<span><b>Cardio logged</b><small>${esc(bits(s).join(" · "))}${s.kcal?` · ${s.kcal} kcal${s.kcalSrc==="est"?" est.":""}`:""}</small></span></div><div class="acts"><button type="button" data-c="edit" data-id="${esc(s.id)}">${ic("pencil")}Edit</button><button type="button" data-c="del" data-id="${esc(s.id)}">${ic("bin")}Delete</button></div>`:
  `<p class="tgt">${chips.map(c=>`<span>${esc(c)}</span>`).join("")}</p><div class="info"><div><p class="lbl">Last time</p><b>${esc(lastLine(x.act))}</b></div><div><p class="lbl">Today</p><b class="v">${x.slot==="warm"?"Keep it easy. Save your legs":x.iv?"Push the work, ease the rest":"Steady, after your last set"}</b></div></div>
- <button type="button" class="go cv-start" data-c="${live?"live":"cxGo"}" data-u="${esc(u)}">${ic(live?"timer":"play")}${live?"Back to the timer":"Start timer"}</button>${live?"":`<button type="button" class="cv-add" data-c="cxLog" data-u="${esc(u)}">Log it without the timer</button>`}<div class="acts"><button type="button" data-c="cxEdit" data-u="${esc(u)}"${live?" disabled":""}>${ic("pencil")}Change</button><button type="button" data-c="cxOut" data-u="${esc(u)}"${live?" disabled":""}>${ic("minus")}Leave out</button></div>`}</div>`;
+ <button type="button" class="go cv-start" data-c="${live?"live":"cxGo"}" data-u="${esc(u)}">${ic(live?"timer":"play")}${live?"Back to the timer":"Start timer"}</button>${live?"":`<button type="button" class="cv-add" data-c="cxLog" data-u="${esc(u)}">Log it without the timer</button>`}<div class="acts"><button type="button" data-c="cxEdit" data-u="${esc(u)}"${live?" disabled":""}>${ic("pencil")}Change</button><button type="button" data-c="cxOut" data-u="${esc(u)}"${live?" disabled":""}>${ic("minus")}Leave out</button></div>${recentLines(x.act)}`}</div>`;
 }
 const addButton=()=>prefs.cardioWork?`<button type="button" class="cv-add cv-slot" data-c="cxAdd" data-slot="post">${ic("plus")}Add cardio after weights</button>`:"";
 /* The warm-up offer sits inside the note that already asks for one, so the first set stays where it was. */
@@ -7742,6 +8029,8 @@ function award(x){
  clearAward();const area=$("#liveBest");area.innerHTML=`<div class="pb-award">${ic("trophy")}<div><b>New personal best</b><small>${x.pb.n}</small></div><strong>${K.pbText(x.pb,x.v,U())}<small>Was ${K.pbText(x.pb,x.old.v,U())}</small></strong></div>`;
  awardTimer=setTimeout(()=>{area.firstElementChild?.classList.add("out");awardExit=setTimeout(clearAward,250)},2700);
 }
+/* Lists have limits, so a damaged backup cannot flood them. Reaching one is said, never hidden behind "Added". */
+const dayFull=(d,slot,x)=>{const n=(sameDayKey(d)?.[slot]||[]).filter(i=>i.id!==x.id).length>=FULL.day;if(n)toast(`${d.n} already has ${FULL.day} cardio sessions ${slot==="warm"?"before":"after"} weights`);return n};
 /* Choosing what to do: activity first, then how long. Used by workouts, the weekly plan and the Plan tab. */
 let PK=null;
 function chooseItem(title,opts,done){PK={opts,done};library({title,pick:id=>targetForm(id)})}
@@ -7751,23 +8040,35 @@ function targetForm(id,x){
  setupDraw();$('#cvF [data-c="fmode"][data-v="open"]')?.remove();$("#cvF .cv-tog")?.remove();
 }
 DO.itemOK=()=>{const f=F,every=$("#cvEvery")?.checked,x=K.cleanItem({id:f.item?.id||"i"+now().toString(36),act:f.act,iv:f.mode==="iv"?f.iv:undefined,dist:f.mode==="dist"?f.dist:undefined,secs:f.mode==="time"?f.secs:undefined,spd:f.spd,inc:f.inc,res:f.res});closeSheet();PK.done(x,every)};
-const dayWith=(d,slot,x)=>{const k=sameDayKey(d)||{warm:[],post:[]};return {...CS.days,[d.id]:{n:d.n,warm:k.warm.filter(i=>i.id!==x.id),post:k.post.filter(i=>i.id!==x.id),[slot]:[...k[slot].filter(i=>i.id!==x.id),x].slice(0,4)}}};
+const dayWith=(d,slot,x)=>{const k=sameDayKey(d)||{warm:[],post:[]};return {...CS.days,[d.id]:{n:d.n,warm:k.warm.filter(i=>i.id!==x.id),post:k.post.filter(i=>i.id!==x.id),[slot]:[...k[slot].filter(i=>i.id!==x.id),x]}}};
 DO.cxAdd=b=>{
  const slot=b.dataset.slot,d=P[dayIdx(D.day)];
  chooseItem(slot==="warm"?"Cardio warm-up":"Cardio after weights",{short:slot==="warm",every:`Do this every ${d.n} day`},(x,every)=>{
-  if(!D)return;if(every)set({days:dayWith(d,slot,x)});const u=slot[0]+"-"+x.id+now().toString(36);D.cx=[...(D.cx||[]),{...x,u,slot,done:null}];saveD();
-  D.idx=slides(workoutSlides(d)).findIndex(s=>s.cx===u);openWork();toast(A(x.act).n+" added");
+  if(!D)return;const full=every&&dayFull(d,slot,x);if(every&&!full)set({days:dayWith(d,slot,x)});const u=slot[0]+"-"+x.id+now().toString(36);D.cx=[...(D.cx||[]),{...x,u,slot,done:null}];saveD();
+  D.idx=slides(workoutSlides(d)).findIndex(s=>s.cx===u);openWork();if(!full)toast(A(x.act).n+" added");
  });
 };
 DO.cxEdit=b=>{const x=cxOf(b.dataset.u);if(!x)return;PK={opts:{ok:"Save"},done:y=>{Object.assign(x,{secs:undefined,dist:undefined,iv:undefined,spd:undefined,inc:undefined,res:undefined},y);saveD();openWork()}};targetForm(x.act,x)};
 DO.cxOut=b=>{const i=SL.findIndex(s=>s.cx===b.dataset.u);D.cx=D.cx.filter(x=>x.u!==b.dataset.u);D.idx=Math.max(0,Math.min(i,SL.length-2));saveD();openWork();toast("Left out of this workout")};
-/* When the workout is saved: point its cardio at the saved session, and report how many minutes of it were cardio. */
-const pendingFor=start=>C.filter(s=>s.sid==="w"+start);
-const workoutMins=start=>Math.round(pendingFor(start).reduce((n,s)=>n+s.secs,0)/60);
-function attach(start,sid){if(pendingFor(start).length)change(list=>list.map(s=>s.sid==="w"+start?{...s,sid}:s))}
+/* When the workout is saved: point its cardio at the saved session, and note on each how much of it fell inside the workout's own clock.
+   Cardio typed in from before the first set was never part of it. Nothing is written to the lifting record, so deleting the cardio later
+   puts the figures back by itself. */
+const within=(a,b,secs,from,to)=>Math.round(Math.max(0,Math.min(secs,(Math.min(b,to)-Math.max(a,from))/1000)));
+function attach(start,sid,stop){
+ if(C.some(s=>s.sid==="w"+start))change(list=>list.map(s=>s.sid==="w"+start?{...s,sid,wsecs:within(s.start,s.ts,s.secs,start,stop)}:s));
+ // Its cardio is still being timed: remember the workout, for when that session is saved.
+ if(L?.link?.w===start&&L.segs.length){L.link={...L.link,sid,slot:cxOf(L.link.u)?.slot,wsecs:L.segs.reduce((n,[a,b])=>n+within(a,b||now(),1e9,start,stop),0)};saveLive()}
+}
+/* Minutes of a workout spent lifting: its length without the cardio done during it. */
+let cardioIn=null,cardioOf=null;
+function liftMins(s){
+ if(cardioOf!==C){cardioIn=new Map();cardioOf=C;for(const c of C)if(c.sid&&c.wsecs)cardioIn.set(c.sid,(cardioIn.get(c.sid)||0)+c.wsecs)}
+ return Math.max(0,(+s.mins||0)-Math.round((cardioIn.get(s.id)||0)/60));
+}
 const extraMins=()=>Math.round((D?.cx||[]).reduce((n,x)=>n+(cxGot(x)?.secs||K.itemSecs(x)||(x.dist?600:0)),0)/60);
 const inWorkout=sid=>C.filter(s=>s.sid===sid).sort((a,b)=>a.ts-b.ts);
-function workoutCard(sid){const l=inWorkout(sid);return l.length?`<div class="card cv-card cv-inw"><div class="cv-h"><h2>Cardio</h2><span class="mealLabel">${K.mins(sum(l).secs)}</span></div>${l.map(sessRow).join("")}</div>`:""}
+let doneSid="";
+function workoutCard(sid){doneSid=sid;const l=inWorkout(sid);return l.length?`<div class="card cv-card cv-inw"><div class="cv-h"><h2>Cardio</h2><span class="mealLabel">${K.mins(sum(l).secs)}</span></div>${l.map(sessRow).join("")}</div>`:""}
 const linkedText=sid=>{const l=inWorkout(sid);return l.length?` · ${K.mins(sum(l).secs)} cardio`:""};
 const linkedLines=sid=>inWorkout(sid).map(s=>`<p><b>${esc(s.n)}</b> ${esc(bits(s).join(", "))}</p>`).join("");
 
@@ -7779,12 +8080,12 @@ function planDays(){
   if(x){const n=x.warm.length+x.post.length,m=[...x.warm,...x.post].reduce((a,i)=>a+K.itemSecs(i),0),s=box.closest(".dcard").querySelector(".day small");if(n&&s)s.textContent+=m?` · ${K.mins(m)} cardio`:" · cardio"}});
 }
 DO.dayAdd=b=>{const d=P[+b.dataset.k];let slot="post";DO.slotPick=q=>{slot=q.dataset.v;q.parentElement.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z===q)))};
- chooseItem(`Cardio on ${d.n} day`,{extra:`<p class="lbl">When</p>${seg("slotPick",[["warm","Before weights"],["post","After weights"]],"post","When")}`},x=>{if(set({days:dayWith(d,slot,x)})){toast(`Added to ${d.n}`);keepOpen(+b.dataset.k)}})};
+ chooseItem(`Cardio on ${d.n} day`,{extra:`<p class="lbl">When</p>${seg("slotPick",[["warm","Before weights"],["post","After weights"]],"post","When")}`},x=>{if(!dayFull(d,slot,x)&&set({days:dayWith(d,slot,x)})){toast(`Added to ${d.n}`);keepOpen(+b.dataset.k)}})};
 DO.dayOut=b=>{const d=P[+b.dataset.k],x=sameDayKey(d);if(!x)return;const s=b.dataset.slot;if(set({days:{...CS.days,[d.id]:{...x,n:d.n,[s]:x[s].filter(i=>i.id!==b.dataset.id)}}}))keepOpen(+b.dataset.k)};
 const keepOpen=k=>{const top=$("#v-plan").scrollTop;renderPlan();document.querySelector(`#planBody [aria-controls="plan-day-${k}"]`)?.click();$("#v-plan").scrollTop=top};
 function weekList(){
  const m0=K.monday(now()),out=[];
- for(let i=0;i<7;i++){const d=new Date(m0);d.setDate(d.getDate()+i);const due=K.matchDue(K.dueOn(CS,+d),C,+d);if(due.length)out.push({i,d,due,past:+d<+K.midnight(now()),today:K.iso(d)===K.iso(now())})}
+ for(let i=0;i<7;i++){const d=new Date(m0);d.setDate(d.getDate()+i);const due=K.matchDue(K.dueOn(CS,+d),C,+d,CS);if(due.length)out.push({i,d,due,past:+d<+K.midnight(now()),today:K.iso(d)===K.iso(now())})}
  return out;
 }
 function weekRows(){
@@ -7795,14 +8096,14 @@ function planExtras(){
  if(!onToday()&&!used())return;
  box.insertAdjacentHTML("beforeend",`<h2 class="sec">Cardio week</h2>${p?`<section class="card cv-card cv-plan"><div class="cv-h"><h2>${K.FOCUS[p.focus][0]}</h2><button type="button" class="cv-lk" data-c="plan">Plan${ic("right")}</button></div>${planBar(p,w)}</section>`:""}<section class="card cv-card">${rows||`<p class="cv-none">Nothing in your cardio week yet. Add single sessions, or follow a plan that sits next to your lifting.</p>`}<div class="cv-two"><button type="button" class="tb" data-c="schedAdd">${ic("plus")}Add a session</button>${p?"":`<button type="button" class="tb" data-c="planNew">${ic("flag")}Follow a plan</button>`}</div></section>`);
 }
-const planBar=(p,w)=>`<p class="cv-none">${w<0?"Starts "+esc(fdate(p.start+"T12:00:00")):w>=p.weeks?"Finished. Start another whenever you’re ready.":`Week ${w+1} of ${p.weeks}${(w+1)%4===0&&w<p.weeks-1&&p.focus!=="150"?". A lighter week":""}`}</p><div class="cv-wks" aria-hidden="true">${Array.from({length:p.weeks},(_,i)=>`<i class="${i<w?"on":i===w?"cur":""}"></i>`).join("")}</div>`;
+const planBar=(p,w)=>`<p class="cv-none">${w<0?"Starts "+esc(fday(p.start+"T12:00:00")):w>=p.weeks?"Finished. Start another whenever you’re ready.":`Week ${w+1} of ${p.weeks}${(w+1)%4===0&&w<p.weeks-1&&p.focus!=="150"?". A lighter week":""}`}</p><div class="cv-wks" aria-hidden="true">${Array.from({length:p.weeks},(_,i)=>`<i class="${i<w?"on":i===w?"cur":""}"></i>`).join("")}</div>`;
 let schedDay=0,schedKind="cardio";
-DO.schedAdd=()=>{schedDay=(new Date().getDay()+6)%7;schedKind="cardio";
+DO.schedAdd=()=>{if(CS.sched.length>=FULL.sched){toast(`Your week already has ${FULL.sched} sessions. Remove one first`);return}schedDay=(new Date().getDay()+6)%7;schedKind="cardio";
  DO.sDay=b=>{schedDay=+b.dataset.v;b.parentElement.querySelectorAll("button").forEach(z=>{z.classList.toggle("on",z===b);z.setAttribute("aria-pressed",String(z===b))})};
  DO.sKind=b=>{schedKind=b.dataset.v;b.parentElement.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z===b)))};
  chooseItem("Add to your week",{ok:"Add to week",extra:`<p class="lbl">Every</p><div class="cv-dow">${DN.map((n,i)=>`<button type="button" class="chip${i===schedDay?" on":""}" data-c="sDay" data-v="${i}" aria-pressed="${i===schedDay}" aria-label="${DL[i]}">${n}</button>`).join("")}</div><p class="lbl">Type</p>${seg("sKind",[["cardio","Cardio"],["cond","Conditioning"],["rec","Recovery"]],"cardio","Type of session")}`},x=>{
   if(set({sched:[...CS.sched,{...x,wd:schedDay,kind:schedKind}]})){toast(`Added to ${DL[schedDay]}s`);refresh();if(view==="cardio")DO.week()}})};
-DO.schedOut=b=>{if(set({sched:CS.sched.filter(x=>x.id!==b.dataset.id)})){toast("Removed from your week");if($("#cvWeek"))DO.week();refresh()}};
+DO.schedOut=b=>{if(set({sched:CS.sched.filter(x=>x.id!==b.dataset.id)})){toast("Removed from your week");if(inSheet("#cvWeek"))DO.week();refresh()}};
 DO.week=()=>{const rows=weekRows();sheet(`<h3>Cardio week</h3><div id="cvWeek">${rows||`<p class="cv-none">Nothing planned yet. Add sessions that repeat every week, or follow a plan.</p>`}</div><div class="cv-two"><button type="button" class="tb" data-c="schedAdd">${ic("plus")}Add a session</button><button type="button" class="tb" data-c="plan">${ic("flag")}${CS.plan?"Training plan":"Follow a plan"}</button></div>`)};
 
 /* ---- training plan ---- */
@@ -7817,9 +8118,11 @@ function planPreview(p,i){
 }
 DO.planEnd=b=>{if(!arm(b,"Tap again to end it"))return;if(set({plan:null})){closeSheet();toast("Plan ended. Your sessions are kept");refresh()}};
 const FMIX={"150":0,base:1,"5k":1,pace:1,ride:1,fit:1};
-DO.planNew=()=>{const old=CS.plan;PF=old?{...old,days:[...old.days],old:true}:{focus:"5k",level:0,mix:1,days:[1,3,5],mins:30,act:"run",weeks:8,rec:false,when:0};PF.when=0;sheet(`<h3>${old?"Change your plan":"Cardio plan"}</h3><p class="mut">It runs next to your lifting plan and never changes it.</p><div id="cvPF"></div><p class="err2" id="cvErr" role="alert"></p><div class="sb"><button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="planSave">Start plan</button></div>`);planDraw()};
+DO.planNew=()=>{const old=CS.plan;PF=old?{...old,days:[...old.days],old:true}:{focus:"5k",level:0,mix:1,days:[1,3,5],mins:30,act:"run",weeks:8,rec:false};PF.when=null;sheet(`<h3>${old?"Change your plan":"Cardio plan"}</h3><p class="mut">It runs next to your lifting plan and never changes it.</p><div id="cvPF"></div><p class="err2" id="cvErr" role="alert"></p><div class="sb"><button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="planSave">Start plan</button></div>`);planDraw()};
+/* Which of the chosen days this week are still to come. A plan started on a Thursday has not missed Monday. */
+const daysLeft=p=>p.days.filter(d=>d>=(new Date(now()).getDay()+6)%7).length,startsIn=p=>daysLeft(p)?p.when??0:1;
 function planDraw(){
- const p=PF,acts=K.FOCUS[p.focus][2];p.weeks=K.FOCUS[p.focus][3];if(!acts.includes(p.act))p.act=acts[0];
+ const p=PF,left=daysLeft(p),acts=K.FOCUS[p.focus][2];p.weeks=K.FOCUS[p.focus][3];if(!acts.includes(p.act))p.act=acts[0];
  const ok=K.checkPlan({...p,id:"x",start:K.iso(K.monday(now()))}),chip=(c,v,t,on)=>`<button type="button" class="chip${on?" on":""}" data-c="${c}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
  const top=$("#sheetIn").scrollTop;
  $("#cvPF").innerHTML=`<p class="lbl">Goal</p><div class="opts cv-opts">${Object.entries(K.FOCUS).map(([k,f])=>`<button type="button" class="opt${p.focus===k?" on":""}" data-c="pf" data-k="focus" data-v="${k}" aria-pressed="${p.focus===k}"><b>${f[0]}</b><small>${f[1]}</small></button>`).join("")}</div>
@@ -7829,8 +8132,8 @@ function planDraw(){
  <p class="lbl">Effort</p>${seg("pfx",K.MIXES.map((t,i)=>[i,t]),p.mix,"Effort")}<p class="cap">${["All sessions easy.","One harder session a week, the rest easy.",p.level===0?"Beginners get one harder day a week.":p.days.length<4?"Two harder days need four training days, so you’ll get one.":"Two harder sessions a week, never back to back."][p.mix]}</p>
  <p class="lbl">Activity</p><div class="cv-wrap">${acts.map(a=>chip("pfa",a,esc(A(a).n),p.act===a)).join("")}</div>
  <button type="button" class="pref-row cv-tog" role="switch" aria-checked="${p.rec}" data-c="pfr">${ic("c-walk")}<span class="pref-name">Active recovery day<small>Adds a gentle 20 minute walk on a rest day.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>
- <p class="lbl">Starts</p>${seg("pfw",[[0,"This week"],[1,"Next week"]],p.when,"Start")}
- ${ok?`<p class="lbl">First and last week</p><div class="cv-pv">${planPreview(ok,0).replace(/<button.*?<\/button>/gs,"")}</div><p class="cap">${p.weeks} weeks${p.focus==="150"?".":", building a little each week with a lighter one every fourth."} The last week has ${K.planWeek(ok,p.weeks-1).map(s=>s.title[0].toLowerCase()+s.title.slice(1)).filter((t,i,a)=>a.indexOf(t)===i).join(", ").replace(/, ([^,]*)$/," and $1")}.</p>`:""}`;
+ <p class="lbl">Starts</p>${left||!p.days.length?seg("pfw",[[0,"This week"],[1,"Next week"]],startsIn(p),"Start"):""}${left<p.days.length&&startsIn(p)===0?`<p class="cap">${left} of your ${p.days.length} days are left this week.</p>`:!left&&p.days.length?`<p class="cap">On Monday. Your days this week have already passed.</p>`:""}
+ ${ok?`<p class="lbl">First and last week</p><div class="cv-pv">${planPreview(ok,0).replace(/<button.*?<\/button>/gs,"")}</div><p class="cap">${p.weeks} weeks${p.focus==="150"?".":", building a little each week with a lighter one every fourth."} Week ${p.weeks}: ${K.planWeek(ok,p.weeks-1).map(s=>s.title[0].toLowerCase()+s.title.slice(1)).filter((t,i,a)=>a.indexOf(t)===i).join(", ").replace(/, ([^,]*)$/," and $1")}.</p>`:""}`;
  $("#sheetIn").scrollTop=top;$("#cvErr").textContent="";
 }
 DO.pf=b=>{PF.focus=b.dataset.v;PF.mix=FMIX[PF.focus];if(PF.focus==="150"&&PF.days.length)PF.mins=[15,20,30,40,50,60].find(m=>m*PF.days.length>=150)||60;planDraw()};
@@ -7838,7 +8141,7 @@ DO.pfl=b=>{PF.level=+b.dataset.v;planDraw()};DO.pfm=b=>{PF.mins=+b.dataset.v;pla
 DO.pfd=b=>{const d=+b.dataset.v;PF.days=PF.days.includes(d)?PF.days.filter(x=>x!==d):[...PF.days,d].sort((x,y)=>x-y);planDraw()};
 DO.planSave=()=>{
  if(!PF.days.length){$("#cvErr").textContent="Pick at least one day.";return}
- const p=K.checkPlan({...PF,id:"p"+now().toString(36),start:K.iso(K.monday(now(),PF.when))});if(!p){$("#cvErr").textContent=`Pick up to ${K.maxDays(PF.level)} days at this level.`;return}
+ const p=K.checkPlan({...PF,id:"p"+now().toString(36),start:K.iso(K.monday(now(),startsIn(PF))),from:startsIn(PF)?"":K.iso(now())});if(!p){$("#cvErr").textContent=`Pick up to ${K.maxDays(PF.level)} days at this level.`;return}
  if(set({plan:p})){closeSheet();toast("Plan started");if(view==="plan")refresh();else{show("cardio");$("#v-cardio").scrollTop=0}}
 };
 
@@ -7861,7 +8164,8 @@ function goalForm(g){
  sheet(`<h3>${p[2]}</h3><div class="cv-gv"><button type="button" class="stp" data-c="gStep" data-d="-1" aria-label="Less">${ic("minus")}</button><p><b id="cvG"></b><span>${u}</span></p><button type="button" class="stp" data-c="gStep" data-d="1" aria-label="More">${ic("plus")}</button></div><p class="cap cv-mid" id="cvGn"></p><div class="sb">${g.at?`<button type="button" class="danger" data-c="goalOut">Remove</button>`:`<button type="button" data-c="goals">Back</button>`}<button type="button" class="red" data-c="goalSave">Save goal</button></div>`);draw();
 }
 DO.goalNew=b=>{
- const t=b.dataset.t,have=K.WEEKLY.includes(t)?weekly():null,best=t==="pace"?K.records(C).get("5k")?.at(-1).v:null;
+ const t=b.dataset.t,have=K.WEEKLY.includes(t)?weekly():null;if(!have&&CS.goals.length>=FULL.goals){toast(`You have ${FULL.goals} goals. Remove one first`);return}
+ const best=t==="pace"?K.records(C).get("5k")?.at(-1).v:null;
  goalForm({id:have&&have.t===t?have.id:"g"+now().toString(36),t,v:have&&have.t===t?have.v:best?Math.max(720,Math.floor((best-30)/30)*30):t==="wdist"&&U()==="mi"?10*K.MI:PRESET.find(x=>x[0]===t)[1],...(best?{from:best}:{})});
 };
 DO.goalEdit=b=>{const g=CS.goals.find(x=>x.id===b.dataset.id);if(g)goalForm({...g})};
@@ -7878,7 +8182,7 @@ function zoneDraw(){
  <p class="cap">${ZF.max?"Using the maximum you entered.":h.max?`<b>Estimated</b> as ${h.max} from your age (208 − 0.7 × ${age}). Real maximums often differ by 10 beats or more, so enter yours if you know it.`:"Enter your maximum, or add your age by updating your plan answers."}</p>
  ${h.max?`<div class="cv-zt">${K.ZONES.map((z,i)=>`<div><i data-z="${i+1}">${i+1}</i><span><b>${z[0]}</b><small>${z[1]}</small></span>${ZF.edit?`<label><input class="inp" inputmode="numeric" maxlength="2" data-zb="${i}" value="${h.b[i]}" aria-label="Zone ${i+1} starts at percent of maximum">%</label>`:`<em>${h.lo[i]}${i<4?"–"+(h.lo[i+1]-1):"+"}</em>`}</div>`).reverse().join("")}</div>
  <p class="cap">${ZF.edit?"Type where each zone starts, as a percentage of your maximum.":h.est?"All ranges here are estimates.":"Ranges in beats per minute."}</p><div class="cv-two">${ZF.edit?`<button type="button" class="tb" data-c="zReset">${ic("reset")}Standard zones</button><button type="button" class="tb" data-c="zSave">${ic("check")}Save zones</button>`:`<button type="button" class="tb" data-c="zEdit">${ic("pencil")}Change boundaries</button>`}</div>`:""}
- <p class="lbl">Resting heart rate</p><div class="sb cv-rhr"><input class="inp" id="cvRest" inputmode="numeric" maxlength="3" placeholder="${last?last.b:"e.g. 62"}" aria-label="Resting heart rate in beats per minute"><button type="button" data-c="zRest">Log today</button></div><p class="cap">${last?`Last logged ${last.b} bpm on ${esc(fdate(last.d+"T12:00:00"))}. The trend is in Progress, under Cardio.`:"Measure it lying down, soon after waking. Log it now and then to see a trend."}</p>`;
+ <p class="lbl">Resting heart rate</p><div class="sb cv-rhr"><input class="inp" id="cvRest" inputmode="numeric" maxlength="3" placeholder="${last?last.b:"e.g. 62"}" aria-label="Resting heart rate in beats per minute"><button type="button" data-c="zRest">Log today</button></div><p class="cap">${last?`Last logged ${last.b} bpm on ${esc(fday(last.d+"T12:00:00"))}. The trend is in Progress, under Cardio.`:"Measure it lying down, soon after waking. Log it now and then to see a trend."}</p>`;
 }
 DO.zMax=()=>{const v=parse($("#cvMax").value);if(v!==undefined&&!(v>=100&&v<=240)){$("#cvErr").textContent="Enter 100 to 240, or leave it blank to use the estimate.";return}$("#cvErr").textContent="";ZF.max=v?Math.round(v):0;if(set({hr:{...CS.hr,max:ZF.max}})){zoneDraw();toast(v?"Maximum saved":"Using the estimate");refresh()}};
 DO.zEdit=()=>{ZF.edit=true;zoneDraw()};DO.zReset=()=>{ZF.b=[...K.ZB];if(set({hr:{...CS.hr,b:ZF.b}})){ZF.edit=false;zoneDraw();toast("Standard zones restored");refresh()}};
@@ -7892,8 +8196,8 @@ const rangeName=()=>K.RANGES.find(r=>r[0]===range)[2].toLowerCase(),dateOf=(t,o=
 const bucketName=b=>b.unit==="day"?dateOf(b.from,{weekday:"short",day:"numeric",month:"short"}):b.unit==="week"?"Week of "+dateOf(b.from):dateOf(b.from,{month:"long",year:"numeric"});
 const shortName=b=>b.unit==="month"?dateOf(b.from,{month:"short",year:"2-digit"}):dateOf(b.from),unitName=B=>B[0].unit==="day"?"Day":B[0].unit==="week"?"Week of":"Month";
 function metricText(k,v){return k==="secs"?K.mins(v):k==="dist"?K.txt(K.dist(v,U())):k==="kcal"?K.num(v,0)+" kcal":plural(v,"session")}
-/* Round guide values: whole minutes and hours for time, tidy steps for everything else. */
-function ceilNice(v,time){const T=time?[600,900,1200,1800,2700,3600,5400,7200,10800,14400,21600,28800,36000,54000,72000,108000,144000]:null;if(T)return T.find(x=>x>=v)||Math.ceil(v/36000)*36000;const p=10**Math.floor(Math.log10(Math.max(v,1e-9)));return [1,2,4,5,10].map(x=>x*p).find(x=>x>=v-1e-9)}
+/* Round guide values. For time, the top and its half are both whole minutes or hours. */
+function ceilNice(v,time){const T=time?[600,1200,1800,2400,3600,4800,7200,14400,21600,28800,43200,57600,72000,108000,144000]:null;if(T)return T.find(x=>x>=v)||Math.ceil(v/36000)*36000;const p=10**Math.floor(Math.log10(Math.max(v,1e-9)));return [1,2,4,5,10].map(x=>x*p).find(x=>x>=v-1e-9)}
 /* One chart, drawn like Lift history: dashed guides, figures on the right, drag or arrow keys to read a point.
    o.pts: {v, w (second series, stacked on top), tag (its date, only asked for where it is shown)}. o.low: lower is better, so the axis is flipped. */
 function chart(id,o){
@@ -7931,7 +8235,7 @@ function heat(){
 function drawCardio(){
  const box=$("#cvProg"),list=inRange(C),t=sum(list),prev=range?sum(C.filter(s=>s.ts>=K.since(2*range,now())&&s.ts<K.since(range,now()))):null;
  if(!C.length){box.innerHTML=`<div class="card empty"><span class="emi">${ic("cardio")}</span><h3>No cardio yet</h3><p class="mut">Finish or log a session and your time, distance and pace build up here.</p><button type="button" class="btn-p" data-c="open">Go to Cardio</button></div>`;return}
- const B=K.buckets(list,range,now()),paced=[...new Set(list.filter(s=>s.dist&&!s.iv&&A(s.act).pace).map(s=>s.act))].map(id=>[id,list.filter(s=>s.act===id&&s.dist&&!s.iv&&!K.tooFast(s.act,s.dist,s.secs))]).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length);
+ const B=K.buckets(list,range,now()),paced=[...new Set(list.filter(s=>s.dist&&!s.iv&&A(s.act).pace).map(s=>s.act))].map(id=>[id,list.filter(s=>s.act===id&&s.dist&&!s.iv&&!K.tooFast(s.act,s.dist,s.secs)&&K.pace(s.secs,s.dist,A(id).pace,U()))]).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length);
  if(!paced.some(p=>p[0]===paceAct))paceAct=paced[0]?.[0]||"";
  const H=heat(),zone=[0,0,0,0,0];list.forEach(s=>s.zones?.forEach((v,i)=>zone[i]+=v));const hr=list.filter(s=>s.hr?.avg).reverse(),rest=CS.rhr.filter(x=>+new Date(x.d+"T12:00:00")>=K.since(range,now())).slice().reverse();
  const by=[...list.reduce((m,s)=>{const k=s.act+"|"+s.n,x=m.get(k)||{act:s.act,n:s.n,c:0,secs:0,dist:0};x.c++;x.secs+=s.secs;x.dist+=s.dist||0;return m.set(k,x)},new Map()).values()].sort((a,b)=>b.secs-a.secs);
@@ -7942,7 +8246,7 @@ function drawCardio(){
  (paced.length?`<div class="card"><div class="pHead"><h2>${A(paceAct).pace==="speed"?"Speed":"Pace"}</h2></div><label class="selw"><select class="cv-sel" id="cvPace" aria-label="Activity">${paced.map(([id,l])=>`<option value="${esc(id)}"${id===paceAct?" selected":""}>${esc(l[0].n)}</option>`).join("")}</select>${ic("dn")}</label>${plot("cvP","Pace history")}<p class="cap">${A(paceAct).pace==="speed"?"Average speed of each session.":"Average pace of each session. Higher on the chart is faster."} Interval sessions are left out.</p></div>`:"")+
  `<div class="card"><div class="pHead"><h2>Consistency</h2></div>${H.html}<div class="cv-stats"><div><b>${H.run1}<em>wk</em></b><span>Streak</span></div><div><b>${H.best}<em>wk</em></b><span>Longest</span></div><div><b>${H.on}<em>of ${Math.max(1,H.first)}</em></b><span>Weeks active</span></div></div><p class="cap">A streak counts weeks, so rest days never break it.</p></div>`+
  (by.length?`<div class="card"><div class="pHead"><h2>Activities</h2></div>${by.map(x=>{const f=x.secs/t.secs;return `<div class="cv-by">${tile(x.act)}<span><b>${esc(x.n)}</b><i><u style="width:${(100*f).toFixed(1)}%"></u></i><small>${plural(x.c,"session")}${x.dist?" · "+dt(x.dist,x.act):""}</small></span><em>${K.mins(x.secs)}<small>${Math.round(100*f)}%</small></em></div>`}).join("")}</div>`:"")+
- `<div class="card"><div class="pHead"><h2>Heart rate</h2></div>${hr.length>1?plot("cvB","Average heart rate history"):""}${zone.some(Boolean)?`<p class="lbl">Time in zones${HZ().est?" (estimated)":""}</p>${zoneBars(zone)}`:""}${rest.length>1?`<p class="lbl">Resting heart rate</p>${plot("cvS","Resting heart rate history")}`:""}${hr.length>1||zone.some(Boolean)||rest.length>1?"":`<p class="cap">Add your heart rate to sessions, or log your resting heart rate, to see trends here.</p>`}<button type="button" class="cv-add" data-c="zones">${ic("cardio")}Zones and resting heart rate</button></div>
+ `<div class="card"><div class="pHead"><h2>Heart rate</h2></div>${hr.length>1?plot("cvB","Average heart rate history"):""}${zone.some(Boolean)?`<p class="lbl">Time in zones${list.some(s=>s.zones&&s.zest)?" (estimated)":""}</p>${zoneBars(zone)}`:""}${rest.length>1?`<p class="lbl">Resting heart rate</p>${plot("cvS","Resting heart rate history")}`:""}${hr.length>1||zone.some(Boolean)||rest.length>1?"":`<p class="cap">Add your heart rate to sessions, or log your resting heart rate, to see trends here.</p>`}<button type="button" class="cv-add" data-c="zones">${ic("cardio")}Zones and resting heart rate</button></div>
  <button type="button" class="card pb-link" data-c="bests">${ic("trophy")}<span>Cardio bests<small>${pbN?plural(pbN,"record")+" · All time":"Your fastest and longest sessions"}</small></span>${ic("right")}</button>`;
  drawHistory(B);if(paced.length)drawPace(paced.find(p=>p[0]===paceAct)[1].slice().reverse());
  if(hr.length>1)chart("cvB",{type:"line",pad:4,pts:hr.map(s=>({v:s.hr.avg,s,tag:()=>dateOf(s.ts)})),axis:v=>String(Math.round(v)),say:p=>`${dateOf(p.s.ts)}, average ${p.v} beats per minute`,read:p=>readOut("cvBR",dateOf(p.s.ts,{day:"numeric",month:"short",year:"numeric"}),p.v+" bpm",esc(p.s.n),p.s.hr.max?"Highest "+p.s.hr.max:"Average")});
@@ -7960,7 +8264,7 @@ function drawPace(l){
   read:(p,i)=>{const d=p.v-val(l[0]),better=sp?d>0:d<0;readOut("cvPR",dateOf(p.s.ts,{day:"numeric",month:"short",year:"numeric"}),`${txt(p.v)} <span class="cv-u">${u}</span>`,dt(p.s.dist,p.s.act),i?Math.abs(d)<(sp?.05:.5)?"Level with the first shown":`${txt(Math.abs(d))} ${better?"faster":"slower"} than the first shown`:"First session shown",i&&better)}});
 }
 function drawBoth(){
- const lifts=inRange(S),cardio=inRange(C),lm=s=>Math.max(0,(+s.mins||0)-(+s.cmins||0))*60,all=[...lifts.map(s=>({ts:s.ts,secs:lm(s)})),...cardio],B=K.buckets(all.map(s=>({ts:s.ts,secs:s.secs})),range,now()).map(b=>({...b,l:K.between(lifts,b.from,b.to).reduce((n,s)=>n+lm(s),0),c:K.between(cardio,b.from,b.to).reduce((n,s)=>n+s.secs,0)}));
+ const lifts=inRange(S),cardio=inRange(C),lm=s=>liftMins(s)*60,all=[...lifts.map(s=>({ts:s.ts,secs:lm(s)})),...cardio],B=K.buckets(all.map(s=>({ts:s.ts,secs:s.secs})),range,now()).map(b=>({...b,l:K.between(lifts,b.from,b.to).reduce((n,s)=>n+lm(s),0),c:K.between(cardio,b.from,b.to).reduce((n,s)=>n+s.secs,0)}));
  const L1=lifts.reduce((n,s)=>n+lm(s),0),c=sum(cardio),kgs=lifts.reduce((n,s)=>n+recapVolume(s),0),days=new Set([...lifts,...cardio].map(s=>K.iso(s.ts))).size;
  $("#cvProg").innerHTML=rangeSeg()+`<div class="card pmain"><span class="pKey">All training, ${range?"last "+rangeName():"all time"}</span><b class="cv-huge">${K.mins(L1+c.secs)}</b><p class="cap">Trained on ${plural(days,"day")}. Strength and cardio are counted separately everywhere else.</p></div>
  <div class="card"><div class="pHead"><h2>Training time</h2></div><div class="cv-leg"><span><i></i>Cardio</span><span><i class="two"></i>Strength</span></div>${plot("cvA","Training time by type")}<details class="cv-tv"><summary>Show as a table</summary><table class="cv-tb"><thead><tr><th>${unitName(B)}</th><th>Cardio</th><th>Strength</th></tr></thead><tbody>${B.filter(b=>b.l||b.c).reverse().map(b=>`<tr><td>${shortName(b)}</td><td>${b.c?K.mins(b.c):"–"}</td><td>${b.l?K.mins(b.l):"–"}</td></tr>`).join("")||'<tr><td colspan="3">No training in this period</td></tr>'}</tbody></table></details></div>
@@ -7999,12 +8303,12 @@ function card(s,key){
  won.sort((x,y)=>(y.pb.k===key)-(x.pb.k===key)||(y.pb.m||0)-(x.pb.m||0));
  const rec=won.map(x=>({name:x.pb.n,text:K.pbText(x.pb,x.v,U()).toUpperCase(),pb:true})),W=weekView(s.ts),time=K.clock(s.secs);
  const rows=[["Time",time],["Distance",d&&K.txt(d)],[a.pace==="speed"?"Average speed":"Average pace",p&&K.txt(p)],["Rounds",s.iv&&String(s.iv.done??s.iv.rounds)],["Elevation gain",s.elev&&K.txt(K.elev(s.elev,U()))],["Floors",s.floors&&String(s.floors)],["Incline",s.inc&&s.inc+"%"],["Level",s.res&&!["row","skierg"].includes(s.act)&&String(s.res)],["Effort",s.rpe&&s.rpe+" / 10"]].filter(r=>r[1]).map(([name,text])=>({name,text}));
- const last=C.filter(x=>x.act===s.act&&x.ts<=s.ts).slice(0,10).reverse(),lapsOK=(s.laps||[]).length>1;
+ const last=C.filter(x=>x.act===s.act&&x.ts<=s.ts).slice(0,10).reverse(),split=(s.laps||[]).map((l,i)=>[l[1]-(s.laps[i-1]?.[1]||0),l[0]-(s.laps[i-1]?.[0]||0)]).filter(x=>x[1]>0),top=split.slice().sort((x,y)=>x[0]/x[1]-y[0]/y[1])[0],topPace=top&&K.pace(...top,a.pace,U()),lapsOK=split.length>1&&topPace;
  return {cardio:true,name:s.n,date:day.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase(),time,sets:1,volume:0,reps:0,rows,records:rec,series:[],
   hero:d?{label:"DISTANCE",v:d.v,unit:d.u.toUpperCase()}:{label:"TIME",v:time,unit:""},
   stats:[d?["TIME",time]:["THIS WEEK",K.num(W.t.secs/60,0)+" MIN"],p?[a.pace==="speed"?"AVG "+p.u.toUpperCase():"PACE "+p.u.toUpperCase(),p.v]:s.iv?["ROUNDS",String(s.iv.done??s.iv.rounds)]:["SESSIONS",String(W.t.n)],["NEW PBs",String(K.newBests(C,s.id).filter(x=>!x.first).length)]],
   dial:{n:Math.max(1,Math.round(s.secs/60)),label:Math.round(s.secs/60)===1?"MINUTE":"MINUTES"},
-  bars:lapsOK?{label:a.pace==="speed"?"SPEED PER SPLIT":"PACE PER SPLIT",v:s.laps.map((l,i)=>(l[0]-(s.laps[i-1]?.[0]||0))/(l[1]-(s.laps[i-1]?.[1]||0))),peak:"BEST "+K.pace(...s.laps.map((l,i)=>[l[1]-(s.laps[i-1]?.[1]||0),l[0]-(s.laps[i-1]?.[0]||0)]).sort((x,y)=>x[0]/x[1]-y[0]/y[1])[0],a.pace,U()).v}:{label:last.length>1?"MINUTES, LAST "+last.length:"MINUTES",v:last.map(x=>x.secs/60),peak:"MAX "+K.num(Math.max(...last.map(x=>x.secs/60)),0)}};
+  bars:lapsOK?{label:a.pace==="speed"?"SPEED PER SPLIT":"PACE PER SPLIT",v:split.map(x=>x[1]/x[0]),peak:"BEST "+topPace.v}:{label:last.length>1?"MINUTES, LAST "+last.length:"MINUTES",v:last.map(x=>x.secs/60),peak:"MAX "+K.num(Math.max(...last.map(x=>x.secs/60)),0)}};
 }
 
 /* ---- Today ---- */
@@ -8016,7 +8320,7 @@ function home(){
   if(k===(P[ST.next]?ST.next:0)){const m=[...x.warm,...x.post].reduce((n,i)=>n+K.itemSecs(i),0);$("#nMeta").insertAdjacentHTML("beforeend",`<span class="cv-chip">${ic("cardio")}${m?K.mins(m):"Cardio"}</span>`)}});
  el.hidden=!used()&&CS.seen;if(el.hidden)return;
  if(!used()){el.classList.add("cv-new");el.innerHTML=`<span class="cv-i">${ic("cardio")}</span><button type="button" class="cv-tx" data-c="open"><b>Cardio is here</b><small>Runs, rides, rows and intervals, next to your lifting.</small></button><button type="button" class="wlx" data-c="notNow" aria-label="Hide the cardio card">${ic("x")}</button>`;return}
- const due=K.matchDue(K.dueOn(CS,now()),C,now()),W=weekView(),g=W.g,done=C.filter(s=>K.iso(s.ts)===K.iso(now())&&!due.some(x=>x.done?.id===s.id)),next=!due.length?upcoming():null,quick=recentActs()[0];
+ const due=K.matchDue(K.dueOn(CS,now()),C,now(),CS),W=weekView(),g=W.g,done=C.filter(s=>K.iso(s.ts)===K.iso(now())&&!due.some(x=>x.done?.id===s.id)),next=!due.length?upcoming():null,quick=recentActs()[0];
  const [v,of,unit]=g?goalText(g,W.v):[K.mins(W.t.secs),"",""];
  el.classList.remove("cv-new");
  el.innerHTML=`<div class="cv-h"><button type="button" class="cv-hb" data-c="open"><span class="lbl">Cardio</span>${ic("right")}</button><span class="cv-wkv">${g?`<b>${v}</b> ${of} ${unit}`:W.t.n?`<b>${v}</b> this week`:""}</span></div>${g?`<div class="pbar"><i style="width:${Math.round(100*W.f)}%"></i></div>`:""}
@@ -8028,23 +8332,23 @@ DO.allHist=()=>{histOf=S.length?"cardio":"all";show("hist");$("#v-hist").scrollT
 
 /* ---- History: cardio on its own days sits between workouts; cardio inside a workout is shown with it ---- */
 function history(){
- if(!C.length||histOf==="lift")return S;if(histOf==="cardio")return C;
+ if(!C.length)return S;if(!S.length)return C;if(histOf!=="all")return histOf==="lift"?S:C;
  const ids=new Set(S.map(s=>s.id)),solo=C.filter(s=>!ids.has(s.sid));return solo.length?[...S,...solo].sort((a,b)=>b.ts-a.ts):S;
 }
 const histTop=()=>C.length&&S.length?`<div class="cv-hf">${seg("histOf",[["all","All"],["lift","Strength"],["cardio","Cardio"]],histOf,"Show")}</div>`:"";
 DO.histOf=b=>{histOf=b.dataset.v;histN=HPAGE;renderHist();$(`#hList [data-c="histOf"][data-v="${histOf}"]`)?.focus({preventScroll:true})};
-function histRow(s){
+function histRow(s,k){
  const d=s.dist?K.dist(s.dist,U(),A(s.act).pace):null,w=S.find(x=>x.id===s.sid);
- return `<div class="sess card"><button type="button" data-c="detail" data-id="${esc(s.id)}">${tile(s.act)}<span><b>${esc(s.n)}</b><small>${esc(fdate(s.ts))} · ${esc((d?[K.clock(s.secs),s.iv?plural(s.iv.done??s.iv.rounds,"round"):K.txt(K.pace(s.secs,s.dist,A(s.act).pace,U()))]:bits(s).slice(s.iv||s.floors||s.res?1:0)).filter(Boolean).join(" · "))}${s.rpe?" · effort "+s.rpe+"/10":""}${w?" · with "+esc(w.dayN||"a workout"):""}</small></span><span class="vol">${d?d.v+" "+d.u:K.mins(s.secs)}</span></button></div>`;
+ return `<div class="sess card"><button type="button" data-c="detail" data-n="${k}" data-id="${esc(s.id)}">${tile(s.act)}<span><b>${esc(s.n)}</b><small>${esc(fday(s.ts))} · ${esc((d?[K.clock(s.secs),s.iv?plural(s.iv.done??s.iv.rounds,"round"):K.txt(K.pace(s.secs,s.dist,A(s.act).pace,U()))]:bits(s).slice(s.iv||s.floors||s.res?1:0)).filter(Boolean).join(" · "))}${s.rpe?" · effort "+s.rpe+"/10":""}${w?" · with "+esc(w.dayN||"a workout"):""}</small></span><span class="vol">${d?d.v+" "+d.u:K.mins(s.secs)}</span></button></div>`;
 }
 
 /* ---- Meals: what cardio used today. It is information only, unless the person adds it to that one day. ---- */
 const extra=d=>prefs.cardioEnergy&&CS.adj[d]||0;
 function meals(){
- if(!prefs.cardioEnergy)return "";const d=K.iso(now()),l=C.filter(s=>K.iso(s.ts)===d),t=sum(l),add=CS.adj[d]||0;if(!l.length||(!t.kcal&&!add))return "";
- const est=l.some(s=>s.kcalSrc==="est"),kt=+ST.kt||0,k=K.num(t.kcal,0);
+ if(!prefs.cardioEnergy)return "";const d=K.iso(now()),l=C.filter(s=>K.iso(s.ts)===d),t=sum(l),kt=+ST.kt||0,add=kt&&CS.adj[d]||0;if(!add&&!t.kcal)return "";
+ const est=l.some(s=>s.kcalSrc==="est"),k=K.num(t.kcal,0);
  const line=!kt?"":add?`<p>${K.num(add,0)} kcal added to today’s goal only. Your usual target is still ${kfmt(kt)}.</p><button type="button" class="cv-lk" data-c="adjOut">Take it off</button>`:CS.incl===null?`<p>Does your ${kfmt(kt)} kcal target already allow for exercise?</p><div class="cv-two"><button type="button" class="tb" data-c="incl" data-v="1">Yes, or not sure</button><button type="button" class="tb" data-c="incl" data-v="0">No</button></div>`:CS.incl?`<p>Your target already allows for exercise, so there is nothing to add.</p><button type="button" class="cv-lk" data-c="incl" data-v="0">That’s changed</button>`:`<p>Your target hasn’t changed.</p><div class="cv-two"><button type="button" class="tb" data-c="adjIn" data-v="${t.kcal}">Add ${k} to today</button><button type="button" class="tb" data-c="incl" data-v="1">Never add it</button></div>`;
- return `<section class="card cv-card cv-meal"><div class="cv-row">${tile(l[0].act)}<span class="cv-tx"><b>Cardio today</b><small>${plural(l.length,"session")} · ${K.mins(t.secs)}</small></span><span class="cv-n">${est?"≈ ":""}${k}<em>kcal</em></span></div><p class="cap">${est?"An estimate of active calories, on top of what you use at rest.":"Active calories from your machine or device."}</p>${line}</section>`;
+ return `<section class="card cv-card cv-meal"><div class="cv-row">${tile(l[0]?.act||"steady")}<span class="cv-tx"><b>Cardio today</b><small>${l.length?plural(l.length,"session")+" · "+K.mins(t.secs):"No sessions now"}</small></span><span class="cv-n">${est?"≈ ":""}${k}<em>kcal</em></span></div>${l.length?`<p class="cap">${est?"An estimate of active calories, on top of what you use at rest.":"Active calories from your machine or device."}</p>`:""}${line}</section>`;
 }
 DO.incl=b=>{if(set({incl:b.dataset.v==="1"}))renderMeals()};DO.adjIn=b=>{if(set({adj:{...CS.adj,[K.iso(now())]:+b.dataset.v}})){renderMeals();toast("Added to today only")}};
 DO.adjOut=()=>{const adj={...CS.adj};delete adj[K.iso(now())];if(set({adj}))renderMeals()};
@@ -8062,7 +8366,7 @@ DO.todaySwitch=b=>{const on=!onToday();setAP({hide:on?AP.hide.filter(x=>x!=="car
 DO.csv=()=>{try{const u=URL.createObjectURL(new Blob(["\ufeff"+K.csv(C)],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="BothPlates-cardio.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch{toast("Couldn’t save")}};
 DO.health=()=>{
  const row=(i,n,s,t)=>`<div class="cv-row">${`<span class="cv-i">${ic(i)}</span>`}<span class="cv-tx"><b>${n}</b><small>${t}</small></span><em class="cv-st2${s?" on":""}">${s?"Ready":"Not yet"}</em></div>`,app=!!bridge();
- sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,"For outdoor sessions, while the screen is on. Your route isn’t saved.")}${row("strap","Bluetooth heart rate strap",canStrap(),canStrap()?"Connect it from a live session.":"This browser can’t use Bluetooth. Chrome on Android and computers can. iPhone browsers can’t.")}${row("cardio","Apple Health and Apple Watch",app,app?"Connected through the BothPlates app.":"A web app can’t read Apple Health or your watch. It needs a BothPlates iPhone app, and the import for it is built and waiting. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+ sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,"For outdoor sessions, while the screen is on. Your route isn’t saved.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Garmin and other watches</b><small>Bring in activity files, with splits and heart rate zones.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${row("strap","Live heart rate",canStrap(),(canStrap()?"Connect it from a live session: ":"This browser can’t use Bluetooth. Chrome on Android and computers can, with ")+"a chest strap, or a Garmin watch set to Broadcast Heart Rate.")}${row("cardio","Apple Health and Apple Watch",app,app?"Connected through the BothPlates app.":"A web app can’t read Apple Health or an Apple Watch. It needs a BothPlates iPhone app, and the import for it is built and waiting. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
 };
 
 /* ---- the door for a future native app. Nothing on the web can open Apple Health, so this stays shut until an app hands over
@@ -8070,18 +8374,31 @@ DO.health=()=>{
 const bridge=()=>window.webkit?.messageHandlers?.bothplates;
 function native(type,data){try{bridge()?.postMessage({type,data})}catch{}}
 window.BothPlatesHealth={version:1,
- importWorkouts(list){const got=(Array.isArray(list)?list:[]).map(K.fromHealth).filter(Boolean);let n=0;change(have=>{const m=K.merge(have,got);n=m.added.length;return m.list});if(n)refresh();return {added:n,skipped:got.length-n}},
+ importWorkouts(list){const got=(Array.isArray(list)?list:[]).map(K.fromHealth).filter(Boolean);let n=0;if(!change(have=>{const m=K.merge(have,got);n=m.added.length;return m.list}))return {added:0,skipped:got.length-n,full:true};if(n)refresh();return {added:n,skipped:got.length-n}},
  heartRate:bpm=>heartRate(bpm,"device"),status:()=>({live:!!L,running:run(),sessions:C.length})};
 
 /* ---- keeping up with other tabs, locks and restarts ---- */
-function refresh(){if(view==="plan")renderPlan();else redrawView()}
+function refresh(){
+ if(view==="plan")renderPlan();
+ // In an open workout only the cardio pages are drawn again, so nothing half typed into a set is lost.
+ else if(view==="work"){SL.forEach((s,k)=>{if(s.cx&&cxOf(s.cx)&&$("#track").children[k])$("#track").children[k].innerHTML=slide(s.cx)});updNav()}
+ else if(view==="done")$("#dCardio").innerHTML=workoutCard(doneSid);
+ else redrawView();
+}
+/* The same session measured by two tabs: what the other one saved wins, except where this one has counted more heartbeats or metres. */
+function keepBest(was){
+ if(!was||was.id!==L.id)return;
+ if((was.hr?.n||0)>(L.hr?.n||0))L.hr=was.hr;
+ if(was.gps&&L.gps&&was.gps.d>L.gps.d)L.gps={...was.gps,last:run()?was.gps.last:null};
+ for(const k of ["laps","km","log"])if(was[k].length>L[k].length)L[k]=was[k];
+}
 function sync(){
  let m=false;if(moved(CK)){C=K.clean(ls.get(CK,[]));m=true}if(moved(SK)){CS=K.cleanSet(ls.get(SK,null));m=true}
- if(!counting&&moved(LK)){const had=!!L;L=cleanLive(ls.get(LK,null));if(!L){clearTimeout(tick);gpsOff();if(view==="clive"){show("cardio");if(had)toast("This session was closed in another tab")}}else if(view==="clive")renderLive();beat(true);bar(L?secsNow():0)}
+ if(!counting&&moved(LK)){const was=L,had=!!L;L=cleanLive(ls.get(LK,null));wrote=false;if(L)keepBest(was);if(L&&!run())gpsOff();if(!L){clearTimeout(tick);gpsOff();if(view==="clive"){show("cardio");if(had)toast("This session was closed in another tab")}}else if(view==="clive")renderLive();beat(true);bar(L?secsNow():0)}
  if(m)refresh();
 }
 window.addEventListener("storage",e=>{if(e.key===null||[CK,SK,LK].includes(e.key))sync()});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(L?.segs.length&&!moved(LK))saveLive();return}sync();if(L)beat(true)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(L?.segs.length&&!moved(LK))saveLive();return}sync();if(L){beat(true);gpsWake()}});
 window.addEventListener("pagehide",()=>{if(L?.segs.length&&!moved(LK))saveLive()});
 /* Once at start-up. A session left running is offered back; the clock has kept counting, so the choice is the person's. */
 function boot(){
@@ -8092,7 +8409,7 @@ function boot(){
  sheet(`<h3>Still going?</h3><p class="mut">${esc(L.n)} was left running. The clock says ${K.clock(at)}, and BothPlates was last open at ${K.clock(Math.max(0,at-away))}.</p><div class="mlist"><button type="button" data-c="stillOn">${ic("play")}Yes, keep the clock running</button><button type="button" data-c="stopThen">${ic("flag")}Finish at ${K.clock(Math.max(0,at-away))}</button><button type="button" class="danger" data-c="discard">${ic("bin")}Discard it</button></div>`);
 }
 DO.stillOn=()=>{closeSheet();saveLive();liveFrom="cardio";show("clive")};
-DO.stopThen=()=>{if(!run())return;L.segs.at(-1)[1]=Math.max(L.segs.at(-1)[0],stale||L.seen);if(L.gps)L.gps={...L.gps,last:null,recent:[]};gpsOff();saveLive();liveFrom="cardio";show("clive");DO.finish()};
+DO.stopThen=()=>{if(!fresh()||!run())return;L.segs.at(-1)[1]=Math.max(L.segs.at(-1)[0],stale||L.seen);const t=secsNow();if(L.gps)L.gps={...K.gpsQuiet(L.gps,t),last:null,recent:[]};jot(t);gpsOff();saveLive();liveFrom="cardio";show("clive");DO.finish()};
 function onShow(v){
  if(v==="clive"){if(!L){show("cardio");return}stale=0;tones();setTtl(L.n,"sm");renderLive();beat(true)}
  if(v==="cardio"){setTtl("Cardio");render()}
@@ -8100,11 +8417,29 @@ function onShow(v){
  if(v==="bests")renderCardioBests();
  bar(L?secsNow():0);
 }
-document.addEventListener("click",ev=>{const b=ev.target.closest("[data-c]");if(b&&!b.disabled&&DO[b.dataset.c])DO[b.dataset.c](b,ev)});
-return {onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,workoutMins,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,tones,
+/* Buttons. A tap often redraws the part of the screen its button sits in. For someone using a keyboard that would throw them back to the
+   top of the page, so focus moves to the same button in its new form, to the one that replaced it, or to what now stands in its place. */
+const AFTER={pause:"resume",resume:"pause",startNow:"pause",adjIn:"adjOut",adjOut:"adjIn",zEdit:"zSave",zSave:"zEdit",zReset:"zEdit"};
+const controls=p=>[...p.querySelectorAll("button:not(:disabled),input,select,textarea,summary,[tabindex='0']")].filter(x=>x.getClientRects().length);
+function place(e){
+ const same=Object.entries(e.dataset).filter(([k])=>k!=="arm").map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`).join(""),up=[];
+ for(let p=e.parentElement;p;p=p.parentElement)if(p.id)up.push([p,controls(p).indexOf(e)]);
+ return ()=>{for(const [p,i] of up){const l=p.isConnected?controls(p):[];if(l.length)return same&&l.find(x=>x.matches(same))||l.find(x=>x.dataset.c&&x.dataset.c===AFTER[e.dataset.c])||l[Math.max(0,Math.min(i,l.length-1))]}return null};
+}
+document.addEventListener("click",ev=>{
+ const b=ev.target.closest("[data-c]");if(!b||b.disabled||!DO[b.dataset.c])return;
+ const a=document.activeElement,own=!!b.closest("#sheet"),held=b.contains(a)||own&&$("#sheet").contains(a),here=held&&place(b),back=held&&own&&shFrom&&place(shFrom);
+ DO[b.dataset.c](b,ev);if(!held)return;
+ // The sheet hands focus back to what opened it. If that was redrawn, its replacement takes over.
+ if(back&&shFrom&&!shFrom.isConnected)shFrom=back();
+ const n=document.activeElement;if(n&&n!==document.body&&n.isConnected)return;
+ (own&&!inSheet("*")?back&&back():here())?.focus({preventScroll:true});
+});
+return {onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,tones,
  count:()=>C.length,busy:()=>run()||counting>0,pack:()=>({CX:C,CS}),
- /* Restores a backup: sessions this phone doesn't have, and any settings it hasn't set. Returns how many sessions were added. */
- unpack(o){let n=0;if(Array.isArray(o.CX))change(have=>{const m=K.merge(have,o.CX);n=m.added.length;return m.list});if(o.CS&&typeof o.CS==="object"){CS=K.mergeSet(CS,o.CS);ls.set(SK,CS)}return n},
+ /* Restores a backup: sessions this phone doesn't have, and any settings it hasn't set. Returns how many sessions were added, or -1 when
+    there was no room for them. */
+ unpack(o){let n=0,ok=true;if(Array.isArray(o.CX)&&!change(have=>{const m=K.merge(have,o.CX);n=m.added.length;return m.list}))ok=false;if(o.CS&&typeof o.CS==="object"){CS=K.mergeSet(CS,o.CS);if(!ls.set(SK,CS))ok=false}return ok?n:-1},
  back:()=>{if(counting)endLive();return liveFrom==="work"&&!D?"home":liveFrom}};
 })();
 let mlMode=prefs.mealsView;

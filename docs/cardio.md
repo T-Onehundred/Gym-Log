@@ -1,8 +1,8 @@
 # Cardio
 
-How cardio is stored, where each number comes from, what a web app can't do, and how a future iPhone app would plug in.
+How cardio is stored, where each number comes from, how watches fit in, what a web app can't do, and how a future iPhone app would plug in.
 
-The code is in `index.html` in two parts. `CARDIO` holds the plain data and sums, with no screen code, and is what `tools/cardio.test.cjs` runs. `CV` holds the screens.
+The code is in `index.html` in three parts. `CARDIO` holds the plain data and sums, and `WATCH` reads activity files. Neither has screen code, and both are what `tools/cardio.test.cjs` runs. `CV` holds the screens.
 
 ## Storage
 
@@ -16,54 +16,109 @@ Cardio has its own keys for each profile. Nothing cardio does writes to the lift
 
 People who never use cardio have none of these keys. There is no migration: the version before this one ignores them, and older backup codes still restore.
 
-A session looks like this. Only `id`, `act`, `n`, `ts`, `start`, `secs` and `src` are always there. An empty box in a form is left out of the record, never filled in.
+A session looks like this. Only `id`, `act`, `n`, `ts`, `start`, `secs` and `src` are always there. An empty box in a form is left out of the record, never filled in, and a target is never taken as a result.
 
 | Field | Meaning |
 | --- | --- |
 | `id`, `act`, `n` | Unique ID, activity ID, name when it was saved |
 | `start`, `ts`, `secs` | Start and end (epoch ms), moving time without pauses |
-| `dist`, `distSrc` | Metres, and `gps`, `speed` (belt speed the person set) or `typed` |
+| `dist`, `distSrc` | Metres, and `gps`, `speed` (belt speed the person set), `typed` or `device` (a watch file) |
 | `inc`, `res`, `elev`, `floors` | Percent, machine level, metres climbed, floors |
+| `elevSrc` | `belt` when the climb was worked out from a treadmill's speed and incline |
 | `hr` | `{avg, max, src}` with `src` `strap`, `device` or `typed` |
-| `zones` | Seconds in zones 1 to 5, only when heart rate was recorded live |
+| `zones`, `zest` | Seconds in zones 1 to 5, only from recorded heart rate, and whether the maximum behind them was an estimate |
 | `kcal`, `kcalSrc` | Active kcal, and `est`, `typed` or `device` |
 | `cont` | Longest stretch without a pause, in seconds |
 | `iv` | Interval settings, rounds done and seconds of work done |
 | `laps` | `[metres, seconds]` at each split |
-| `sid`, `slot` | The lifting workout it belongs to, and `warm` or `post` |
+| `km` | Seconds at each whole kilometre, kept beside the splits for people who use miles |
+| `sid`, `slot`, `wsecs` | The lifting workout it belongs to, `warm` or `post`, and how many of its seconds fell inside that workout |
 | `plan` | The planned session it was started from |
-| `src`, `ext` | `live`, `log` or `health`, and the health app's own ID |
+| `src`, `ext` | `live`, `log`, `health` or `file`, and the source's own ID |
 | `rpe`, `note` | Effort from 1 to 10, notes |
 
 Every record is checked field by field when it is read, because it can come from a backup, another tab or a native app. Damaged fields are dropped. Activities this version doesn't know are kept.
 
 ### Lifting stays separate
 
-A lifting workout with cardio in it gains one field, `cmins`, the minutes of cardio. Average workout length subtracts it. Volume, sets, estimated maximums, lifting bests, streaks, achievements and plan progress never see cardio.
+A lifting workout with cardio in it is saved exactly as it would be without. The cardio session points at the workout, not the other way round. Average workout length subtracts `wsecs`, so only cardio done during the workout comes off, and deleting that cardio puts the figure back. Volume, sets, estimated maximums, lifting bests, streaks, achievements and plan progress never see cardio.
 
-Deleting a lifting workout keeps its cardio, which then shows on its own in History.
+If the workout is finished while its cardio is still being timed, that session joins the workout when it is saved. Deleting a lifting workout keeps its cardio, which then shows on its own in History.
 
 ## The live timer
 
 Time is worked out from the start and stop times saved in `gl-cardio-live`, not by counting ticks. A lock, a slow phone, a reload or a crash can't make it drift. Interval rounds are worked out from the same elapsed time.
 
-The session is saved at every pause, resume, lap and setting change, every 10 seconds, and when the app goes to the background. If it was closed for 20 minutes or more, the app asks whether the person was still going and offers to finish at the time it was last open.
+The session is saved at every pause, resume, lap and setting change, every 10 seconds, and when the app goes to the background. If it was closed for 20 minutes or more, the app asks whether the person was still going and offers to finish at the time it was last open. When two tabs are open, only one of them does the regular saving, and neither can overwrite heart rate or distance the other has counted.
+
+Distance, climb and heart rate are also noted once a minute, and at the moment a timed target ends. If the clock ran on after the person stopped, shortening the time on the save form takes those figures back to that point. Figures they typed themselves are left alone.
 
 ## Where the numbers come from
 
-- **Distance:** GPS outdoors, belt speed on a treadmill, or typed in. With none of these the app shows no distance. GPS readings worse than 35 m, impossible jumps and drift while standing still are ignored. Gaps are reported when the session ends. The route is never saved.
+- **Distance:** GPS outdoors, belt speed on a treadmill, or typed in. With none of these the app shows no distance. GPS readings worse than 35 m, impossible jumps and drift while standing still are ignored. More than 25 seconds without GPS counts as a gap, including one at the very end, and the total is shown before saving. If more than a quarter of the session is missing, the distance is left for the person to add. A belt speed counts from when it was typed in, or from the start if that was in the first minute. The route is never saved.
 - **Heart rate:** a Bluetooth strap where the browser allows it, a number the person types, or a native app. A live reading disappears 12 seconds after the last beat.
-- **Zones:** the person's own maximum, or 208 − 0.7 × age (Tanaka and others, 2001). The formula version is always labelled as an estimate.
-- **Active calories:** (METs − 1) × 3.5 × kg ÷ 200 × minutes, with METs from the [2024 Adult Compendium of Physical Activities](https://pacompendium.com) and the ACSM walking and running equations for speed and slope. Resting calories are left out because a daily target already covers them. A figure from a machine or device replaces the estimate.
+- **Zones:** the person's own maximum, or 208 − 0.7 × age (Tanaka and others, 2001). The formula version is always labelled as an estimate, and sessions recorded with it keep that label after a real maximum is entered.
+- **Active calories:** (METs − 1) × 3.5 × kg ÷ 200 × minutes, with METs from the [2024 Adult Compendium of Physical Activities](https://pacompendium.com) and the ACSM walking and running equations for speed and slope. Resting calories are left out because a daily target already covers them. A figure from a machine or device replaces the estimate. Watch files give total calories, so resting calories are taken off.
 - **Meals:** cardio never changes a calorie target. The person can add a day's cardio to that one day, and only after saying their target doesn't already allow for exercise.
 
 ### Personal bests
 
 - A distance time needs recorded splits, or a whole session within 0.25% under and 10% over the distance. An average pace is never turned into a time.
-- Speeds beyond world-record level don't count.
+- A time quicker than the world record for that distance, with a little room, doesn't count. Rides and swims have one speed limit for every distance.
+- Whole kilometres are recorded for people who use miles too, so their splits can still set a 1, 5 or 10 km best.
+- A climb worked out from a treadmill's incline is kept, but doesn't count as the highest elevation gain.
+- The longest non-stop session is the longest measured stretch, so correcting the total time of a session with a pause doesn't make it non-stop.
 - The first record is a starting point, not a celebration.
 - A distance or duration more than half as long again as the last best still counts. The app suggests an easy day instead of confetti.
 - There is no best for high heart rate, calories or weekly volume. Streaks count weeks, so a rest day never breaks one.
+
+## Garmin and other watches
+
+Garmin doesn't need a native app to be useful. There are four ways in, and the first works on iPhone today.
+
+| Route | What people get | What it needs | Status |
+| --- | --- | --- | --- |
+| Activity file | Time, distance, splits, heart rate, zones, climb, calories | Exporting each activity from Garmin Connect's website | Built |
+| Broadcast Heart Rate | Live heart rate and zones | Chrome on Android or a computer. On iPhone, a native app | Built, tested with a simulated sensor |
+| Apple Health or Health Connect | Workouts arrive by themselves | A native BothPlates app | Import side built |
+| Garmin Connect Developer Program | Workouts arrive by themselves, on any phone | Garmin's approval and a server | Planned |
+
+### 1. Activity files
+
+**Log one you've already done → Import from a watch**, or **Settings → Health and devices → Import**. It reads `.fit`, `.tcx` and `.gpx` files, including the `.zip` Garmin Connect gives, so it also covers Polar, Suunto, Coros, Wahoo and Strava exports in those formats.
+
+- The file is read in the browser. It is never uploaded, and the route is not saved.
+- The start time is the ID, so the same activity is added once whether it comes as FIT, TCX or GPX. A copy of a session already logged here, or already imported from Apple Health, is skipped.
+- Strength, yoga and other sports are left out. A sport the app can't name is asked, not guessed.
+- The FIT reader was checked against Garmin's own SDK on 36 activities recorded by Garmin, Wahoo and Coros devices. Start, time, distance, heart rate and climb all matched.
+
+Garmin's guides describe exporting on its website, one activity at a time. The website also works in a phone's browser.
+
+### 2. Broadcast Heart Rate
+
+Many Garmin watches can act as a standard Bluetooth heart rate sensor. The **Connect a strap** button in a live session finds them the same way as a chest strap. The watch has to be set to broadcast first.
+
+### 3. Through Apple Health and Health Connect
+
+Garmin Connect can write workouts to Apple Health on iPhone and to Health Connect on Android. The native app planned below for Apple Watch would therefore pick up Garmin workouts with no extra work. [The copy in Apple Health is thinner than the file](https://askvora.com/blog/does-garmin-sync-with-health-connect): no route, and only the highest and lowest heart rate for an activity. Distance bests that need splits will still need the file.
+
+### 4. Garmin Connect Developer Program
+
+This is the only fully automatic route that works on every phone without a native app. [Garmin's tiers](https://developer.garmin.com/gc-developer-program/overview), checked in December 2026:
+
+| Tier | Delivery | History | Users |
+| --- | --- | --- | --- |
+| Personal | Pull | Not stated | One person's own data |
+| Starter | Push only | None | Limited |
+| Enterprise | Push, or ping and pull | A month or more | Unlimited |
+
+- BothPlates is a static site, so it has nothing for Garmin to push to. Starter needs a small server that holds each person's permission, receives their activities and passes them to the app.
+- Starter needs a business application with a website and a privacy policy. [Garmin charges no licence fee for the program](https://developer.garmin.com/gc-developer-program/program-faq), though some metrics can carry one.
+- A Personal key [is not meant for apps that serve other people](https://the5krunner.com/garmin-features/platform/garmin-connect-api/), so it can't be used as a shortcut.
+- The Activity API includes FIT files, so `WATCH` can read them as it is.
+- The Training API works the other way: BothPlates could send planned cardio to the watch.
+
+**Suggested order:** files now, Health import with the first native app, then Garmin's Starter tier once BothPlates has a server and enough Garmin users to justify it.
 
 ## What a web app can't do
 
@@ -74,7 +129,9 @@ The session is saved at every pause, resume, lap and setting change, every 10 se
 | Screen stays on during a session | Yes, from iOS 18.4 | Yes | Yes |
 | GPS distance | While the screen is on | While the screen is on | Yes |
 | Vibration | No | Android only | Yes |
-| Bluetooth heart rate strap | No | Yes | Yes |
+| Bluetooth heart rate strap, or a Garmin broadcasting | No | Yes | Yes |
+| Import a watch's activity file | Yes | Yes | Yes |
+| Workouts arriving by themselves | No | No | Yes |
 | Apple Health, Apple Watch | No | No | Yes |
 
 The app never shows Apple Health as connected on the web. **Settings → Health and devices** lists what works on the current device.
@@ -87,7 +144,7 @@ A native app can load BothPlates in a web view and talk to it through one small 
 
 ```js
 version                      // 1
-importWorkouts([workout])    // returns {added, skipped}
+importWorkouts([workout])    // returns {added, skipped}, plus full: true if the phone had no room
 heartRate(bpm)               // live reading; returns false when no session is open
 status()                     // {live, running, sessions}
 ```
@@ -108,13 +165,15 @@ Types it accepts: `running`, `walking`, `hiking`, `cycling`, `rowing`, `swimming
 
 **From the page to the app**, `webkit.messageHandlers.bothplates` receives `{type: "saved", data: session}` and `{type: "deleted", data: {id}}`, so the app can write a workout to Health or remove it.
 
-**Duplicates:** a workout is skipped when its `uuid` is already stored, or when it covers at least half of a session of the same kind that was logged here. The app should also leave out workouts whose source is BothPlates itself.
+**Duplicates:** a workout is skipped when its `uuid` is already stored, or when it overlaps at least half of a session of the same kind that was logged here or came from a watch file. The app should also leave out workouts whose source is BothPlates itself.
+
+**Garmin through Health:** workouts written by Garmin Connect come in the same way and need nothing special. Send `avgHeartRate` only when Health really has it.
 
 **Permissions:** ask when the person taps connect, not at launch.
 
 - Read: workouts, heart rate, resting heart rate, active energy, and walking, running, cycling and swimming distance.
 - Write: workouts only, and only if the person turns it on.
-- Don't ask for body weight, sleep, cycle tracking or anything else. Cardio doesn't use them.
+- Don't ask for steps, body weight, sleep or anything else. BothPlates has nothing that uses them.
 
 **Live Apple Watch heart rate** needs a watch app that runs a workout session and mirrors it to the phone. The phone then calls `heartRate(bpm)`.
 
@@ -122,4 +181,4 @@ Types it accepts: `running`, `walking`, `hiking`, `cycling`, `rowing`, `swimming
 
 ## Tests
 
-`node --test tools/*.test.cjs` covers the clock, intervals, GPS, bests, goals, plans, zones, energy, damaged data, imports and backups. Bluetooth has only been tested with a simulated strap.
+`node --test tools/*.test.cjs` covers the clock, intervals, GPS, bests, goals, plans, zones, energy, activity files, damaged data, imports, backups, and that cardio styles don't reach other screens. Bluetooth has only been tested with a simulated sensor, not with a real strap or Garmin watch.
