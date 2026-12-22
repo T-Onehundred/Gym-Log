@@ -2043,6 +2043,24 @@ input,select,textarea{font-size:16px}
 @media(max-width:360px){.cv-stats>div+div{padding-left:9px}.cv-in b{font-size:2.7rem}.cv-zb>div{grid-template-columns:78px minmax(0,1fr) 44px 32px}.cv-g2 .cv-st{padding:9px 7px}.cv-st>div{grid-template-columns:36px minmax(0,1fr) 36px}.cv-st .stp{width:36px}.cv-ctl button{font-size:1.05rem}.cv-quick i{width:46px;height:46px}.cv-dow .chip{font-size:.72rem}}
 @media(max-height:700px){.cv-dial{width:min(76vw,38dvh,300px)}.cv-live{gap:9px}.cv-ctl button{height:54px;min-height:54px}.cv-m{padding:8px 10px}.cv-m b{font-size:1.4rem}}
 @media(orientation:landscape) and (max-height:520px){.cv-live{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;gap:8px 24px;max-width:860px}.cv-dial{grid-row:1/3;align-self:start;position:sticky;top:4px;margin:0;width:min(40vw,74dvh)}.cv-under{align-self:center}}
+/* route maps */
+.cv-map{margin:16px 0 0;border-radius:18px;overflow:hidden;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.cv-mapb{position:relative;height:clamp(230px,74vw,340px);overflow:hidden;background:#14171a linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/28px 28px;isolation:isolate}
+.cv-mapb::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/28px 28px}
+.cv-tiles{position:absolute;inset:0;filter:invert(1) hue-rotate(180deg) saturate(.38) brightness(.92) contrast(.9)}
+.cv-tiles img{position:absolute;max-width:none;opacity:0;transition:opacity .35s}.cv-tiles img.on{opacity:1}
+.cv-mapb svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cv-case{stroke:#07090b;stroke-width:9;stroke-opacity:.72}.cv-way{stroke:var(--acc-x);stroke-width:4.6}
+.cv-gap{stroke:#fff;stroke-opacity:.75;stroke-width:2.4;stroke-dasharray:1 7}
+.cv-kms circle{fill:#0b0d0f;stroke:#ffffffb8;stroke-width:1.3}.cv-kms text{fill:#fff;font:800 12px var(--fh);text-anchor:middle}
+.cv-ends .a{fill:#0b0d0f;stroke:#fff;stroke-width:3.4}.cv-ends .z{fill:var(--acc-x);stroke:#0b0d0f;stroke-width:2}
+.cv-tag rect{fill:#0b0d0fe0;stroke:#ffffff38}.cv-tag text{fill:#fff;font:700 13px var(--fh);letter-spacing:.03em;text-anchor:middle}
+.cv-osm{position:absolute;right:0;bottom:0;padding:5px 8px 4px;border-radius:9px 0 0;background:#0b0d0fcc;color:#d5d9dd;font-size:.69rem;line-height:1.2;text-decoration:none}
+.cv-map .cv-stats{grid-template-columns:repeat(var(--n),auto);justify-content:space-between;margin:0;padding:14px 14px 13px;border:0}@media(max-width:374px){.cv-map .cv-stats{grid-template-columns:1fr 1fr;gap:12px 0;justify-content:stretch}.cv-map .cv-stats>div:nth-child(odd){padding-left:0;border-left:0}}
+.cv-figs .cv-map{margin:-20px -20px 18px;border-radius:0;box-shadow:none;border-bottom:1px solid #ffffff1f}
+.cv-ask1{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:14px;color:var(--ink)}.cv-ask1 p{flex:1;margin:0;color:var(--mute);font-size:.9rem;line-height:1.4}.cv-ask1 p b{display:block;color:var(--ink);font-size:1rem}
+.cv-mapb .play path{stroke-dasharray:1;animation:cvDraw 1.5s var(--ease-out) .35s both}.cv-mapb .play .cv-gap{stroke-dasharray:1 7;animation:cvFade .4s 1.6s both}.cv-mapb .play :is(.cv-kms,.cv-ends){animation:cvFade .45s 1.35s both}@keyframes cvFade{from{opacity:0}}
+@keyframes cvDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
 /* The update and backup screen must work on the previous iOS baseline. */
 #iosUpdate{height:100%;overflow:auto;display:flex;flex-direction:column;padding:max(28px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
@@ -2585,6 +2603,67 @@ function logAt(log,t){
  const f=(t-a[0])/(b[0]-a[0]);return a.map((v,k)=>k===5?v||b[k]:v+(b[k]-v)*f);
 }
 
+/* ---- routes: only for people who turn maps on. A route is one short string in Google's encoded polyline format, about 5 m fine.
+   A space starts a new stretch after a pause, a comma after a silence that the distance was joined across. ---- */
+const squash=n=>{n=n<0?~(n<<1):n<<1;let s="";while(n>=32){s+=String.fromCharCode((32|n&31)+63);n>>>=5}return s+String.fromCharCode(n+63)};
+/* Adds one GPS position to a route being recorded: {s, a, o}, the string and the last position in hundred-thousandths of a degree. */
+function trackAdd(t,p,cut=""){
+ const a=Math.round(p.lat*1e5),o=Math.round(p.lon*1e5);
+ if(!t)return {s:squash(a)+squash(o),a,o};if(cut)return {s:t.s+cut+squash(a)+squash(o),a,o};
+ return metresBetween({lat:t.a/1e5,lon:t.o/1e5},p)<8?t:{s:t.s+squash(a-t.a)+squash(o-t.o),a,o};
+}
+/* Back to stretches of [lat, lon]. joined: the gap before it counts towards the distance. Anything damaged gives an empty route. */
+function routeRead(s){
+ if(typeof s!=="string"||!s||s.length>2e5||!/^[?-~]+([ ,][?-~]+)*$/.test(s))return [];
+ const out=[];
+ for(const [,sep,body] of s.matchAll(/(^|[ ,])([?-~]+)/g)){
+  const n=[];let v=0,b=0;for(const c of body){const x=c.charCodeAt(0)-63;v+=(x&31)*2**b;b+=5;if(x<32){n.push(v%2?-(v+1)/2:v/2);v=b=0}else if(b>30)return []}
+  if(b||n.length%2)return [];const p=[];let a=0,o=0;for(let i=0;i<n.length;i+=2){a+=n[i];o+=n[i+1];if(Math.abs(a)>85e5||Math.abs(o)>18e6)return [];p.push([a/1e5,o/1e5])}
+  out.push({joined:sep===",",p});
+ }
+ return out;
+}
+const routeSay=R=>{let t=null;for(const r of R)r.p.forEach(([lat,lon],i)=>{const a=Math.round(lat*1e5),o=Math.round(lon*1e5);t=!t?{s:squash(a)+squash(o),a,o}:i?{s:t.s+squash(a-t.a)+squash(o-t.o),a,o}:{s:t.s+(r.joined?",":" ")+squash(a)+squash(o),a,o}});return t?t.s:""};
+const apart=(a,b)=>metresBetween({lat:a[0],lon:a[1]},{lat:b[0],lon:b[1]});
+/* Every step along a route, in order: f(metres so far, from, to, metres in this step, is it a joined gap). Stops when f returns true. */
+function along(R,f){let m=0,last=null;for(const r of R)for(let i=0;i<r.p.length;i++){const a=i?r.p[i-1]:r.joined?last:null;last=r.p[i];if(!a)continue;const d=apart(a,r.p[i]);if(f(m,a,r.p[i],d,!i))return;m+=d}}
+const routeLen=R=>{let n=0;along(R,(m,a,b,d)=>{n=m+d});return n};
+const between2=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+/* The part of a route up to a distance, for a session that was cut short after the clock ran on. */
+function routeCut(R,limit){
+ const out=[];let m=0,last=null;
+ for(const r of R){const p=[];for(let i=0;i<r.p.length;i++){const a=i?r.p[i-1]:r.joined?last:null,d=a?apart(a,r.p[i]):0;if(m+d>limit){if(i&&d)p.push(between2(a,r.p[i],(limit-m)/d));if(p.length)out.push({joined:r.joined,p});return out}m+=d;last=r.p[i];p.push(r.p[i])}out.push({joined:r.joined,p})}
+ return out;
+}
+/* Leaves out the points that make no visible difference (Douglas and Peucker, 1973), so a marathon takes a few kilobytes. */
+function thin(p,tol){
+ if(p.length<3)return p;const k=111195,c=Math.cos(p[0][0]*Math.PI/180),q=p.map(([a,o])=>[o*k*c,a*k]),keep=new Uint8Array(p.length),todo=[[0,p.length-1]];keep[0]=keep[p.length-1]=1;
+ while(todo.length){const [i,j]=todo.pop(),[x,y]=q[i],dx=q[j][0]-x,dy=q[j][1]-y,l=dx*dx+dy*dy;let far=0,at=0;
+  for(let n=i+1;n<j;n++){const u=l?Math.max(0,Math.min(1,((q[n][0]-x)*dx+(q[n][1]-y)*dy)/l)):0,d=Math.hypot(q[n][0]-x-u*dx,q[n][1]-y-u*dy);if(d>far){far=d;at=n}}
+  if(far>tol){keep[at]=1;todo.push([i,at],[at,j])}}
+ return p.filter((_,i)=>keep[i]);
+}
+/* What is saved: at most about 800 points, or "" when there is too little to draw. */
+function routePack(R,max=800){
+ R=R.filter(r=>r.p.length>1);if(routeLen(R)<50)return "";let tol=4,out=R;
+ do{out=R.map(r=>({joined:r.joined,p:thin(r.p,tol)}));tol*=1.6}while(out.reduce((n,r)=>n+r.p.length,0)>max&&tol<400);
+ return routeSay(out);
+}
+/* Where a route sits on a map w by h pixels, in the projection every web map uses, and which map pictures cover it. */
+const world=([lat,lon])=>[(lon+180)/360*256,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)*128];
+function mapFit(R,w,h,pad){
+ const P=R.flatMap(r=>r.p.map(world)),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),lo=a=>a.reduce((m,v)=>Math.min(m,v)),hi=a=>a.reduce((m,v)=>Math.max(m,v)),[x0,x1,y0,y1]=[lo(X),hi(X),lo(Y),hi(Y)];
+ const scale=Math.min(2**17,(w-2*pad)/Math.max(1e-9,x1-x0),(h-2*pad)/Math.max(1e-9,y1-y0)),left=(x0+x1)/2*scale-w/2,top=(y0+y1)/2*scale-h/2;
+ const z=Math.max(1,Math.min(18,Math.round(Math.log2(scale)+.25))),size=256*scale/2**z,tiles=[];
+ for(let y=Math.floor(top/size);y*size<top+h;y++)for(let x=Math.floor(left/size);x*size<left+w;x++)if(y>=0&&y<2**z)tiles.push({z,x:((x%2**z)+2**z)%2**z,y,left:x*size-left,top:y*size-top,size});
+ return {at:p=>{const [x,y]=world(p);return [x*scale-left,y*scale-top]},tiles};
+}
+/* Where each kilometre or mile ends. The line is a little shorter than the measured distance once it is thinned, so the two are matched up. */
+function routeMarks(R,step,total){
+ const len=routeLen(R),f=len&&total?Math.max(.9,Math.min(1.15,total/len)):1,out=[];if(!len)return out;
+ along(R,(m,a,b,d)=>{for(let k=out.length+1;k*step/f<=m+d&&k<500;k++)out.push(between2(a,b,(k*step/f-m)/d))});return out;
+}
+
 /* ---- energy ---- */
 const RUN=[[5.1,3.3],[6.4,6.5],[7.3,7.8],[8.2,8.5],[9.1,9],[9.9,9.3],[10.8,10.5],[11.3,11],[12.1,11.8],[12.9,12],[13.8,12.5],[14.5,13],[16.1,14.8],[17.7,16.8],[19.3,18.5],[20.9,19.8],[22.5,23]];
 const RIDE=[[14,4],[17.7,6.8],[20.9,8],[24.1,10],[28.2,12]];
@@ -2785,14 +2864,14 @@ function cleanSet(raw){
  return {v:1,fav:ids(r.fav).slice(0,99),own,goals:list(r.goals,cleanGoal,12),days,last,adj,plan:checkPlan(r.plan),
   sched:list(r.sched,x=>{const o=cleanItem(x);if(!o||!Number.isInteger(x.wd)||x.wd<0||x.wd>6)return null;return {...o,wd:x.wd,kind:["cardio","cond","rec"].includes(x.kind)?x.kind:"cardio"}},28),
   hr:{max:Math.round(inside(r.hr?.max,100,240)||0),b:heart(r.hr,0).b},rhr:list(r.rhr,x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&inside(x.b,25,150)?{d:x.d,b:Math.round(x.b)}:null,400),
-  wt:inside(r.wt,30,300)||0,gps:r.gps===true,incl:typeof r.incl==="boolean"?r.incl:null,seen:r.seen===true};
+  wt:inside(r.wt,30,300)||0,gps:r.gps===true,map:typeof r.map==="boolean"?r.map:null,incl:typeof r.incl==="boolean"?r.incl:null,seen:r.seen===true};
 }
 /* Bring in a backup: add what is missing, never replace what this phone already has. */
 function mergeSet(mine,theirs){
  const a=cleanSet(mine),b=cleanSet(theirs),add=(x,y)=>[...x,...y.filter(q=>!x.some(p=>p.id===q.id))];
  const goals=add(a.goals,b.goals.filter(g=>!(WEEKLY.includes(g.t)&&a.goals.some(x=>WEEKLY.includes(x.t)))));
  return cleanSet({...a,fav:[...a.fav,...b.fav],own:add(a.own,b.own),goals,days:{...b.days,...a.days},last:{...b.last,...a.last},adj:{...b.adj,...a.adj},plan:a.plan||b.plan,sched:a.sched.length?a.sched:b.sched,
-  hr:{max:a.hr.max||b.hr.max,b:String(a.hr.b)===String(ZB)?b.hr.b:a.hr.b},rhr:[...a.rhr,...b.rhr.filter(x=>!a.rhr.some(y=>y.d===x.d))].sort((x,y)=>x.d<y.d?1:-1),wt:a.wt||b.wt,gps:a.gps||b.gps,incl:a.incl===null?b.incl:a.incl,seen:a.seen||b.seen});
+  hr:{max:a.hr.max||b.hr.max,b:String(a.hr.b)===String(ZB)?b.hr.b:a.hr.b},rhr:[...a.rhr,...b.rhr.filter(x=>!a.rhr.some(y=>y.d===x.d))].sort((x,y)=>x.d<y.d?1:-1),wt:a.wt||b.wt,gps:a.gps||b.gps,map:a.map??b.map,incl:a.incl===null?b.incl:a.incl,seen:a.seen||b.seen});
 }
 function csv(list){
  // Text that starts like a formula gets a quote mark in front, so a spreadsheet shows it instead of running it.
@@ -2802,13 +2881,13 @@ function csv(list){
  return rows.map(r=>r.map(q).join(",")).join("\n");
 }
 return {ACTS,PLACES,METRICS,PBS,GOALS,WEEKLY,FOCUS,LEVELS,MIXES,RANGES,ZONES,ZB,MI,FT,act,outdoor,clock,mins,num,round,dist,pace,speed,elev,txt,iso,midnight,monday,weekNo,inside,clean,cleanOne,cleanIv,merge,sameSession,fromHealth,overlaps,
- elapsed,wallAt,longest,running,ivTotal,phases,phaseAt,ivSplit,stepped,meanStep,beltDist,beltClimb,CAP,metresBetween,gpsNew,gpsStep,gpsPace,gpsQuiet,gpsGap,logAt,metOf,energy,heart,zoneOf,tooFast,scoreFor,records,newBests,pbText,pbGain,
+ elapsed,wallAt,longest,running,ivTotal,phases,phaseAt,ivSplit,stepped,meanStep,beltDist,beltClimb,CAP,metresBetween,gpsNew,gpsStep,gpsPace,gpsQuiet,gpsGap,logAt,trackAdd,routeRead,routeLen,routeCut,routePack,routeMarks,mapFit,metOf,energy,heart,zoneOf,tooFast,scoreFor,records,newBests,pbText,pbGain,
  between,sum,weekRun,bestRun,since,buckets,isCond,goalState,cleanGoal,maxDays,checkPlan,hardDays,planWeek,planIndex,itemSecs,cleanItem,dueOn,matchDue,cleanSet,mergeSet,csv};
 })();
 /* ===================================================================================================
    ACTIVITY FILES: reads what Garmin Connect and most other watch apps export (.fit, .tcx, .gpx, also inside a .zip),
    so a watch can be used without a native app. It all happens on the phone. Only totals, splits and time in heart rate
-   zones are kept. The route is never saved. Field and sport numbers come from Garmin's FIT SDK.
+   zones are kept, and the route only for people who turned route maps on. Field and sport numbers come from Garmin's FIT SDK.
    =================================================================================================== */
 const WATCH=(()=>{
 const K=CARDIO,EPOCH=631065600,LIMIT=6e7,OK=v=>Number.isFinite(v);
@@ -2837,6 +2916,9 @@ function piece(o,step){
   marks(step,laps);if(step!==1000)out.km=marks(1000,[]).map(l=>l[1]).filter(t=>t<=o.secs+1); // the 1, 5 and 10 km bests need whole kilometres
  }else if(o.laps?.length>1){let m=0,s=0;for(const [d,t] of o.laps){m+=d||0;s+=t||0;if(d>0)laps.push([Math.round(m),K.round(s,1)])}}
  if(laps.length)out.laps=laps.filter(l=>l[1]<=o.secs+1);
+ // The route, broken where the watch was paused or lost its signal.
+ const R=[];let prev=null;for(const p of P)if(OK(p.lat)&&OK(p.lon)&&Math.abs(p.lat)<=85&&Math.abs(p.lon)<=180&&(p.lat||p.lon)){const stop=prev&&stops.some(([a,b])=>a>=prev.t-2e3&&b<=p.t+2e3);if(!prev||stop||p.t-prev.t>6e4)R.push({joined:!!prev&&!stop,p:[]});R.at(-1).p.push([p.lat,p.lon]);prev=p}
+ if(R.some(r=>r.p.length>1))out.route=R;
  const H=P.filter(p=>p.hr>=30&&p.hr<=240);let sum=0,n=0,max=0;
  H.forEach((p,i)=>{const dt=Math.min(10,i+1<H.length?timer(H[i+1].t)-timer(p.t):1);if(dt>0){out.beats.push([dt,p.hr]);n+=dt;sum+=dt*p.hr}max=Math.max(max,p.hr)});
  out.avg=o.avg||(n?Math.round(sum/n):undefined);out.max=o.max||max||undefined;
@@ -2870,7 +2952,7 @@ function fit(b,step){
  if(!good)throw Error("type");
  if(M[0].length&&!M[0].some(m=>m[0]===4))throw Error("other");
  if(!M[18].length)throw Error("cut");
- const ms=t=>(t+EPOCH)*1000,points=M[20].filter(m=>OK(m[253])).map(m=>({t:ms(m[253]),d:OK(m[5])?m[5]/100:m.far,hr:m[3],alt:OK(m[78])?m[78]/5-500:OK(m[2])?m[2]/5-500:undefined}));
+ const ms=t=>(t+EPOCH)*1000,deg=v=>OK(v)?v*180/2**31:undefined,points=M[20].filter(m=>OK(m[253])).map(m=>({t:ms(m[253]),lat:deg(m[0]),lon:deg(m[1]),d:OK(m[5])?m[5]/100:m.far,hr:m[3],alt:OK(m[78])?m[78]/5-500:OK(m[2])?m[2]/5-500:undefined}));
  const ev=M[21].filter(m=>m[0]===0&&OK(m[253])),halts=[];let from=0;for(const m of ev){const t=ms(m[253]);if(m[1]===0){if(from)halts.push([from,t]);from=0}else if([1,4,8,9].includes(m[1])&&!from)from=t}
  return M[18].filter(s=>s[5]!==3&&OK(s[2])).map(s=>{
   const start=ms(s[2]),secs=(s[8]??s[7])/1000,end=start+(s[7]??s[8])*1,P=points.filter(x=>x.t>=start&&x.t<=end+2e3),act=sportOf(s[5]??0,s[6]??0);
@@ -2885,7 +2967,7 @@ function tcx(s,step){
  return els(s,"Activity").map(([a,at])=>{
   const L=els(a,"Lap").map(([x,h])=>{const head=x.split(/<(?:\w+:)?Track[\s>]/)[0];return {x,start:+new Date(attr(h,"StartTime")),secs:val(el(head,"TotalTimeSeconds"))||0,dist:val(el(head,"DistanceMeters"))||0,kcal:val(el(head,"Calories"))||0,avg:val(el(el(head,"AverageHeartRateBpm"),"Value")),max:val(el(el(head,"MaximumHeartRateBpm"),"Value"))}}).filter(l=>OK(l.start));
   if(!L.length)return null;
-  const tracks=L.flatMap(l=>els(l.x,"Track").map(([t])=>els(t,"Trackpoint").map(([p])=>({t:+new Date(el(p,"Time")),d:val(el(p,"DistanceMeters")),alt:val(el(p,"AltitudeMeters")),hr:val(el(el(p,"HeartRateBpm"),"Value"))})).filter(p=>OK(p.t)))).filter(t=>t.length),points=tracks.flat(),stops=[];
+  const tracks=L.flatMap(l=>els(l.x,"Track").map(([t])=>els(t,"Trackpoint").map(([p])=>({t:+new Date(el(p,"Time")),lat:val(el(p,"LatitudeDegrees")),lon:val(el(p,"LongitudeDegrees")),d:val(el(p,"DistanceMeters")),alt:val(el(p,"AltitudeMeters")),hr:val(el(el(p,"HeartRateBpm"),"Value"))})).filter(p=>OK(p.t)))).filter(t=>t.length),points=tracks.flat(),stops=[];
   // A pause ends one track and starts another, so the time between two tracks is a pause unless the watch was only starting a new lap.
   for(let i=1;i<tracks.length;i++){const a=tracks[i-1].at(-1).t,b=tracks[i][0].t;if(b-a>1e4)stops.push([a,b])}
   const start=L[0].start,secs=L.reduce((n,l)=>n+l.secs,0),last=L.at(-1),end=Math.max(points.at(-1)?.t||0,last.start+last.secs*1000),dist=L.reduce((n,l)=>n+l.dist,0),hr=L.filter(l=>l.avg&&l.secs);
@@ -2899,7 +2981,7 @@ function gpx(s,step){
   if(P.length<2)return null;let d=0;const stops=[];P[0].d=0;
   for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];if(b.t-a.t>3e4)stops.push([a.t,b.t]);else d+=K.metresBetween(a,b);b.d=d}
   const start=P[0].t,end=P.at(-1).t,act=(NAMES.find(n=>n[0].test(type))||[])[1]||"";
-  return piece({act,start,end,secs:(end-start-stops.reduce((n,[a,b])=>n+b-a,0))/1000,dist:Math.round(d)||undefined,elev:climb(P),points:P.map(({t,d,hr,alt})=>({t,d,hr,alt})),stops},step);
+  return piece({act,start,end,secs:(end-start-stops.reduce((n,[a,b])=>n+b-a,0))/1000,dist:Math.round(d)||undefined,elev:climb(P),points:P,stops},step);
  }).filter(Boolean);
 }
 
@@ -4396,6 +4478,7 @@ Object.assign(ICP,{
  "skipf":'<path d="M5.5 5.6v12.8L15 12z" fill="currentColor"/><path d="M18.5 5.4v13.2"/>',
  "pin":'<path d="M12 21.4S5 15.4 5 10a7 7 0 0 1 14 0c0 5.4-7 11.4-7 11.4z"/><circle cx="12" cy="10" r="2.4"/>',
  "watch":'<rect x="6.8" y="6.8" width="10.4" height="10.4" rx="3.2"/><path d="M9 6.8l.6-3.8h4.8l.6 3.8M9 17.2l.6 3.8h4.8l.6-3.8M12 9.8v2.4l1.6 1"/>',
+ "route":'<circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3 3 0 0 1 0-6h6.5"/>',
  "strap":'<path d="M7 7.6 17 16l-5 4.6V3.4L17 8 7 16.4"/>',
  "star":'<path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.9l-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/>',
  "pencil":'<path d="m4 20 1-4.3L16.6 4.1a1.6 1.6 0 0 1 2.3 0l1 1a1.6 1.6 0 0 1 0 2.3L8.3 19z"/>',
@@ -7285,7 +7368,7 @@ let stale=0;
 function cleanLive(x){
  const seg=s=>Array.isArray(s)&&s[0]>0&&(s[1]===0||s[1]>=s[0]),steps=a=>(Array.isArray(a)?a:[]).filter(s=>Array.isArray(s)&&s.every(Number.isFinite)),ok=(o,...ks)=>!!o&&typeof o==="object"&&ks.every(k=>Number.isFinite(o[k])),g=x?.gps,h=x?.hr;
  if(!x||x.v!==1||typeof x.id!=="string"||typeof x.act!=="string"||!Array.isArray(x.segs)||!x.segs.length||!x.segs.every(seg))return null;
- return {...x,iv:K.cleanIv(x.iv),mode:x.mode==="iv"&&!K.cleanIv(x.iv)?"open":x.mode,skip:+x.skip||0,cut:+x.cut||0,sk:{work:+x.sk?.work||0,rest:+x.sk?.rest||0},spd:steps(x.spd),inc:steps(x.inc),laps:steps(x.laps),read:steps(x.read),log:steps(x.log),km:(Array.isArray(x.km)?x.km:[]).filter(Number.isFinite),
+ return {...x,iv:K.cleanIv(x.iv),mode:x.mode==="iv"&&!K.cleanIv(x.iv)?"open":x.mode,skip:+x.skip||0,cut:+x.cut||0,sk:{work:+x.sk?.work||0,rest:+x.sk?.rest||0},spd:steps(x.spd),inc:steps(x.inc),trk:x.trk&&typeof x.trk.s==="string"&&ok(x.trk,"a","o")?x.trk:null,laps:steps(x.laps),read:steps(x.read),log:steps(x.log),km:(Array.isArray(x.km)?x.km:[]).filter(Number.isFinite),
   gps:ok(g,"d","up","at","seen")?{...g,gaps:steps(g.gaps),recent:steps(g.recent),last:ok(g.last,"t","lat","lon")?g.last:null,alt:Number.isFinite(g.alt)?g.alt:null}:null,hr:ok(h,"n","sum","max")&&Array.isArray(h.z)&&h.z.length===5&&h.z.every(Number.isFinite)?h:null,seen:+x.seen||x.segs.at(-1)[1]||x.segs.at(-1)[0]};
 }
 
@@ -7486,7 +7569,7 @@ function setupDraw(){
  if(F.mode==="iv")h+=chips("fiv",IVS.map((p,i)=>[i,p[0]]))+`<div class="cv-g2">${st("work","Work",{unit:"sec",whole:1})}${st("rest","Recover",{unit:"sec",whole:1})}${st("rounds","Rounds",{whole:1})}${st("warm","Warm-up",{unit:"min",whole:1})}</div><p class="cap" id="cvTot"></p>`;
  const q=machine(F,F.act);
  if(q.length)h+=`<p class="lbl">Machine settings, if you know them</p><div class="cv-g2">${q.join("")}</div>${belt(F.act)?`<p class="cap">Set the belt speed and your distance is worked out from it.</p>`:""}`;
- if(K.outdoor(F.act)&&navigator.geolocation)h+=`<button type="button" class="pref-row cv-tog" role="switch" aria-checked="${CS.gps}" data-c="gps">${ic("pin")}<span class="pref-name">Track distance with GPS<small>Keep the screen on. iPhone stops GPS when it locks. Your route is never saved.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`;
+ if(K.outdoor(F.act)&&navigator.geolocation)h+=`<button type="button" class="pref-row cv-tog" role="switch" aria-checked="${CS.gps}" data-c="gps">${ic("pin")}<span class="pref-name">Track distance with GPS<small>Keep the screen on. iPhone stops GPS when it locks.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>${CS.gps?`<button type="button" class="pref-row cv-tog" role="switch" aria-checked="${mapping()}" data-c="map">${ic("route")}<span class="pref-name">Save a route map<small>Kept on this phone only. The streets come from OpenStreetMap.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}`;
  $("#cvF").innerHTML=h;setupSync();
 }
 /* Changing a value updates the form in place, so a held stepper or a focused field stays put. */
@@ -7527,7 +7610,8 @@ for(const e of ["pointerup","pointercancel","blur"])window.addEventListener(e,le
 DO.fmode=b=>{F.mode=b.dataset.v;setupDraw();$(`#cvF [data-c="fmode"][data-v="${F.mode}"]`).focus({preventScroll:true})};
 DO.fmin=b=>{F.secs=b.dataset.v*60;setupSync()};DO.fdist=b=>{F.dist=+b.dataset.v;setupSync()};
 DO.fiv=b=>{const p=IVS[+b.dataset.v];F.iv={...F.iv,work:p[1],rest:p[2],rounds:p[3]};setupSync()};
-DO.gps=b=>{if(set({gps:!CS.gps}))b.setAttribute("aria-checked",String(CS.gps))};
+/* Whoever turns GPS on sees the map switch appear under it, already on. For anyone who had GPS on before maps existed it stays off until they choose. */
+DO.gps=()=>{const gps=!CS.gps;if(set(gps&&CS.map===null?{gps,map:true}:{gps}))setupDraw()};
 DO.setup=b=>setup(b.dataset.id);
 /* Today's list may still be on screen after midnight, so yesterday's sessions can be started too. */
 DO.due=b=>{const y=new Date(now());y.setDate(y.getDate()-1);const x=[...K.dueOn(CS,now()),...K.dueOn(CS,+y)].find(x=>x.key===b.dataset.key);if(x)setup(x.act,x);else refresh()};
@@ -7551,7 +7635,7 @@ DO.begin=()=>{
  // What was set last time comes back next time. Planned targets don't replace the person's own.
  if(!f.plan&&!f.link)set({last:{...CS.last,[f.act]:f.mode==="iv"?{mode:"iv",iv:f.iv,spd:f.spd,inc:f.inc,res:f.res}:f.mode==="dist"?{...keep,iv:undefined,secs:undefined}:{...keep,iv:undefined,dist:undefined}}});
  if(prefs.cardioCues||prefs.sound)initAudio();
- L={v:1,id:"c"+now(),log:[],km:[],act:f.act,n:A(f.act).n,title:f.title,mode:f.mode,secs:f.mode==="time"?f.secs:0,dist:f.mode==="dist"?f.dist:0,iv:f.mode==="iv"?K.cleanIv(f.iv):undefined,segs:[],skip:0,cut:0,sk:{work:0,rest:0},
+ L={v:1,id:"c"+now(),trk:null,log:[],km:[],act:f.act,n:A(f.act).n,title:f.title,mode:f.mode,secs:f.mode==="time"?f.secs:0,dist:f.mode==="dist"?f.dist:0,iv:f.mode==="iv"?K.cleanIv(f.iv):undefined,segs:[],skip:0,cut:0,sk:{work:0,rest:0},
   spd:f.spd?[[0,f.spd]]:[],inc:f.inc!==undefined?[[0,f.inc]]:[],res:f.res,gps:K.outdoor(f.act)&&CS.gps&&navigator.geolocation?K.gpsNew():null,laps:[],read:[],hr:null,plan:f.plan,link:f.link,seen:now()};
  closeSheet();liveFrom=f.link?"work":["home","cardio","plan"].includes(view)?view:"cardio";gpsOn();
  counting=3;show("clive");cue("tick");clearTimeout(tick);tick=setTimeout(countDown,1000);
@@ -7598,8 +7682,10 @@ function gpsOn(){
  watch=navigator.geolocation.watchPosition(p=>{
   if(!L?.gps||!run())return;
   const c=p.coords,at=secsNow(),was=L.gps.d,t0=L.gps.recent.at(-1)?.[0]??at,cross=(step,f)=>{for(let k=Math.floor(was/step)+1;k*step<=L.gps.d;k++)f(k,K.round(t0+(at-t0)*(k*step-was)/Math.max(1,L.gps.d-was),1))},step=U()==="mi"?K.MI:1000;
-  L.gps=K.gpsStep(L.gps,{t:p.timestamp||now(),at,lat:c.latitude,lon:c.longitude,acc:c.accuracy,alt:c.altitude,altAcc:c.altitudeAccuracy??99},K.CAP[A(L.act).fam]);
+  const old=L.gps;L.gps=K.gpsStep(L.gps,{t:p.timestamp||now(),at,lat:c.latitude,lon:c.longitude,acc:c.accuracy,alt:c.altitude,altAcc:c.altitudeAccuracy??99},K.CAP[A(L.act).fam]);
   L.gps.lost=false;
+  // The route is only the positions the distance was made from. A pause starts a new stretch, and so does a silence.
+  if(mapping()&&L.gps.last&&L.gps.last!==old.last)L.trk=K.trackAdd(L.trk,L.gps.last,!old.last?" ":L.gps.gaps.length>old.gaps.length?L.gps.d>old.d?",":" ":"");
   cross(step,(k,s)=>{const prev=L.laps.at(-1);if(!prev||(k*step>prev[0]&&s>prev[1])){L.laps.push([Math.round(k*step),s]);cue("tick");say(`${k} ${U()}, ${K.clock(s)}`)}});
   // The 1, 5 and 10 km bests need times at whole kilometres, whatever the splits are in.
   if(step!==1000)cross(1000,(k,s)=>{if(L.km.length===k-1&&s>(L.km.at(-1)||0))L.km.push(s)});
@@ -7742,6 +7828,51 @@ function bar(t){
  const on=run(),p=L.iv&&on?K.phaseAt(L.iv,t+L.skip):null;b.classList.toggle("off",!on);
  $("#cvBarN").textContent=L.n+(p&&p.k!=="done"?" · "+PH[p.k].toLowerCase():on?"":" · paused");$("#cvBarT").textContent=K.clock(t);
 }
+/* ---- route maps. Off until the person turns them on. Each route has its own key, pk("gl-map-<session id>"), apart from the sessions, so it
+   is never in a backup code, a share card or the CSV. Streets are OpenStreetMap pictures: its server sees which area is being looked at,
+   not the line on top. Without a connection the line is still drawn, on a plain grid.
+   Terms: https://operations.osmfoundation.org/policies/tiles/ (visible credit, nothing fetched ahead of time). To use another map
+   company, change TILES. ---- */
+const TILES={url:t=>`https://tile.openstreetmap.org/${t.z}/${t.x}/${t.y}.png`,by:"© OpenStreetMap",terms:"https://www.openstreetmap.org/copyright"};
+const MK="gl-map-",mapKey=id=>pk(MK+id),mapping=()=>CS.map===true;
+const mapIDs=()=>{const a=pk(MK),out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(a))out.push(k.slice(a.length))}}catch{}return out};
+const mapDrop=ids=>{for(const id of ids)try{localStorage.removeItem(mapKey(id))}catch{}};
+const mapOf=s=>s?K.routeRead(ls.get(mapKey(s.id),null)):[];
+/* Saves a route once its session is safe. Returns false only when there was a route and no room for it. */
+function mapSave(id,R){const s=mapping()?K.routePack(R):"";return !s||ls.set(mapKey(id),s)}
+
+function mapStats(s){
+ const a=A(s.act),p=s.dist&&!s.iv?K.pace(s.secs,s.dist,a.pace,U()):null,d=s.dist?K.dist(s.dist,U(),a.pace):null,e=s.elev?K.elev(s.elev,U()):null;
+ return [d&&["Distance",d.v,d.u],["Time",K.clock(s.secs)],p&&[a.pace==="speed"?"Avg speed":"Avg pace",p.v,p.u],e&&["Climb",e.v,e.u]].filter(Boolean);
+}
+/* The map, empty until drawMap has its width. bare: the screen around it already shows the figures. */
+function mapCard(s,bare=false){
+ if(!mapOf(s).length)return "";
+ return `<figure class="cv-map${bare?" bare":""}" data-map="${esc(s.id)}"><div class="cv-mapb"><div class="cv-tiles" aria-hidden="true"></div><svg role="img" aria-label="Map of your route${s.dist?", "+dt(s.dist,s.act):""}, with the start and finish marked"></svg><a class="cv-osm" href="${TILES.terms}" target="_blank" rel="noopener" hidden>${TILES.by}</a></div>${bare?"":`<figcaption class="cv-stats" style="--n:${mapStats(s).length}">${mapStats(s).map(([k,v,u])=>`<div><b>${v}${u?`<em>${u}</em>`:""}</b><span>${k}</span></div>`).join("")}</figcaption>`}</figure>`;
+}
+function drawMap(root,play=false){
+ const box=root?.querySelector(".cv-map"),s=box&&C.find(x=>x.id===box.dataset.map),R=mapOf(s),b=box?.querySelector(".cv-mapb");if(!R.length||!b.clientWidth)return;
+ const w=b.clientWidth,h=b.clientHeight,f=K.mapFit(R,w,h,38),step=U()==="mi"?K.MI:1000,n1=v=>v.toFixed(1),xy=p=>f.at(p).map(n1).join(" "),L1=R.map(r=>r.p.map((p,i)=>(i?"L":"M")+xy(p)).join(""));
+ // Streets
+ const t=b.querySelector(".cv-tiles"),by=b.querySelector(".cv-osm");t.innerHTML="";by.hidden=true;
+ for(const x of f.tiles){const i=new Image;i.alt="";i.decoding="async";i.draggable=false;i.style.cssText=`left:${n1(x.left)}px;top:${n1(x.top)}px;width:${n1(x.size+.6)}px;height:${n1(x.size+.6)}px`;i.onload=()=>{i.classList.add("on");by.hidden=false};i.onerror=()=>i.remove();i.src=TILES.url(x);t.append(i)}
+ // Where nothing was tracked, a dashed line joins the two ends
+ const gaps=R.slice(1).map((r,i)=>"M"+xy(R[i].p.at(-1))+"L"+xy(r.p[0])),A1=f.at(R[0].p[0]),Z=f.at(R.at(-1).p.at(-1)),far=(p,q,d)=>Math.hypot(p[0]-q[0],p[1]-q[1])>=d;
+ const marks=K.routeMarks(R,step,s.dist),every=[1,2,5,10,25,50].find(k=>marks.length/k<=9)||100,used=[A1,Z];
+ const km=marks.map((p,i)=>[i+1,f.at(p)]).filter(([k,p])=>k%every===0&&used.every(q=>far(p,q,24))&&used.push(p)).map(([k,[x,y]])=>`<g transform="translate(${n1(x)} ${n1(y)})"><circle r="9.5"/><text y="4">${k}</text></g>`).join("");
+ const same=!far(A1,Z,30),tag=(p,text)=>{const W=text.length*7.1+16,x=Math.max(6,Math.min(w-W-6,p[0]-W/2)),y=p[1]<44?p[1]+15:p[1]-37;return `<g class="cv-tag" transform="translate(${n1(x)} ${n1(y)})"><rect width="${n1(W)}" height="22" rx="7"/><text x="${n1(W/2)}" y="15.5">${text}</text></g>`};
+ const v=b.querySelector("svg");v.setAttribute("viewBox",`0 0 ${w} ${h}`);v.classList.toggle("play",play&&!reduced);
+ v.innerHTML=`${gaps.map(d=>`<path class="cv-gap" d="${d}"/>`).join("")}<g class="cv-case">${L1.map(d=>`<path d="${d}" pathLength="1"/>`).join("")}</g><g class="cv-way">${L1.map(d=>`<path d="${d}" pathLength="1"/>`).join("")}</g><g class="cv-kms">${km}</g><g class="cv-ends"><circle class="a" cx="${n1(A1[0])}" cy="${n1(A1[1])}" r="8.5"/><circle class="z" cx="${n1(Z[0])}" cy="${n1(Z[1])}" r="5.5"/>${same?tag(A1,"Start and finish"):tag(A1,"Start")+tag(Z,"Finish")}</g>`;
+}
+{let w=0;const again1=()=>{const x=innerWidth;if(x===w)return;w=x;for(const q of ["#sheetIn","#cdoneBody"])drawMap($(q))};w=innerWidth;window.addEventListener("resize",again1)}
+/* Turning maps off keeps the saved ones until the person says otherwise. */
+DO.map=()=>{if(set({map:!mapping()}))setupDraw()};
+DO.mapNext=b=>{if(!set({map:true,gps:true}))return;b.closest(".cv-ask1").remove();toast("Route maps are on")};
+DO.mapSwitch=()=>{
+ const on=!mapping(),n=mapIDs().length;if(!set({map:on}))return;renderSettings();
+ if(!on&&n)sheet(`<h3>Delete the saved maps too?</h3><p class="mut">${plural(n,"route map")} ${n===1?"is":"are"} on this phone. New sessions won’t save one.</p><div class="sb"><button type="button" class="danger" data-c="mapWipe">Delete ${n===1?"it":"all "+n}</button><button type="button" class="red" data-s="close">Keep ${n===1?"it":"them"}</button></div>`);
+};
+DO.mapWipe=()=>{mapDrop(mapIDs());closeSheet();toast("Route maps deleted")};
 
 /* ---- finishing, and typing in a session by hand: one form for both ---- */
 let FM=null,sure=new Set(),warnedAt=0;
@@ -7799,7 +7930,7 @@ function estimate(s){if(s.kcalSrc&&s.kcalSrc!=="est")return s;const e=A(s.act).m
 function figures(t){
  const part=t<secsNow()-1,r=part?K.logAt(L.log,t):null,o={secs:Math.round(t),res:L.res},g=L.gps?.seen?L.gps:null,h=r?{n:r[3],sum:r[4],max:r[5],z:r.slice(6)}:part?null:L.hr;
  if(g&&(r||!part)){
-  const d=r?r[1]:g.d,up=r?r[2]:g.up;o.gap=K.gpsGap(g,t);
+  const d=r?r[1]:g.d,up=r?r[2]:g.up;o.far=part?d:Infinity;o.gap=K.gpsGap(g,t);
   if(d>=1&&o.gap<=t*.25){o.dist=Math.round(d);o.distSrc="gps";if(up>=1)o.elev=Math.round(up)}else o.caught=d;
  }else if(belt(L.act)){
   const from=known(L.spd),up=K.beltClimb(L.spd,L.inc,t);
@@ -7852,7 +7983,7 @@ DO.save=b=>{
  // The workout it belongs to was finished first: it still belongs to it.
  else if(k?.sid&&S.some(x=>x.id===k.sid)){s.sid=k.sid;s.slot=k.slot;s.wsecs=Math.min(k.wsecs,v.secs)}
  const rec=K.cleanOne(estimate(s));if(!rec||!put(rec)){b.disabled=false;return}
- native("saved",rec);endLive();closeSheet();
+ const kept=mapSave(rec.id,K.routeCut(K.routeRead(L.trk?.s),f.far));native("saved",rec);endLive();closeSheet();if(!kept)toast("Session saved, but there was no room for its map");
  if(linked){cxDone(k.u,rec.id);return}
  summary(rec,before,old);
 };
@@ -7903,7 +8034,7 @@ DO.logSave=b=>{
 /* ---- activity files from Garmin Connect and other watch apps. The file is read here and never leaves the phone. ---- */
 let IMP=[];
 const FILEBAD={type:"isn’t an activity file. Use .fit, .tcx, .gpx or the .zip from Garmin Connect.",other:"is a settings or health file, not an activity.",cut:"has no finished activity in it.",big:"is too large to read here."};
-DO.importHelp=()=>sheet(`<h3>Import from a watch</h3><ol class="cv-steps"><li>On <b>connect.garmin.com</b>, open the activity.</li><li>Tap the gear and choose <b>Export File</b>.</li><li>Choose that file here. A .zip is fine.</li></ol><p class="mut">Other watch apps work too, if they export .fit, .tcx or .gpx files. Files are read on this phone, not uploaded, and your route isn’t saved.</p><div class="sb"><button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="importFile">Choose files</button></div>`);
+DO.importHelp=()=>sheet(`<h3>Import from a watch</h3><ol class="cv-steps"><li>On <b>connect.garmin.com</b>, open the activity.</li><li>Tap the gear and choose <b>Export File</b>.</li><li>Choose that file here. A .zip is fine.</li></ol><p class="mut">Other watch apps work too, if they export .fit, .tcx or .gpx files. Files are read on this phone, not uploaded.${mapping()?" Routes are kept on this phone as maps.":" Your route isn’t saved, because route maps are off."}</p><div class="sb"><button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="importFile">Choose files</button></div>`);
 DO.importFile=()=>{
  $("#cvFile")?.remove();const i=document.createElement("input");i.type="file";i.multiple=true;i.hidden=true;i.id="cvFile";
  // No list of accepted types: iPhones grey out .fit files when there is one.
@@ -7928,6 +8059,7 @@ DO.impAdd=b=>{
  const add=IMP.filter(m=>m.act!==null&&!m.twin),miss=IMP.findIndex(m=>m.act===""&&!m.twin);
  if(miss>=0){const e=$(`#sheetIn [data-imp="${miss}"]`);$("#cvErr").textContent="Choose what this activity was.";e.classList.add("err");e.focus();return}
  b.disabled=true;let got=[];if(!change(have=>{const m=K.merge(have,add.map(rec).filter(Boolean));got=m.added;return m.list})){b.disabled=false;return}
+ for(const m of add){const s=rec(m);if(m.x.route&&got.some(g=>g.id===s?.id)&&!mapSave(s.id,m.x.route))toast("Added, but there was no room for the map")}
  IMP=[];closeSheet();const best=[...new Set(got.flatMap(s=>K.newBests(C,s.id).filter(x=>!x.first).map(x=>x.pb.n)))];
  toast(got.length?`${plural(got.length,"session")} added${best.length?", "+plural(best.length,"new best"):""}`:"Nothing new to add");
  show("cardio");if(got.length===1)detail(got[0].id);
@@ -7938,7 +8070,8 @@ function zoneBars(z){
  const all=z.reduce((a,b)=>a+b,0);
  return `<div class="cv-zb">${z.map((s,i)=>({s,i})).reverse().map(({s,i})=>`<div><span><b>Z${i+1}</b> ${K.ZONES[i][0]}</span><i data-z="${i+1}"><u style="width:${(100*s/all).toFixed(1)}%"></u></i><em>${s?K.clock(s):"–"}</em><small>${Math.round(100*s/all)}%</small></div>`).join("")}</div>`;
 }
-function facts(s){
+/* mapped: the map above already shows time, distance, pace and climb. */
+function facts(s,mapped=false){
  const a=A(s.act),o=[["Time",K.clock(s.secs)]],p=s.dist?K.pace(s.secs,s.dist,a.pace,U()):null,add=(k,v)=>{if(v)o.push([k,v])};
  add("Distance",s.dist&&dt(s.dist,s.act)+(({speed:" · from belt speed",gps:" · GPS",device:" · from your watch"}[s.distSrc]||"")));add(a.pace==="speed"?"Average speed":"Average pace",p&&K.txt(p));
  if(a.pace!=="speed"&&s.dist&&belt(s.act))add("Average speed",K.txt(K.speed(s.dist/s.secs*3.6,U())));
@@ -7947,7 +8080,7 @@ function facts(s){
  add("Average heart rate",s.hr?.avg&&s.hr.avg+" bpm");add("Highest heart rate",s.hr?.max&&s.hr.max+" bpm");
  add("Active calories",s.kcal&&`${s.kcal} kcal · ${{est:"estimate",typed:"typed in",device:"from your device"}[s.kcalSrc]}`);add("Effort",s.rpe&&`${s.rpe}/10, ${effL(s.rpe)}`);
  add("Source",{file:"Watch file",health:"Health app"}[s.src]);
- return o;
+ return mapped?o.filter(([k])=>!["Time","Distance","Average pace","Average speed","Elevation gain"].includes(k)):o;
 }
 const factRows=o=>`<dl class="cv-dl">${o.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 function lapTable(s){
@@ -7957,13 +8090,14 @@ function lapTable(s){
 function detail(id){
  const s=C.find(x=>x.id===id);if(!s)return;const won=K.newBests(C,s.id),w=S.find(x=>x.id===s.sid);
  sheet(`<div class="cv-sh">${tile(s.act," big")}<div><h3>${esc(s.n)}</h3><p class="mut">${esc(fday(s.ts))}, ${new Date(s.start).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}${w?` · part of ${esc(w.dayN||"a workout")}`:""}</p></div></div>
- ${won.length?`<div class="cv-wrap">${won.map(x=>`<span class="cv-won">${ic("trophy")}${x.pb.n}</span>`).join("")}</div>`:""}${factRows(facts(s))}${s.zones?`<p class="lbl">Time in zones${s.zest?" (estimated)":""}</p>${zoneBars(s.zones)}`:""}${lapTable(s)}${s.note?`<p class="note">${esc(s.note)}</p>`:""}
+ ${won.length?`<div class="cv-wrap">${won.map(x=>`<span class="cv-won">${ic("trophy")}${x.pb.n}</span>`).join("")}</div>`:""}${mapCard(s)}${factRows(facts(s,!!mapOf(s).length))}${s.zones?`<p class="lbl">Time in zones${s.zest?" (estimated)":""}</p>${zoneBars(s.zones)}`:""}${lapTable(s)}${s.note?`<p class="note">${esc(s.note)}</p>`:""}
  <div class="acts"><button type="button" data-c="again" data-id="${esc(s.id)}">${ic("reset")}Do it again</button><button type="button" data-c="edit" data-id="${esc(s.id)}">${ic("pencil")}Edit</button><button type="button" data-c="share" data-id="${esc(s.id)}">${ic("share")}Share</button><button type="button" class="del" data-c="del" data-id="${esc(s.id)}">${ic("bin")}Delete</button></div>`);
+ drawMap($("#sheetIn"));
 }
 DO.detail=b=>detail(b.dataset.id);DO.edit=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)logForm(s.act,s)};
 DO.again=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)setup(s.act,s.iv?{iv:s.iv,inc:s.inc,res:s.res}:s.dist?{dist:s.dist,inc:s.inc,res:s.res}:{secs:Math.max(60,Math.round(s.secs/60)*60),inc:s.inc,res:s.res})};
 DO.share=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)openShareCard(s)};
-DO.del=b=>{if(!arm(b,"Tap again to delete"))return;const id=b.dataset.id;if(!drop(id))return;if(D?.cx){for(const x of D.cx)if(x.done===id)x.done=null;ls.set(pk("gl-draft"),D)}native("deleted",{id});closeSheet();toast("Session deleted");if(view==="work")openWork();else if(view==="cdone")show("cardio");else refresh()};
+DO.del=b=>{if(!arm(b,"Tap again to delete"))return;const id=b.dataset.id;if(!drop(id))return;mapDrop([id]);if(D?.cx){for(const x of D.cx)if(x.done===id)x.done=null;ls.set(pk("gl-draft"),D)}native("deleted",{id});closeSheet();toast("Session deleted");if(view==="work")openWork();else if(view==="cdone")show("cardio");else refresh()};
 
 /* ---- the summary after a session: the week's lap moves on, then any bests ---- */
 function versus(s){
@@ -7975,17 +8109,17 @@ function wonCard(won){return won.length?`<div class="dpr card cv-dpr"><p class="
 function doneView(s,before,old){
  const all=K.newBests(C,s.id),won=all.filter(x=>!x.first),first=all.filter(x=>x.first),W=weekView(s.ts),g=W.g,a=A(s.act),d=s.dist?K.dist(s.dist,U(),a.pace):null,p=s.dist?K.pace(s.secs,s.dist,a.pace,U()):null,big=won.some(x=>x.jump);
  const goals=CS.goals.filter((q,i)=>!old?.[i]&&K.goalState(q,C,now()).done),st=[d?["Time",K.clock(s.secs)]:s.iv?["Rounds",String(s.iv.done??s.iv.rounds)]:null,p&&!s.iv?[a.pace==="speed"?"Avg speed":"Avg pace",p.v,p.u]:null,s.hr?.avg?["Avg heart rate",String(s.hr.avg),"bpm"]:null,s.kcal?["Active kcal",String(s.kcal),s.kcalSrc==="est"?"estimate":""]:null,s.floors?["Floors",String(s.floors)]:null,s.elev?["Climbed",...Object.values(K.elev(s.elev,U()))]:null,s.res?["Level",String(s.res)]:null].filter(Boolean).slice(0,3);
- const [v,of,unit]=g?goalText(g,W.v):[];
+ const [v,of,unit]=g?goalText(g,W.v):[],map=mapCard(s,true),offer=!map&&s.distSrc==="gps"&&CS.map===null;
  $("#cdoneBody").innerHTML=`<div class="dbrand">${brandHeader.outerHTML}<p class="lbl">${ic("check")} Saved</p></div>
  <h2 class="cv-title" tabindex="-1">Session <span>complete</span></h2><p class="lbl cv-when">${esc(s.n)} · ${esc(fday(s.ts))}</p>
- <div class="card cv-figs"><span class="cv-ghost" aria-hidden="true">${ic(a.ic)}</span><p class="lbl">${d?"Distance":"Time"}</p><div class="dload"><span id="cvBig">${d?d.v:K.clock(s.secs)}</span>${d?` <small>${d.u}</small>`:""}</div><p class="cv-vs">${versus(s)}</p>${st.length?`<div class="cv-stats">${st.map(([k,x,u2])=>`<div><b>${x}${u2?`<em>${u2}</em>`:""}</b><span>${k}</span></div>`).join("")}</div>`:""}</div>
- ${wonCard(won)}${big?`<p class="note">That’s a big jump on your last best. Give yourself an easy day before the next hard one.</p>`:""}${first.length?`<p class="cap cv-first">${ic("trophy")}First record for ${first.map(x=>x.pb.n.replace(/^(Fastest|Longest|Highest)/,m=>m.toLowerCase())).join(", ")}: ${first.length>1?"these are now your bests to beat":"now it’s your best to beat"}.</p>`:""}
+ <div class="card cv-figs">${map||`<span class="cv-ghost" aria-hidden="true">${ic(a.ic)}</span>`}<p class="lbl">${d?"Distance":"Time"}</p><div class="dload"><span id="cvBig">${d?d.v:K.clock(s.secs)}</span>${d?` <small>${d.u}</small>`:""}</div><p class="cv-vs">${versus(s)}</p>${st.length?`<div class="cv-stats">${st.map(([k,x,u2])=>`<div><b>${x}${u2?`<em>${u2}</em>`:""}</b><span>${k}</span></div>`).join("")}</div>`:""}</div>
+ ${offer?`<div class="card cv-ask1"><span class="cv-i">${ic("route")}</span><p><b>Want a map next time?</b>Your route can be kept on this phone and shown here.</p><button type="button" class="cv-go" data-c="mapNext">Turn on</button></div>`:""}${wonCard(won)}${big?`<p class="note">That’s a big jump on your last best. Give yourself an easy day before the next hard one.</p>`:""}${first.length?`<p class="cap cv-first">${ic("trophy")}First record for ${first.map(x=>x.pb.n.replace(/^(Fastest|Longest|Highest)/,m=>m.toLowerCase())).join(", ")}: ${first.length>1?"these are now your bests to beat":"now it’s your best to beat"}.</p>`:""}
  ${goals.map(q=>`<div class="card cv-hit">${ic("target")}<span><small>Goal reached</small>${esc(goalName2(q))}</span></div>`).join("")}
  ${g?`<div class="next cv-hero cv-wk"><div class="in"><div class="cv-top"><p class="lbl">${K.monday(s.ts)===K.monday(now())?"This week":"Week of "+dateOf(K.monday(s.ts))}</p></div><div class="cv-lapbox" role="img" aria-label="Weekly goal: ${v} of ${of.slice(2)} ${unit}">${track(W.parts,W.f)}<div class="cv-in"><b><span class="t3d">${v}</span><small>${of}</small></b><span>${W.f>=1?"Goal reached":unit}</span></div></div></div></div>`:""}
  ${s.zones?`<div class="card cv-card"><div class="cv-h"><h2>Time in zones</h2></div>${zoneBars(s.zones)}${s.zest?`<p class="cap">Zones use an estimated maximum heart rate.</p>`:""}</div>`:""}
  <div class="rate card"><p class="lbl">How hard was that overall?</p><div class="rpe" id="cvDRpe">${rpeButtons(s.rpe||0,"doneRpe")}</div><p class="cap" id="cvDTxt">1 = very easy, 10 = all out</p><label class="lbl" for="cvDNote" style="display:block;margin-top:18px">Notes (optional)</label><textarea id="cvDNote" rows="2" maxlength="500" placeholder="Energy, weather, anything that felt off">${esc(s.note||"")}</textarea></div>
  <button type="button" class="cv-share" data-c="share" data-id="${esc(s.id)}">${ic("share")}Share ${won.length?"your best":"session"}</button><button type="button" class="go" data-c="doneBack">Back to Cardio</button>`;
- show("cdone");$("#v-cdone").scrollTop=0;$("#cdoneBody .cv-title").focus({preventScroll:true});
+ show("cdone");$("#v-cdone").scrollTop=0;$("#cdoneBody .cv-title").focus({preventScroll:true});drawMap($("#cdoneBody"),true);
  const e=$("#cvBig");if(d)count(e,+K.round(s.dist/(d.u==="mi"?K.MI:d.u==="m"?1:1000),2),{d:1000,fmt:x=>d.u==="m"?K.num(Math.round(x),0):x.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})});else count(e,s.secs,{d:1000,fmt:K.clock});
  const f0=before.g&&g&&before.g.id===g.id?before.f:0;setTimeout(()=>{if(view==="cdone")runLap($("#cdoneBody"),f0,W.f,1500)},reduced?0:650);
  if(!reduced&&!big&&(won.length||goals.length||(g&&W.f>=1&&f0<1)))setTimeout(()=>{if(view==="cdone"&&lastID===s.id)burst(46)},goals.length||won.length?620:2050);
@@ -8297,7 +8431,7 @@ DO.pb=b=>{
  <div class="sb"><button type="button" data-c="detail" data-id="${esc(c.at(-1).s.id)}">See session</button><button type="button" class="red" data-c="sharePb" data-id="${esc(c.at(-1).s.id)}" data-k="${pb.k}">Share</button></div></div>`);
 };
 DO.sharePb=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)openShareCard(s,b.dataset.k)};
-/* What a share card may show. Notes, heart rate, weight and location never leave the app. */
+/* What a share card may show. Notes, heart rate, weight and the route never leave the app. */
 function card(s,key){
  const a=A(s.act),d=s.dist?K.dist(s.dist,U(),a.pace):null,p=s.dist&&!s.iv?K.pace(s.secs,s.dist,a.pace,U()):null,won=K.newBests(C,s.id).filter(x=>!x.first||x.pb.k===key),day=new Date(s.ts);
  won.sort((x,y)=>(y.pb.k===key)-(x.pb.k===key)||(y.pb.m||0)-(x.pb.m||0));
@@ -8360,13 +8494,13 @@ function settings(choose,toggle){
  return `<p class="lbl">Cardio</p><div class="pref-group card">${choose("distUnit","c-run","Distance units",unitOptions)}
  <button type="button" class="pref-row" role="switch" aria-checked="${onToday()}" data-c="todaySwitch">${ic("home")}<span class="pref-name">Cardio on Today<small>Your plan, your weekly goal and a quick start.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>
  ${toggle("cardioWork","dumb","Cardio in workouts","Warm-ups and cardio inside your lifting days.")}${toggle("cardioCues","speaker","Interval tones","Counts you in and out of each round.")}${toggle("cardioEnergy","flame","Cardio in Meals","Shows active calories. Your target never changes by itself.")}
- ${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
+ ${navigator.geolocation?`<button type="button" class="pref-row" role="switch" aria-checked="${mapping()}" data-c="mapSwitch">${ic("route")}<span class="pref-name">Route maps<small>${mapIDs().length?plural(mapIDs().length,"map")+" on this phone, not in backup codes.":"For GPS sessions. Kept on this phone, not in backup codes."}</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
 }
 DO.todaySwitch=b=>{const on=!onToday();setAP({hide:on?AP.hide.filter(x=>x!=="cardio"):[...AP.hide,"cardio"]});if(on&&!used())set({seen:false});b.setAttribute("aria-checked",String(onToday()))};
 DO.csv=()=>{try{const u=URL.createObjectURL(new Blob(["\ufeff"+K.csv(C)],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="BothPlates-cardio.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch{toast("Couldn’t save")}};
 DO.health=()=>{
  const row=(i,n,s,t)=>`<div class="cv-row">${`<span class="cv-i">${ic(i)}</span>`}<span class="cv-tx"><b>${n}</b><small>${t}</small></span><em class="cv-st2${s?" on":""}">${s?"Ready":"Not yet"}</em></div>`,app=!!bridge();
- sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,"For outdoor sessions, while the screen is on. Your route isn’t saved.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Garmin and other watches</b><small>Bring in activity files, with splits and heart rate zones.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${row("strap","Live heart rate",canStrap(),(canStrap()?"Connect it from a live session: ":"This browser can’t use Bluetooth. Chrome on Android and computers can, with ")+"a chest strap, or a Garmin watch set to Broadcast Heart Rate.")}${row("cardio","Apple Health and Apple Watch",app,app?"Connected through the BothPlates app.":"A web app can’t read Apple Health or an Apple Watch. It needs a BothPlates iPhone app, and the import for it is built and waiting. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+ sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,"For outdoor sessions, while the screen is on.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Garmin and other watches</b><small>Bring in activity files, with splits and heart rate zones.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${row("strap","Live heart rate",canStrap(),(canStrap()?"Connect it from a live session: ":"This browser can’t use Bluetooth. Chrome on Android and computers can, with ")+"a chest strap, or a Garmin watch set to Broadcast Heart Rate.")}${row("cardio","Apple Health and Apple Watch",app,app?"Connected through the BothPlates app.":"A web app can’t read Apple Health or an Apple Watch. It needs a BothPlates iPhone app, and the import for it is built and waiting. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
 };
 
 /* ---- the door for a future native app. Nothing on the web can open Apple Health, so this stays shut until an app hands over
@@ -8391,6 +8525,7 @@ function keepBest(was){
  if((was.hr?.n||0)>(L.hr?.n||0))L.hr=was.hr;
  if(was.gps&&L.gps&&was.gps.d>L.gps.d)L.gps={...was.gps,last:run()?was.gps.last:null};
  for(const k of ["laps","km","log"])if(was[k].length>L[k].length)L[k]=was[k];
+ if((was.trk?.s.length||0)>(L.trk?.s.length||0))L.trk=was.trk;
 }
 function sync(){
  let m=false;if(moved(CK)){C=K.clean(ls.get(CK,[]));m=true}if(moved(SK)){CS=K.cleanSet(ls.get(SK,null));m=true}

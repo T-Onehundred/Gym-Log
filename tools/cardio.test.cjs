@@ -64,6 +64,45 @@ test("GPS climb needs a real rise, not altitude noise",()=>{
  g=K.gpsNew();for(let t=0;t<=600;t++)g=K.gpsStep(g,{t:1e6+t*1000,at:t,lat:51.5+3*t/111195,lon:0,acc:6,alt:50+t/10,altAcc:6},8);assert(g.up>50&&g.up<=60,String(g.up));
 });
 
+/* ---- route maps ---- */
+const loop=(n=1500,r=.009)=>Array.from({length:n+1},(_,i)=>({lat:-33.89+r*Math.sin(i/n*2*Math.PI),lon:151.23+1.3*r*Math.cos(i/n*2*Math.PI)})),record=(P,cuts={})=>P.reduce((t,p,i)=>K.trackAdd(t,p,cuts[i]||""),null);
+test("a route comes back where it was, in a fraction of the space",()=>{
+ const P=loop(),t=record(P),R=K.routeRead(t.s),s=K.routePack(R),S=K.routeRead(s);let real=0;for(let i=1;i<P.length;i++)real+=K.metresBetween(P[i-1],P[i]);
+ assert(Math.abs(K.routeLen(R)-real)<real*.01);assert(Math.abs(K.routeLen(S)-real)<real*.01,K.routeLen(S)+" "+real);assert(s.length<700,String(s.length));
+ for(const q of S[0].p)assert(P.some(p=>K.metresBetween(p,{lat:q[0],lon:q[1]})<3),"no point the person was never at");
+ assert.equal(K.routeRead("_p~iF~ps|U_ulLnnqC_mqNvxq`@").flatMap(r=>r.p).join(" "),"38.5,-120.2 40.7,-120.95 43.252,-126.453","Google's own example");
+ const far=loop(9000,.3).map((p,i)=>({lat:p.lat+(i%2)*.0004,lon:p.lon}));assert(K.routeRead(K.routePack(K.routeRead(record(far).s))).reduce((n,r)=>n+r.p.length,0)<=800,"even a wild route has a limit");
+});
+test("a pause breaks the line, a silence is joined, and only the joined part counts",()=>{
+ const P=[0,100,200,600,700,1200,1300].map(m=>({lat:51.5+m/111195,lon:-.1})),R=K.routeRead(record(P,{3:" ",5:","}).s);
+ assert.deepEqual(R.map(r=>[r.joined,r.p.length]),[[false,3],[false,2],[true,2]]);assert.equal(Math.round(K.routeLen(R)/10)*10,200+100+500+100);
+ assert.deepEqual(K.routeRead(K.routePack(R)).map(r=>r.joined),[false,false,true]);
+});
+test("cutting a session short takes the walk home off its map",()=>{
+ const R=K.routeRead(record(loop()).s),all=K.routeLen(R);for(const m of [100,1234,all/2])assert(Math.abs(K.routeLen(K.routeCut(R,m))-m)<1,String(m));assert(Math.abs(K.routeLen(K.routeCut(R,1e9))-all)<1);assert.equal(K.routeLen(K.routeCut(R,Infinity)),all);
+});
+test("damaged routes are refused, and too little to draw is not saved",()=>{
+ for(const b of ["","<svg onload=x>","abc","~~~~~~~~~~~~","a\"b",7,null,{},"_p~iF~ps|U _","_p~iF"])assert.deepEqual(K.routeRead(b),[],JSON.stringify(b));
+ assert.equal(K.routePack([]),"");assert.equal(K.routePack(K.routeRead(record(loop(20,.00001)).s)),"");
+ for(let i=0;i<300;i++){const s=[...record(loop(60)).s];s[(i*37)%s.length]=String.fromCharCode(32+(i*13)%95);const R=K.routeRead(s.join(""));for(const r of R)for(const [a,o] of r.p)assert(Math.abs(a)<=85&&Math.abs(o)<=180)}
+});
+test("the whole route fits on the map, whatever its shape, with markers where each kilometre ends",()=>{
+ const line=(a,b)=>K.routeRead(record(Array.from({length:200},(_,i)=>({lat:a[0]+(b[0]-a[0])*i/199,lon:a[1]+(b[1]-a[1])*i/199}))).s);
+ for(const R of [K.routeRead(record(loop()).s),line([51.5,-.1],[51.6,-.1]),line([51.5,-.1],[51.5,.1]),line([64,20],[64.0008,20.0008]),line([-45,179.9],[-45.1,179.95])]){
+  const f=K.mapFit(R,360,280,38);for(const r of R)for(const p of r.p){const [x,y]=f.at(p);assert(x>=37.9&&x<=322.1&&y>=37.9&&y<=242.1,x+" "+y)}
+  assert(f.tiles.length>=1&&f.tiles.length<=12,"a handful of pictures: "+f.tiles.length);for(const t of f.tiles)assert(t.z>=1&&t.z<=18&&t.x>=0&&t.x<2**t.z&&t.y>=0&&t.y<2**t.z&&t.size>140&&t.size<310,JSON.stringify(t));
+  const X=f.tiles.map(t=>t.left),Y=f.tiles.map(t=>t.top),z=f.tiles[0].size;assert(Math.min(...X)<=0&&Math.max(...X)+z>=360&&Math.min(...Y)<=0&&Math.max(...Y)+z>=280,"no bare edge");
+ }
+ const R=line([51.5,-.1],[51.5+5300/111195,-.1]),m=K.routeMarks(R,1000,5300);assert.equal(m.length,5);m.forEach((p,i)=>assert(Math.abs((p[0]-51.5)*111195-1000*(i+1))<15));assert.equal(K.routeMarks(R,K.MI,5300).length,3);
+ // a known point: Greenwich is in map square 1/1/0 at zoom 1, on its left edge
+ assert.equal(K.mapFit(K.routeRead(record([{lat:51.4779,lon:-.0005},{lat:51.4779,lon:.0005}]).s),300,300,38).tiles.every(t=>[2**(t.z-1)-1,2**(t.z-1)].includes(t.x)),true);
+});
+test("route maps are off until someone turns them on, and never travel in a backup or a share card",()=>{
+ assert.equal(K.cleanSet(null).map,null);assert.equal(K.cleanSet({map:"yes"}).map,null);assert.equal(K.cleanSet({gps:true}).map,null,"having GPS on is not enough");assert.equal(K.mergeSet({map:false},{map:true}).map,false);
+ assert(screens.includes("mapping=()=>CS.map===true"));assert(screens.includes("pack:()=>({CX:C,CS})"),"the backup holds sessions and settings only");assert(!/routeRead|mapOf|MK/.test(screens.slice(screens.indexOf("function card(s,key)"),screens.indexOf("/* ---- Today ---- */"))),"nothing about the route in a card");
+ assert(!/lat|lon|route/.test(K.csv([S("run",at(2),1800,{dist:5000})]).split("\n")[0]));
+});
+
 /* ---- units ---- */
 test("distance, pace and speed in both unit systems and in each sport's own style",()=>{
  assert.equal(K.txt(K.dist(5000)),"5.00 km");assert.equal(K.txt(K.dist(5000,"mi")),"3.11 mi");assert.equal(K.txt(K.dist(2000,"mi","500")),"2,000 m");
@@ -271,6 +310,7 @@ test("TCX and GPX say the same as FIT, and the same activity is never added twic
  const [g]=await W.read(Buffer.from(gpxRun())),b=W.session(g);assert.equal(b.secs,900);assert(Math.abs(b.dist-3000)<6);assert.equal(b.hr.avg,150);
  const f=W.session((await W.read(watchRun()))[0]);assert.equal(new Set([a.id,b.id,f.id]).size,1);assert.equal(K.merge([],[a,b,f]).added.length,1);
  const hand=S("run",T0+960e3,900,{start:T0+60e3,src:"log"}),health=K.fromHealth({uuid:"G1",type:"running",start:T0,end:T0+900e3,duration:900,distance:3000});
+ const deg=x=>x.route.flatMap(r=>r.p)[10].map(v=>Math.round(v*1e4)/1e4);assert.deepEqual(deg(g),[51.5009,-.1],"the route comes along for people who keep maps");assert.equal(t.route,undefined,"this file has none");assert.equal(JSON.stringify([a,b,f]).includes("51.5"),false,"and it is never part of the session");
  assert.equal(K.merge([hand],[a]).added.length,0,"already logged by hand");assert.equal(K.merge([health],[a]).added.length,0,"already here through Apple Health");
  assert.equal((await W.read(Buffer.from(tcxRun("Other"))))[0].act,"","an unnamed sport is asked, not guessed");
 });

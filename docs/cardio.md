@@ -13,6 +13,7 @@ Cardio has its own keys for each profile. Nothing cardio does writes to the lift
 | `p.<id>.gl-cardio` | Finished sessions, newest first |
 | `p.<id>.gl-cardio-set` | Favourites, custom activities, goals, plan, weekly sessions, cardio on lifting days, heart rate settings |
 | `p.<id>.gl-cardio-live` | The open session, or `null` |
+| `p.<id>.gl-map-<session id>` | One session's route, only for people who turn route maps on |
 
 People who never use cardio have none of these keys. There is no migration: the version before this one ignores them, and older backup codes still restore.
 
@@ -55,7 +56,7 @@ Distance, climb and heart rate are also noted once a minute, and at the moment a
 
 ## Where the numbers come from
 
-- **Distance:** GPS outdoors, belt speed on a treadmill, or typed in. With none of these the app shows no distance. GPS readings worse than 35 m, impossible jumps and drift while standing still are ignored. More than 25 seconds without GPS counts as a gap, including one at the very end, and the total is shown before saving. If more than a quarter of the session is missing, the distance is left for the person to add. A belt speed counts from when it was typed in, or from the start if that was in the first minute. The route is never saved.
+- **Distance:** GPS outdoors, belt speed on a treadmill, or typed in. With none of these the app shows no distance. GPS readings worse than 35 m, impossible jumps and drift while standing still are ignored. More than 25 seconds without GPS counts as a gap, including one at the very end, and the total is shown before saving. If more than a quarter of the session is missing, the distance is left for the person to add. A belt speed counts from when it was typed in, or from the start if that was in the first minute. The route is only kept if route maps are on.
 - **Heart rate:** a Bluetooth strap where the browser allows it, a number the person types, or a native app. A live reading disappears 12 seconds after the last beat.
 - **Zones:** the person's own maximum, or 208 − 0.7 × age (Tanaka and others, 2001). The formula version is always labelled as an estimate, and sessions recorded with it keep that label after a real maximum is entered.
 - **Active calories:** (METs − 1) × 3.5 × kg ÷ 200 × minutes, with METs from the [2024 Adult Compendium of Physical Activities](https://pacompendium.com) and the ACSM walking and running equations for speed and slope. Resting calories are left out because a daily target already covers them. A figure from a machine or device replaces the estimate. Watch files give total calories, so resting calories are taken off.
@@ -72,6 +73,18 @@ Distance, climb and heart rate are also noted once a minute, and at the moment a
 - A distance or duration more than half as long again as the last best still counts. The app suggests an easy day instead of confetti.
 - There is no best for high heart rate, calories or weekly volume. Streaks count weeks, so a rest day never breaks one.
 
+## Route maps
+
+After an outdoor GPS session, the summary shows the route on a street map with the start, the finish and a marker at each kilometre or mile. The same map is in the session's details, with distance, time, pace and climb under it. Activity files from a watch bring their route too.
+
+**Off until chosen.** Turning GPS on shows a second switch, **Save a route map**, already on. Anyone who had GPS on before maps existed keeps it off until they turn it on. With it off, no positions are recorded and no map server is contacted. **Settings → Cardio → Route maps** turns it off again and offers to delete the saved maps.
+
+**Where it is kept.** Each route has its own key on the phone, a few hundred bytes to a few kilobytes. It is left out of the session record, backup codes, share cards and the CSV, because a route shows where someone lives. Deleting a session or a profile deletes its maps. Moving to a new phone with a backup code brings the sessions but not their maps.
+
+**What the line shows.** Only positions that counted towards the distance. A dashed line joins the ends of a pause or a stretch with no GPS signal. If a session is cut short before saving, the map is cut at the same point. Sessions from before this feature have no map, because their routes were never kept.
+
+**The streets** are pictures from [OpenStreetMap's own server](https://operations.osmfoundation.org/policies/tiles/), which needs no account. It sees which area is being looked at, not the line. Its rules ask for a visible credit and forbid saving areas for offline use, so without a connection the line is drawn on a plain grid. The service is free but promises nothing, and access can end without notice, which matters more for an app that charges. Before selling BothPlates, change the one line in `TILES` to a map company with an agreement, such as CARTO or MapTiler.
+
 ## Garmin and other watches
 
 Garmin doesn't need a native app to be useful. There are four ways in, and the first works on iPhone today.
@@ -87,7 +100,7 @@ Garmin doesn't need a native app to be useful. There are four ways in, and the f
 
 **Log one you've already done → Import from a watch**, or **Settings → Health and devices → Import**. It reads `.fit`, `.tcx` and `.gpx` files, including the `.zip` Garmin Connect gives, so it also covers Polar, Suunto, Coros, Wahoo and Strava exports in those formats.
 
-- The file is read in the browser. It is never uploaded, and the route is not saved.
+- The file is read in the browser and never uploaded. The route is only kept if route maps are on.
 - The start time is the ID, so the same activity is added once whether it comes as FIT, TCX or GPX. A copy of a session already logged here, or already imported from Apple Health, is skipped.
 - Strength, yoga and other sports are left out. A sport the app can't name is asked, not guessed.
 - The FIT reader was checked against Garmin's own SDK on 36 activities recorded by Garmin, Wahoo and Coros devices. Start, time, distance, heart rate and climb all matched.
