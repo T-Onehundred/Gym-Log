@@ -32,9 +32,11 @@ The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub o
 
 ## Your log
 
-Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Create backup code**. Copy the code and paste it into **Settings → Your data → Restore from a code** on the other device. Photos stay on the original device.
+Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Create backup code**. On a new device, choose **I have a backup code** when BothPlates asks for your name: it sets up your profile, plan and history. If you already have a profile there, use **Settings → Your data → Restore from a code**. The code includes your setup answers, such as age and weight, so keep it private. Photos and your PIN stay on the original device.
 
-Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout logic, history, shortcut layouts and script syntax.
+To remove someone from a device, open their profile and choose **Delete this profile**.
+
+Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout logic, history, backups, shortcut layouts and script syntax. GitHub runs the same tests on every push and pull request.
 
 ## Brand assets
 

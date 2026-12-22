@@ -64,3 +64,38 @@ test("plate calculator refuses weights that would draw thousands of plates",()=>
  assert.equal(plates("99999"),0);
  assert.match(fields["#pcOut"].innerHTML,/999 kg or less/);
 });
+
+const plans=slice("const LIB=","let A=null,stp=0;"),checks=slice("function cleanPlan(","// fresh: set up a new profile");
+test("backups accept every plan the questionnaire can build",()=>{
+ const {buildPlan,cleanPlan}=run(plans+checks,"{buildPlan,cleanPlan}");
+ let n=0;
+ for(const days of [2,3,4,5,6])for(const len of [30,45,60])for(const equip of ["gym","db"])for(const goal of ["muscle","glutes","fat","strength","general"])for(const exp of [0,1,2,3])
+  for(const avoid of [[],["back"],["knees","shoulders"]])for(const focus of [[],["core"],["glutes","arms"]]){
+   const plan=plain(buildPlan({days,len,equip,goal,exp,avoid,focus,sex:"f",wt:62}));
+   assert.deepEqual(plain(cleanPlan(plan)),plan);n++;
+  }
+ assert.equal(n,5400);
+ assert.equal(cleanPlan("builtin"),"builtin");
+});
+test("backups refuse a plan that could break or script the app",()=>{
+ const {buildPlan,cleanPlan,cleanProfile}=run(plans+checks,"{buildPlan,cleanPlan,cleanProfile}");
+ const plan=()=>plain(buildPlan({days:3,len:45,equip:"gym",goal:"muscle",exp:1,avoid:[],focus:[],sex:"m",wt:80}));
+ const edits=[p=>{p[0].n="<img src=x>"},p=>{p[0].b[0][0][0]='a"b'},p=>{p[0].b[0][0][2]=1e6},p=>{p[0].b[0]=[]},p=>{p[1].id=p[0].id},p=>{p.length=0},p=>{p[0]=null},p=>{p[0].b[0][0][7]="60"}];
+ for(const edit of edits){const p=plan();edit(p);assert.equal(cleanPlan(p),null,String(edit))}
+ for(const bad of [null,undefined,{},"other",7])assert.equal(cleanProfile({plan:bad}),null);
+ const who=plain(cleanProfile({name:"  Joe  ",plan:"builtin",pin:"secret",info:{wt:"80",len:45,goal:"nope",focus:["arms","x"]}}));
+ assert.deepEqual([who.name,who.info.wt,who.info.goal,who.info.focus,"pin" in who],["Joe",80,"muscle",["arms"],false]);
+});
+test("a flat barbell bench press counts for the badge on any plan",()=>{
+ const milestones=run(slice("function milestones(","function earnedNow("),"milestones");
+ const badge=(ex,n)=>milestones([{ts:1,log:[{ex,n,w:100,r:1}]}]).find(b=>b.name==="BothPlates").earned;
+ assert(badge("bench"));
+ assert(badge("m-chest~alt4","Flat barbell bench press"));
+ assert(!badge("m-chest","Machine chest press"));
+});
+test("barbell bench is offered as the last swap, except where the plan already has it",()=>{
+ const bench="Flat barbell bench press",chest={id:"m-chest",n:"Machine chest press",sw:"Dumbbell bench press"};
+ const names=E=>plain(run(slice("const ALTX=","const curAlt="),"altsOf('m-chest')",{E}));
+ assert.equal(names({"m-chest":chest}).at(-1),bench);
+ assert(!names({"m-chest":chest,bench:{id:"bench",n:bench}}).includes(bench));
+});

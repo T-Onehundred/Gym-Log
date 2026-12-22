@@ -774,6 +774,7 @@ button.wp:active{transform:scale(.94)}
 .mlist{display:grid;gap:8px;margin-top:14px}
 .mlist button{min-height:54px;text-align:left;padding:0 16px;border-radius:16px;font-weight:600;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,var(--s3),var(--s2));box-shadow:var(--sh-btn)}
 .mlist button .ic{color:var(--acc)}
+.mlist .danger,.mlist .danger .ic,.sb .danger{color:var(--danger)}
 #whoList{display:grid;gap:10px}
 #whoList .day{padding:12px 14px;border-radius:var(--r-l);background:var(--card-bg);box-shadow:inset 0 0 0 1px var(--line),var(--sh-card)}
 
@@ -1849,7 +1850,7 @@ if(deviceOS&&deviceOS.major<minimumIOS){
    const read=(key,fallback)=>ls.get("p."+p.id+".gl-"+key,fallback);
    code.value=enc({app:"gym-log",v:1,at:Date.now(),S:read("sessions",[]),RV:read("reviews",[]),
     ST:read("state"),PH:read("prot-hist",[]),PR:read("prot"),AP:read("appearance"),
-    ML:read("meals",{}),MPL:read("mealplan",null),prefs:read("preferences")});
+    ML:read("meals",{}),MPL:read("mealplan",null),prefs:read("preferences"),prof:{name:p.name,plan:p.plan,info:p.info}});
    status.textContent="Paste this private code into Restore on your new device.";
    code.parentNode.hidden=false;code.scrollIntoView({block:"nearest"});
   };
@@ -1907,9 +1908,10 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let E={};
 const LEGACY=[["rev-curl","Reverse-grip EZ curl",2,12,15,"60 s","Reverse cable curl"],["smith-sq","Smith machine squat",3,6,10,"2.5–3 min","Hack squat"],["lp","Leg press",3,10,15,"75 s","Pendulum squat"],["lp-calf","Leg press calf raise",3,10,15,"60 s","Calf raise machine"],["cc-raise","Captain's chair knee raise",3,10,15,"60 s","Reverse crunch on a bench"],["ab-machine","Ab crunch machine",3,10,15,"60 s","Cable crunch"],["woodchop","Cable woodchop (each side)",3,12,15,"60 s","Pallof press"]];
 function buildE(){E={};P.forEach(d=>d.b.forEach(bl=>bl.forEach(e=>{E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:e[7]!=null?e[7]:ST0[e[0]],st1:e[8]!=null?e[8]:P===JOE?ST1[e[0]]:undefined,each:e[9]!=null?!!e[9]:undefined}})));LEGACY.forEach(e=>{if(!E[e[0]])E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:ST0[e[0]]}})}
-const ALTX={"inc-db":["Incline machine press","Incline Smith machine press","Low-incline dumbbell press"],"cs-row":["Machine row","Seated cable row","One-arm dumbbell row"],"db-ohp":["Smith machine shoulder press","Arnold press","Landmine press"],"ng-pd":["Machine lat pulldown","Single-arm cable pulldown","Underhand lat pulldown"],"ez-curl":["Dumbbell curl","Barbell curl","Machine curl"],"oh-ext":["Single-arm overhead cable extension","Machine overhead triceps extension","EZ-bar overhead extension"],"c-crunch":["Decline bench crunch","Captain's chair knee raise","Reverse crunch on a bench"],"pc-curl":["Single-arm dumbbell preacher curl","Cable preacher curl","Spider curl"],"dip-m":["Assisted dip machine","Close-grip Smith machine press","Close-grip machine chest press"],"bayes":["Incline dumbbell curl","Single-arm cable curl","Machine curl"],"tri-m":["Lying cable triceps extension","Dumbbell skull crusher","Overhead cable triceps extension"],"cab-curl":["Rope cable curl","Barbell curl","Machine curl"],"sa-pd":["Straight-bar pushdown","Reverse-grip cable pushdown","Dumbbell kickback"],"hammer":["Cross-body hammer curl","Reverse-grip EZ curl","Reverse cable curl"],"hack":["Pendulum squat","Smith machine squat","Belt squat"],"rdl":["Smith machine RDL","Trap-bar RDL","45° back extension"],"leg-ext":["Single-leg leg extension","Reverse Nordic","Narrow-stance leg press"],"sl-curl":["Standing single-leg curl","Cable leg curl (ankle strap)","Swiss ball leg curl","Assisted Nordic curl"],"ht-machine":["Smith machine hip thrust","Dumbbell hip thrust","Cable pull-through","Single-leg hip thrust"],"seat-calf":["Leg press calf raise","Smith machine calf raise","Single-leg dumbbell calf raise"],"bench":["Smith machine bench press","Plate-loaded chest press","Machine chest press"],"m-chest":["Plate-loaded chest press","Dumbbell bench press","Cable chest press"],"c-lat":["Machine lateral raise","Lean-away dumbbell lateral raise","Cable Y-raise"],"pec-deck":["Low-to-high cable fly","High-to-low cable fly","Dumbbell fly"],"rope-pd":["V-bar pushdown","Single-arm cable pushdown","Machine triceps extension"],"lp":["Pendulum squat","Smith machine squat","Single-leg leg press"],"wg-pd":["Machine lat pulldown","Single-arm cable pulldown","Bodyweight pull-up"],"cable-row":["Chest-supported row","One-arm dumbbell row","Wide-grip cable row"],"rev-pec":["Face pull","Dumbbell rear delt fly","Cable rear delt row"],"db-lat":["Cable lateral raise","Lean-away cable lateral raise","Seated dumbbell lateral raise"],"inc-curl":["Cable curl","Dumbbell curl","Machine curl"],"leg-press":["Hack squat","Pendulum squat","Smith machine squat"],"goblet-sq":["Heels-elevated goblet squat","Dumbbell split squat","Leg press"],"rdl-db":["Single-leg dumbbell RDL","Cable pull-through","45° back extension"],"db-thrust":["Hip thrust machine","Single-leg hip thrust","Smith machine hip thrust"],"bss":["Split squat","Step-up","Walking lunge"],"rev-lunge":["Walking lunge","Split squat","Bulgarian split squat"],"sl-rdl":["Dumbbell Romanian deadlift","Single-leg glute bridge","Cable pull-through"],"hip-abd":["Cable hip abduction","Seated banded abduction","Side-lying leg raise"],"cable-kick":["Glute kickback machine","Banded kickback","Single-leg glute bridge"],"glute-br":["Single-leg glute bridge","Hip thrust (one dumbbell)","Frog pump"],"db-calf":["Single-leg calf raise","Seated dumbbell calf raise","Leg press calf raise"],"db-bench":["Dumbbell floor press","Machine chest press","Incline dumbbell press"],"m-ohp":["Smith machine shoulder press","Arnold press","Landmine press"],"db-ohp-s":["Arnold press","Standing dumbbell shoulder press","Landmine press"],"db-row":["Chest-supported dumbbell row","Machine row","Inverted row"],"lat-pd":["Single-arm cable pulldown","Machine lat pulldown","Neutral-grip lat pulldown"],"db-pullover":["Straight-arm cable pulldown","Machine pullover","Resistance-band pulldown"],"cable-lat":["Machine lateral raise","Lean-away dumbbell lateral raise","Cable Y-raise"],"face-pull":["Rear-delt cable fly","Dumbbell rear delt fly","Band pull-apart"],"db-rear":["Reverse pec deck","Chest-supported rear delt raise","Band pull-apart"],"cable-curl":["EZ-bar curl","Machine curl","Hammer curl"],"db-curl":["Hammer curl","Incline dumbbell curl","EZ-bar curl"],"db-ohe":["Dumbbell skull crusher","Dumbbell kickback","Overhead cable triceps extension"],"dead-bug":["Reverse crunch on a bench","Bird dog","Bicycle crunch"]};
+// Add new swaps at the end: a chosen swap is saved by its number.
+const ALTX={"inc-db":["Incline machine press","Incline Smith machine press","Low-incline dumbbell press"],"cs-row":["Machine row","Seated cable row","One-arm dumbbell row"],"db-ohp":["Smith machine shoulder press","Arnold press","Landmine press"],"ng-pd":["Machine lat pulldown","Single-arm cable pulldown","Underhand lat pulldown"],"ez-curl":["Dumbbell curl","Barbell curl","Machine curl"],"oh-ext":["Single-arm overhead cable extension","Machine overhead triceps extension","EZ-bar overhead extension"],"c-crunch":["Decline bench crunch","Captain's chair knee raise","Reverse crunch on a bench"],"pc-curl":["Single-arm dumbbell preacher curl","Cable preacher curl","Spider curl"],"dip-m":["Assisted dip machine","Close-grip Smith machine press","Close-grip machine chest press"],"bayes":["Incline dumbbell curl","Single-arm cable curl","Machine curl"],"tri-m":["Lying cable triceps extension","Dumbbell skull crusher","Overhead cable triceps extension"],"cab-curl":["Rope cable curl","Barbell curl","Machine curl"],"sa-pd":["Straight-bar pushdown","Reverse-grip cable pushdown","Dumbbell kickback"],"hammer":["Cross-body hammer curl","Reverse-grip EZ curl","Reverse cable curl"],"hack":["Pendulum squat","Smith machine squat","Belt squat"],"rdl":["Smith machine RDL","Trap-bar RDL","45° back extension"],"leg-ext":["Single-leg leg extension","Reverse Nordic","Narrow-stance leg press"],"sl-curl":["Standing single-leg curl","Cable leg curl (ankle strap)","Swiss ball leg curl","Assisted Nordic curl"],"ht-machine":["Smith machine hip thrust","Dumbbell hip thrust","Cable pull-through","Single-leg hip thrust"],"seat-calf":["Leg press calf raise","Smith machine calf raise","Single-leg dumbbell calf raise"],"bench":["Smith machine bench press","Plate-loaded chest press","Machine chest press"],"m-chest":["Plate-loaded chest press","Dumbbell bench press","Cable chest press","Flat barbell bench press"],"c-lat":["Machine lateral raise","Lean-away dumbbell lateral raise","Cable Y-raise"],"pec-deck":["Low-to-high cable fly","High-to-low cable fly","Dumbbell fly"],"rope-pd":["V-bar pushdown","Single-arm cable pushdown","Machine triceps extension"],"lp":["Pendulum squat","Smith machine squat","Single-leg leg press"],"wg-pd":["Machine lat pulldown","Single-arm cable pulldown","Bodyweight pull-up"],"cable-row":["Chest-supported row","One-arm dumbbell row","Wide-grip cable row"],"rev-pec":["Face pull","Dumbbell rear delt fly","Cable rear delt row"],"db-lat":["Cable lateral raise","Lean-away cable lateral raise","Seated dumbbell lateral raise"],"inc-curl":["Cable curl","Dumbbell curl","Machine curl"],"leg-press":["Hack squat","Pendulum squat","Smith machine squat"],"goblet-sq":["Heels-elevated goblet squat","Dumbbell split squat","Leg press"],"rdl-db":["Single-leg dumbbell RDL","Cable pull-through","45° back extension"],"db-thrust":["Hip thrust machine","Single-leg hip thrust","Smith machine hip thrust"],"bss":["Split squat","Step-up","Walking lunge"],"rev-lunge":["Walking lunge","Split squat","Bulgarian split squat"],"sl-rdl":["Dumbbell Romanian deadlift","Single-leg glute bridge","Cable pull-through"],"hip-abd":["Cable hip abduction","Seated banded abduction","Side-lying leg raise"],"cable-kick":["Glute kickback machine","Banded kickback","Single-leg glute bridge"],"glute-br":["Single-leg glute bridge","Hip thrust (one dumbbell)","Frog pump"],"db-calf":["Single-leg calf raise","Seated dumbbell calf raise","Leg press calf raise"],"db-bench":["Dumbbell floor press","Machine chest press","Incline dumbbell press","Flat barbell bench press"],"m-ohp":["Smith machine shoulder press","Arnold press","Landmine press"],"db-ohp-s":["Arnold press","Standing dumbbell shoulder press","Landmine press"],"db-row":["Chest-supported dumbbell row","Machine row","Inverted row"],"lat-pd":["Single-arm cable pulldown","Machine lat pulldown","Neutral-grip lat pulldown"],"db-pullover":["Straight-arm cable pulldown","Machine pullover","Resistance-band pulldown"],"cable-lat":["Machine lateral raise","Lean-away dumbbell lateral raise","Cable Y-raise"],"face-pull":["Rear-delt cable fly","Dumbbell rear delt fly","Band pull-apart"],"db-rear":["Reverse pec deck","Chest-supported rear delt raise","Band pull-apart"],"cable-curl":["EZ-bar curl","Machine curl","Hammer curl"],"db-curl":["Hammer curl","Incline dumbbell curl","EZ-bar curl"],"db-ohe":["Dumbbell skull crusher","Dumbbell kickback","Overhead cable triceps extension"],"dead-bug":["Reverse crunch on a bench","Bird dog","Bicycle crunch"]};
 const AR=/~alt(\d*)$/,baseId=x=>String(x).replace(AR,""),altN=x=>{const m=AR.exec(x);return m?(m[1]?+m[1]:1):0},altId=(id,n)=>n?id+"~alt"+(n>1?n:""):id;
-const altsOf=id=>{const b=E[id];if(!b)return [];const o=[];[b.sw,...(ALTX[id]||[])].forEach(n=>{if(n&&n!==b.n&&!o.includes(n))o.push(n)});return o};
+const altsOf=id=>{const b=E[id];if(!b)return [];const o=[];[b.sw,...(ALTX[id]||[])].forEach(n=>{if(n&&n!==b.n&&!o.includes(n)&&!(E.bench&&n===E.bench.n))o.push(n)});return o};
 const curAlt=id=>{const v=ST&&ST.sw&&ST.sw[id];if(!v)return 0;const n=v===true?1:Math.round(+v)||1;return Math.min(Math.max(1,n),Math.max(1,altsOf(id).length))};
 const dayKeys=d=>{const k=[];d.b.flat().forEach(e=>{k.push(e[0]);altsOf(e[0]).forEach((_,i)=>k.push(altId(e[0],i+1)))});Object.keys(D.ex).forEach(x=>{if(!k.includes(x)&&E[baseId(x)])k.push(x)});return k};
 const eid=id=>altId(id,curAlt(id));
@@ -1964,7 +1966,7 @@ const PB={"bench":20,"rdl":20,"ez-curl":10,"smith-sq":0,"lp":0,"hack":0,"ht-mach
 // Swaps go by name: the first swap for an exercise differs between the built-in and questionnaire plans.
 const pbFor=e=>{if(!e)return undefined;if(!altN(e.id)&&PB[e.id]!==undefined)return PB[e.id];const n=e.n||"";return /leg press|hack squat|pendulum|belt squat|hip thrust machine|plate-loaded|smith machine|t-bar row/i.test(n)?0:/ez-bar/i.test(n)?10:/barbell|trap-bar|^close-grip bench press$/i.test(n)?20:undefined};
 const PLATES=[[25,"#d7262b",104,16],[20,"#1e56c8",104,14],[15,"#f2c300",92,12],[10,"#1f9a4d",80,11],[5,"#e6e6e6",60,9],[2.5,"#d7262b",46,8],[1.25,"#9aa0a6",38,7]];
-const ICP={"chat":"<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9.5h8M8 12.5h5\"/>","cart":"<path d=\"M2 4h3l3 12h11l3-9H6\"/><circle cx=\"10\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/>","img":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"m4 18 5-5 3 3 4-5 5 5\"/>","grow":"<path d=\"M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\"/>","arrow":"<path d=\"M5 12h14M13 6l6 6-6 6\"/>","home": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "chart": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "hist": "<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1\"/><path d=\"M3 4v5h5\"/><path d=\"M12 7.5V12l3 2\"/>", "file": "<path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h6\"/>", "dumb": "<path d=\"M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11\"/>", "timer": "<circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/><path d=\"M12 10v3.5l2.5 1.5M9.5 2.5h5M12 2.5V6\"/>", "swap": "<path d=\"M7 4 3 8l4 4\"/><path d=\"M3 8h14\"/><path d=\"M17 20l4-4-4-4\"/><path d=\"M21 16H7\"/>", "disc": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/>", "left": "<path d=\"M15 18l-6-6 6-6\"/>", "right": "<path d=\"M9 18l6-6-6-6\"/>", "food": "<path d=\"M7 3v7a2 2 0 0 0 4 0V3M9 12v9\"/><path d=\"M17 21V3c-2 1-3.5 3.5-3.5 7 0 2 1 3 3.5 3\"/>", "clip": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V2.8h6V4\"/><path d=\"M9 13l2 2 4-4\"/>", "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "layers": "<path d=\"M12 3 2 8l10 5 10-5z\"/><path d=\"M2 13l10 5 10-5\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0z\"/><path d=\"M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6\"/><path d=\"M12 13v4M9 21h6M10 17h4\"/>", "copy": "<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3\"/>", "down": "<path d=\"M12 3v12M7 10l5 5 5-5M4 21h16\"/>", "undo": "<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 0 12h-3\"/>", "x": "<path d=\"M6 6l12 12M18 6 6 18\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "minus": "<path d=\"M5 12h14\"/>", "up": "<path d=\"M6 15l6-6 6 6\"/>", "dn": "<path d=\"M6 9l6 6 6-6\"/>", "check": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "palette": "<path d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z\"/><circle cx=\"7.5\" cy=\"11.5\" r=\"1\"/><circle cx=\"10.5\" cy=\"7.5\" r=\"1\"/><circle cx=\"15\" cy=\"8\" r=\"1\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4\"/>", "moon": "<path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"/>", "phone": "<rect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"2.5\"/><path d=\"M10.5 18.5h3\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "reset": "<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1\"/><path d=\"M3 4v5h5\"/>", "flame": "<path d=\"M12 3c1 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.2 1-3.8 2.2-4.8 0 2 .8 3.3 2 3.3 0-3.3-1-5.5.8-9z\"/>"};
+const ICP={"sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5\"/>","chat":"<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9.5h8M8 12.5h5\"/>","cart":"<path d=\"M2 4h3l3 12h11l3-9H6\"/><circle cx=\"10\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/>","img":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"m4 18 5-5 3 3 4-5 5 5\"/>","grow":"<path d=\"M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\"/>","arrow":"<path d=\"M5 12h14M13 6l6 6-6 6\"/>","home": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "chart": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "hist": "<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1\"/><path d=\"M3 4v5h5\"/><path d=\"M12 7.5V12l3 2\"/>", "file": "<path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h6\"/>", "dumb": "<path d=\"M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11\"/>", "timer": "<circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/><path d=\"M12 10v3.5l2.5 1.5M9.5 2.5h5M12 2.5V6\"/>", "swap": "<path d=\"M7 4 3 8l4 4\"/><path d=\"M3 8h14\"/><path d=\"M17 20l4-4-4-4\"/><path d=\"M21 16H7\"/>", "disc": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/>", "left": "<path d=\"M15 18l-6-6 6-6\"/>", "right": "<path d=\"M9 18l6-6-6-6\"/>", "food": "<path d=\"M7 3v7a2 2 0 0 0 4 0V3M9 12v9\"/><path d=\"M17 21V3c-2 1-3.5 3.5-3.5 7 0 2 1 3 3.5 3\"/>", "clip": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V2.8h6V4\"/><path d=\"M9 13l2 2 4-4\"/>", "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "layers": "<path d=\"M12 3 2 8l10 5 10-5z\"/><path d=\"M2 13l10 5 10-5\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0z\"/><path d=\"M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6\"/><path d=\"M12 13v4M9 21h6M10 17h4\"/>", "copy": "<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3\"/>", "down": "<path d=\"M12 3v12M7 10l5 5 5-5M4 21h16\"/>", "undo": "<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 0 12h-3\"/>", "x": "<path d=\"M6 6l12 12M18 6 6 18\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "minus": "<path d=\"M5 12h14\"/>", "up": "<path d=\"M6 15l6-6 6 6\"/>", "dn": "<path d=\"M6 9l6 6 6-6\"/>", "check": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "palette": "<path d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z\"/><circle cx=\"7.5\" cy=\"11.5\" r=\"1\"/><circle cx=\"10.5\" cy=\"7.5\" r=\"1\"/><circle cx=\"15\" cy=\"8\" r=\"1\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4\"/>", "moon": "<path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"/>", "phone": "<rect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"2.5\"/><path d=\"M10.5 18.5h3\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "reset": "<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1\"/><path d=\"M3 4v5h5\"/>", "flame": "<path d=\"M12 3c1 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.2 1-3.8 2.2-4.8 0 2 .8 3.3 2 3.3 0-3.3-1-5.5.8-9z\"/>"};
 ICP.medal='<circle cx="12" cy="15" r="6"/><path d="M9 9 4 2h6l3 5m1-5h6l-5 7m-5 6 1.5 1.5L14 14"/>';
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICP[n]||""}</svg>`;
 const dnum=i=>String(i+1).padStart(2,"0");
@@ -2082,7 +2084,21 @@ function show(v){
  if(v==="plan"){setTtl("Plan");renderPlan()}
  if(v==="look"){setTtl("Colours","sm");renderLook()}
  if(v!=="work")clearInterval(clk);
+ keepAwake();
 }
+// Keep the screen on while a workout is open. The browser drops the lock whenever the app is hidden, so this runs again on return.
+let awakeLock=null,awakeAsking=false;
+async function keepAwake(){
+ const want=()=>view==="work"&&!!D&&prefs.awake&&!document.hidden,drop=()=>{const l=awakeLock;awakeLock=null;if(l)l.release().catch(()=>{})};
+ if(!want()){drop();return}
+ if(!navigator.wakeLock||awakeAsking||(awakeLock&&!awakeLock.released))return;
+ awakeAsking=true;
+ try{awakeLock=await navigator.wakeLock.request("screen")}catch(e){}
+ awakeAsking=false;
+ if(!want())drop();
+}
+document.addEventListener("visibilitychange",keepAwake);
+document.addEventListener("pointerup",()=>{if(view==="work")keepAwake()});
 
 const JOKES=[["Why did the gym close down?", "It just didn't work out."], ["What's a ghost's favourite exercise?", "Deadlifts."], ["What did the triceps say to the biceps?", "“I've always got your back.”"], ["Why do cows love leg day?", "They've got great calves."], ["Why did the cheese go to the gym?", "It wanted to get shredded."], ["What do you call a dinosaur that lifts?", "A Tyrannosaurus flex."], ["Why did the burpee need a holiday?", "Too many ups and downs."], ["What's a lifter's favourite seafood?", "Mussels."], ["Why can't you trust a treadmill?", "It's always running away from its problems."], ["My trainer told me to do more lunges.", "Apparently it's a big step forward."], ["What's an egg's favourite exercise?", "Eggs-tensions."], ["Why are squats so wise?", "They always get to the bottom of things."], ["Why did the banana go to the gym?", "To work on its peel-ates."], ["What did the kettlebell say to the dumbbell?", "“Let's swing by later.”"], ["What's a pirate's favourite exercise?", "The plank."], ["Why did the protein shake win the race?", "It was whey ahead."], ["Why did the dough join a gym?", "It needed to rise to the occasion."], ["What do you call a sleeping bull at the gym?", "A bulldozer."], ["Why don't skeletons go to the gym?", "Their heart isn't in it."], ["What's a frog's favourite exercise?", "Jump squats. Obviously."]];
 const QUOTES=["Every rep today is a gift to future you.", "Show up. The results will follow.", "You don't have to be extreme, just consistent.", "Small steps every day add up to big changes.", "Progress, not perfection.", "The hardest part is walking in the door. You've already done it.", "Be proud of how far you've come, and excited for where you're going.", "Your only competition is who you were yesterday.", "Strength grows in the moments you want to stop and don't.", "Today's effort is tomorrow's strength.", "You're building something nobody can take from you.", "Lift heavy, stand tall, feel unstoppable.", "One more set, one step closer.", "Train like you love yourself, because you do.", "Confidence is built one workout at a time.", "Sweat now, shine later.", "You are stronger than you think.", "Make today count.", "Strong is a feeling. Go and get it.", "Done is better than perfect. Start the first set.","Come on P, you can do it!"];let wlHide=false,wlAt=0;
@@ -2460,7 +2476,7 @@ function milestones(history){
   for(const x of s.log){
    if(!x||!(+x.r>0&&+x.w>0&&Number.isFinite(x.r*x.w)))continue;
    volume+=x.r*x.w;max=Math.max(max,+x.w);
-   if(x.ex==="bench")bench=Math.max(bench,+x.w);
+   if(x.ex==="bench"||x.n==="Flat barbell bench press")bench=Math.max(bench,+x.w);
   }
  }
  for(const w of [...weeks].sort((a,b)=>a-b)){
@@ -2862,19 +2878,60 @@ $("#heatList").onclick=e=>{
  $(".chartc").scrollIntoView({behavior:reduced?"instant":"smooth",block:"center"});
 };
 const dec=c=>JSON.parse(decodeURIComponent(escape(atob(String(c).replace(/\s+/g,"")))));
-function backupSheet(){const code=enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,PH,PR,AP,ML,MPL:ls.get(pk("gl-mealplan"),null),prefs});sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${RV.length} review${RV.length===1?"":"s"}, settings, protein, your food log and meal plans. Photos are excluded. Copy it, then paste it into Restore on another device or version.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
-function restoreSheet(){sheet(`<h3>Restore from a backup code</h3><p class="mut">Paste a backup code. Workouts, reviews, food log entries and meal-plan weeks you don't already have are added. Your existing entries stay in place.</p><textarea id="bkPaste" class="inp" style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkgo">Restore</button></div>`)}
-async function restoreCode(code){
+function backupSheet(){const code=enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,PH,PR,AP,ML,MPL:ls.get(pk("gl-mealplan"),null),prefs,...(ME()?{prof:{name:ME().name,plan:ME().plan,info:ME().info}}:{})});sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${RV.length} review${RV.length===1?"":"s"}, ${ME()?"your plan and setup answers (such as age and weight), ":""}settings, protein, your food log and meal plans. Photos and your PIN are excluded. On a new phone, choose “I have a backup code” when BothPlates asks for your name.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
+// Backup codes are pasted in by hand, so check every field of a plan before it can replace a working one.
+function cleanPlan(plan){
+ if(plan==="builtin")return plan;
+ const txt=(v,max)=>typeof v==="string"&&v.trim()!==""&&v.length<=max&&!/[<>"]/.test(v),id=v=>typeof v==="string"&&/^[a-z0-9-]{1,30}$/.test(v);
+ const num=(v,lo,hi)=>Number.isFinite(v)&&v>=lo&&v<=hi,start=v=>v==null||num(v,0,999);
+ const lift=e=>Array.isArray(e)&&id(e[0])&&txt(e[1],80)&&num(e[2],1,10)&&num(e[3],1,99)&&num(e[4],e[3],99)&&txt(e[5],20)&&txt(e[6],80)&&start(e[7])&&start(e[8]);
+ const day=d=>d&&id(d.id)&&txt(d.n,40)&&txt(d.f,80)&&Array.isArray(d.b)&&d.b.length>0&&d.b.every(b=>Array.isArray(b)&&b.length>0&&b.every(lift));
+ if(!Array.isArray(plan)||!plan.length||plan.length>7||!plan.every(day)||new Set(plan.map(d=>d.id)).size!==plan.length)return null;
+ return plan.map(d=>({id:d.id,n:d.n,f:d.f,b:d.b.map(b=>b.map(e=>e.slice(0,10)))}));
+}
+function cleanProfile(o){
+ const plan=o&&typeof o==="object"?cleanPlan(o.plan):null;if(!plan)return null;
+ const i=o.info&&typeof o.info==="object"?o.info:{},one=(v,list,d)=>list.includes(v)?v:d,some=(v,list)=>list.map(x=>x[0]).filter(x=>Array.isArray(v)&&v.includes(x));
+ const n=(v,lo,hi)=>+v>=lo&&+v<=hi?+v:"",name=String(o.name||"").trim().slice(0,20)||"Me";
+ return {name,plan,info:{name,age:n(i.age,14,90),ht:n(i.ht,120,230),wt:n(i.wt,35,250),sex:one(i.sex,["f","m","x"],""),goal:one(i.goal,GOALS.map(g=>g[0]),"muscle"),exp:one(i.exp,[0,1,2,3],0),
+  days:one(i.days,[2,3,4,5,6],3),len:one(i.len,[30,45,60],45),equip:one(i.equip,["gym","db"],"gym"),focus:some(i.focus,FOC),avoid:some(i.avoid,AVD)}};
+}
+// fresh: set up a new profile from the code. Otherwise the code is added to the open profile.
+function restoreSheet(fresh=!ME()&&!inClaude){sheet(`<h3>Restore from a backup code</h3><p class="mut">${fresh?"Paste the code from your other phone. It sets up your profile, plan and history here. Photos and your PIN aren't in the code.":"Paste a backup code. Workouts, reviews, food log entries and meal-plan weeks you don't already have are added. Your existing entries stay in place. Your plan changes only if the code has newer workouts than this phone."}</p><textarea id="bkPaste" class="inp" style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="${fresh?"bknew":"bkgo"}">Restore</button></div>`)}
+function readCode(code){
  let o;try{o=dec(code)}catch(e){return "That code didn't work. Copy the whole code and try again."}
- if(!o||o.app!=="gym-log")return "That isn't a BothPlates backup code.";
+ return o&&o.app==="gym-log"?o:"That isn't a BothPlates backup code.";
+}
+// Create the profile from the code, then restore the rest into it after the reload. Returns a message if it can't.
+function restoreNew(code){
+ const o=readCode(code);if(typeof o==="string")return o;
+ const who=cleanProfile(o.prof);if(!who)return "This code was made before plans were included. Set up your profile first, then use Settings → Your data → Restore from a code.";
+ const id="p"+Date.now().toString(36);
+ try{sessionStorage.setItem("gym.restore",code)}catch(e){return "This device is out of storage, so nothing was restored. Free up some space and try again."}
+ if(!PROFILES.length)adoptLegacy(id);
+ if(!ls.set("gym.profiles",[...PROFILES,{id,name:who.name,pin:null,plan:who.plan,info:who.info,created:Date.now()}])){
+  try{sessionStorage.removeItem("gym.restore")}catch(e){}
+  return "This device is out of storage, so nothing was restored. Free up some space and try again.";
+ }
+ ls.set("gym.active",id);reloadProfile();return "";
+}
+let planChanged=false;
+async function restoreCode(code){
+ const o=readCode(code);if(typeof o==="string")return o;
  const hs=new Set(S.map(x=>x.id)),addS=(Array.isArray(o.S)?o.S:[]).filter(x=>x&&x.id&&+x.ts&&Array.isArray(x.log)&&!hs.has(x.id));
- const allS=[...S,...alignSwaps(cleanSessions(addS))].sort((a,b)=>b.ts-a.ts);
+ // Take the backup's block, week and settings only if it holds the newer training: an old code must not move this phone back.
+ const newest=a=>a.reduce((m,x)=>Math.max(m,+x.ts||0),0),theirs=newest(Array.isArray(o.S)?o.S.filter(x=>x&&Array.isArray(x.log)):[]),takeST=theirs>=newest(S);
+ // The plan needs a clearer case: strictly newer training, or nothing logged here yet. An open workout counts as newer.
+ const me=ME(),who=me?cleanProfile(o.prof):null,differs=!!who&&JSON.stringify(who.plan)!==JSON.stringify(cleanPlan(me.plan)),takePlan=differs&&!hasSets(D)&&(!S.length||theirs>newest(S));
+ // After a plan change the page reloads and matches swaps to the new plan, so leave the IDs alone here.
+ const allS=[...S,...(takePlan?cleanSessions(addS):alignSwaps(cleanSessions(addS)))].sort((a,b)=>b.ts-a.ts);
  if(!ls.set(pk("gl-sessions"),allS))return "This device is out of storage, so nothing was restored. Free up some space and try again.";
  const hr=new Set(RV.map(x=>x.id)),addR=(Array.isArray(o.RV)?o.RV:[]).filter(x=>x&&x.id&&!hr.has(x.id));
- // Take the backup's block, week and settings only if it holds the newer training: an old code must not move this phone back.
- const newest=a=>a.reduce((m,x)=>Math.max(m,+x.ts||0),0),takeST=newest(Array.isArray(o.S)?o.S.filter(x=>x&&Array.isArray(x.log)):[])>=newest(S);
+ const planSaved=takePlan&&ls.set("gym.profiles",PROFILES.map(q=>q.id===PID?{...q,plan:who.plan,info:{...who.info,name:q.name}}:q));
+ if(planSaved){planChanged=true;D=null;ls.set(pk("gl-draft"),null)}
+ const planDays=(planSaved?who.plan==="builtin"?JOE:who.plan:P).length;
  S=allS;RV=[...RV,...addR].sort((a,b)=>(b.ts||0)-(a.ts||0));ls.set(pk("gl-reviews"),RV);
- if(takeST&&o.ST&&typeof o.ST==="object"){const kt=+o.ST.kt||+ST.kt||0,ip=(v,lo,hi,d)=>{v=Math.round(+v);return v>=lo&&v<=hi?v:d};ST={week:ip(o.ST.week,1,6,1),block:ip(o.ST.block,1,999,1),next:ip(o.ST.next,0,P.length-1,0),pt:ip(o.ST.pt,50,400,155),sw:(o.ST.sw&&typeof o.ST.sw==="object")?Object.assign({},o.ST.sw):{}};if(kt>=1000&&kt<=6000)ST.kt=kt}
+ if(takeST&&o.ST&&typeof o.ST==="object"){const kt=+o.ST.kt||+ST.kt||0,ip=(v,lo,hi,d)=>{v=Math.round(+v);return v>=lo&&v<=hi?v:d};ST={week:ip(o.ST.week,1,6,1),block:ip(o.ST.block,1,999,1),next:ip(o.ST.next,0,planDays-1,0),pt:ip(o.ST.pt,50,400,155),sw:(o.ST.sw&&typeof o.ST.sw==="object")?Object.assign({},o.ST.sw):{}};if(kt>=1000&&kt<=6000)ST.kt=kt}
  if(Array.isArray(o.PH)){const m={};[...PH,...o.PH].forEach(x=>{if(x&&x.date&&(!m[x.date]||+x.g>m[x.date].g))m[x.date]={date:String(x.date),g:+x.g||0,t:+x.t||155}});PH=Object.values(m).sort((a,b)=>a.date<b.date?1:-1).slice(0,30);ls.set(pk("gl-prot-hist"),PH)}
  if(o.PR&&o.PR.date===today()&&+o.PR.g>protDay().g){PR={date:o.PR.date,g:+o.PR.g,adds:Array.isArray(o.PR.adds)?o.PR.adds.map(Number):[]};ls.set(pk("gl-prot"),PR)}
  if(o.prefs&&typeof o.prefs==="object"&&!Array.isArray(o.prefs)){
@@ -2894,7 +2951,7 @@ async function restoreCode(code){
  if(db&&dbOK){for(const x of addS){const b=Object.assign({},x);delete b.id;delete b.local;try{await db.collection("sessions").doc(x.id).set(b)}catch(e){}}for(const x of addR){const b=Object.assign({},x);delete b.id;try{await db.collection("reviews").doc(x.id).set(b)}catch(e){}}}
  const pl=(n,one,many)=>n+" "+(n===1?one:many),got=[pl(addS.length,"workout","workouts"),pl(addR.length,"review","reviews"),pl(mlAdd,"food entry","food entries")];
  if(mpAdd)got.push(pl(mpAdd,"meal-plan week","meal-plan weeks"));if(mpFoods)got.push("your planner food choices");
- return "Restored "+got.slice(0,-1).join(", ")+" and "+got[got.length-1]+"."+(o.ML?"":" This code has no food log in it. Codes from the Claude version don't carry food, so make the code in BothPlates.");
+ return "Restored "+got.slice(0,-1).join(", ")+" and "+got[got.length-1]+"."+(planSaved?" Your plan came across too.":takePlan?" Your plan couldn't be saved because this device is out of storage.":differs?" Your current plan was kept.":"")+(o.ML?"":" This code has no food log in it. Codes from the Claude version don't carry food, so make the code in BothPlates.");
 }
 const LIB={
 "leg-press":["Leg press","Goblet squat",40,"L","c"],"hack":["Hack squat","Leg press",20,"L","c"],"goblet-sq":["Goblet squat","Bodyweight squat",10,"L","c"],
@@ -2965,7 +3022,7 @@ function renderSetup(){
  $("#suBar").style.width=((stp+1)/STEPS*100)+"%";$("#suErr").textContent="";const nx=$("#suNext"),bk=$("#suBack");
  bk.disabled=stp===0&&!ME()&&!A._redo&&!PROFILES.length;nx.textContent=stp===STEPS-1?"Start training":"Next";
  let h="";
- if(stp===0)h=`<h2>${A._redo?"Update your plan":"Let's build your plan"}</h2><p class="mut">A few quick questions, about two minutes. Your answers stay on this phone.</p>${fld("name","Your name",'autocomplete="given-name" maxlength="20"')}${A._redo?"":fld("pin","PIN, optional (4 digits)",'type="password" inputmode="numeric" maxlength="4" autocomplete="off"')+'<p class="mut sm">Only needed if you share a phone. It stops someone opening your log by accident.</p>'}${A._redo||PROFILES.some(q=>q.plan==="builtin")?"":`<button class="lnk" data-su="builtin" style="margin-top:14px">Skip the questions and use the 5-day muscle program instead</button>`}`;
+ if(stp===0)h=`<h2>${A._redo?"Update your plan":"Let's build your plan"}</h2><p class="mut">A few quick questions, about two minutes. Your answers stay on this phone.</p>${fld("name","Your name",'autocomplete="given-name" maxlength="20"')}${A._redo?"":fld("pin","PIN, optional (4 digits)",'type="password" inputmode="numeric" maxlength="4" autocomplete="off"')+'<p class="mut sm">Only needed if you share a phone. It stops someone opening your log by accident.</p>'}${A._redo||PROFILES.some(q=>q.plan==="builtin")?"":`<button class="lnk" data-su="builtin" style="margin-top:14px;text-align:left">Skip the questions and use the 5-day muscle program instead</button>`}${A._redo||inClaude?"":`<button class="lnk" data-su="restore" style="display:block;margin-top:14px">I have a backup code</button>`}`;
  if(stp===1)h=`<h2>About you</h2><p class="mut">Used for your starting weights and protein target.</p><div class="g3">${fld("age","Age",'inputmode="numeric" maxlength="2"')}${fld("ht","Height (cm)",'inputmode="numeric" maxlength="3"')}${fld("wt","Weight (kg)",'inputmode="decimal" maxlength="5"')}</div><p class="lbl" style="margin-top:18px">Sex (optional)</p><div class="chips">${chip("sex","f","Female")}${chip("sex","m","Male")}${chip("sex","x","Prefer not to say")}</div><p class="mut sm" style="margin-top:12px">This also sets your default muscle map. You can change the map style in Progress.</p>`;
  if(stp===2)h=`<h2>Your main goal</h2><div class="opts">${GOALS.map(g=>opt("goal",g[0],g[1],g[2])).join("")}</div>`;
  if(stp===3)h=`<h2>Lifting experience</h2><div class="opts">${EXPS.map((e,i)=>opt("exp",i,e[0],e[1])).join("")}</div>`;
@@ -2980,13 +3037,31 @@ function suValid(){const e=m=>{$("#suErr").textContent=m;return false};
  if(stp===0){if(!A.name.trim())return e("Add your name.");if(A.pin&&!/^\d{4}$/.test(A.pin))return e("The PIN needs to be 4 digits, or leave it blank.");if(!A._redo&&PROFILES.some(q=>q.name.trim().toLowerCase()===A.name.trim().toLowerCase()))return e("Someone on this phone already uses that name.")}
  if(stp===1){const a=+A.age,h=+A.ht,w=+String(A.wt).replace(",",".");if(!(a>=14&&a<=90))return e("Add your age.");if(!(h>=120&&h<=230))return e("Add your height in cm, e.g. 165.");if(!(w>=35&&w<=250))return e("Add your weight in kg, e.g. 62.");A.wt=w}
  return true}
+// Logs from before profiles existed belong to the first person set up.
+const LEGACY_KEYS=["gl-state","gl-sessions","gl-reviews","gl-draft","gl-prot","gl-prot-hist"];
+function adoptLegacy(id){LEGACY_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)localStorage.setItem(`p.${id}.${k}`,v)}catch(e){}})}
+function deleteSheet(){const me=ME();if(!me)return;
+ sheet(`<h3>Delete ${esc(me.name)}'s profile?</h3><p class="mut">This removes ${S.length} workout${S.length===1?"":"s"}, the plan, food log, meal plans, progress photos and settings from this phone. You can't undo it.</p><div class="mlist"><button data-s="pbackup">${ic("file")}Create a backup code first</button></div><p class="err2" id="delMsg" role="alert"></p><div class="sb"><button class="danger" data-s="pdelgo">Delete profile</button><button class="red" data-s="close">Keep profile</button></div>`)}
+// Photos go first: if they can't be removed, nothing else is, and the profile still opens.
+async function deleteProfile(){
+ const id=PID,rest=PROFILES.filter(q=>q.id!==id);
+ try{await progressPhotos.erase()}catch(e){return "Couldn't delete the progress photos, so nothing was removed. Close BothPlates in other tabs and try again."}
+ if(!ls.set("gym.profiles",rest))return "Couldn't update this phone's storage. Try again.";
+ clearTimeout(dT);D=null;
+ try{
+  Object.keys(localStorage).filter(k=>k.startsWith(`p.${id}.`)).forEach(k=>localStorage.removeItem(k));
+  // The first person's log also exists under its pre-profile keys. Left behind, it would reappear in the next new profile.
+  if(PROFILES[0].id===id)LEGACY_KEYS.forEach(k=>localStorage.removeItem(k));
+ }catch(e){}
+ ls.set("gym.active",null);reloadProfile();return "";
+}
 async function saveProfile(plan){const redo=!!(A._redo&&ME()),id=redo?PID:"p"+Date.now().toString(36);
  // Sets already logged in an open workout go to History before the plan under them changes.
  if(redo&&D&&hasSets(D)&&!commitDraft(+D.at||0)){storageFull();$("#suNext").disabled=false;return}
  if(redo)D=null;
  const pin=A.pin?await hashPin(A.pin,id):(redo?ME().pin:null),info=Object.assign({},A);delete info.pin;delete info._redo;
  const pt=plan==="builtin"?155:protFor(A),prof={id,name:A.name.trim(),pin,plan,info,created:redo?ME().created:Date.now()};
- if(!redo&&!PROFILES.length)["gl-state","gl-sessions","gl-reviews","gl-draft","gl-prot","gl-prot-hist"].forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)localStorage.setItem(`p.${id}.${k}`,v)}catch(e){}});
+ if(!redo&&!PROFILES.length)adoptLegacy(id);
  const people=redo?PROFILES.map(q=>q.id===id?prof:q):[...PROFILES,prof];
  if(!ls.set("gym.profiles",people)){$("#suErr").textContent="This device couldn't save your profile. Free up some storage and try again.";$("#suNext").disabled=false;return}
  PROFILES=people;
@@ -3003,7 +3078,7 @@ function swapsFor(plan){
 function renderWho(){$("#whoList").innerHTML=PROFILES.map(q=>`<button class="day" data-pid="${esc(q.id)}"><span class="av">${portraitHTML(q,true)}</span><span><b>${esc(q.name)}</b><small>${esc(planLine(q))}</small></span><small class="ld">${q.pin?"PIN":""}</small></button>`).join("")||'<p class="mut">No one set up yet.</p>'}
 function pickProfile(id){const q=PROFILES.find(x=>x.id===id);if(!q)return;if(!q.pin){ls.set("gym.active",id);reloadProfile();return}
  sheet(`<h3>${esc(q.name)}'s PIN</h3><div class="sb"><input id="pinIn" class="inp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN"><button class="red" data-s="pin" data-id="${esc(id)}">Open</button></div><p class="mut sm" id="pinMsg"></p><div class="sb"><button data-s="close">Cancel</button></div>`);setTimeout(()=>{const i=$("#pinIn");if(i)i.focus()},60)}
-function meSheet(){const me=ME();if(!me)return;sheet(`<div class="member-sheet"><span class="av">${portraitHTML(me)}</span><h3>${esc(me.name)}</h3></div><p class="mut">${esc(planLine(me))} · protein target ${ST.pt||155} g</p><div class="mlist"><button id="editMe">${ic("camera")}Edit name and photo</button><button data-s="predo">${ic("file")}Redo my questions and rebuild my plan</button><button data-s="look">${ic("palette")}Colours and appearance</button><button data-s="padd">${ic("plus")}Add a person</button><button data-s="pswitch">${ic("user")}Switch person</button></div><div class="sb"><button data-s="close">Close</button></div>`)}
+function meSheet(){const me=ME();if(!me)return;sheet(`<div class="member-sheet"><span class="av">${portraitHTML(me)}</span><h3>${esc(me.name)}</h3></div><p class="mut">${esc(planLine(me))} · protein target ${ST.pt||155} g</p><div class="mlist"><button id="editMe">${ic("camera")}Edit name and photo</button><button data-s="predo">${ic("file")}Redo my questions and rebuild my plan</button><button data-s="look">${ic("palette")}Colours and appearance</button><button data-s="padd">${ic("plus")}Add a person</button><button data-s="pswitch">${ic("user")}Switch person</button><button class="danger" data-s="pdel">${ic("x")}Delete this profile</button></div><div class="sb"><button data-s="close">Close</button></div>`)}
 $("#sheetIn").addEventListener("click",e=>{if(e.target.closest("#editMe"))editIdentity()});
 // Profile portraits are separate from progress photos and never enter backup codes.
 const portraitKey=id=>"p."+id+".gl-portrait";
@@ -3145,7 +3220,7 @@ function readPrefs(data){
  return {mapStyle:["f","m"].includes(p.mapStyle)?p.mapStyle:"auto",navigation:shortcutLayout(p.navigation),rest:choice("rest",restOptions,0),step:choice("step",stepOptions,2.5),
   start:choice("start",startOptions,"home"),mealsView:choice("mealsView",mealsOptions,"log"),trainingGoal:choice("trainingGoal",goalOptions,0),
   sharePortrait:p.sharePortrait===true,lessMotion:p.lessMotion===true,itemEnergy:p.itemEnergy===true,expandedNutrition:p.expandedNutrition===true,vibration:p.vibration!==false,
-  camera:choice("camera",cameraOptions,"user"),sound:p.sound!==false,advance:p.advance!==false,hidePhotos:p.hidePhotos===true};
+  camera:choice("camera",cameraOptions,"user"),sound:p.sound!==false,awake:p.awake!==false,advance:p.advance!==false,hidePhotos:p.hidePhotos===true};
 }
 const prefKey=pk("gl-preferences");
 let prefs=readPrefs(ls.get(prefKey,null)),lookReturn="home";
@@ -3374,6 +3449,7 @@ function renderSettings(){
    ${toggle("sound","speaker","Timer sound",prefs.rest===-1?"Turn on the timer to use sound.":"Play a tone when rest ends.",prefs.rest===-1)}
    ${toggle("advance","swap","Auto-advance","Move to the next exercise automatically.")}
    ${choose("step","dumb","Weight increment",stepOptions)}
+   ${toggle("awake","sun","Keep screen on",navigator.wakeLock?"While a workout is open.":"Not supported on this device.",!navigator.wakeLock)}
    ${toggle("vibration","phone","Vibration","For sets and rest timers on supported devices.")}
   </div>
   <p class="lbl">Meal planner</p>
@@ -3400,7 +3476,7 @@ function renderSettings(){
    ${dl||!inClaude?row("csvSave","down","Download workouts as CSV","Every set, for a spreadsheet"):""}
    ${row("csvCopy","copy","Copy workouts as CSV")}
   </div>
-  <p class="photo-info">${ic("phone")}<span>Backup codes include workouts, your food log, meal plans and preferences. Photos stay on this device and are excluded from backups.</span></p>`;
+  <p class="photo-info">${ic("phone")}<span>Backup codes include your plan, workouts, food log, meal plans and preferences. Photos and your PIN are left out.</span></p>`;
 }
 function changePref(key,value,focus){
  const saved=setPrefs({...prefs,[key]:value});
@@ -3479,6 +3555,12 @@ const progressPhotos=(()=>{
      run(tx.objectStore("timeline"),tx.objectStore("images"),x=>{result=x});
     }catch(e){db.close();reject(e)}
    };
+  });
+ }
+ function erase(){
+  return new Promise((resolve,reject)=>{
+   const gone=indexedDB.deleteDatabase(name);
+   gone.onsuccess=()=>resolve();gone.onerror=()=>reject(gone.error);gone.onblocked=()=>reject(new Error("Blocked"));
   });
  }
  // Add the thumbnail and full-size image in the same transaction, even on Safari.
@@ -3661,7 +3743,7 @@ const progressPhotos=(()=>{
  }
  document.addEventListener("visibilitychange",()=>{if(document.hidden)coverGallery()});
  window.addEventListener("pagehide",coverGallery);
- return {enter,leave};
+ return {enter,leave,erase};
 })();
 
 function dayCard(scope,k,title,summary,state,contents,badge=""){
@@ -4115,6 +4197,7 @@ $("#v-setup").addEventListener("input",ev=>{const f=ev.target.dataset.f;if(f){A[
 $("#v-setup").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
  if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v;A[k]=["exp","days","len"].includes(k)?+v:v;renderSetup()}
  else if(b.dataset.m){const k=b.dataset.m,v=b.dataset.v;A[k]=A[k].includes(v)?A[k].filter(x=>x!==v):[...A[k],v];renderSetup()}
+ else if(b.dataset.su==="restore")restoreSheet(true);
  else if(b.dataset.su==="builtin"){if(!suValid())return;saveProfile("builtin")}
  else if(b.id==="suNext"){if(!suValid())return;if(stp<STEPS-1){stp++;renderSetup();$("#v-setup").scrollTop=0}else{b.disabled=true;saveProfile(buildPlan(A))}}
  else if(b.id==="suBack"){if(stp>0){stp--;renderSetup()}else if(ME())show("home");else if(PROFILES.length)show("who")}});
@@ -4149,10 +4232,15 @@ $("#sheet").addEventListener("click",ev=>{
  else if(a==="swpick"){const id=b.dataset.id,n=+b.dataset.n||0;ST.sw=ST.sw||{};if(!n)delete ST.sw[id];else ST.sw[id]=n===1?true:n;saveState();closeSheet();const k=SL.findIndex(z=>z.id===id);if(k>=0){renderSlide(k);if(SL[k].partner)renderSlide(SL.findIndex(z=>z.id===SL[k].partner))}updNav()}
  else if(a==="pswitch"){ls.set("gym.active",null);reloadProfile()}
  else if(a==="padd"){closeSheet();startSetup()}
+ else if(a==="pdel")deleteSheet();
+ else if(a==="pbackup")backupSheet();
+ else if(a==="pdelgo"){if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Tap again to delete";setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.arm;b.textContent="Delete profile"}},4000);return}
+  b.disabled=true;b.textContent="Deleting…";deleteProfile().then(m=>{if(!m)return;$("#delMsg").textContent=m;b.disabled=false;delete b.dataset.arm;b.textContent="Delete profile"})}
+ else if(a==="bknew"){const v=$("#bkPaste").value;$("#bkMsg").textContent=v.trim()?restoreNew(v):"Paste a code first."}
  else if(a==="look"){closeSheet();show("look");$("#v-look").scrollTop=0}
  else if(a==="predo"){closeSheet();const me=ME();startSetup(Object.assign({},me.info||{},{name:me.name,_redo:true}))}
  else if(a==="bkcopy"){const t=$("#bkCode");try{navigator.clipboard.writeText(t.value).then(()=>{b.textContent="Copied"},()=>{t.select();b.textContent="Select and copy"})}catch(e){t.select();b.textContent="Select and copy"}}
- else if(a==="bkgo"){const v=$("#bkPaste").value;if(!v.trim()){$("#bkMsg").textContent="Paste a code first.";return}b.disabled=true;b.classList.add("loading");$("#bkMsg").textContent="Restoring…";restoreCode(v).then(m=>{$("#bkMsg").textContent=m;b.disabled=false;b.classList.remove("loading");if(view==="hist")renderHist();if(view==="settings")renderSettings()})}
+ else if(a==="bkgo"){const v=$("#bkPaste").value;if(!v.trim()){$("#bkMsg").textContent="Paste a code first.";return}b.disabled=true;b.classList.add("loading");$("#bkMsg").textContent="Restoring…";restoreCode(v).then(m=>{if(planChanged){try{sessionStorage.setItem("gym.note",m)}catch(e){}reloadProfile();return}$("#bkMsg").textContent=m;b.disabled=false;b.classList.remove("loading");if(view==="hist")renderHist();if(view==="settings")renderSettings()})}
  else if(a==="pf"||a==="pfc"){const g=a==="pf"?+b.dataset.g:parseInt($("#pfC").value,10);if(g>0&&g<=300){addProt(g);$("#pfMsg").textContent=`Added ${g} g · ${protDay().g} g today`;if(a==="pfc")$("#pfC").value=""}else $("#pfMsg").textContent="Enter 1 to 300 g."}
  else if(a==="pt"){const v=parseInt($("#ptIn").value,10);if(v>=50&&v<=400){ST.pt=v;saveState();renderProt();if(view==="settings")renderSettings();closeSheet()}else $("#ptIn").classList.add("err")}
 });
@@ -4884,7 +4972,15 @@ const st=()=>{if(!S||PIDX!==PID){Object.keys(DR).forEach(k=>delete DR[k]);S=S0()
 function change(nw,nd=st().day,msg=""){const s=st();s.undo.push({week:clonePlan(s.week),day:s.day});if(s.undo.length>20)s.undo.shift();s.week=nw;s.day=nd;s.cfg=clonePlan((nw[nd]||nw.find(Boolean)||{c:s.cfg}).c);s.pending=false;s.dirty=true;s.example=false;s.rev++;s.open={};redraw();if(msg)toast(msg)}
 function save(){const s=st(),all=store();if(s.bad&&!confirm("Saving this week will replace hidden days that no longer match your foods. Continue?"))return;s.week.forEach(checkDay);all.weeks[s.mon]=packWeek(s.week);
  if(!s.week.some(Boolean))delete all.weeks[s.mon];writeStore(all);s.bad=0;s.dirty=false;s.example=false;redraw();toast("Meal plan saved on this phone")}
-function undo(){const s=st(),u=s.undo.pop();if(!u)return;s.week=u.week;s.day=u.day;s.cfg=clonePlan((s.week[s.day]||s.week.find(Boolean)||{c:s.cfg}).c);s.dirty=true;s.rev++;s.pending=false;redraw();toast("Last plan change undone. Save to keep it.")}
+function undo(){const s=st(),u=s.undo.pop();if(!u)return;if(u.log)return undoLog(s,u);s.week=u.week;s.day=u.day;s.cfg=clonePlan((s.week[s.day]||s.week.find(Boolean)||{c:s.cfg}).c);s.dirty=true;s.rev++;s.pending=false;redraw();toast("Last plan change undone. Save to keep it.")}
+// Logging a meal writes to the food log and saves its tick at once, so undoing it has to take back both.
+function undoLog(s,u){
+ const {i,day,ids,tidy}=u.log,saved=!s.dirty,same=day===today(),all=store(),d=all.weeks[s.mon]&&all.weeks[s.mon][u.day];
+ if(same)ids.forEach(delMeal);
+ if((saved||tidy)&&d&&Array.isArray(d.done)){d.done=d.done.filter(x=>x!==i);writeStore(all)}
+ s.week=u.week;s.day=u.day;s.cfg=clonePlan((s.week[s.day]||s.week.find(Boolean)||{c:s.cfg}).c);s.dirty=!saved;s.rev++;s.pending=false;redraw();
+ toast(same?"Meal removed from your food log":"Tick removed. The food log for that day is unchanged.");
+}
 function goWeek(off){const s=st();if(s.dirty&&!s.example&&!confirm("You have unsaved plan changes for this week. Leave them without saving?"))return;const mon=monOf(off),r=restoreWeek(mon);S={...s,mon,week:r.week,bad:r.bad,undo:[],dirty:false,example:false,rev:s.rev+1,day:off===0?todayIdx():0,open:{}};S.cfg=clonePlan((S.week[S.day]||S.week.find(Boolean)||{c:s.cfg}).c);S.pending=false;redraw()}
 const weekOff=()=>Math.round((new Date(st().mon+"T12:00:00")-new Date(monOf(0)+"T12:00:00"))/(7*864e5));
 function weekOf(c,prev=null,p=prefs){if(!valid(c))throw Error(`Use a whole daily target from ${num(KMIN)} to ${num(KMAX)} kcal.`);const pl=prev?clonePlan(prev):Array(7).fill(null),seen=pl.filter(Boolean).flatMap(d=>d.items.map(m=>m.id));for(let i=0;i<7;i++)if(!pl[i]){pl[i]=buildDay(c,nextSeed(),seen,"",null,p);seen.push(...pl[i].items.map(m=>m.id))}return pl}
@@ -5183,9 +5279,9 @@ function printWeek(){const s=st(),p=document.createElement("div");p.id="mpPrint"
  p.innerHTML=`<h1>BothPlates · Meal plan · week of ${esc(s.mon)}</h1><p>Estimates from ${esc(SOURCE)}. General guidance, not medical advice.</p>`+s.week.map((d,i)=>`<section><h2>${DAYS[i]} ${dateOf(s.mon,i).getDate()}</h2>${d?`<p>${esc(describe(d.c))}</p>`+d.items.map(m=>`<h3>${esc(m.meal)} — ${num(m.n[0])} kcal</h3><p>${Object.entries(m.parts).map(([k,g])=>qty(g)+" "+esc(FD[k][0])+" ("+esc(ST8[k]||"")+")").join(" · ")}</p><p>${esc(m.method)}</p>`).join("")+`<p><b>Day: ${esc(ntext(dayN(d)))}</b></p>`:"<p>Not planned</p>"}</section>`).join("")+`<section><h2>Shopping list</h2><pre>${esc(shopText(true))}</pre></section>`;
  document.body.appendChild(p);document.documentElement.classList.add("mp-printing");const done=()=>{p.remove();document.documentElement.classList.remove("mp-printing");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{window.print();setTimeout(done,1500)},50)}
 function logMeal(i){const s=st(),d=s.week[s.day],m=d&&d.items[i];if(!m)return;if(!(s.mon===monOf(0)&&s.day===todayIdx()))throw Error("You can only log today's meals.");
- const map={Breakfast:"breakfast",Lunch:"lunch","Meal 1":"lunch","Meal 2":"lunch","Meal 3":"lunch",Dinner:"dinner"};if(d.done.includes(i))return;let kcal=0,protein=0;for(const [k,g] of Object.entries(m.parts)){const n=calc({[k]:g});addMeal({meal:map[m.label]||"snacks",name:foodName(k)+" · "+gr(g),kcal:Math.round(kcal+n[0])-Math.round(kcal),p:Math.round(protein+n[1])-Math.round(protein)});kcal+=n[0];protein+=n[1]}
+ const map={Breakfast:"breakfast",Lunch:"lunch","Meal 1":"lunch","Meal 2":"lunch","Meal 3":"lunch",Dinner:"dinner"};if(d.done.includes(i))return;const ids=[];let kcal=0,protein=0;for(const [k,g] of Object.entries(m.parts)){const n=calc({[k]:g});const it=addMeal({meal:map[m.label]||"snacks",name:foodName(k)+" · "+gr(g),kcal:Math.round(kcal+n[0])-Math.round(kcal),p:Math.round(protein+n[1])-Math.round(protein)});ids.push(it.id);kcal+=n[0];protein+=n[1]}
  // The food log is saved straight away, so save the tick too. Otherwise a reload offers the same meal again.
- const tidy=!s.dirty&&!s.bad,w=clonePlan(s.week);w[s.day].done=[...new Set([...(w[s.day].done||[]),i])];change(w,s.day,"Logged "+m.meal+(tidy?"":". Save the plan to keep the tick."));
+ const tidy=!s.dirty&&!s.bad,w=clonePlan(s.week);w[s.day].done=[...new Set([...(w[s.day].done||[]),i])];change(w,s.day,"Logged "+m.meal+(tidy?"":". Save the plan to keep the tick."));s.undo[s.undo.length-1].log={i,day:today(),ids,tidy};
  if(tidy){const all=store();all.weeks[s.mon]=packWeek(s.week);writeStore(all);s.dirty=false;redraw()}}
 
 /* ----- events ----- */
@@ -5606,6 +5702,14 @@ function startLaunch(){
 try{if(!inClaude&&navigator.storage&&navigator.storage.persist&&(matchMedia("(display-mode: standalone)").matches||navigator.standalone))navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}catch(e){}
 saveStale();
 startLaunch();
+// A restore that needed a reload finishes here, before the first screen is drawn.
+let restored=Promise.resolve("");
+try{
+ const code=sessionStorage.getItem("gym.restore"),note=sessionStorage.getItem("gym.note");
+ sessionStorage.removeItem("gym.restore");sessionStorage.removeItem("gym.note");
+ if(ME()&&code)restored=restoreCode(code).then(m=>m.startsWith("Restored")?"Your profile and plan are set up. "+m:m);else if(note)restored=Promise.resolve(note);
+}catch(e){}
+restored.then(m=>{if(m)sheet(`<h3>${m.includes("Restored ")?"Backup restored":"Backup not restored"}</h3><p class="mut">${esc(m)}</p><div class="sb"><button class="red" data-s="close">OK</button></div>`)});
 const boot=h=>{if(!inClaude&&!ME()){if(PROFILES.length)show("who");else startSetup();return}if(h&&h.D)D=h.D;if(h&&h.view==="work"&&D)openWork();else show(prefs.start)};
 if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>({view,D}));
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(boot);else boot((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
