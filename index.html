@@ -428,18 +428,35 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 /* ===== Workout done ===== */
 #app[data-view=done] .band{display:none}
 .done{padding-top:calc(14px + env(safe-area-inset-top))}
-.dhero{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.dchk{position:relative;width:70px;height:70px;flex:none}
-.dchk .ring .rp{transition:stroke-dashoffset .9s var(--ease-out)}
-.dchk>.ic{position:absolute;inset:0;margin:auto;width:30px;height:30px;color:var(--acc);stroke-width:3}
-.dchk>.ic path{stroke-dasharray:22;stroke-dashoffset:22;animation:draw .5s .55s var(--ease-out) forwards}
-#dWhen{margin:0}
-#dTitle{font-size:104px;line-height:.84;margin:16px 0 18px -4px;overflow-wrap:anywhere}
-#dTitle span{display:block;color:transparent;-webkit-text-stroke:2px var(--acc)}
-.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.dstats>div{padding:12px 12px 10px}
-.dstats b{display:block;font:800 2.25rem/1 var(--fh);margin-bottom:6px}
-.dstats span{font:700 .6875rem var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#v-done{background:radial-gradient(ellipse 85% 50% at 85% 0,var(--acc-soft),transparent),#0c0e10}
+#v-done .done{color:#f6f6f2}
+.dbrand{display:flex;align-items:center;justify-content:space-between;padding:8px 0 20px}
+.dbrand>svg{width:138px;height:auto}
+.dbrand .lbl{margin:0;color:var(--acc);display:flex;align-items:center;gap:6px}
+.dbrand .ic{width:17px;height:17px}
+#dTitle{font:italic 800 clamp(36px,11.4vw,67px)/1 var(--fh);text-transform:uppercase;letter-spacing:-.025em;margin:0}
+#dTitle span{color:var(--acc)}
+#dWhen{margin:10px 0 20px;letter-spacing:.12em;overflow-wrap:anywhere}
+#dFigs{isolation:isolate;overflow:hidden;padding:20px;background:linear-gradient(125deg,#262a2e,#15181b 65%);border-color:#ffffff21}
+#dFigs .lbl{margin:0}
+.dload{font:800 clamp(50px,15vw,84px)/1 var(--fh);letter-spacing:-.035em;margin:6px 0}
+.dload small{color:var(--acc);font-size:.45em;letter-spacing:0}
+#dfDelta{font-size:13px;color:#c2c6ca;max-width:76%;line-height:1.4}
+#dfDelta strong{color:var(--acc)}
+.dplate{position:absolute;right:-9%;top:max(-22px,calc(12px - 8vw));width:43%;max-width:162px;z-index:-1;filter:drop-shadow(-9px 8px 6px #0007)}
+#v-done.in .dbrand>svg{animation:recapLogo .48s var(--ease-out) both}
+@keyframes recapLogo{from{opacity:0;transform:translateX(-22px) scale(.92)}}
+#v-done.in .dplate{animation:seatPlate 1s var(--ease-out) both}
+@keyframes seatPlate{from{transform:translateX(55%) rotate(80deg);opacity:0}}
+.dstats{display:grid;grid-template-columns:1.15fr 1fr 1fr;border-top:1px solid #ffffff21;margin-top:20px;padding-top:16px}
+.dstats>div+div{border-left:1px solid #ffffff21;padding-left:16px}
+.dstats b{display:block;font:800 clamp(24px,7vw,34px)/1 var(--fh);margin-bottom:6px}
+.dstats span{font:700 .7rem var(--fh);letter-spacing:.12em;text-transform:uppercase;color:#bcc1c7}
+#v-done .dpr{background:linear-gradient(120deg,#302718,#191919 72%);border-color:#ffc94f50;box-shadow:var(--sh-card)}
+#v-done .dpr :is(.lbl,b),#dfP{color:#ffda80}
+#v-done .dpr::after{animation-iteration-count:1}
+#v-done .dpr .r{padding:9px 0}
+#v-done .rate{color:var(--ink)}
 .dpr{margin-top:14px;padding:16px 18px 6px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--acc-line),0 0 40px -18px var(--glow),var(--sh-card)}
 .dpr::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.1),transparent);animation:sheen 2.6s 1s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%{left:-60%}55%,100%{left:120%}}
@@ -1484,9 +1501,27 @@ input,select,textarea{font-size:16px}
 <section id="v-rev" class="view hide"><div class="wrap" id="rList"></div></section>
 
 <section id="v-done" class="view hide"><div class="wrap done">
-  <div class="dhero"><div class="dchk" id="dChk"></div><p class="lbl" id="dWhen"></p></div>
-  <h2 id="dTitle">Workout<span>saved.</span></h2>
-  <div class="dstats" id="dFigs"></div>
+  <div class="dbrand"><p class="lbl" id="dSaved"></p></div>
+  <h2 id="dTitle">Session <span>complete</span></h2>
+  <p class="lbl" id="dWhen"></p>
+  <div class="card" id="dFigs">
+    <svg class="dplate" aria-hidden="true" viewBox="0 0 200 200">
+      <defs><linearGradient id="dSteel" x2=".7" y2="1"><stop stop-color="#798087"/><stop offset=".24" stop-color="#24272b"/><stop offset=".66" stop-color="#101214"/><stop offset="1" stop-color="#53565a"/></linearGradient></defs>
+      <circle cx="100" cy="100" r="98" fill="url(#dSteel)" stroke="#73767a"/>
+      <circle cx="100" cy="100" r="89" fill="#0e1011" stroke="#090a0b" stroke-width="5"/>
+      <circle cx="100" cy="100" r="83" fill="url(#dSteel)" stroke="#55585a"/>
+      <circle cx="100" cy="100" r="77" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="99 22" transform="rotate(8 100 100)"/>
+      <circle cx="100" cy="100" r="52" fill="#111315" stroke="#080a0b" stroke-width="6"/>
+      <circle cx="100" cy="100" r="42" fill="url(#dSteel)" stroke="#535659"/>
+      <circle cx="100" cy="100" r="33" fill="#090b0d" stroke="#090909" stroke-width="3"/>
+      <g fill="#e4e6e7" font-family="var(--fh)" font-weight="800" font-size="15" text-anchor="middle"><text x="100" y="42">20 KG</text><text transform="rotate(-90 100 100)" x="100" y="42">BP</text><text transform="rotate(180 100 100)" x="100" y="42">20 KG</text></g>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 491 532" x="83" y="82" width="34" height="36" style="color:var(--acc)" fill-rule="evenodd"><path fill="currentColor" d="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z"/></svg>
+    </svg>
+    <p class="lbl">Total lifted</p>
+    <div class="dload"><span id="dfV"></span> <small>KG</small></div>
+    <div id="dfDelta"></div>
+    <div class="dstats"><div><b id="dfM"></b><span>Duration</span></div><div><b id="dfS"></b><span>Sets</span></div><div><b id="dfP"></b><span>New PBs</span></div></div>
+  </div>
   <div id="dPR"></div>
   <div class="rate card">
     <p class="lbl">How hard was that overall?</p>
@@ -1949,17 +1984,39 @@ function saveStale(){
  sheet(`<h3>Workout saved</h3><p class="mut">You didn't tap Finish on ${esc(r.d.n)} (${esc(fdate(r.ts))}). The ${r.log.length} set${r.log.length===1?"":"s"} you logged are saved in History.</p><div class="sb"><button class="red" data-s="close">OK</button></div>`);
  return true;
 }
+function recapVolume(session){
+ return session.log.reduce((a,x)=>a+x.w*x.r,0);
+}
+function recapChange(session,history){
+ const prior=history.find(x=>x.day===session.day&&x.ts<session.ts&&Array.isArray(x.log));
+ const base=prior&&recapVolume(prior);
+ return base>0?Math.round((recapVolume(session)/base-1)*1000)/10:null;
+}
+function recapDuration(value){
+ const m=Math.round(value);
+ return m<60?m+"m":Math.floor(m/60)+"h "+String(m%60).padStart(2,"0")+"m";
+}
 async function finish(){
  closeSheet();
  const {id,ts,d,log,prs,prevB,nb,sess,before}=commitDraft();
  stopTimer();
- const vol=log.reduce((a,x)=>a+x.w*x.r,0);
- {const dt=$("#dTitle");dt.innerHTML=`${esc(d.n)}<span>Done.</span>`;dt.style.fontSize=Math.min(104,Math.floor(330/(.46*Math.max(5,d.n.length))))+"px";$("#dWhen").textContent=`${fdate(ts)} · Block ${sess.block} · Week ${sess.week}`;const c=$("#dChk");c.innerHTML=ringSVG(70,6,"")+ic("check");setRing(c,1)}
- $("#dFigs").innerHTML=`<div class="card"><b id="dfS">0</b><span>Sets</span></div><div class="card"><b id="dfM">0</b><span>Minutes</span></div><div class="card"><b id="dfV">0</b><span>Kg lifted</span></div>`;countUp($("#dfS"),log.length,{d:600});countUp($("#dfM"),sess.mins,{d:700});countUp($("#dfV"),Math.round(vol),{d:900});
- $("#dPR").innerHTML=prs.length?`<div class="dpr card"><p class="lbl">${ic("trophy")}${prs.length} new personal best${prs.length>1?"s":""}</p>${prs.map(k=>`<div class="r"><span>${esc(nb[k].n)}<small>Up from ${esc(fw(prevB[k].w))} × ${esc(prevB[k].r)}</small></span><b>${esc(fw(nb[k].w))}<span class="x">×</span>${esc(nb[k].r)}</b></div>`).join("")}</div>`:"";if(prs.length)setTimeout(()=>burst(46),350);
+ const change=recapChange(sess,S),volume=recapVolume(sess);
+ $("#dfV").style.fontSize=volume>=100000||!Number.isInteger(volume)?".73em":"";
+ const brand=$("#v-done .dbrand");
+ if(!brand.querySelector("svg"))brand.prepend(brandHeader.cloneNode(true));
+ $("#dSaved").innerHTML=ic("check")+" Saved";
+ $("#dWhen").textContent=d.n+" · "+fdate(ts)+" · Block "+sess.block+" · Week "+sess.week;
+ $("#dfDelta").innerHTML=!volume?"Bodyweight session":change===null?"Volume baseline saved":
+   (change>0?"<strong>+"+change+"%</strong>":change===0?"Same volume":change+"%")+" vs last "+esc(d.n)+" session";
+ $("#dPR").innerHTML=prs.length?`<div class="dpr card"><p class="lbl">${ic("trophy")}${prs.length} new personal best${prs.length>1?"s":""}</p>${prs.map(k=>`<div class="r"><span>${esc(nb[k].n)}<small>Up from ${esc(fw(prevB[k].w))} × ${esc(prevB[k].r)}</small></span><b>${esc(fw(nb[k].w))}<span class="x">×</span>${esc(nb[k].r)}</b></div>`).join("")}</div>`:"";if(prs.length&&!reduced)setTimeout(()=>{if(view==="done"&&lastSid===id)burst(46)},620);
  $("#dNext").textContent=`Up next: Day ${ST.next+1} · ${P[ST.next].n}.`+(ST.week!==before?` Week ${ST.week} starts: ${W[ST.week-1].r.toLowerCase()}.`:"");
  lastSid=id;$("#rpe").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-rpe="${n}" aria-label="Effort ${n} out of 10">${n}</button>`).join("");$("#rpeTxt").textContent="1 = easy, 10 = couldn't have done another rep";$("#note").value="";
  show("done");
+ $("#v-done").scrollTop=0;
+ countUp($("#dfV"),volume,{d:1150,fmt:v=>(v>=volume?Math.round(v*100)/100:Math.round(Math.max(0,v))).toLocaleString("en-GB")});
+ countUp($("#dfM"),sess.mins,{d:850,fmt:recapDuration});
+ countUp($("#dfS"),log.length,{d:1000});
+ countUp($("#dfP"),prs.length,{d:1300});
  if(db&&dbOK){pend=db.collection("sessions").doc(id).set(sess).catch(e=>{const s=S.find(s=>s.id===id);if(s)s.local=true;ls.set(pk("gl-sessions"),S);setStatus("Last workout saved on this device only. Couldn't reach your synced log.");throw e});try{await pend}catch(e){}}
 }
 
@@ -3270,7 +3327,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  if(reduced||now){c.style.transition="none";c.style.strokeDashoffset=v;c.getBoundingClientRect();c.style.transition="";return}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 let toT=0;function toast(m){const t=$("#toast");if(!t)return;t.innerHTML=ic("check")+esc(m);t.classList.add("on");clearTimeout(toT);toT=setTimeout(()=>t.classList.remove("on"),2200)}
-function burst(n){if(reduced)return;const b=document.createElement("div"),cs=["var(--acc)","#F3F4F0","#C4C9CF","var(--acc-hi)"];b.className="burst";b.setAttribute("aria-hidden","true");
+function burst(n){if(reduced)return;const b=document.createElement("div"),cs=["#f4b83f","#F3F4F0","#C4C9CF","#ffdc85"];b.className="burst";b.setAttribute("aria-hidden","true");
  for(let i=0;i<(n||40);i++){const p=document.createElement("i"),a=Math.random()*Math.PI*2,r=90+Math.random()*170;p.style.cssText=`background:${cs[i%4]};--dx:${Math.round(Math.cos(a)*r)}px;--dy:${Math.round(Math.sin(a)*r+70)}px;--r:${Math.round(Math.random()*540-270)}deg;animation-delay:${Math.round(Math.random()*140)}ms`;b.appendChild(p)}
  document.body.appendChild(b);setTimeout(()=>b.remove(),1900)}
 /* gluestack-style big timer, opened by tapping the rest bar; never blocks logging */
