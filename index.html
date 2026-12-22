@@ -152,7 +152,6 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .lnk{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
 .chip.on,.opt.on,.seg button[aria-pressed=true],.rpe button.on{background:linear-gradient(180deg,var(--acc-hi),var(--acc));color:var(--acc-ink);box-shadow:var(--sh-pri-dn)}
 .loading{color:transparent!important;pointer-events:none;position:relative}
-.loading::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2.5px solid var(--acc-ink);border-right-color:transparent;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ===== Header ===== */
@@ -176,14 +175,18 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 
 /* ===== Views and entrance motion ===== */
 .view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
-.view.in{animation:vIn var(--t-med) var(--ease-out)}
-@keyframes vIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
-.view.in .wrap>*,.view.in #hcards>*{animation:rise var(--t-slow) var(--ease-out) both}
-.view.in .wrap>:nth-child(2),.view.in #hcards>:nth-child(2){animation-delay:50ms}
-.view.in .wrap>:nth-child(3),.view.in #hcards>:nth-child(3){animation-delay:100ms}
-.view.in .wrap>:nth-child(4),.view.in #hcards>:nth-child(4){animation-delay:150ms}
-.view.in .wrap>:nth-child(5),.view.in #hcards>:nth-child(5){animation-delay:190ms}
-.view.in .wrap>:nth-child(n+6){animation-delay:230ms}
+
+:root{--travel:10px;--sheet-time:340ms}
+:root[data-intensity=subtle]{--travel:3px;--t-med:155ms;--t-fast:95ms;--t-slow:220ms;--sheet-time:210ms}
+:root[data-intensity=bold]{--travel:19px;--t-med:330ms;--t-fast:170ms;--t-slow:460ms;--sheet-time:410ms}
+.view.in,#photoBody.phEnter{animation:vIn var(--t-med) var(--ease-out)}
+@keyframes vIn{from{opacity:0;transform:translate3d(0,var(--travel),0)}to{opacity:1;transform:none}}
+.bpWait{display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 8px;color:var(--silver);font-weight:600}
+.bpWait svg,.loading svg.bpMark{animation:spin 1.1s linear infinite;fill-rule:evenodd}
+.loading svg.bpMark{position:absolute;inset:0;margin:auto;width:34px;height:34px}
+.mp-shop li.paint :is(span,b){animation:drawStrike var(--t-med) ease-out}
+@keyframes drawStrike{from,to{text-decoration-color:transparent}from{background:linear-gradient(currentColor,currentColor) left center/0% 1.5px no-repeat}to{background:linear-gradient(currentColor,currentColor) left center/100% 1.5px no-repeat}}
+
 @keyframes rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 .wrap{max-width:640px;margin:0 auto;padding:4px var(--pad) 36px}
 #hcards{display:grid;gap:14px}
@@ -806,7 +809,7 @@ button.wp:active{transform:scale(.94)}
 .sheet:not(.hide){animation:shIn var(--t-med) var(--ease)}
 .sheet>div{position:relative;width:100%;max-width:640px;margin:0 auto;border-radius:28px 28px 0 0;background:linear-gradient(180deg,var(--s2),var(--s1) 120px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -20px 50px -20px rgba(0,0,0,.8);padding:28px var(--pad) max(22px,env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
 .sheet>div::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--line-2)}
-.sheet:not(.hide)>div{animation:shUp 380ms var(--spring)}
+.sheet:not(.hide)>div{animation:shUp var(--sheet-time) var(--spring)}
 .sheet.out{pointer-events:none;animation:shOut 170ms ease-in forwards}.sheet.out>div{animation:shDown 170ms ease-in forwards}
 @keyframes shIn{from{opacity:0}to{opacity:1}}@keyframes shUp{from{transform:translateY(40%)}to{transform:none}}
 @keyframes shOut{to{opacity:0}}@keyframes shDown{to{transform:translateY(30%)}}
@@ -1160,6 +1163,47 @@ button.wp:active{transform:scale(.94)}
 #app[data-view=photos] #ttl{font-size:clamp(26px,8.35vw,42px)}
 #v-photos .wrap{padding-top:12px;padding-bottom:22px}
 #v-photos .wrap>*,#v-settings .wrap>*{animation:none}
+/* Progress photo studio */
+#photoBody{--ph-radius:20px}
+#photoBody .photo-heading{flex-wrap:wrap;gap:6px}
+#photoBody .photo-mini{min-width:0}
+#photoBody .photo-mini .gym-pair{width:46px}
+#photoBody .photo-link{font-size:.91rem}
+#photoBody .photo-actions button{font-size:.98rem}
+#photoBody .photo-options{margin-left:auto}
+#photoBody .photo-actions{margin:12px 0}
+.phTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 18px}
+.phTools button,.phBtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:15px;background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:650 1rem var(--fh)}
+.phTools button{flex-direction:column;padding:11px 3px}
+.phTools .ic,.phBtn .ic{color:var(--acc);width:21px;height:21px}
+.phBtn{width:100%;margin:10px 0}
+.phFrame{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--ph-radius);background:#090b0e;width:100%;height:min(53dvh,125vw,630px);margin:12px 0;border:1px solid var(--line-2)}
+.phFrame img,.phFrame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.phFrame video{object-fit:cover}
+.phFrame video.front{transform:scaleX(-1)}
+.phFrame .phAfter{background:#090b0e;clip-path:inset(0 0 0 var(--split,50%))}
+.phDivide{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;transform:translateX(-50%);background:var(--acc);pointer-events:none;box-shadow:0 0 8px #0008}
+.phDivide:after{content:"‹  ›";white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border:2px solid var(--acc);border-radius:50%;background:#0c0f11e0;color:#fff;font:700 26px/36px var(--fh);text-align:center}
+#phWipe{touch-action:pan-y;cursor:ew-resize}
+#phWipe:focus-visible{outline:2px solid var(--acc)}
+.phDates,.phDial{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 1.05rem var(--fh)}
+.phDates span:last-child{text-align:right}
+.phDates small,.phTag{display:block;color:var(--acc);font:700 .8rem var(--fh);text-transform:uppercase;letter-spacing:.11em}
+.phDial input,#phScrub{accent-color:var(--acc);flex:1;min-width:0;height:44px}
+#phScrub{width:100%;margin:0}
+.phTag{position:absolute;bottom:12px;left:12px;max-width:90%;border-radius:9px;background:#090b0eda;padding:8px 11px;color:white}
+.phGuide{position:absolute;inset:9% 22%;border:1px dashed #ffffff77;border-radius:34%;pointer-events:none}
+.phGuide:after{content:"";position:absolute;top:-10%;bottom:-10%;left:50%;border-left:1px dashed #ffffff65}
+.phPin{padding:20px;max-width:420px;margin:30px auto}
+.phPin h2{font-size:1.9rem}
+.phPin .inp{text-align:center;letter-spacing:.32em;font-size:1.3rem}
+.phPin .btn-p{width:100%;margin-top:14px}
+.phPin .cap{line-height:1.45;margin:12px 0}
+.phShare{display:block;margin:12px auto;max-width:100%;max-height:52dvh;border-radius:18px}
+.phActions{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px}
+.phActions button{min-width:0;padding-inline:4px}
+#photoBody .phNote{font-size:.86rem;color:var(--mute);line-height:1.45;margin:10px 0}
+@media(max-width:355px){#photoBody .photo-options{gap:8px}#photoBody .photo-mini .gym-pair{display:none}.phTools button{font-size:.89rem}}
 .photo-intro{isolation:isolate;overflow:hidden;text-align:center;padding:20px 16px 24px}
 .photo-intro::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 62% at 50% 35%,var(--acc-soft),transparent)}
 .photo-intro svg{display:block;margin:0 auto;width:100%;height:clamp(124px,26vh,225px);color:var(--acc)}
@@ -2567,6 +2611,35 @@ function tick(id,i,btn){
 
 let T=null,tInt=null,ac=null;
 function initAudio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}}
+function metalTap(){
+ if(!prefs.effects)return;
+ try{
+  initAudio();if(!ac)return;
+  const now=ac.currentTime;
+  for(const [freq,level,decay] of [[695,.17,.12],[1467,.105,.17],[2363,.055,.09],[3900,.03,.05]]){
+   const tone=ac.createOscillator(),amp=ac.createGain();
+   tone.frequency.value=freq;
+   amp.gain.setValueAtTime(.0001,now);
+   amp.gain.exponentialRampToValueAtTime(level*prefs.effectVolume,now+.003);
+   amp.gain.exponentialRampToValueAtTime(.0001,now+decay);
+   tone.connect(amp);amp.connect(ac.destination);
+   tone.start(now);tone.stop(now+decay+.01);
+  }
+ }catch{}
+}
+function tapFeedback(el){
+ if(!el||el.disabled||el.closest('[aria-disabled="true"],.loading'))return;
+ if(!el.matches('[data-switch="effects"],[data-choice="effectVolume"]'))metalTap();
+ if(!el.closest('#dock,.tick,[data-mp="log"],[data-switch="vibration"]')&&prefs.vibration){
+  try{navigator.vibrate?.(8)}catch{}
+ }
+}
+document.addEventListener("click",e=>{
+ if(e.isTrusted)tapFeedback(e.target.closest('button,summary,[role="button"],a[href]'));
+},true);
+document.addEventListener("change",e=>{
+ if(e.isTrusted)tapFeedback(e.target.closest('select,input:is([type=checkbox],[type=radio],[type=range])'));
+},true);
 function beep(){try{if(prefs.vibration&&navigator.vibrate)navigator.vibrate([200,100,200]);if(!prefs.sound||!ac)return;const t0=ac.currentTime;[0,.28].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.2);o.connect(g);g.connect(ac.destination);o.start(t0+d);o.stop(t0+d+.22)})}catch(e){}}
 function restPlate(big){
  const key=big?"restFace":"miniFace";
@@ -3428,6 +3501,7 @@ function weeklyGoal(count){
 }
 const showFoodEnergy=()=>prefs.itemEnergy,expandNutrition=()=>prefs.expandedNutrition;
 function preferenceEffects(){
+ document.documentElement.dataset.intensity=prefs.intensity;
  reduced=prefs.lessMotion||matchMedia("(prefers-reduced-motion: reduce)").matches;
  document.documentElement.classList.toggle("less-motion",prefs.lessMotion);
 }
@@ -3461,11 +3535,14 @@ function shortcutLayout(data){
  return {order,hidden};
 }
 
+const motionOptions=[["subtle","Subtle"],["standard","Standard"],["bold","Bold"]];
+const volumeOptions=[[.15,"Low"],[.35,"Medium"],[.6,"High"]];
 function readPrefs(data){
  const p=data&&typeof data==="object"?data:{};
  const choice=(key,options,fallback)=>options.some(([value])=>p[key]===value)?p[key]:fallback;
  return {mapStyle:["f","m"].includes(p.mapStyle)?p.mapStyle:"auto",navigation:shortcutLayout(p.navigation),rest:choice("rest",restOptions,0),step:choice("step",stepOptions,2.5),
   start:choice("start",startOptions,"home"),mealsView:choice("mealsView",mealsOptions,"log"),trainingGoal:choice("trainingGoal",goalOptions,0),
+  intensity:choice("intensity",motionOptions,"standard"),effects:p.effects===true,effectVolume:choice("effectVolume",volumeOptions,.35),
   sharePortrait:p.sharePortrait===true,lessMotion:p.lessMotion===true,itemEnergy:p.itemEnergy===true,expandedNutrition:p.expandedNutrition===true,vibration:p.vibration!==false,
   camera:choice("camera",cameraOptions,"user"),sound:p.sound!==false,awake:p.awake!==false,advance:p.advance!==false,hidePhotos:p.hidePhotos===true};
 }
@@ -3687,6 +3764,7 @@ function renderSettings(){
    ${row("appearance","palette","Colours and appearance",GLA.T[AP.theme][0])}
    ${row("navigation","hubGrid","Customise navigation","Edit shortcuts and Hub")}
    ${choose("start","home","Opening screen",startOptions)}
+   ${choose("intensity","grow","Animation intensity",motionOptions)}
    ${toggle("lessMotion","grow","Reduce motion","Limit animations and transitions.")}
    ${me?toggle("sharePortrait","user","Photo on profile picker","Show your photo to others using this device."):""}
   </div>
@@ -3698,7 +3776,12 @@ function renderSettings(){
    ${toggle("advance","swap","Auto-advance","Move to the next exercise automatically.")}
    ${choose("step","dumb","Weight increment",stepOptions)}
    ${toggle("awake","sun","Keep screen on",navigator.wakeLock?"While a workout is open.":"Not supported on this device.",!navigator.wakeLock)}
-   ${toggle("vibration","phone","Vibration","For sets and rest timers on supported devices.")}
+  </div>
+  <p class="lbl">Interaction feedback</p>
+  <div class="pref-group card">
+   ${toggle("effects","speaker","Metal sound effects","A short clink on taps. Separate from the timer.")}
+   ${choose("effectVolume","speaker","Effect volume",volumeOptions)}
+   ${toggle("vibration","phone","Vibration","For taps, sets and rest timers on supported devices.")}
   </div>
   <p class="lbl">Meal planner</p>
   <div class="pref-group card">
@@ -3736,11 +3819,12 @@ function changePref(key,value,focus){
   const control=$('[data-choice="'+key+'"]')||$('[data-switch="'+key+'"]');
   if(control&&focus)control.focus({preventScroll:true});
  }
+ if(saved&&(key==="effects"||key==="effectVolume"))metalTap();
  if(!saved)sheet('<h3>Setting not saved</h3><p>Check that your browser allows site storage, then try again.</p>');
 }
 $("#v-settings").addEventListener("change",event=>{
  const select=event.target,key=select.dataset.choice;
- if(key)changePref(key,["camera","start","mealsView"].includes(key)?select.value:Number(select.value),true);
+ if(key)changePref(key,["camera","start","mealsView","intensity"].includes(key)?select.value:Number(select.value),true);
 });
 $("#v-settings").addEventListener("click",event=>{
  const btn=event.target.closest("button");
@@ -3764,6 +3848,18 @@ $("#v-settings").addEventListener("click",event=>{
 
 function savedFoodSummary(){const n=ls.get(pk("gl-mealplan"),null)?.foods?.likes?.length;return n?n+" selected · Edit preferences":"Choose from 131 foods"}
 /* Progress photos are profile-local, separate from workout data and backup codes. */
+function bpMark(){
+ return `<svg class="bpMark" width="48" height="48" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="var(--s1)" stroke="var(--acc)" stroke-width="2"/><g transform="translate(11 9) scale(.1)" fill="var(--acc)">${brandHeader.querySelector("path").outerHTML}</g></svg>`;
+}
+function buttonBusy(button,on){
+ button.classList.toggle("loading",on);
+ button.setAttribute("aria-busy",String(on));
+ button.querySelector(".bpMark")?.remove();
+ if(on)button.insertAdjacentHTML("beforeend",bpMark());
+}
+function loadingBP(label){
+ return `<div class="bpWait" role="status">${bpMark()}${esc(label)}</div>`;
+}
 const progressPhotos=(()=>{
  const root=$("#photoBody"),camera=$("#photoCamera"),library=$("#photoLibrary");
  const name="gym-log.photos:"+location.pathname.replace(/[^/]*$/,"")+":"+pk("gallery");
@@ -3839,13 +3935,221 @@ const progressPhotos=(()=>{
   }finally{canvas.width=canvas.height=1}
  }
  const dateLabel=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
- function release(){urls.forEach(url=>URL.revokeObjectURL(url));urls=[]}
+ function release(){stopStudio();urls.forEach(url=>URL.revokeObjectURL(url));urls=[]}
  function imageURL(blob){const url=URL.createObjectURL(blob);urls.push(url);return url}
+ const lockKey=pk("gl-photo-pin");
+ let unlocked=false,pendingFile=null,stream=null,playback=0,cardBlob=null,cardName="",selectedPair=null;
+ const pinRecord=()=>ls.get(lockKey,null);
+ const gated=()=>!!pinRecord()&&!unlocked;
+ const phBack=title=>`<div class="photo-heading"><button class="photo-link" data-photo="back">${ic("left")}All photos</button><h2>${title}</h2></div>`;
+ const phButton=(a,label,icon="")=>`<button type="button" class="phBtn" data-photo="${a}">${icon?ic(icon):""}${label}</button>`;
+ function stopStudio(){
+  clearInterval(playback);playback=0;
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=null;cardBlob=null;selectedPair=null;
+ }
+ function lockPanel(mode="unlock"){
+  ++cycle;release();busy=false;items=[];draft=null;picks=null;
+  const setting=mode==="set",remove=mode==="remove";
+  const field=(id,title)=>`<label class="fl"><span>${title}</span><input class="inp" id="${id}" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" required></label>`;
+  draw(`<form class="phPin card" id="phPinForm" data-mode="${mode}"><h2>${setting?"Set photo PIN":remove?"Remove photo PIN":"Photos locked"}</h2>
+  <p class="cap">${setting?"Use six digits to lock this gallery when you leave it or switch apps. This is an in-app privacy lock. Files remain unencrypted on this device. There’s no PIN recovery. Keep your originals.":remove?"Enter your current photo PIN to turn off automatic locking.":"Enter your six-digit photo PIN to open this gallery."}</p>
+  ${field("phCode",setting?"New PIN":"Photo PIN")}${setting?field("phAgain","Confirm PIN"):""}
+  <button class="btn-p" type="submit">${setting?"Set PIN":remove?"Remove PIN":"Unlock"}</button>
+  ${mode==="unlock"?"":'<button class="photo-link" type="button" data-photo="cancelPin">Cancel</button>'}</form>`);
+ }
+ async function pinVerifier(code,salt){
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",iterations:600000,salt:new Uint8Array(salt)},key,256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+ }
+ root.addEventListener("submit",async ev=>{
+  if(ev.target.id!=="phPinForm")return;
+  ev.preventDefault();if(busy)return;
+  const form=ev.target,mode=form.dataset.mode,code=$("#phCode").value,active=cycle,rec=pinRecord();
+  if(!/^\d{6}$/.test(code))return error("Enter six digits.");
+  if(mode==="set"&&(rec||code!==$("#phAgain").value))return error("The PINs must match.");
+  if(rec?.until>Date.now())return error("Try again in "+Math.ceil((rec.until-Date.now())/1000)+" seconds.");
+  busy=true;buttonBusy(form.querySelector("[type=submit]"),true);
+  try{
+   const salt=rec?.salt||Array.from(crypto.getRandomValues(new Uint8Array(16)));
+   const value=await pinVerifier(code,salt);
+   if(cycle!==active||view!=="photos")return;
+   if(mode==="set"){
+    if(!ls.set(lockKey,{salt,value}))throw Error();
+   }else{
+    if(!rec||rec.value!==value){
+     const misses=(rec?.misses||0)+1;
+     if(rec)ls.set(lockKey,{...rec,misses,until:misses>=5?Date.now()+30000:0});
+     $("#phCode").value="";
+     return error(misses>=5?"Too many attempts. Wait 30 seconds.":"Incorrect photo PIN.");
+    }
+    if(mode==="remove")localStorage.removeItem(lockKey);
+    else ls.set(lockKey,{salt,value});
+   }
+   unlocked=true;
+   if(pendingFile){const queued=pendingFile;pendingFile=null;await loadGallery(true);if(view==="photos"&&!gated())return prepareFile(queued.file,queued.field);return}
+   return loadGallery(true);
+  }catch{if(active===cycle)error("Couldn’t access the photo lock. Check site storage and try again.")}
+  finally{if(active===cycle){busy=false;buttonBusy(form.querySelector("[type=submit]"),false)}}
+ });
+ function privacyMenu(){
+  if(!pinRecord())return lockPanel("set");
+  release();
+  draw(phBack("Photo privacy")+'<div class="phPin card"><h2>Photo PIN on</h2><p class="cap">The gallery locks when you leave Photos or switch apps.</p>'+phButton("lock","Lock now")+phButton("removePin","Remove PIN")+'</div>');
+ }
+ function comparison(rows,markup){
+  const dates=rows.map((r,i)=>`<span><small>${i?"After":"Before"}</small>${dateLabel(r.date)}</span>`).join("");
+  return `<div class="seg" role="group" aria-label="Comparison style"><button data-photo="pair" aria-pressed="true">Side by side</button><button data-photo="slide" aria-pressed="false">Slider</button></div>
+  <div id="phPair" class="photo-pair" style="margin-top:12px">${markup}</div>
+  <div id="phSlider" hidden><div id="phWipe" class="phFrame" role="slider" aria-label="Before and after split" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+  <img src="${urls[0]}" alt="Before"><img class="phAfter" src="${urls[1]}" alt="After"><span class="phDivide"></span></div>
+  <div class="phDates">${dates}</div><p class="phNote">Drag across the photo to compare.</p></div>${phButton("makeCard","Create sharing card","img")}`;
+ }
+ function split(el,value){
+  const n=Math.round(Math.max(0,Math.min(100,value)));
+  el.style.setProperty("--split",n+"%");el.setAttribute("aria-valuenow",n);
+ }
+ function scrubSplit(e){
+  const el=e.target.closest("#phWipe");if(!el)return;
+  if(e.type==="pointerdown")el.setPointerCapture(e.pointerId);
+  if(!el.hasPointerCapture(e.pointerId))return;
+  const rect=el.getBoundingClientRect();split(el,(e.clientX-rect.left)*100/rect.width);
+ }
+ root.addEventListener("pointerdown",scrubSplit);
+ root.addEventListener("pointermove",scrubSplit);
+ root.addEventListener("keydown",e=>{
+  if(e.target.id!=="phWipe")return;
+  const n=+e.target.getAttribute("aria-valuenow");
+  const to={Home:0,End:100,ArrowLeft:n-5,ArrowRight:n+5,ArrowUp:n+5,ArrowDown:n-5}[e.key];
+  if(to!==undefined){e.preventDefault();split(e.target,to)}
+ });
+ function timeline(){
+  release();
+  const end=items.length-1;
+  draw(phBack("Timeline")+`<div class="phFrame"><img id="phMoment" alt=""><span class="phTag" id="phStamp"></span></div>
+  <input type="range" min="0" max="${end}" value="0" aria-label="Photo timeline" id="phScrub">
+  <div class="phActions">${phButton("earlier","Previous")}${phButton("play","Play")}${phButton("later","Next")}</div>
+  <p class="phNote">Photos play in date order, one at a time.</p>`);
+  const range=$("#phScrub"),play=$('[data-photo="play"]');
+  function pause(){clearInterval(playback);playback=0;play.textContent="Play"}
+  function frame(i){
+   i=Math.max(0,Math.min(end,i));range.value=i;
+   const row=items[end-i],img=$("#phMoment");
+   releaseFrame();img.src=imageURL(row.thumb);img.alt=dateLabel(row.date);
+   $("#phStamp").textContent=(i+1)+" / "+items.length+" · "+img.alt;
+   range.setAttribute("aria-valuetext",$("#phStamp").textContent);
+   if(!reduced)img.animate([{opacity:.55},{opacity:1}],{duration:220});
+   if(i===end)pause();
+  }
+  function releaseFrame(){if(urls.length)URL.revokeObjectURL(urls.pop())}
+  range.oninput=()=>{pause();frame(+range.value)};
+  $('[data-photo="earlier"]').onclick=()=>{pause();frame(+range.value-1)};
+  $('[data-photo="later"]').onclick=()=>{pause();frame(+range.value+1)};
+  play.onclick=()=>{
+   if(playback)return pause();
+   if(+range.value===end)frame(0);
+   play.textContent="Pause";playback=setInterval(()=>frame(+range.value+1),1150);
+  };
+  frame(0);
+ }
+ function monthPicker(){
+  release();
+  const months=new Map();
+  items.forEach((row,i)=>{const key=row.date.slice(0,7);if(!months.has(key))months.set(key,[]);months.get(key).push(i)});
+  const monthRows=[...months].map(([key,ids])=>{
+   const title=new Date(key+"-01T12:00:00").toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+   return ids.length>1?`<button class="phBtn" data-photo="month" data-pair="${ids.at(-1)},${ids[0]}">${title} · ${ids.length} photos ${ic("right")}</button>`:`<p class="phNote">${title} · One photo</p>`;
+  }).join("");
+  draw(phBack("Monthly cards")+'<p class="phNote">Choose a month to preview its first and last photos. For any other pair, use Compare in the gallery.</p>'+monthRows);
+ }
+ async function makeCard(pair){
+  const active=++cycle;busy=true;release();
+  draw(loadingBP("Preparing your card…"));
+  try{
+   const rows=pair.map(i=>items[i]).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+   const blobs=await store("readonly",(_,images,done)=>{
+    const result=[];done(result);rows.forEach((r,i)=>{const req=images.get(r.id);req.onsuccess=()=>result[i]=req.result});
+   });
+   const pics=await Promise.all(blobs.map(readFile));if(active!==cycle)return;
+   const c=document.createElement("canvas");c.width=1080;c.height=1350;
+   const ctx=c.getContext("2d"),lime="#c1f832";
+   ctx.fillStyle="#101316";ctx.fillRect(0,0,1080,1350);
+   function label(str,x,y,size,colour="#f5f6f7"){
+    ctx.fillStyle=colour;ctx.font="italic 800 "+size+"px 'Barlow Condensed',sans-serif";ctx.fillText(str,x,y,980);
+   }
+   const month=rows[0].date.slice(0,7),same=rows[1].date.startsWith(month);
+   const title=same?new Date(month+"-01T12:00:00").toLocaleDateString("en-GB",{month:"long",year:"numeric"}):"My progress";
+   label("BOTHPLATES",44,87,54,lime);label(title.toUpperCase(),44,198,92);
+   pics.forEach((im,i)=>{
+    const x=44+i*506,w=486,h=916,scale=Math.min(w/im.width,h/im.height);
+    ctx.fillStyle="#080a0b";ctx.fillRect(x,244,w,h);
+    ctx.drawImage(im,x+(w-im.width*scale)/2,244+(h-im.height*scale)/2,im.width*scale,im.height*scale);
+    label(i?"AFTER":"BEFORE",x,1220,39,lime);label(dateLabel(rows[i].date),x,1290,52);
+   });
+   const file=await new Promise(resolve=>c.toBlob(resolve,"image/jpeg",.93));
+   if(active!==cycle)return;if(!file)throw Error();
+   cardBlob=file;cardName="BothPlates-"+(same?month:rows[1].date)+".jpg";busy=false;
+   draw(phBack("Preview card")+`<img class="phShare" src="${imageURL(file)}" alt="Before and after sharing card"><p class="phNote">This card includes both photos and dates. Share only with people you choose.</p>${phButton("share","Share or save card")}`);
+  }catch{if(active===cycle){gallery();error("Couldn’t create the card. Try another pair.")}}
+ }
+ async function shareCard(){
+  if(!cardBlob)return;
+  const files=[new File([cardBlob],cardName,{type:"image/jpeg"})];
+  try{
+   if(navigator.canShare?.({files})){await navigator.share({files});return}
+   const a=document.createElement("a");a.href=$("#photoBody .phShare").src;a.download=cardName;a.click();
+  }catch(e){if(e.name!=="AbortError")error("Press and hold the preview to save the card.")}
+ }
+ async function ghostCamera(index){
+  const active=++cycle;
+  release();
+  draw(phBack("Match pose")+loadingBP("Starting camera…"));
+  try{
+   const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:prefs.camera},width:{ideal:1440},height:{ideal:1920}},audio:false});
+   if(active!==cycle||document.hidden){media.getTracks().forEach(t=>t.stop());return}
+   stream=media;
+   const front=(media.getVideoTracks()[0].getSettings().facingMode||prefs.camera)==="user";
+   draw(phBack("Match pose")+`<div class="phFrame"><video id="phLive" muted playsinline autoplay class="${front?"front":""}" style="object-fit:contain"></video>
+   <img id="phGuideImage" src="${imageURL(items[index].thumb)}" alt="" style="opacity:.35"><span class="phGuide"></span></div>
+   <label class="phDial">Overlay <input id="phOpacity" type="range" min="0" max="90" value="35"><output id="phPercent">35%</output></label>
+   <label class="fl"><span>Reference photo</span><select class="inp" id="phReference">${items.map((r,i)=>`<option value="${i}" ${i===index?"selected":""}>${dateLabel(r.date)} · #${items.length-i}</option>`).join("")}</select></label>
+   <div class="photo-actions"><button class="btn-p" data-photo="capture" disabled>${cameraIcon} Take photo</button></div><p class="phNote">Only the camera image is saved. The guide and reference are left out.</p>`);
+   const video=$("#phLive");video.srcObject=media;video.muted=true;
+   $("#phOpacity").oninput=e=>{$("#phGuideImage").style.opacity=e.target.value/100;$("#phPercent").textContent=e.target.value+"%"};
+   $("#phReference").onchange=e=>{URL.revokeObjectURL(urls.pop());$("#phGuideImage").src=imageURL(items[+e.target.value].thumb)};
+   await video.play();if(active===cycle)$('[data-photo="capture"]').disabled=false;
+  }catch{
+   if(active!==cycle)return;
+   release();draw(phBack("Match pose")+'<p class="phNote">Live preview needs camera access. Allow it in your browser or use the regular camera without the overlay.</p>'+actions(false));
+  }
+ }
+ async function capturePhoto(){
+  const video=$("#phLive"),active=cycle;
+  if(!video?.videoWidth)return error("Wait for the live preview.");
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  const scale=Math.min(1,1600/Math.max(video.videoWidth,video.videoHeight));
+  canvas.width=video.videoWidth*scale;canvas.height=video.videoHeight*scale;
+  if(video.classList.contains("front")){ctx.translate(canvas.width,0);ctx.scale(-1,1)}
+  busy=true;
+  try{
+   ctx.drawImage(video,0,0,canvas.width,canvas.height);
+   stopStudio();
+   const file=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.95));
+   if(active!==cycle)return;if(!file)throw Error();
+   await prepareFile(file,camera);
+  }catch{if(active===cycle){gallery();error("Capture failed. Try the regular camera.")}}
+ }
  function leave(){
+  unlocked=false;pendingFile=null;
   ++cycle;release();revealed=false;items=[];draft=null;picks=null;busy=false;
   root.replaceChildren();camera.value="";library.value="";
  }
  function draw(html){
+  root.classList.remove("phEnter");
+  if(root.firstChild&&!reduced&&!html.includes("bpWait")&&!html.includes("phPinForm")){
+   void root.offsetWidth;root.classList.add("phEnter");
+  }
   root.innerHTML=html+'<p class="photo-error" role="alert" id="photoError"></p>';
   $("#v-photos").scrollTop=0;
  }
@@ -3856,19 +4160,21 @@ const progressPhotos=(()=>{
     '<button type="button" class="btn-s" data-photo="library">'+ic("img")+(empty?'Choose from library':'Library')+'</button></div>';
  }
  function gallery(){
-  release();draft=null;busy=false;picks=null;
+  ++cycle;release();draft=null;busy=false;picks=null;
+  if(gated())return lockPanel();
+  const privacy=phButton("privacy",pinRecord()?"Photo PIN settings":"Set photo PIN","hiddenPhoto");
   if(!items.length){
    draw(`<div class="photo-intro card">
     ${pairArt}
     <h2>Add your first photo</h2><p>Use the same angle and lighting each time to compare your progress side by side.</p>
-   </div>${actions(true)}${localNote}`);
+   </div>${actions(true)}${privacy}${localNote}`);
    return;
   }
   if(prefs.hidePhotos&&!revealed){
    draw(`<div class="photo-intro photo-mask card">${pairArt}
     <h2>Photos hidden</h2><p>Your gallery stays covered until you tap below.</p>
     <button class="btn-p" data-photo="reveal">Show photos</button>
-   </div>${actions(false)}${localNote}`);
+   </div>${actions(false)}${privacy}${localNote}`);
    return;
   }
   const tiles=items.map((row,i)=>`<button type="button" data-shot="${i}" aria-label="View photo ${i+1}, ${dateLabel(row.date)}"><img src="${imageURL(row.thumb)}" alt="" loading="lazy"><time datetime="${row.date}">${dateLabel(row.date)}</time></button>`).join("");
@@ -3877,12 +4183,21 @@ const progressPhotos=(()=>{
    <div class="photo-options">${prefs.hidePhotos?'<button class="photo-link" data-photo="hide">Hide</button>':""}
     ${items.length>1?'<button class="photo-link" data-photo="compare">Compare</button>':""}</div></div>
    ${actions(false)}
-   <div class="photo-grid">${tiles}</div>${items.length===1?'<p class="cap">Add a second photo to compare them.</p>':''}${localNote}`);
+   <div class="phTools"${items.length===1?' style="grid-template-columns:1fr"':""}>
+    <button data-photo="ghost">${cameraIcon}Match pose</button>
+    ${items.length>1?'<button data-photo="timeline">'+ic("hist")+'Timeline</button><button data-photo="months">'+ic("img")+'Monthly card</button>':""}
+   </div>
+   <div class="photo-grid">${tiles}</div>${items.length===1?'<p class="cap">Add a second photo to compare them.</p>':''}${privacy}${localNote}`);
  }
- async function enter(){
+ function enter(){
   leave();
+  if(gated())return lockPanel();
+  return loadGallery(false);
+ }
+ async function loadGallery(showNow){
+  ++cycle;release();revealed=showNow;busy=false;
   const active=cycle;
-  draw('<p class="mut" role="status">Opening photos…</p>');
+  draw(loadingBP("Opening photos…"));
   try{
    const rows=await store("readonly",(timeline,images,done)=>{
     const req=timeline.getAll();req.onsuccess=()=>done(req.result);
@@ -3897,9 +4212,13 @@ const progressPhotos=(()=>{
  async function importFile(event){
   const field=event.target,file=field.files&&field.files[0];field.value="";
   if(!file||busy||view!=="photos")return;
+  if(gated()){pendingFile={file,field};return lockPanel()}
+  return prepareFile(file,field);
+ }
+ async function prepareFile(file,field){
   const active=++cycle;
   release();busy=true;
-  draw('<p class="mut" role="status">Preparing photo…</p>');
+  draw(loadingBP("Preparing photo…"));
   try{
    if((file.type&&!file.type.startsWith("image/"))||file.type==="image/svg+xml"||/\.svgz?$/i.test(file.name))throw Error();
    const image=await readFile(file);
@@ -3919,7 +4238,7 @@ const progressPhotos=(()=>{
  async function displayRows(chosen){
   const active=++cycle;
   busy=true;release();
-  draw('<p class="mut" role="status">Opening photos…</p>');
+  draw(loadingBP("Opening photos…"));
   try{
    const rows=chosen.map(i=>items[i]).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
    const blobs=await store("readonly",(timeline,images,done)=>{
@@ -3929,13 +4248,14 @@ const progressPhotos=(()=>{
    if(active!==cycle)return;
    if(prefs.hidePhotos&&!revealed){gallery();return}
    if(blobs.length!==rows.length||blobs.some(blob=>!blob))throw Error();
+   selectedPair=chosen;
    const markup=rows.map((row,i)=>`<figure><img class="photo-full" src="${imageURL(blobs[i])}" alt="Progress on ${dateLabel(row.date)}"><figcaption>${dateLabel(row.date)}</figcaption></figure>`).join("");
    busy=false;
    draw(`<div class="photo-heading"><button class="photo-link" data-photo="back">${ic("left")}All photos</button>
      <h2>${rows.length===2?"Comparison":dateLabel(rows[0].date)}</h2></div>`+
-    (rows.length===2?`<div class="photo-pair">${markup}</div>`:
+    (rows.length===2?comparison(rows,markup):
     `<img class="photo-full" src="${urls[0]}" alt="Progress on ${dateLabel(rows[0].date)}">
-     <div class="photo-actions"><button class="btn-s photo-delete" data-photo="delete" data-id="${rows[0].id}">Delete photo</button></div>`));
+     ${phButton("ghost","Match this pose","camera")}<div class="photo-actions"><button class="btn-s photo-delete" data-photo="delete" data-id="${rows[0].id}">Delete photo</button></div>`));
   }catch(e){if(active===cycle){gallery();error("This photo could not be opened. Try reopening Photos.")}}
  }
  function choose(i){
@@ -3950,8 +4270,26 @@ const progressPhotos=(()=>{
  root.addEventListener("click",async event=>{
   const b=event.target.closest("button");
   if(!b||busy)return;
+  if(gated())return;
   if(b.dataset.shot!==undefined)return choose(+b.dataset.shot);
   const action=b.dataset.photo;
+  if(action==="privacy")return privacyMenu();
+  if(action==="cancelPin")return loadGallery(revealed);
+  if(action==="lock"){unlocked=false;return lockPanel()}
+  if(action==="removePin")return lockPanel("remove");
+  if(action==="slide"||action==="pair"){
+   const wipe=action==="slide";
+   $("#phSlider").hidden=!wipe;$("#phPair").style.display=wipe?"none":"grid";
+   root.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+   return;
+  }
+  if(action==="timeline")return timeline();
+  if(action==="ghost")return ghostCamera(selectedPair?.[0]??0);
+  if(action==="capture")return capturePhoto();
+  if(action==="months")return monthPicker();
+  if(action==="month")return makeCard(b.dataset.pair.split(",").map(Number));
+  if(action==="makeCard")return makeCard(selectedPair);
+  if(action==="share")return shareCard();
   if(action==="reveal"||action==="hide"){revealed=action==="reveal";gallery();return}
   if(action==="back")return gallery();
   if(action==="retry")return enter();
@@ -3971,24 +4309,25 @@ const progressPhotos=(()=>{
   if(action==="save"&&(!draft||!date||!date.value||date.value>today()||!date.validity.valid))return error("Choose a photo date up to today.");
   if(action==="delete"&&!confirm("Delete this progress photo from this profile? This cannot be undone."))return;
   const active=cycle;
-  busy=true;b.disabled=true;
+  busy=true;b.disabled=true;buttonBusy(b,true);
   try{
    if(action==="save")await savePhoto(draft,date.value);
    else await store("readwrite",(timeline,images)=>{timeline.delete(+b.dataset.id);images.delete(+b.dataset.id)});
    if(active!==cycle)return;
-   toast(action==="save"?"Photo saved":"Photo deleted");enter();
+   toast(action==="save"?"Photo saved":"Photo deleted");loadGallery(revealed);
   }catch(e){
    if(active!==cycle)return;
-   busy=false;b.disabled=false;
+   busy=false;b.disabled=false;buttonBusy(b,false);
    error(action==="save"?"Photo not saved. Check the free space on this device and try again.":"Photo could not be deleted. Please try again.");
   }
  });
  // Cover the gallery again when the app leaves the foreground.
  function coverGallery(){
-  if(view!=="photos"||!prefs.hidePhotos||!revealed)return;
-  revealed=false;
-  if(!draft&&!busy)gallery();
+  if(view!=="photos")return;
+  if(pinRecord()){leave();lockPanel();return}
+  if(prefs.hidePhotos||stream||$("#phLive")||playback||cardBlob||busy||$("#phMoment")||root.querySelector(".bpWait")){leave();draw(phButton("retry","Return to photos","camera"))}
  }
+ window.addEventListener("storage",e=>{if(e.key===lockKey&&view==="photos")enter()});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)coverGallery()});
  window.addEventListener("pagehide",coverGallery);
  return {enter,leave,erase};
@@ -4488,7 +4827,7 @@ $("#sheet").addEventListener("click",ev=>{
  else if(a==="look"){closeSheet();show("look");$("#v-look").scrollTop=0}
  else if(a==="predo"){closeSheet();const me=ME();startSetup(Object.assign({},me.info||{},{name:me.name,_redo:true}))}
  else if(a==="bkcopy"){const t=$("#bkCode");try{navigator.clipboard.writeText(t.value).then(()=>{b.textContent="Copied"},()=>{t.select();b.textContent="Select and copy"})}catch(e){t.select();b.textContent="Select and copy"}}
- else if(a==="bkgo"){const v=$("#bkPaste").value;if(!v.trim()){$("#bkMsg").textContent="Paste a code first.";return}b.disabled=true;b.classList.add("loading");$("#bkMsg").textContent="Restoring…";restoreCode(v).then(m=>{if(planChanged){try{sessionStorage.setItem("gym.note",m)}catch(e){}reloadProfile();return}$("#bkMsg").textContent=m;b.disabled=false;b.classList.remove("loading");if(view==="hist")renderHist();if(view==="settings")renderSettings()})}
+ else if(a==="bkgo"){const v=$("#bkPaste").value;if(!v.trim()){$("#bkMsg").textContent="Paste a code first.";return}b.disabled=true;buttonBusy(b,true);$("#bkMsg").textContent="Restoring…";restoreCode(v).then(m=>{if(planChanged){try{sessionStorage.setItem("gym.note",m)}catch(e){}reloadProfile();return}$("#bkMsg").textContent=m;b.disabled=false;buttonBusy(b,false);if(view==="hist")renderHist();if(view==="settings")renderSettings()})}
  else if(a==="pf"||a==="pfc"){const g=a==="pf"?+b.dataset.g:parseInt($("#pfC").value,10);if(g>0&&g<=300){addProt(g);$("#pfMsg").textContent=`Added ${g} g · ${protDay().g} g today`;if(a==="pfc")$("#pfC").value=""}else $("#pfMsg").textContent="Enter 1 to 300 g."}
  else if(a==="pt"){const v=parseInt($("#ptIn").value,10);if(v>=50&&v<=400){ST.pt=v;saveState();renderProt();if(view==="settings")renderSettings();closeSheet()}else $("#ptIn").classList.add("err")}
 });
@@ -5599,6 +5938,11 @@ document.addEventListener("change",event=>{
  if(box.checked)checks.add(key);else checks.delete(key);
  if(!ls.set(pk("gl-food-checks"),[...checks].slice(-1200))){box.checked=!box.checked;toast("Could not save this tick");return}
  const group=box.closest(".prepList,.mp-shop");if(!group)return;
+ if(group.matches(".mp-shop")){
+  const li=box.closest("li");
+  li.classList.toggle("paint",box.checked&&!reduced);
+  if(li.classList.contains("paint"))li.addEventListener("animationend",()=>li.classList.remove("paint"),{once:true});
+ }
  const count=group.querySelectorAll("input:checked").length;
  const mark=group.querySelector("[data-tally]")||group.previousElementSibling?.querySelector("[data-tally]");
  if(mark)mark.textContent=count;
