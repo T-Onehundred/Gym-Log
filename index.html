@@ -208,9 +208,9 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 #nGo .stackIcon{width:27px;height:30px;flex:none;position:absolute;left:18px}
 #nGo .ic{position:absolute;right:18px}
 @media(max-width:370px){#nGo .stackIcon{left:9px;width:21px}#nGo .ic{right:9px}#nGo{font-size:18px}#streak{padding:7px;gap:4px}#streak b{font-size:17px}#streak svg{width:20px}}
-#stackRise{position:fixed;inset:0;z-index:500;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,#262a2e,#08090b 72%);color:#f5f6f2;animation:stackReveal .84s cubic-bezier(.55,0,.35,1) forwards}
+#stackRise{position:fixed;inset:0;z-index:500;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,#262a2e,#08090b 72%);color:#f5f6f2;animation:stackReveal 1.6s cubic-bezier(.55,0,.35,1) forwards}
 #stackRise svg{width:min(72vw,340px,51vh);margin:auto;display:block}
-#stackRise .liftPack{animation:liftSteel .62s cubic-bezier(.21,.77,.22,1) both}
+#stackRise .liftPack{animation:liftSteel 1.18s cubic-bezier(.21,.77,.22,1) both}
 #stackRise strong{font:italic 800 clamp(34px,11vw,62px)/1 var(--fh);text-transform:uppercase;margin-top:14px;max-width:92vw;overflow-wrap:anywhere}
 #stackRise small{font:700 13px var(--fh);letter-spacing:.23em;color:var(--acc-x)}
 @keyframes liftSteel{0%,13%{transform:translateY(0)}80%{transform:translateY(-66px)}100%{transform:translateY(-62px)}}
@@ -2067,7 +2067,7 @@ function launchWorkout(i){
  document.body.append(cover);
  const clean=()=>cover.remove();
  cover.addEventListener("animationend",e=>{if(e.target===cover)clean()});
- setTimeout(clean,950);
+ setTimeout(clean,1800);
 }
 
 function renderHome(){
