@@ -24,3 +24,14 @@ It is a layer. The logic, the saved data and the backup codes are the same as be
 ## What counts as logged
 
 The big number is what gets saved. If you don't type anything, **Log set** saves the weight and reps on screen.
+
+## Hub and Cardio
+
+- **Medals** are drawn while the app runs, in one small WebGL canvas: the name, the date and the numbers come from the log. Nothing is a picture except the press. Without WebGL the earlier badges show instead.
+- There are 18: the original nine from `milestones`, and nine more from `nMoreMedals`. The new ones, and which medals have been struck, are kept in `gl-medals`. Workouts are never changed.
+- **360 scans** keep their own code. A watcher adds the turntable, the figure to follow while filming, and the date slider. The slider reads the saved scans and never writes to them.
+- **Cardio** also keeps its own code. The page reads it through `CV.n`. The figure's speed is the belt speed, the GPS pace, or a typical pace for the machine.
+- The road distances are by car and rounded. They show for people in the Perth time zone; everyone else sees race distances.
+- Moving figures come in two builds. The profile's sex picks which: `run-00` for men, `runF-00` for women, and so on.
+- **Colours.** Pictures are rendered in lime and tinted with `--nf`. Anything drawn inside a tinted box must also be lime (`#c1f832`), or it is tinted twice. Where the tint sits in a list with other filters use `--nfx`, because `none` is not allowed in a list.
+- In the light theme the Hub's rooms (medals, scans, photos, bests, history, cardio) stay dark, like Today and Plan. Settings and Progress are light.
