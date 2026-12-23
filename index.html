@@ -2392,13 +2392,15 @@ body::before{display:none}
 .hub-layer[hidden]{display:none!important}
 .hub-layer::before{display:none}
 #dock .hub-panel{position:absolute!important;left:50%!important;right:auto!important;top:0!important;bottom:0!important;width:var(--col)!important;max-width:none!important;max-height:none!important;height:100%!important;margin:0!important;transform:translateX(-50%)!important;border-radius:0!important;border:0!important;background:#0d0e10!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;display:flex;flex-direction:column;overflow:hidden;color:#fff}
-#dock .hub-panel::before{border:0!important;padding:0!important;-webkit-mask:none!important;mask:none!important;border-radius:0!important;box-shadow:none!important;content:"";display:block!important;position:absolute;inset:0;z-index:0;background:url(night/rail-top.webp) 0 0/100% calc(74px + env(safe-area-inset-top,0px)) no-repeat,#0d0e10;filter:var(--nf);opacity:1}
+#dock .hub-panel::before{border:0!important;padding:0!important;-webkit-mask:none!important;mask:none!important;border-radius:0!important;box-shadow:none!important;content:"";display:block!important;position:absolute;inset:0;z-index:0;background:url(night/rail-top.webp) 0 0/100% calc(74px + env(safe-area-inset-top,0px)) no-repeat,url(night/rail-up.webp) 0 calc(73px + env(safe-area-inset-top,0px))/100% 130px no-repeat,#0d0e10;filter:var(--nf);opacity:1}
 #dock .hub-panel::after{display:none!important}
+#dock .hub-panel:not(.enter){animation:none}
 #dock .hub-panel.enter{animation:nhub .32s cubic-bezier(.2,.9,.3,1)}
 @keyframes nhub{from{opacity:0;transform:translateX(-50%) translateY(18px)}}
 .hub-top{z-index:2;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0 20px!important;box-sizing:border-box;height:calc(74px + env(safe-area-inset-top,0px));min-height:0}
 .hub-top::before{display:none!important}
 #hubTitle{font:italic 800 3.125rem/1 var(--fh);letter-spacing:0;text-transform:uppercase}
+#dock.editing #hubTitle{white-space:nowrap;font-size:clamp(34px,calc(46px*var(--k)),50px)}
 .hub-top button{height:44px;border-radius:14px!important;padding:0 14px!important;background:rgba(18,20,20,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07);color:#fff!important}
 .hub-top [data-act=close]{padding:0!important}
 .hub-top [data-act=close] .ic{background:none!important;box-shadow:none!important}
@@ -2413,16 +2415,17 @@ body::before{display:none}
 #hubGrid{--u:var(--k);overflow-x:clip}#hubGrid .nhks,#hubGrid .nhkb,#hubGrid .nhkc{--ox:calc((84px + 136px*var(--c))*var(--k));--oy:calc((78px + 222px*var(--r))*var(--k))}
 .nhks,.nhkb,.nhkc{position:absolute;pointer-events:none;will-change:transform}
 .nhkb{z-index:-2;left:calc(var(--ox) - 24px*var(--u));top:calc(var(--oy) - 10px*var(--u));width:calc(48px*var(--u));height:calc(64px*var(--u));transform-origin:50% 12.5%;filter:var(--nf)}
-.nhks{z-index:-3;left:calc(var(--ox) - 84px*var(--u));top:calc(var(--oy) + 44px*var(--u));width:calc(140px*var(--u));height:calc(140px*var(--u));transform-origin:60% -32.8%;background:url(night/tool-shades.webp) calc(var(--t)/13*100%) 0/1400% 100%;opacity:.8}
+.nhks{z-index:-3;left:calc(var(--ox) - 84px*var(--u));top:calc(var(--oy) + 44px*var(--u));width:calc(140px*var(--u));height:calc(140px*var(--u));transform-origin:60% -32.8%;background:url(night/tool-shades2.webp) calc(var(--t)/13*100%) 0/1400% 100%;opacity:.8}
 .nhkc{z-index:-1;left:calc(var(--ox) - 7px*var(--u));top:calc(var(--oy) - 2px*var(--u));width:calc(30px*var(--u));height:calc(16px*var(--u));background:radial-gradient(ellipse 34% 62% at 56% 46%,rgba(0,0,0,.75),rgba(0,0,0,0) 100%)}
-.nsw .nhkt{position:absolute;left:calc(8px*var(--u));top:calc(42.4px*var(--u));width:calc(112px*var(--u));height:calc(112px*var(--u))}
+.nsw .nhkt{position:absolute;left:calc(8px*var(--u));top:calc(42.4px*var(--u));width:calc(112px*var(--u));height:calc(112px*var(--u));transform-origin:50% 0}
 .nsw .nhkf{position:absolute!important;left:calc(40px*var(--u))!important;top:calc(-10px*var(--u))!important;width:calc(48px*var(--u))!important;height:calc(64px*var(--u))!important;max-width:none}
-#hubGrid::before{content:"";position:absolute;z-index:-1;left:0;top:0;width:100%;height:calc(78px*var(--k) + 1px);background:url(night/rail-led.webp) 0 0/100% 100%;filter:var(--nf)}
-#hubGrid>button{grid-column:auto!important;position:relative;display:block!important;height:calc(222px*var(--k))!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;border-radius:16px;text-align:center;overflow:visible!important;touch-action:pan-y}
+#hubGrid::before{content:"";position:absolute;z-index:-1;left:0;top:-320px;width:100%;height:calc(78px*var(--k) + 321px);background:url(night/rail-led.webp) 0 100%/100% calc(78px*var(--k) + 1px) no-repeat,url(night/rail-up.webp) 0 0/100% 321px no-repeat;filter:var(--nf);pointer-events:none;will-change:transform}
+#hubGrid>button{grid-column:auto!important;position:relative;display:block!important;height:calc(222px*var(--k))!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;border-radius:16px;text-align:center;overflow:visible!important;touch-action:pan-y;scale:none!important;filter:none!important;transform:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #hubGrid>button::before,#hubGrid>button::after{display:none!important}
 #hubGrid>button>.ic{display:none}
 #hubGrid>button>span:not(.nsw):not(.nfac){position:absolute;left:0;right:0;top:calc(163px*var(--k));font:italic 800 calc(24px*var(--k))/.95 var(--fh)!important;text-transform:uppercase;letter-spacing:0;color:#fff;text-shadow:0 2px 6px #000}
-#hubGrid .nfac{position:absolute;left:-4px;right:-4px;top:calc(189px*var(--k));font:500 calc(14.5px*var(--k))/1.1 var(--f);color:#dfe3dc}
+#hubGrid .nfac{position:absolute;left:-4px;width:calc(100% + 8px)!important;top:calc(189px*var(--k));font:500 calc(14.5px*var(--k))/1.1 var(--f);color:#dfe3dc;text-shadow:0 1px 4px #000;max-width:none!important}
+#hubGrid>button:active>span:not(.nsw):not(.nfac){color:var(--acc)}
 #hubGrid .nsw{position:absolute;left:50%;top:0;width:calc(128px*var(--k));height:calc(156px*var(--k));margin-left:calc(-64px*var(--k));transform-origin:50% -1.3%;filter:var(--nf);will-change:transform;pointer-events:none}
 #dock .hub-panel.enter #hubGrid>button{animation:none}#dock .hub-panel.enter #hubGrid>button>span:not(.nsw){animation:nlab .34s ease-out both;animation-delay:calc(120ms + var(--i)*22ms)}
 @keyframes nlab{from{opacity:0}}
@@ -10344,40 +10347,59 @@ renderProg=()=>{nBaseProg();const w=document.querySelector("#v-prog>.wrap");let 
 /* ---------- Hub: tools on hooks. The wire goes up in front of the rail, over it and down behind, so it is two pictures with
    the rail between them. Things swing from the top of the rail, turn on their swivel, and slide along when you push them. ---------- */
 const nTools=["cardio","photos","scans","hist","settings","plates","coach","timer","bests","awards","meals","plan","prog","home"],nToolOf=id=>nTools.includes(id)?id:id==="rev"?"coach":"settings",NTF=13,nToolPics=new Map();
-const nToolPic=id=>{if(!nToolPics.has(id)){const q={im:new Image(),ok:false,wait:new Set()};q.im.onload=()=>{q.ok=true;q.wait.forEach(f=>f());q.wait.clear()};q.im.src=`${NI}tool-${id}.webp`;nToolPics.set(id,q)}return nToolPics.get(id)};
+const nToolPic=id=>{if(!nToolPics.has(id)){const q={im:new Image(),ok:false,wait:new Set()};q.im.onload=()=>{q.ok=true;q.wait.forEach(f=>f());q.wait.clear()};q.im.src=`${NI}tool-${id==="settings"?"set":id}.webp`;nToolPics.set(id,q)}return nToolPics.get(id)};
 /* one picture of the thing, turned by d degrees: the two nearest renders, mixed */
 function nTurn(cv,id,d){const q=nToolPic(id);if(!q.ok){q.wait.add(()=>{cv._f=null;nTurn(cv,id,d)});return}const f=nClamp(6+d/5,0,NTF-1),n=Math.round(f*24)/24;if(cv._f===n)return;cv._f=n;const g=cv.getContext("2d"),h=q.im.naturalHeight,i=Math.floor(n),r=n-i;if(cv.width!==h)cv.width=cv.height=h;g.clearRect(0,0,h,h);g.globalAlpha=1;g.drawImage(q.im,i*h,0,h,h,0,0,h,h);if(r>.02){g.globalAlpha=r;g.drawImage(q.im,(i+1)*h,0,h,h,0,0,h,h)}}
 const nToolFront=id=>`<canvas class="nhkt" data-t="${id}" width="288" height="288"></canvas><img class="nhkf" src="${NI}hook-front.webp" alt="">`;
 const nToolBack=id=>[`<i class="nhks" style="--t:${nTools.indexOf(id)}"></i>`,`<img class="nhkb" src="${NI}hook-back.webp" alt="">`,'<i class="nhkc"></i>'];
 const nFact={
  home:()=>P[ST.next]?.n+" is next",prog:()=>Object.keys(bests(S)).length+" lifts tracked",plan:()=>P.length+" days a week",meals:()=>protDay().g+" of "+(ST.pt||155)+" g protein",cardio:()=>CV.count()?CV.count()+" sessions":"Log a run or a ride",photos:()=>"Take today’s photo",scans:()=>"Film a slow turn",hist:()=>S.length?S.length+(S.length===1?" workout":" workouts"):"Nothing yet",settings:()=>"Make it yours",plates:()=>"Work out any bar",coach:()=>RV.length?RV.length+(RV.length===1?" review":" reviews"):"Ask anything",timer:()=>T?"Counting down":"Rest between sets",bests:()=>Object.keys(bests(S)).length+" lifts",awards:()=>{const m=milestones(S);return m.filter(b=>b.earned).length+" of "+m.length+" earned"}};
-const nSwing=new Map();
-function nSway(key,el,k,parts){const o=nSwing.get(key)||{a:nCalm()?0:(nSwing.size%2?9:-11),v:0,l:1+(nSwing.size*7%5)*.05,z:new NSpring(1,300,14),t:0,tv:nCalm()?0:nSwing.size%2?-90:80,s:nSwing.size%2?1:-1,x:0,xv:0};nSwing.set(key,o);if(o.el!==el||!o.cv?.isConnected)o.cv=el.querySelector(".nhkt");o.el=el;if(parts)o.parts=parts;if(k){o.v+=k;o.tv+=k*.55*o.s}
- nLoop("sway",dt=>{let live=false;for(const [q,o] of nSwing){if(!o.el||!o.el.isConnected){nSwing.delete(q);continue}if(o.cv)nTurn(o.cv,o.cv.dataset.t,nCalm()?0:o.t);if(nCalm()){o.el.style.transform="";continue}
-  if(o.tx!=null){const x0=o.x,v0=o.xv;o.x+=(o.tx-o.x)*Math.min(1,dt*32);o.xv=(o.x-x0)/Math.max(dt,.004);nPush(o,o.xv-v0)}else if(o.x||o.xv){const v0=o.xv;o.xv+=(-o.x*58-o.xv*8.5)*dt;o.x+=o.xv*dt;nPush(o,o.xv-v0);if(Math.abs(o.x)<.15&&Math.abs(o.xv)<2)o.x=o.xv=0;else live=true}
-  o.v+=(-o.a*46/o.l-o.v*1.15)*dt;o.a+=o.v*dt;if(Math.abs(o.a)>24){o.a=24*Math.sign(o.a);o.v*=-.3}o.tv+=(-o.t*17-o.tv*1.1)*dt;o.t+=o.tv*dt;if(Math.abs(o.t)>30){o.t=30*Math.sign(o.t);o.tv*=-.4}
-  if(Math.abs(o.v)>.25||Math.abs(o.a)>.05||o.z.v||Math.abs(o.tv)>.6||Math.abs(o.t)>.12||o.tx!=null)live=true;
-  const X=(o.x*nK).toFixed(2),R=o.a.toFixed(3),z=o.z.step(dt).toFixed(3);o.el.style.transform=`translateX(${X}px) rotate(${R}deg) scale(${z})`;if(o.parts){const [sh,bk,ct]=o.parts;if(sh)sh.style.transform=`translateX(${X}px) rotate(${(o.a*1.06).toFixed(3)}deg)`;if(bk)bk.style.transform=o.el.style.transform;if(ct)ct.style.transform=`translateX(${X}px)`}}return live})}
+const nSwing=new Map(),nGAP=88;
+/* Everything on a hook lives here. Hook, tool and shadow are always moved together, so nothing can come off the rail:
+   x slides along it, a swings from it, t turns on the swivel. A press only pushes the tool (p), never the hook. */
+function nSway(key,el,k,parts){const o=nSwing.get(key)||{a:nCalm()?0:(nSwing.size%2?9:-11),v:0,l:1+(nSwing.size*7%5)*.05,p:new NSpring(1,420,17),t:0,tv:nCalm()?0:nSwing.size%2?-90:80,s:nSwing.size%2?1:-1,x:0,xv:0};nSwing.set(key,o);if(o.el!==el||!o.cv?.isConnected)o.cv=el.querySelector(".nhkt");o.el=el;if(parts)o.parts=parts;if(k){o.v+=k;o.tv+=k*.55*o.s}
+ nLoop("sway",nSwayStep)}
+function nSwayStep(dt){let live=false;const calm=nCalm(),rows=new Map();
+ for(const [q,o] of nSwing){if(!o.el||!o.el.isConnected){nSwing.delete(q);continue}if(calm){o.x=o.xv=o.a=o.v=o.t=0;continue}o.x0=o.x;o.v0=o.xv;if(o.hot){const L=rows.get(o.row)||[];L.push(o);rows.set(o.row,L)}}
+ if(!calm&&dt>0){const n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;for(const L of rows.values())L.sort((a,b)=>a.home-b.home);
+  for(let i=1;i<=n;i++){for(const o of nSwing.values()){
+    if(o.tx!=null)o.x=o.x0+(o.tx-o.x0)*i/n;else if(o.x||o.xv){o.xv+=(-o.x*40-o.xv*9.8)*h;o.x+=o.xv*h}
+    const A=Math.abs(o.a),T=Math.abs(o.t);o.v+=(-o.a*46/o.l-o.v*1.15-(A>17?(A-17)*Math.sign(o.a)*320+o.v*5:0))*h;o.a+=o.v*h;o.tv+=(-o.t*17-o.tv*1.1-(T>22?(T-22)*Math.sign(o.t)*260+o.tv*5:0))*h;o.t+=o.tv*h}
+   for(const L of rows.values())nBump(L)}
+  for(const o of nSwing.values()){if(o.tx!=null){const raw=(o.x-o.x0)/dt;o.xv=o.v0+(raw-o.v0)*Math.min(1,dt*28)}nPush(o,o.xv-o.v0);if(o.tx==null&&Math.abs(o.x)<.08&&Math.abs(o.xv)<1.5)o.x=o.xv=0}}
+ for(const o of nSwing.values()){if(!o.el)continue;const p=calm?1:o.p.step(dt).toFixed(4);if(o.cv){if(o.pw!==p){o.pw=p;o.cv.style.transform=p==1?"":`scale(${p})`}if(o.row==null||nSeen(o))nTurn(o.cv,o.cv.dataset.t,calm?0:nClamp(o.t,-30,30))}
+  if(calm){for(const e of [o.el,...(o.parts||[])])if(e)e.style.transform="";continue}
+  if(o.tx!=null||o.x||o.xv||Math.abs(o.v)>.25||Math.abs(o.a)>.05||o.p.v||Math.abs(o.tv)>.6||Math.abs(o.t)>.12)live=true;else o.hot=false;
+  const m=`translate3d(${(o.x*nK).toFixed(2)}px,0,0) rotate(`,w=m+o.a.toFixed(3)+"deg)";o.el.style.transform=w;if(o.parts){const [sh,bk,ct]=o.parts;if(sh)sh.style.transform=m+(o.a*1.06).toFixed(3)+"deg)";if(bk)bk.style.transform=w;if(ct)ct.style.transform=m+"0deg)"}}
+ return live}
+/* two hooks on one rail can touch but never pass: they shove, knock and pass on their speed */
+function nBump(L){for(let r=0;r<2;r++)for(let i=0;i<L.length-1;i++){const A=L[i],B=L[i+1],ov=nGAP-(B.home+B.x-A.home-A.x);if(ov<=0)continue;const ha=A.tx!=null,hb=B.tx!=null;if(ha)B.x+=ov;else if(hb)A.x-=ov;else{A.x-=ov/2;B.x+=ov/2}
+  const rel=A.xv-B.xv;if(rel>0){if(ha)B.xv=A.xv+rel*.18;else if(hb)A.xv=B.xv-rel*.18;else{const j=rel*.68;A.xv-=j;B.xv+=j}if(rel>60&&performance.now()-(nBump.t||0)>110){nBump.t=performance.now();nS.ring(3+i*2);nBuzz(7)}}}
+ for(const o of L){const lo=46-o.home,hi=394-o.home;if(o.tx!=null)continue;if(o.x<lo){o.x=lo;o.xv=Math.abs(o.xv)*.3}else if(o.x>hi){o.x=hi;o.xv=-Math.abs(o.xv)*.3}}}
+/* no need to redraw a tool that is scrolled out of sight */
+const nSeen=o=>{const s=nSeen.e||(nSeen.e=document.querySelector(".hub-scroll")),y=(78+222*o.row)*nK-s.scrollTop;return y>-240*nK&&y<innerHeight};
 /* when the hook speeds up or stops, what hangs from it lags behind */
-const nPush=(o,dv)=>{dv=nClamp(dv,-900,900);o.v+=dv*.20;o.tv+=dv*.16*o.s};
+const nPush=(o,dv)=>{dv=nClamp(dv,-700,700);o.v+=dv*.21;o.tv+=dv*.17*o.s};
 {const grid=$("#hubGrid"),panel=$("#hubPanel"),dress=()=>{const bs=[...grid.querySelectorAll("button[data-tab]")];if(!bs.length||bs[0].querySelector(".nsw"))return;grid.querySelectorAll(".nrow,.nbar,.nhks,.nhkb,.nhkc").forEach(r=>r.remove());const put=(h,c,r)=>{const d=document.createElement("div");d.innerHTML=h;const e=d.firstChild;e.setAttribute("aria-hidden","true");e.style.setProperty("--c",c);e.style.setProperty("--r",r);grid.append(e);return e},rows=Math.ceil(bs.length/3);
   for(let r=0;r<rows;r++){put(`<i class="nrow${r?"":" r1"}${r===rows-1?" end":""}"></i>`,0,r);put(`<i class="nbar${r?"":" r1"}"></i>`,0,r)}
-  bs.forEach((b,i)=>{const id=b.dataset.tab,T=nToolOf(id),s=document.createElement("span");s.className="nsw";s.innerHTML=nToolFront(T);b.append(s);const f=document.createElement("span");f.className="nfac";try{f.textContent=nFact[id]?.()||""}catch(e){}b.append(f);const sp=b.querySelector("span:not(.nsw):not(.nfac)");if(sp&&destinations[id].short&&destinations[id].label.length>13)sp.textContent={plates:"Plates",bests:"Bests",awards:"Awards",timer:"Rest timer"}[id]||destinations[id].short;nSway("hub-"+id,s,0,nToolBack(T).map(h=>put(h,i%3,i/3|0)));const o=nSwing.get("hub-"+id);o.home=84+136*(i%3);o.row=i/3|0});};
+  bs.forEach((b,i)=>{const id=b.dataset.tab,T=nToolOf(id),s=document.createElement("span");s.className="nsw";s.innerHTML=nToolFront(T);b.append(s);const f=document.createElement("span");f.className="nfac";try{f.textContent=nFact[id]?.()||""}catch(e){}b.append(f);const sp=b.querySelector("span:not(.nsw):not(.nfac)");if(sp&&destinations[id].short&&destinations[id].label.length>13)sp.textContent={plates:"Plates",bests:"Bests",awards:"Awards",timer:"Rest timer"}[id]||destinations[id].short;nSway("hub-"+id,s,0,nToolBack(T).map(h=>put(h,i%3,i/3|0)));const o=nSwing.get("hub-"+id),h=84+136*(i%3),w=i/3|0;if(o.home!=null&&!nCalm()&&!panel.closest("[hidden]")&&(o.home!==h||o.row!==w)){o.x=o.row===w?o.home-h+o.x:(i%3?1:-1)*(170+136*(i%3?2-i%3:0));o.xv=0;o.hot=false}o.home=h;o.row=w});};
  /* every time it opens, the hooks run in along their rails, one row from each side */
- const runIn=()=>{if(nCalm())return;grid.querySelectorAll("button[data-tab]").forEach((b,i)=>{const o=nSwing.get("hub-"+b.dataset.tab);if(!o)return;const d=(i/3|0)%2?-1:1,n=d>0?i%3:2-i%3;o.x=d*(150+n*46);o.xv=d*-620;o.a=d*-9;o.v=0;nSway("hub-"+b.dataset.tab,o.el,0)});nS.hiss(.5,1900,2.6,.14,3200);[260,330,400].forEach((d,i)=>setTimeout(()=>nS.ring(i*2),d))};
+ const runIn=()=>{if(nCalm())return;grid.querySelectorAll("button[data-tab]").forEach((b,i)=>{const o=nSwing.get("hub-"+b.dataset.tab);if(!o)return;const d=(i/3|0)%2?-1:1,n=d>0?i%3:2-i%3;o.x=d*(150+n*46);o.xv=d*-700;o.a=d*-9;o.v=0;o.hot=false;nSway("hub-"+b.dataset.tab,o.el,0)});nS.hiss(.5,1900,2.6,.14,3200);[260,330,400].forEach((d,i)=>setTimeout(()=>nS.ring(i*2),d))};
  new MutationObserver(dress).observe(grid,{childList:true});let shut=true;new MutationObserver(()=>{const h=!!panel.closest("[hidden]");if(shut&&!h){dress();runIn()}shut=h}).observe($("#hubLayer"),{attributes:true,attributeFilter:["hidden"]});
  let y0=0;const sc=document.querySelector(".hub-scroll");sc.addEventListener("scroll",()=>{const d=sc.scrollTop-y0;y0=sc.scrollTop;let i=0;for(const [k,o] of nSwing)if(k.startsWith("hub-"))nSway(k,o.el,d*(i++%2?.8:-.8))},{passive:true});
  const of=b=>b&&nSwing.get("hub-"+b.dataset.tab);
  grid.addEventListener("pointermove",e=>{if(slide||(e.pointerType!=="mouse"&&!e.isPrimary))return;const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("#hubGrid button[data-tab]"),o=of(b);if(o)nSway("hub-"+b.dataset.tab,o.el,nClamp(e.movementX||0,-14,14)*2.2)});
  /* push one along the rail: it shoves its neighbours, then they all slide home */
- let slide=null,slid=0;const GAP=88,line=r=>[...nSwing].filter(([k,o])=>k.startsWith("hub-")&&o.row===r).map(q=>q[1]).sort((a,b)=>a.home-b.home);
- grid.addEventListener("pointerdown",e=>{const b=e.target.closest("button[data-tab]");if(!b||e.button||nCalm()||$("#dock").classList.contains("editing"))return;slide={id:e.pointerId,b,o:of(b),x:e.clientX,y:e.clientY,on:false}});
- addEventListener("pointermove",e=>{const q=slide;if(!q||e.pointerId!==q.id||!q.o)return;const dx=(e.clientX-q.x)/nK;if(!q.on){if(Math.abs(e.clientY-q.y)>10&&Math.abs(e.clientY-q.y)>Math.abs(dx)){slide=null;return}if(Math.abs(dx)<7)return;q.on=true;q.x0=q.o.x-dx;nS.clip();try{q.b.setPointerCapture(q.id)}catch(x){}}
-  const L=line(q.o.row),i=L.indexOf(q.o),p=nClamp(q.o.home+q.x0+dx,38+GAP*i,402-GAP*(L.length-1-i));q.o.tx=p-q.o.home;let hit=0;for(let j=i+1,a=p;j<L.length;j++){a+=GAP;if(L[j].home+(L[j].tx??0)<a-.01||L[j].tx!=null){const n=Math.max(a,L[j].home);if(L[j].tx==null&&n>L[j].home)hit++;L[j].tx=n>L[j].home?n-L[j].home:null}a=L[j].home+(L[j].tx??0)}for(let j=i-1,a=p;j>=0;j--){a-=GAP;if(L[j].home+(L[j].tx??0)>a+.01||L[j].tx!=null){const n=Math.min(a,L[j].home);if(L[j].tx==null&&n<L[j].home)hit++;L[j].tx=n<L[j].home?n-L[j].home:null}a=L[j].home+(L[j].tx??0)}
-  if(hit){nS.ring(4+i);nBuzz(8)}const c=Math.round(q.o.tx/7);if(c!==q.c){q.c=c;nS.hiss(.02,2600,3,.10);if(c%2)nBuzz(3)}nSway("hub-"+q.b.dataset.tab,q.o.el,0)});
- const drop=e=>{const q=slide;if(!q||e.pointerId!==q.id)return;slide=null;if(!q.on)return;slid=performance.now();for(const o of line(q.o.row))o.tx=null;nS.hiss(.22,1500,2.4,.13,2600);setTimeout(()=>nS.ring(2),330);nSway("hub-"+q.b.dataset.tab,q.o.el,0)};addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
+ let slide=null,slid=0,held=null;const line=r=>[...nSwing].filter(([k,o])=>k.startsWith("hub-")&&o.row===r).map(q=>q[1]).sort((a,b)=>a.home-b.home),press=(o,on)=>{o.p.to=on?.93:1;if(!on)o.p.v+=1.6};
+ const letGo=()=>{if(held){press(held.o,false);nSway(held.k,held.o.el,0);held=null}};
+ grid.addEventListener("pointerdown",e=>{const b=e.target.closest("button[data-tab]"),o=of(b);if(!b||!o||e.button||nCalm())return;letGo();held={o,k:"hub-"+b.dataset.tab};press(o,true);const r=b.getBoundingClientRect(),q=nClamp((e.clientX-r.left)/r.width*2-1,-1,1);o.tv+=q*46;o.v-=q*9;nSway(held.k,o.el,0);
+  if(!$("#dock").classList.contains("editing"))slide={id:e.pointerId,b,o,x:e.clientX,y:e.clientY,on:false}});
+ new MutationObserver(()=>{if($("#dock").classList.contains("editing")){letGo();if(slide){slide.o.tx=null;slide=null}}}).observe($("#dock"),{attributes:true,attributeFilter:["class"]});
+ addEventListener("pointermove",e=>{const q=slide;if(!q||e.pointerId!==q.id)return;const dx=(e.clientX-q.x)/nK;if(!q.on){if(Math.abs(e.clientY-q.y)>10&&Math.abs(e.clientY-q.y)>Math.abs(dx)){slide=null;letGo();return}if(Math.abs(dx)<6)return;q.on=true;q.x0=q.o.x-dx;letGo();nS.clip();try{q.b.setPointerCapture(q.id)}catch(x){}}
+  const L=line(q.o.row),i=L.indexOf(q.o);for(const o of L)o.hot=true;q.o.tx=nClamp(q.o.home+q.x0+dx,46+nGAP*i,394-nGAP*(L.length-1-i))-q.o.home;const c=Math.round(q.o.tx/7);if(c!==q.c){q.c=c;nS.hiss(.02,2600,3,.10);if(c%2)nBuzz(3)}nSway("hub-"+q.b.dataset.tab,q.o.el,0)});
+ const drop=e=>{letGo();const q=slide;if(!q||e.pointerId!==q.id)return;slide=null;if(!q.on)return;slid=performance.now();q.o.tx=null;q.o.xv=nClamp(q.o.xv,-1500,1500);nS.hiss(.22,1500,2.4,.13,2600);nSway("hub-"+q.b.dataset.tab,q.o.el,0)};addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
  /* let it swing before the page opens */
- let going=false;$("#dock").addEventListener("click",e=>{const b=e.target.closest("#hubGrid button[data-tab]");if(b&&performance.now()-slid<350){e.stopImmediatePropagation();e.preventDefault();return}if(!b||going||$("#dock").classList.contains("editing")||nCalm()||!e.isTrusted)return;const id=b.dataset.tab,o=of(b);if(!o)return;e.stopImmediatePropagation();e.preventDefault();going=true;const i=[...grid.querySelectorAll("button[data-tab]")].indexOf(b);nSway("hub-"+id,o.el,i%3===2?-170:170);o.z.v=5;nS.ring(i);nS.clip();nBuzz(10);
+ let going=false;$("#dock").addEventListener("click",e=>{const b=e.target.closest("#hubGrid button[data-tab]");if(b&&performance.now()-slid<350){e.stopImmediatePropagation();e.preventDefault();return}if(!b||going||$("#dock").classList.contains("editing")||nCalm()||!e.isTrusted)return;const id=b.dataset.tab,o=of(b);if(!o)return;e.stopImmediatePropagation();e.preventDefault();going=true;const i=[...grid.querySelectorAll("button[data-tab]")].indexOf(b);nSway("hub-"+id,o.el,i%3===2?-170:170);o.p.v=4;nS.ring(i);nS.clip();nBuzz(10);
   [i-1,i+1].forEach(j=>{const n=grid.querySelectorAll("button[data-tab]")[j];if(n&&(j/3|0)===(i/3|0))setTimeout(()=>{const q=of(n);if(q){nSway("hub-"+n.dataset.tab,q.el,(j-i)*46);nS.tone(1200,.12,.04,"triangle")}},110)});setTimeout(()=>{going=false;if(b.isConnected)b.click()},210)},true)}
 /* The tool you took down hangs at the top of its own page, with one line that is true today. */
 const nLine={

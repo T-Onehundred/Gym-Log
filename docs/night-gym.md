@@ -47,5 +47,9 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 
 - A hook is two pictures, `hook-back` and `hook-front`, with the rail (`rail-bar`) laid between them. That is what makes the wire go round it.
 - Each tool is a strip of 13 renders, 5 degrees apart (`tool-*.webp`). `nTurn` mixes the two nearest.
-- `nSway` moves everything: `a` is the swing, `t` the turn on the swivel, `x` the slide along the rail. Pushing one sideways shoves its neighbours (`nPush` makes the thing lag behind its hook).
+- `nSway` moves everything: `a` is the swing, `t` the turn on the swivel, `x` the slide along the rail, `p` the press. The hook's front, back, tool and shadow always get the same move in the same frame. A press only shrinks the tool below the swivel; nothing may scale the button itself, or the front of the hook comes away from the rail.
+- Hooks on one rail can touch but never pass (`nBump`, 88 points apart). Let go of one and it keeps its speed, knocks its neighbours and glides home.
+- Swapping two shortcuts in Edit slides them along the rail to their new places.
+- `rail-up` is the wall above the light. It fills the gap when the list is pulled down on an iPhone.
+- The settings tool is `tool-set.webp` and the shadows are `tool-shades2.webp`. A changed picture gets a new name, so phones fetch only that one.
 
