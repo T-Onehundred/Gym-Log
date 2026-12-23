@@ -36,7 +36,7 @@ Open **Cardio** from the Hub or the card on Today.
 
 - **Start cardio** times a session: open, to a time, to a distance or in intervals. The clock stays right if the phone locks or the app closes.
 - **Log one you've already done** saves a session without the timer. It can also import activity files from Garmin Connect and other watch apps (`.fit`, `.tcx`, `.gpx` or `.zip`).
-- In **Plan**, pull a lifting day down and tap **Add cardio** for a warm-up or a finisher. **Cardio week** holds single sessions and training plans.
+- In **Plan**, pick a lifting day and tap **Add cardio** for a warm-up or a finisher. **Cardio week** holds single sessions and training plans.
 - **Progress** has Strength, Cardio and Combined views. Cardio bests sit under your lifting bests.
 - After an outdoor GPS session, a **route map** shows where you went. It stays on the phone and can be turned off in **Settings → Cardio**.
 - To leave cardio out, use **Settings → Cardio**: turn off **Cardio on Today** and **Cardio in workouts**.
