@@ -35,3 +35,17 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 - Moving figures come in two builds. The profile's sex picks which: `run-00` for men, `runF-00` for women, and so on.
 - **Colours.** Pictures are rendered in lime and tinted with `--nf`. Anything drawn inside a tinted box must also be lime (`#c1f832`), or it is tinted twice. Where the tint sits in a list with other filters use `--nfx`, because `none` is not allowed in a list.
 - In the light theme the Hub's rooms (medals, scans, photos, bests, history, cardio) stay dark, like Today and Plan. Settings and Progress are light.
+
+## Start screen
+
+- Two halves of a bar and the two halves of the name. When they meet, the whole screen is copied into one picture and broken: `nGlass` cuts it into pieces along rays and rings from the join, and a small WebGL shader moves them. Without WebGL it fades instead.
+- The first time each day it waits for a push. After that the plates go on by themselves (`gym.opened` holds the date). Half way through a workout it is skipped.
+- `nWelcome` writes the message from the log. It never says what is next, because the next screen does.
+- With reduced motion there is no crack: the plates are already on and there is a button.
+
+## Hub rail
+
+- A hook is two pictures, `hook-back` and `hook-front`, with the rail (`rail-bar`) laid between them. That is what makes the wire go round it.
+- Each tool is a strip of 13 renders, 5 degrees apart (`tool-*.webp`). `nTurn` mixes the two nearest.
+- `nSway` moves everything: `a` is the swing, `t` the turn on the swivel, `x` the slide along the rail. Pushing one sideways shoves its neighbours (`nPush` makes the thing lag behind its hook).
+
