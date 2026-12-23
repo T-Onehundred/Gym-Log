@@ -4,7 +4,7 @@
 
 BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, cardio sessions with a live timer, progress charts, personal bests, a food and water log, private progress photos, 360 scans you can spin and compare, and a plate calculator.
 
-This folder is the standalone version. It runs as a normal website, installs to a phone's Home Screen with its own icon, and works offline after the first visit.
+This folder is the standalone version. It runs as a normal website, installs to a phone's Home Screen with its own icon, and works offline after the first visit. The exercise pictures for each person's plan (about 1 to 2 MB) are saved in the background on that visit, unless the phone is set to save data.
 
 ## Put it online with GitHub Pages
 1. Create a new **public** repository on GitHub, for example `bothplates`.
@@ -62,6 +62,10 @@ If BothPlates is open in two tabs, each one picks up what the other saves.
 To remove someone from a device, open their profile and choose **Delete this profile**.
 
 Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout logic, cardio, history, backups, shortcut layouts and script syntax. GitHub runs the same tests on every push and pull request.
+
+## Exercise pictures
+
+Every exercise has a start and a move picture in `guides/b`, made for BothPlates. Bright lime marks the main muscle, the same one the muscle map in Progress counts. Paler lime marks the muscles that help. `tools/guides.test.cjs` fails if an exercise has no picture or the two disagree. If a picture changes but keeps its file name, raise the `GUIDES` number in `sw.js` so phones fetch the new one.
 
 ## Brand assets
 
