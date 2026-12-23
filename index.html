@@ -2402,7 +2402,7 @@ body::before{display:none}
 .hub-top button{height:44px;border-radius:14px!important;padding:0 14px!important;background:rgba(18,20,20,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07);color:#fff!important}
 .hub-top [data-act=close]{padding:0!important}
 .hub-top [data-act=close] .ic{background:none!important;box-shadow:none!important}
-.hub-scroll{position:relative;z-index:1;flex:1;padding:0 0 calc(var(--dock-space) + 6px)!important}
+.hub-scroll{position:relative;z-index:1;flex:1;overflow-x:hidden!important;padding:0 0 calc(var(--dock-space) + 6px)!important}
 #hubGrid{position:relative;margin:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;padding:calc(78px*var(--k)) calc(16px*var(--k)) 0;isolation:isolate}
 #hubGrid .nrow,#hubGrid .nbar{position:absolute;left:0;width:100%;top:calc((78px + 222px*var(--r))*var(--k));height:calc(222px*var(--k));background:url(night/rail-row.webp) 0 0/100% 100% no-repeat;filter:var(--nf);pointer-events:none}
 #hubGrid .nrow{z-index:-4}#hubGrid .nrow.r1{background-image:url(night/rail-row1.webp)}
@@ -2410,7 +2410,7 @@ body::before{display:none}
 /* the rail again, on its own, laid over the backs of the hooks */
 #hubGrid .nbar{z-index:-1;top:calc((72px + 222px*var(--r))*var(--k));height:calc(24px*var(--k));background-image:url(night/rail-bar.webp)}#hubGrid .nbar.r1{background-image:url(night/rail-bar1.webp)}
 /* everything that hangs is placed from the point on the rail it hangs from */
-#hubGrid{--u:var(--k)}#hubGrid .nhks,#hubGrid .nhkb,#hubGrid .nhkc{--ox:calc((84px + 136px*var(--c))*var(--k));--oy:calc((78px + 222px*var(--r))*var(--k))}
+#hubGrid{--u:var(--k);overflow-x:clip}#hubGrid .nhks,#hubGrid .nhkb,#hubGrid .nhkc{--ox:calc((84px + 136px*var(--c))*var(--k));--oy:calc((78px + 222px*var(--r))*var(--k))}
 .nhks,.nhkb,.nhkc{position:absolute;pointer-events:none;will-change:transform}
 .nhkb{z-index:-2;left:calc(var(--ox) - 24px*var(--u));top:calc(var(--oy) - 10px*var(--u));width:calc(48px*var(--u));height:calc(64px*var(--u));transform-origin:50% 12.5%;filter:var(--nf)}
 .nhks{z-index:-3;left:calc(var(--ox) - 84px*var(--u));top:calc(var(--oy) + 44px*var(--u));width:calc(140px*var(--u));height:calc(140px*var(--u));transform-origin:60% -32.8%;background:url(night/tool-shades.webp) calc(var(--t)/13*100%) 0/1400% 100%;opacity:.8}
