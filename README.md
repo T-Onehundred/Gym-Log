@@ -2,7 +2,7 @@
 
 **One for the bar. One for the table.**
 
-BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, cardio sessions with a live timer, progress charts, personal bests, a food and water log, private progress photos and a plate calculator.
+BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, cardio sessions with a live timer, progress charts, personal bests, a food and water log, private progress photos, 360 scans you can spin and compare, and a plate calculator.
 
 This folder is the standalone version. It runs as a normal website, installs to a phone's Home Screen with its own icon, and works offline after the first visit.
 
@@ -23,7 +23,7 @@ The first time someone opens the app, a short questionnaire (age, height, weight
 
 ## Customise navigation
 
-The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub opens Cardio, Photos, History, Settings, Plate calculator, Coach, Rest timer, Personal bests and Achievements.
+The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub opens Cardio, Photos, 360 scans, History, Settings, Plate calculator, Coach, Rest timer, Personal bests and Achievements.
 
 - Tap **Hub → Edit** or press and hold a shortcut. You can also open **Settings → Customise navigation**.
 - Tap any two shortcuts to swap them, including between the bar and the Hub.
@@ -43,9 +43,19 @@ Open **Cardio** from the Hub or the card on Today.
 
 Cardio never changes lifting volume, bests or streaks. On iPhone, GPS distance needs the screen on, and Apple Health, Apple Watch and Bluetooth straps need a native app. [docs/cardio.md](docs/cardio.md) has the details, and the plan for Garmin and Apple Watch.
 
+## 360 scans
+
+Open **360 scans** from the Hub to turn a short film into a picture you can spin, and compare two dates side by side.
+
+- **Film a turn**: prop the phone up, tap **Start countdown**, step back, then turn slowly to your right. Each beep is a quarter turn, 16 seconds in all. **Use a video** takes one you already have, up to 90 seconds.
+- **Compare** shows two scans together. One drag spins both, always from the same side.
+- Scans stay on the phone and follow the photo PIN and **Hide saved photos**. Backup codes leave them out, so clearing site data removes them.
+
+[docs/360-scans.md](docs/360-scans.md) has the details.
+
 ## Your log
 
-Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Create backup code**. On a new device, choose **I have a backup code** when BothPlates asks for your name: it sets up your profile, plan and history. If you already have a profile there, use **Settings → Your data → Restore from a code**. The code includes your setup answers, such as age and weight, so keep it private. Photos and your PIN stay on the original device.
+Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Create backup code**. On a new device, choose **I have a backup code** when BothPlates asks for your name: it sets up your profile, plan and history. If you already have a profile there, use **Settings → Your data → Restore from a code**. The code includes your setup answers, such as age and weight, so keep it private. Photos, 360 scans and your PIN stay on the original device.
 
 If BothPlates is open in two tabs, each one picks up what the other saves.
 
