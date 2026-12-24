@@ -762,28 +762,18 @@ button.wp:active{transform:scale(.94)}
 .sess>button small{display:block;color:var(--mute);font-size:.8125rem;margin-top:4px}
 #shareDone,.sharePast{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:15px 0 6px;min-height:50px;border-radius:16px;background:var(--acc);color:var(--acc-ink);font-weight:750;box-shadow:var(--sh-btn)}
 .sharePast{margin-bottom:16px}
-#shareStudio .scFrame{display:grid;place-items:center;background:#0a0b0d;border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:10px;height:clamp(220px,calc(87dvh - 393px),510px);grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);background-image:radial-gradient(#ffffff18 .8px,transparent 1px);background-size:13px 13px}
+#shareStudio .scFrame{display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);height:clamp(230px,calc(87dvh - 330px),520px);margin-top:10px;padding:16px;border-radius:20px;overflow:hidden;background:#1b222b url(cards/gym.webp) 50% 74%/cover}
+#shareStudio .scFrame.cardio{background-image:url(cards/run.webp);background-position:50% 82%}
 #scArt,#scStatus{grid-area:1/1;max-width:100%;max-height:100%}
-#scArt{object-fit:contain;box-shadow:0 6px 14px #0009;-webkit-touch-callout:default}
-#scStatus{font-size:13px;color:#eee;text-align:center;pointer-events:none}
+#scArt{object-fit:contain;-webkit-touch-callout:default}
+#scStatus{font-size:14px;color:#fff;text-shadow:0 1px 6px #000;text-align:center;pointer-events:none}
 #shareStudio [hidden]{display:none!important}
-.scOpts{display:flex;gap:4px;border-radius:15px;background:var(--bg);padding:3px;margin-top:9px}
-.scOpts button{flex:1;min-height:42px;border-radius:12px;color:var(--mute);font-weight:700;font-size:14px}
+.scOpts{display:flex;gap:4px;border-radius:15px;background:var(--bg);padding:3px;margin-top:12px}
+.scOpts button{flex:1 1 0;min-width:0;min-height:44px;padding:0;border-radius:12px;color:var(--mute);font-weight:700;font-size:clamp(14px,3.9vw,16px)}
 .scOpts [aria-pressed=true]{background:var(--s3);color:var(--ink);box-shadow:var(--sh-btn)}
-.scOpts [data-look]::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#2e9bff;margin-right:7px}
-.scOpts [data-look=gold]::before{background:linear-gradient(120deg,#ab6721,#fff1b9,#e7a553)}
-.scStyles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.scStyles button{font-size:clamp(12px,3.45vw,14px);padding:0}
-.scStyles button:last-child{grid-column:span 2}
-.scStyles [data-look=apex]::before{background:#ff5218}
-.scStyles [data-look=dial]::before{background:#3965ff}
-.scStyles [data-look=pulse]::before{background:#6dffd2}
-.scStyles [data-look=chrome]::before{background:linear-gradient(#fff,#525e70,#eee)}
-.scOpts [data-look=print]::before{background:#f2efe7}
-.scDetails,#scChoice{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mute);font-size:13px;min-height:42px}
-.scDetails label{display:flex;align-items:center;gap:7px;min-height:44px}
-#scDate{appearance:auto;width:18px;height:18px;accent-color:var(--acc)}
-#scChoice select{max-width:66%;font-size:16px;background:var(--s2);color:var(--ink);border:0;border-radius:9px;padding:6px}
+#shareStudio .scHint{margin:14px 2px 16px;color:var(--mute);font-size:14px;text-align:center}
+#scChoice{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;margin-top:6px;color:var(--mute);font-size:14px}
+#scChoice select{max-width:66%;font-size:16px;background:var(--s2);color:var(--ink);border:0;border-radius:9px;padding:8px}
 #shareStudio .sb{margin:0}
 #shareStudio .sb button:disabled{opacity:.45}
 
@@ -6812,278 +6802,233 @@ function revHTML(r){
 function renderRev(){$("#rList").innerHTML=RV.length?RV.map(revHTML).join(""):`<div class="empty"><span class="emi">${ic("clip")}</span><h3>No reviews yet</h3><p class="mut">After a workout, come back to Claude and ask for a review. It shows up here.</p></div>`}
 // Share artwork is composed on-device. Only approved workout fields enter the renderer.
 function cardData(session){
- const series=[],lifts=new Map(),prs=new Set(Array.isArray(session.prs)?session.prs:[]);
+ const lifts=new Map(),prs=new Set(Array.isArray(session.prs)?session.prs:[]);
  let reps=0,volume=0,sets=0;
  for(const set of session.log||[]){
   if(!set)continue;
   const r=Number(set.r),w=Number(set.w||0);
   if(!Number.isFinite(w*r)||r<=0||w<0)continue;
   const id=set.ex||set.n;
-  series.push({w,r});sets++;reps+=r;volume+=w*r;
+  sets++;reps+=r;volume+=w*r;
   const old=lifts.get(id),score=w?e1(w,r):0;
   if(!old||old.score<score||(!w&&!old.w&&r>old.r))
-   lifts.set(id,{name:set.n||"Exercise",score,w,r,pb:w>0&&prs.has(id)});
+   lifts.set(id,{id,name:set.n||"Exercise",score,w,r,at:sets-1,pb:w>0&&prs.has(id)});
  }
- const date=new Date(session.ts),rows=[...lifts.values()],records=rows.filter(x=>x.pb);
+ const rows=[...lifts.values()],records=rows.filter(x=>x.pb).sort((a,b)=>b.score-a.score),mins=Math.round(+session.mins);
  return {name:String(session.dayN||session.day||"Workout").trim()||"Workout",
- date:Number.isFinite(+date)?date.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase():"",
- time:session.mins>0&&Number.isFinite(+session.mins)?recapDuration(+session.mins).toUpperCase():"",
- volume:Math.round(volume*100)/100,reps,sets,rows,records,series};
+ dur:mins>0?mins<60?[String(mins),"min"]:[Math.floor(mins/60)+":"+String(mins%60).padStart(2,"0"),"h"]:null,
+ volume:Math.round(volume*100)/100,reps,sets,rows,records,gold:records.map(x=>x.at)};
 }
-function drawShare(ctx,d,style,logo,photo,pick){
- const H=ctx.canvas.height,story=H===1920,T=story?220:72,B=story?1670:1270,X=74,R=1006,W=932;
- const black="#0a0b0d",white="#f7f6f0",blue="#2e9bff",gold="#fbd48a",grey="#c4c6c7";
- const num=n=>typeof n==="string"?n:n.toLocaleString("en-GB",{maximumFractionDigits:2});
- const main=d.hero||{label:d.volume?"TOTAL LIFTED":"TOTAL REPS",v:d.volume||d.reps,unit:d.volume?"KG":"REPS"},whole=num(main.v)+(main.unit?" "+main.unit:"");
- function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
- function font(size,face){ctx.font=(face==="display"?"italic 800 ":face==="label"?"700 ":"800 ")+size+'px "Barlow Condensed", sans-serif'}
- function text(t,x,y,size,color,max=W,face="display",align="left",space=0){
-  t=String(t);font(size,face);
-  if(ctx.measureText(t).width>max*1.45){
-   const chars=Array.from(t);
-   while(chars.length>1&&ctx.measureText(chars.join("")+"…").width>max*1.45)chars.pop();
-   t=chars.join("")+"…";
+/* ===== Share cards =====
+   Small see-through cards to put on a photo of your own: four for the gym, four for cardio, and a map when a session has a route. Each is one object, one big number and one short
+   line, so it can be read while somebody flicks through stories. The object always agrees with the numbers: a light on the plate is a set, the bar is
+   loaded with what it weighed, a line on the track is a lap, and the stopwatch is lit up to your minutes. Everything is drawn on the phone. */
+const CARDS=(()=>{
+ const LIST={gym:[["plate","Plate"],["bar","Bar"],["session","Session"],["week","Week"]],cardio:[["map","Map"],["track","Track"],["speed","Speed"],["strip","Strip"],["time","Time"]]};
+ const BP="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z",ICE="#7eedff",EL="#3ba1ff",GOLD="#ffd47a",WHITE="#f7f9fb",TAU=Math.PI*2;
+ const num=n=>typeof n==="string"?n:n.toLocaleString("en-GB",{maximumFractionDigits:2}),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+ const canvas=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c.getContext("2d")};
+
+ /* ---- lettering ---- */
+ const FACE={big:"italic 800 ",text:"700 "},font=(size,face="big")=>FACE[face]+size+'px "Barlow Condensed",sans-serif';
+ const width=(g,s,size,face)=>{g.font=font(size,face);return g.measureText(s).width};
+ function type(g,s,x,y,size,color,{face="big",max=2e3,align="left",min=.55}={}){
+  s=String(s);g.font=font(size,face);let w=g.measureText(s).width;
+  if(w>max){size=Math.max(size*min,size*max/w);g.font=font(size,face);const c=Array.from(s);while(c.length>2&&(w=g.measureText(s).width)>max){c.pop();s=c.join("").trimEnd()+"…"}}
+  g.textAlign=align;g.fillStyle=color;g.fillText(s,x,y);return w;
+ }
+ /* a figure and its unit on one line: 5:12 /km */
+ function figure(g,v,u,x,y,size,ratio){
+  const a=width(g,v,size),b=u?width(g,u,size*ratio):0,gap=u?size*.10:0,x0=x-(a+b+gap)/2;type(g,v,x0,y,size,WHITE);if(u)type(g,u,x0+a+gap,y,size*ratio,ICE);
+ }
+ const fit=(g,v,u,size,max,ratio=.42)=>Math.min(size,size*max/(width(g,v,size)+(u?width(g,u,size*ratio)+size*.10:0)));
+ /* a line of facts round a centre, with the same gap between each */
+ function facts(g,list,x,y,size,max,gap=.55){
+  list=list.filter(i=>i&&i[0]!=null&&i[0]!=="");if(!list.length)return;const sp=u=>u[0]==="/"?.03:.12,W=z=>list.map(([v,u])=>width(g,v,z)+(u?width(g,u,z*.62)+z*sp(u):0)),tot=z=>W(z).reduce((a,b)=>a+b)+gap*z*(list.length-1);if(tot(size)>max)size*=max/tot(size);
+  const w=W(size);let q=x-tot(size)/2;list.forEach(([v,u],i)=>{const a=type(g,v,q,y,size,WHITE);if(u)type(g,u,q+a+size*sp(u),y,size*.62,ICE);q+=w[i]+gap*size});
+ }
+ /* words set round a circle, the way a real plate is lettered */
+ function curve(g,s,c,r,mid,size,color,space,flip){
+  g.save();g.font=font(size);g.fillStyle=color;g.textAlign="center";let k=[...s],w=k.map(q=>g.measureText(q).width+space);const long=w.reduce((a,b)=>a+b,0)/r;if(long>2.1){while(k.length>3&&w.reduce((a,b)=>a+b,0)/r>2){k.pop();w.pop()}k.push("…");w.push(g.measureText("…").width+space)}
+  const dir=flip?-1:1;let a=mid-dir*(w.reduce((a,b)=>a+b,0)-space)/2/r;k.forEach((q,i)=>{const t=a+dir*(w[i]-space)/2/r;g.save();g.translate(c+r*Math.cos(t),c+r*Math.sin(t));g.rotate(t+(flip?-1:1)*Math.PI/2);g.fillText(q,0,0);g.restore();a+=dir*w[i]/r});g.restore();
+ }
+ const star=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.44:r;g.lineTo(x+q*Math.cos(a),y+q*Math.sin(a))}g.fill()};
+
+ /* ---- glass and light ---- */
+ /* the see-through pane: blue glass with a lit edge. Only the edge and the words are solid, so the photo carries on underneath */
+ function pane(g,p,[x,y,w,h],{a=.45,edge=3,glow=1}={}){
+  const out=new Path2D();out.rect(-200,-200,1700,1700);out.addPath(p);g.save();g.clip(out,"evenodd");g.shadowColor="rgba(2,8,24,.55)";g.shadowBlur=30;g.shadowOffsetY=6;g.fillStyle="#000";g.fill(p);g.restore();
+  let q=g.createLinearGradient(x,y,x+w*.5,y+h);q.addColorStop(0,`rgba(18,58,132,${a})`);q.addColorStop(.55,`rgba(7,30,84,${a+.04})`);q.addColorStop(1,`rgba(3,16,50,${a+.07})`);g.fillStyle=q;g.fill(p);
+  g.save();g.clip(p);q=g.createLinearGradient(x,y,x+w*.22,y+h*.62);q.addColorStop(0,"rgba(190,230,255,.20)");q.addColorStop(.55,"rgba(150,210,255,.05)");q.addColorStop(1,"rgba(150,210,255,0)");g.fillStyle=q;g.fillRect(x,y,w,h);
+  g.shadowColor="rgba(70,150,255,.95)";g.shadowBlur=26*glow;g.strokeStyle="rgba(90,170,255,.55)";g.lineWidth=5;g.stroke(p);g.restore();
+  q=g.createLinearGradient(x,y,x+w,y+h);q.addColorStop(0,"rgba(214,248,255,.98)");q.addColorStop(.30,"rgba(126,237,255,.62)");q.addColorStop(.62,"rgba(59,161,255,.42)");q.addColorStop(1,"rgba(126,237,255,.92)");g.strokeStyle=q;g.lineWidth=edge;g.stroke(p);
+ }
+ const rounded=(x,y,w,h,r)=>{const p=new Path2D();p.roundRect(x,y,w,h,r);return p},round=(x,y,r)=>{const p=new Path2D();p.arc(x,y,r,0,TAU);return p};
+ function slab(x0,y0,x1,y1,s,r){
+  const P=[[x0+s,y0],[x1,y0],[x1-s,y1],[x0,y1]],p=new Path2D(),to=(m,n)=>{const l=Math.hypot(n[0]-m[0],n[1]-m[1]);return [m[0]+(n[0]-m[0])*r/l,m[1]+(n[1]-m[1])*r/l]};
+  P.forEach((a,i)=>{const e=to(a,P[(i+3)%4]),f=to(a,P[(i+1)%4]);i?p.lineTo(...e):p.moveTo(...e);p.quadraticCurveTo(a[0],a[1],f[0],f[1])});p.closePath();return p;
+ }
+ /* words get a soft dark halo, so they hold up over a white shirt as well as a night street */
+ const ink=(g,f,b=18,a=.72)=>{g.save();g.shadowColor=`rgba(1,8,26,${a})`;g.shadowBlur=b;g.shadowOffsetY=2;f();g.restore()};
+ const BLUE="rgba(60,150,255,.95)",AMBER="rgba(255,165,40,.95)",lit=(g,f,b=22,c=BLUE)=>{g.save();g.shadowColor=c;g.shadowBlur=b;f();g.restore()};
+ const lamp=(g,x,y,r)=>{g.save();g.globalCompositeOperation="lighter";const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,"#fff");q.addColorStop(.12,"rgba(216,251,255,.95)");q.addColorStop(.26,"rgba(90,190,255,.62)");q.addColorStop(.55,"rgba(40,110,255,.20)");q.addColorStop(1,"rgba(30,90,255,0)");g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r);g.restore()};
+ const ray=(g,cx,cy,a,r0,r1,w,c)=>{g.beginPath();g.moveTo(cx+r0*Math.cos(a),cy+r0*Math.sin(a));g.lineTo(cx+r1*Math.cos(a),cy+r1*Math.sin(a));g.lineWidth=w;g.strokeStyle=c;g.stroke()};
+ const sets=d=>[num(d.sets),d.sets===1?"set":"sets"],load=d=>d.volume?[num(Math.round(d.volume)),"kg"]:[num(d.reps),d.reps===1?"rep":"reps"],rest=d=>d.stats2.filter(s=>s[0]!==d.hero2[0]).slice(0,2);
+
+ const DRAW={
+  /* ---- gym ---- */
+  /* a weight plate: the number is everything you lifted, and each light round the rim is a set in the order you did them, gold for a best */
+  plate(d){
+   const g=canvas(960,960),c=480,R=446;pane(g,round(c,c,R),[c-R,c-R,2*R,2*R],{edge:4});for(const [r,w,s] of [[318,2.5,"rgba(126,237,255,.42)"],[312,8,"rgba(2,10,30,.25)"]]){g.lineWidth=w;g.strokeStyle=s;g.stroke(round(c,c,r))}
+   const n=d.sets,step=TAU/n,gap=Math.min(.05,step*.24);for(let i=0;i<n;i++){const pb=d.gold.includes(i);lit(g,()=>{g.beginPath();g.arc(c,c,417,-Math.PI/2+i*step+gap/2,-Math.PI/2+(i+1)*step-gap/2);g.lineWidth=16;g.strokeStyle=pb?GOLD:ICE;g.stroke()},20,pb?AMBER:BLUE)}
+   ink(g,()=>{curve(g,"BOTHPLATES",c,340,-Math.PI/2,56,WHITE,9);curve(g,d.name.toUpperCase(),c,379,Math.PI/2,56,ICE,7,true)},8,.5);
+   ink(g,()=>{const [v,u]=load(d),z=fit(g,v,"",262,548),y=c-126+z*.70+(183-z*.70)/2;type(g,v,c-z*.02,y,z,WHITE,{align:"center"});type(g,u==="kg"?"kg lifted":u,c,c+131,68,ICE,{align:"center"});facts(g,[sets(d),d.dur],c,c+221,72,430)});return g;
+  },
+  /* the lift itself: a bar loaded with the plates it takes, or a dumbbell */
+  bar(d,logo){
+   const L=d.top,P=L.plates,n=P.length,g=canvas(1080,650),cy=160,R=134,th=Math.min(40,150/Math.max(1,n)),top=134,bot=604,db=L.kind==="db",xl=db?366:262,xr=db?750:818;pane(g,rounded(34,top,1012,bot-top,58),[34,top,1012,bot-top]);
+   const put=(x,k,w=th)=>disc(g,x,cy,R*k,w-3,L.pb),size=k=>SIZE[k]||.6,collar=(x,w,r)=>{rod(g,x-w,x,cy,r);const q=g.createLinearGradient(0,cy-r,0,cy+r);q.addColorStop(0,"#9fd2ee");q.addColorStop(.4,"#e9f9ff");q.addColorStop(1,"#3a6fa6");g.fillStyle=q;g.beginPath();g.ellipse(x,cy,r*TILT,r,0,0,TAU);g.fill();g.lineWidth=2;g.strokeStyle="rgba(235,250,255,.9)";g.stroke()};
+   /* back to front, so each part hides what is behind it */
+   if(db){const k=[.60,.74,.86].map(q=>q*clamp(.70+L.w/90,.72,1.12));k.forEach((q,i)=>put(xl-(2-i)*36,q,36));rod(g,xl+6,xr-36,cy,17);k.reverse().forEach((q,i)=>put(xr+i*36,q,36))}
+   else{rod(g,58,xl,cy,15);for(let i=n-1;i>=0;i--)put(xl-i*th,size(P[i]));collar(xl+13,15,25);rod(g,xl+13,xr,cy,9);if(!n)collar(xr,15,25);P.forEach((k,i)=>put(xr+i*th,size(k)));const e=xr+Math.max(0,n-1)*th;if(n)collar(e+20,20,22);rod(g,n?e+20:xr,Math.max(e+58,1022),cy,15)}
+   ink(g,()=>{const v=num(L.w),u="kg × "+L.r,z=fit(g,v,u,250,880);figure(g,v,u,536,390+z*.35,z,.42);type(g,L.name,536,L.pb?545:552,60,WHITE,{align:"center",face:"text",max:880})});g.drawImage(logo,430,top+74,220,47.1);
+   if(L.pb){const w=width(g,"New best",48)+114,y=bot-2;lit(g,()=>{const q=g.createLinearGradient(0,y-36,0,y+36);q.addColorStop(0,"#ffe7b0");q.addColorStop(1,"#ffc24d");g.fillStyle=q;g.fill(rounded(540-w/2,y-36,w,72,36))},24,"rgba(255,160,30,.75)");star(g,590-w/2,y+1,23,"#2a1600");type(g,"New best",566,y+17,48,"#2a1600",{align:"center"})}return g;
+  },
+  /* what you trained, then the three facts */
+  session(d,logo){
+   const g=canvas(1080,492);pane(g,slab(34,30,1046,462,86,34),[34,30,1012,432]);ink(g,()=>{const s=d.name.toUpperCase(),z=Math.max(84,Math.min(230,230*790/width(g,s,230)));type(g,s,548,70+z*.70+(161-z*.70)/2,z,WHITE,{align:"center",max:800,min:1})});
+   const y=282;lit(g,()=>{const q=g.createLinearGradient(372,0,920,0);q.addColorStop(0,"rgba(59,161,255,0)");q.addColorStop(.35,EL);q.addColorStop(1,ICE);g.strokeStyle=q;g.lineWidth=5;g.lineCap="round";g.beginPath();g.moveTo(372,y);g.lineTo(920,y);g.stroke()},18);lamp(g,920,y,44);g.drawImage(logo,136,y-22,212,45.4);
+   ink(g,()=>facts(g,[d.dur,sets(d),load(d)],526,404,104,800,.5));return g;
+  },
+  /* the week so far: the days you trained are lit, and this workout's day is brightest */
+  week(d,logo){
+   const g=canvas(1080,470),W=d.week,n=W.n;pane(g,rounded(34,30,1012,410,58),[34,30,1012,410]);ink(g,()=>{const x=114+type(g,String(n),84,238,250,WHITE);type(g,n===1?"workout":"workouts",x,146,96,WHITE,{max:730-x});type(g,"this week",x,238,96,ICE,{max:920-x})});g.drawImage(logo,756,74,238,51);
+   W.days.forEach((on,i)=>{const r=54,x=138+i*134,y=346,t=i===W.at,p=round(x,y,r);if(on){lit(g,()=>{g.fillStyle=t?ICE:"rgba(59,161,255,.92)";g.fill(p)},t?40:18);g.strokeStyle=t?"#fff":"rgba(190,235,255,.9)"}else{g.fillStyle="rgba(4,14,36,.35)";g.fill(p);g.strokeStyle="rgba(190,225,250,.50)"}g.lineWidth=3;g.stroke(p);type(g,"MTWTFSS"[i],x-2,y+21,60,on?t?"#04142e":"#fff":"rgba(225,240,250,.72)",{align:"center"})});return g;
+  },
+  /* ---- cardio ---- */
+  /* the way you went, as one line of light: a ring where you started, a lamp where you finished and a dot at each km or mile. Only the shape is drawn, with
+     no streets, names or place, because a real map would show people where you live */
+  map(d,logo){
+   const R=d.route,k=Math.min(690/R.w,540/R.h),rw=R.w*k,rh=R.h*k,h=Math.max(230,rh),top=148,H=top+h+252,g=canvas(900,H),p=rounded(34,30,832,H-60,64),ox=450-rw/2,oy=top+(h-rh)/2,L=R.lines.map(l=>l.map(([x,y])=>[ox+x*k,oy+y*k]));pane(g,p,[34,30,832,H-60]);
+   g.save();g.clip(p);g.strokeStyle="rgba(150,215,255,.10)";g.lineWidth=2;g.beginPath();for(let x=138;x<866;x+=104){g.moveTo(x,30);g.lineTo(x,H-30)}for(let y=134;y<H-30;y+=104){g.moveTo(34,y);g.lineTo(866,y)}g.stroke();g.restore();
+   const all=new Path2D();let len=0;const S=[];for(const l of L){l.forEach((q,i)=>i?all.lineTo(...q):all.moveTo(...q));for(let i=1;i<l.length;i++){const m=Math.hypot(l[i][0]-l[i-1][0],l[i][1]-l[i-1][1]);if(m)S.push([l[i-1],l[i],len,m]);len+=m}}
+   g.lineCap=g.lineJoin="round";g.strokeStyle="rgba(2,12,42,.50)";g.lineWidth=26;g.stroke(all);lit(g,()=>{g.strokeStyle="rgba(47,134,255,.80)";g.lineWidth=15;g.stroke(all)},34);
+   /* it runs from electric blue to white, so you can see which way round you went */
+   const tone=t=>`rgb(${mix(92,238,t)|0},${mix(190,252,t)|0},255)`;let run=null,q=-1;for(const [a,b,at] of S){const t=Math.floor(at/len*40);if(t!==q||!run||run.end!==a){if(run)g.stroke(run.p);run={p:new Path2D()};run.p.moveTo(...a);q=t;g.strokeStyle=tone(t/40);g.lineWidth=8}run.p.lineTo(...b);run.end=b}if(run)g.stroke(run.p);
+   const spot=m=>{const s=S.find(s=>s[2]+s[3]>=m)||S.at(-1),t=clamp((m-s[2])/s[3],0,1);return [mix(s[0][0],s[1][0],t),mix(s[0][1],s[1][1],t)]},dot=(x,y,r,c,w,e)=>{const o=round(x,y,r);g.fillStyle=c;g.fill(o);g.lineWidth=w;g.strokeStyle=e;g.stroke(o)},units=Math.floor(R.units-.05);
+   const used=[L[0][0],L.at(-1).at(-1)];if(units<=16)for(let i=1;i<=units;i++){const q=spot(len*i/R.units);if(used.every(u=>Math.hypot(u[0]-q[0],u[1]-q[1])>34)){used.push(q);dot(...q,8,"#fff",4,"rgba(4,26,78,.95)")}}
+   dot(...L[0][0],15,"rgba(4,20,60,.95)",6,"#fff");const e=L.at(-1).at(-1);lamp(g,...e,86);dot(...e,11,"#fff",0,"#fff");
+   g.drawImage(logo,342,66,216,46.3);ink(g,()=>facts(g,[d.hero2,[d.clock,""]],450,H-86,154,742,.44));return g;
+  },
+  /* a running track seen from the stand: each line of light is a lap, and the lamp is where you stopped */
+  track(d,logo){
+   const g=canvas(1080,700),X=p=>540+p*266,Y=p=>316+p*284,T=OVAL.map(p=>[X(p[0]),Y(p[1]),X(p[3]),Y(p[4]),(p[2]+p[5])/2]),N=T.length,poly=j=>{const q=new Path2D();T.forEach((p,i)=>i?q.lineTo(p[j],p[j+1]):q.moveTo(p[j],p[j+1]));q.closePath();return q},O=poly(0);
+   pane(g,O,[40,40,1000,620]);const band=new Path2D(O);band.addPath(poly(2));g.fillStyle="rgba(2,20,70,.42)";g.fill(band,"evenodd");
+   /* past 12 laps the lines would run together, so from there each one stands for more */
+   const n=Math.max(.02,d.laps),step=[1,2,5,10,20,50,100].find(k=>n/k<=12)||200,m=n/step,full=Math.floor(m+1e-6),part=m-full,tot=Math.max(1,part>.004?full+1:full),gap=tot>1?Math.min(.18,.78/(tot-1)):0;
+   const at=(f,o)=>{f=((f%1)+1)%1*N;const i=Math.floor(f),t=f-i,a=T[i%N],b=T[(i+1)%N],q=j=>mix(a[j],b[j],t);return [mix(q(0),q(2),o),mix(q(1),q(3),o),q(4)]};
+   const run=(o,end,w,c,al)=>{g.strokeStyle=c;g.globalAlpha=al;const M=Math.max(2,Math.ceil(200*end));let p=at(0,o);for(let i=0;i<M;i+=4){g.lineWidth=w*p[2];g.beginPath();g.moveTo(p[0],p[1]);for(let j=1;j<=4&&i+j<=M;j++){p=at(end*(i+j)/M,o);g.lineTo(p[0],p[1])}g.stroke()}};
+   g.save();g.lineCap=g.lineJoin="round";let end=1;for(let i=0;i<tot;i++){const last=i===tot-1,o=.12+i*gap;end=last&&part>.004?part:1;run(o,end,7,"#2f86ff",.30);run(o,end,last?4.4:2.6,last?"#ffffff":ICE,last?1:.88)}g.restore();const e=at(end,.12+(tot-1)*gap);lamp(g,e[0],e[1],66*e[2]);
+   const [v,u]=d.hero2;ink(g,()=>{const z=fit(g,v,u,212,520,.40);figure(g,v,u,536,380,z,.40);facts(g,rest(d),536,470,80,540)});g.drawImage(logo,436,164,208,44.6);return g;
+  },
+  /* a speedometer lit up to your average speed */
+  speed(d,logo){
+   const g=canvas(1080,640),cx=540,cy=540,R=508,p=new Path2D(),n=46,f=clamp(d.speed.f,0,1),at=t=>mix(Math.PI+.02,TAU-.02,t),on=Math.round(f*(n-1));p.arc(cx,cy,R,Math.PI,0);p.lineTo(cx+R,cy+22);p.quadraticCurveTo(cx+R,cy+66,cx+R-44,cy+66);p.lineTo(cx-R+44,cy+66);p.quadraticCurveTo(cx-R,cy+66,cx-R,cy+22);p.closePath();pane(g,p,[cx-R,cy-R,2*R,R+66]);
+   g.lineCap="round";for(let i=0;i<n;i++){const t=i/(n-1),r=R-34-(i%5?48:66);if(i>on)ray(g,cx,cy,at(t),r,R-34,6,"rgba(205,230,250,.42)");else{const k=on?i/on:1;lit(g,()=>ray(g,cx,cy,at(t),r,R-34,11,`rgb(${mix(59,190,k)|0},${mix(161,246,k)|0},255)`),18)}}
+   const a=at(on/(n-1));lamp(g,cx+(R-66)*Math.cos(a),cy+(R-66)*Math.sin(a),74);const [v,u]=d.speed.hero;ink(g,()=>{const z=fit(g,v,u,300,680,.36);figure(g,v,u,cx-4,cy-62,z,.36);facts(g,d.speed.stats,cx-4,cy+34,92,760)});g.drawImage(logo,cx-126,cy-352,252,54);return g;
+  },
+  /* the whole session on one line, the smallest of them */
+  strip(d,logo){
+   const g=canvas(1080,300);pane(g,slab(26,28,1054,272,51,30),[26,28,1028,244]);g.save();g.translate(112,70);g.scale(112/532,112/532);g.fillStyle=ICE;g.fill(new Path2D(BP),"evenodd");g.restore();g.drawImage(logo,205,40,635,100,78,196,170,26.8);
+   const list=[d.hero2,...rest(d)].filter(Boolean).slice(0,3),n=list.length,unit=u=>!u?"time":u[0]==="/"&&u[1]!==" "?"per "+u.slice(1):u,wid=z=>list.map(([v,u])=>Math.max(width(g,v,z),width(g,unit(u),z*.36)));let z=124;const gap=()=>(738-wid(z).reduce((a,b)=>a+b))/n;while(z>60&&gap()<58)z-=2;const w=wid(z),sp=gap();let x=262+sp/2;
+   list.forEach(([v,u],i)=>{ink(g,()=>{type(g,v,x+w[i]/2,135.5+z*.35,z,WHITE,{align:"center"});type(g,unit(u),x+w[i]/2-10,232,48,ICE,{align:"center",max:w[i]+sp-20})});x+=w[i]+sp;if(i<n-1){g.strokeStyle="rgba(190,232,255,.50)";g.lineWidth=3;g.beginPath();g.moveTo(x-sp/2+17,76);g.lineTo(x-sp/2-17,236);g.stroke()}});return g;
+  },
+  /* a stopwatch lit up to your minutes, once round for each hour */
+  time(d,logo){
+   const g=canvas(900,1010),cx=450,cy=556,R=414,c=new Path2D(),k=new Path2D();c.rect(cx-32,cy-R-52,64,51);c.roundRect(cx-78,cy-R-118,156,66,22);pane(g,c,[cx-78,cy-R-118,156,128],{a:.6,glow:.6});k.addPath(rounded(-36,-R-44,72,42,[14,14,2,2]),new DOMMatrix().translate(cx,cy).rotate(40));pane(g,k,[cx+200,cy-R,150,150],{a:.6,glow:.6});pane(g,round(cx,cy,R),[cx-R,cy-R,2*R,2*R],{edge:5});
+   const min=Math.floor(d.mins%60),over=d.mins>=60,at=i=>-Math.PI/2+i/60*TAU;g.lineCap="round";for(let i=0;i<60;i++){const r=R-28;if(i<=min)lit(g,()=>ray(g,cx,cy,at(i),r-(i%5?34:52),r,10,i%5?ICE:"#d4f8ff"),16);else ray(g,cx,cy,at(i),r-(i%5?34:52),r,over?8:5,over?"rgba(59,161,255,.85)":"rgba(205,230,250,.40)")}
+   lamp(g,cx+(R-54)*Math.cos(at(min)),cy+(R-54)*Math.sin(at(min)),62);g.drawImage(logo,cx-116,cy-208,232,49.7);
+   ink(g,()=>{const z=fit(g,d.clock,"",268,590);type(g,d.clock,cx-6,cy+z*.36,z,WHITE,{align:"center"});facts(g,(d.hero2[2]?rest(d):[d.hero2,...rest(d).filter(s=>s[0]!==d.clock)]).slice(0,2),cx-4,cy+z*.36+108,80,560)});return g;
   }
-  ctx.textAlign=align;ctx.fillStyle=color;
-  ctx.letterSpacing=space+"px";ctx.fillText(t,x,y,max);ctx.letterSpacing="0px";
+ };
+
+ /* ---- the plates on the bar ---- */
+ const SIZE={25:1,20:1,15:.89,10:.73,5:.56,2.5:.45,1.25:.38},TILT=.40;
+ /* a plate standing on edge, seen a little from one side: tread, face, lit rim, inner ring and hub */
+ function disc(g,x,y,ry,th,gold){
+  const rx=ry*TILT,b=x-th,body=new Path2D();body.ellipse(b,y,rx,ry,0,Math.PI/2,Math.PI*1.5);body.ellipse(x,y,rx,ry,0,-Math.PI/2,Math.PI/2);body.closePath();g.save();g.globalCompositeOperation="destination-out";g.fill(body);g.restore();
+  pane(g,body,[b-rx,y-ry,th+2*rx,2*ry],{a:.58,edge:2.5,glow:.6});let q=g.createLinearGradient(0,y-ry,0,y+ry);q.addColorStop(0,"rgba(190,235,255,.55)");q.addColorStop(.22,"rgba(70,150,255,.16)");q.addColorStop(.6,"rgba(2,8,24,.30)");q.addColorStop(1,"rgba(90,180,255,.35)");
+  const face=new Path2D(),tread=new Path2D(body);face.ellipse(x,y,rx,ry,0,0,TAU);tread.addPath(face);g.fillStyle=q;g.fill(tread,"evenodd");q=g.createLinearGradient(x-rx,y-ry,x+rx,y+ry);q.addColorStop(0,"rgba(30,84,176,.50)");q.addColorStop(.5,"rgba(8,30,84,.42)");q.addColorStop(1,"rgba(3,14,46,.58)");g.fillStyle=q;g.fill(face);
+  const e=(k,w,c)=>{g.beginPath();g.ellipse(x,y,rx*k,ry*k,0,0,TAU);g.lineWidth=w;g.strokeStyle=c;g.stroke()};lit(g,()=>e(.90,Math.max(5,ry*.046),gold?GOLD:ICE),20,gold?AMBER:BLUE);e(.995,2.5,"rgba(214,248,255,.85)");e(.66,2.5,gold?"rgba(255,225,160,.55)":"rgba(126,237,255,.50)");e(.63,5,"rgba(2,10,30,.28)");
+  g.beginPath();g.ellipse(x,y,rx*.20,ry*.20,0,0,TAU);g.fillStyle="rgba(3,12,36,.75)";g.fill();g.lineWidth=3;g.strokeStyle="rgba(200,242,255,.85)";g.stroke();
  }
- const label=(s,x,y,c=grey,max=W,align="left")=>text(s,x,y,32,c,max,"label",align,3);
- function grad(x,y,u,v,stops){const g=ctx.createLinearGradient(x,y,u,v);for(const [n,c] of stops)g.addColorStop(n,c);return g}
- function header(color){ctx.drawImage(logo,X,T,306,65.57);label(d.date,R,T+44,color,460,"right")}
- function stripes(x,y,color){
-  ctx.save();ctx.translate(x,y);ctx.transform(1,0,-.36,1,0,0);
-  for(let i=0;i<3;i++)rect(i*18,0,11,31,color);ctx.restore();
- }
- function metric(value,unit,x,y,size,color,accent,max){
-  const s=num(value);font(size,"display");
-  const width=Math.min(ctx.measureText(s).width,max-size*.55);
-  text(s,x,y,size,color,width);
-  text(unit,x+width+18,y,size*.37,accent,max-width-18);
- }
- function stats(y,c,muted){
-  const items=d.stats?d.stats.map(([k,v])=>[v,k]):[[d.time||num(d.rows.length),d.time?"DURATION":"EXERCISES"],[num(d.sets),"SETS"],[num(d.records.length),"NEW PBs"]];
-  items.forEach(([v,k],i)=>{
-   const x=X+i*329;
-   label(k,x,y,muted,263);text(v,x,y+104,102,c,260);
-  });
- }
- function name(y,size,c){
-  const title=d.name.toUpperCase();
-  font(size,"display");
-  const ratio=ctx.measureText(title).width/W;
-  if(ratio>1.52&&title.includes(" ")){
-   const words=title.split(/ +/),breaks=words.slice(1).map((_,i)=>[words.slice(0,i+1).join(" "),words.slice(i+1).join(" ")]);
-   const width=pair=>Math.max(...pair.map(line=>ctx.measureText(line).width));
-   const pair=breaks.sort((a,b)=>width(a)-width(b))[0];
-   pair.forEach((line,i)=>text(line,X-5,y-(1-i)*size*.394,size*.49,c,W-6));
-  }else text(title,X-5,y,Math.min(size,size*1.4/ratio),c,W-6);
- }
- function grain(amount){
-  const data=ctx.getImageData(0,0,1080,H),a=data.data;let seed=4141;
-  for(let i=0;i<a.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const n=((seed>>>24)/255-.5)*amount;
-   a[i]+=n;a[i+1]+=n;a[i+2]+=n}
-  ctx.putImageData(data,0,0);
- }
- rect(0,0,1080,H,black);
- if(style==="iron"){
-  const top=story?210:68,bottom=B-395;
-  const scale=Math.max(1080/photo.width,(bottom-top+190)/photo.height);
-  const w=photo.width*scale,h=photo.height*scale;
-  const start=top+(bottom-top+190-h)/2;
-  ctx.save();ctx.beginPath();ctx.rect(0,top,1080,bottom-top+190);ctx.clip();
-  ctx.drawImage(photo,(1080-w)/2,start,w,h);
-  rect(0,top,1080,bottom-top+190,grad(0,top,0,bottom+190,[[0,black],[.27,"#0a0b0d73"],[.53,"#090b0f0a"],[.72,"#090b0f38"],[1,black]]));
-  ctx.restore();
-  header(white);stripes(X+10,T+142,blue);label("SESSION COMPLETE",X+83,T+169,white);
-  name(T+(story?420:365),story?325:259,blue);
-  rect(0,B-580,1080,405,grad(0,B-580,0,B-175,[[0,"#0a0b0d00"],[.54,"#0a0b0da6"],[1,black]]));
-  label(main.label,X,B-408,white);
-  if(d.volume||main.unit&&d.hero)metric(main.v,main.unit,X-5,B-229,216,white,blue,W);
-  else text(num(main.v),X,B-229,216,white);
-  rect(X,B-167,W,2,"#585a5b");stats(B-112,white,grey);
-  grain(7);
- }else if(style==="gold"){
-  const cy=T+(story?456:350),radius=story?288:217;
-  const glow=ctx.createRadialGradient(540,cy,0,540,cy,radius*2.6);
-  glow.addColorStop(0,"#725126");glow.addColorStop(.58,"#1f1912");glow.addColorStop(1,"#0c0b0a");rect(0,0,1080,H,glow);
-  const foil=grad(0,0,1080,260,[[0,"#d79d50"],[.23,"#f9cc78"],[.44,"#fff2c8"],[.66,"#e7af5c"],[.88,"#ffedba"],[1,"#cf9046"]]);
-  header("#f2dfbe");
-  ctx.save();ctx.translate(540,cy);ctx.scale(radius/280,radius/280);
-  const circle=(r,c,w=0)=>{ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);if(w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}else{ctx.fillStyle=c;ctx.fill()}};
-  for(let i=0;i<5;i++)circle(318+i*24,"#f8c4681a",1.5);
-  const metal=grad(-170,-250,127,265,[[0,"#fff2bc"],[.16,"#9a581a"],[.29,"#ffdc81"],[.5,"#fff3c6"],[.7,"#b57a31"],[1,"#ffda89"]]);
-  ctx.shadowColor="#000";ctx.shadowBlur=40;ctx.shadowOffsetY=22;circle(280,metal);ctx.shadowColor="transparent";
-  circle(272,"#4a2c0c");circle(265,metal);
-  ctx.save();for(let i=0;i<180;i++){rect(-1,-266,2,13,"#522e1480");ctx.rotate(Math.PI/90)}ctx.restore();
-  circle(249,"#201608");circle(242,metal);circle(236,grad(-180,-220,180,220,[[0,"#433323"],[.52,"#100e0c"],[1,"#302315"]]));
-  circle(211,"#bd8c46",2);
-  ctx.save();ctx.scale(.47,.47);ctx.translate(-245,-266);ctx.fillStyle=grad(20,0,410,460,[[0,"#b7762a"],[.4,"#fff1bc"],[.63,"#eab356"],[1,"#875121"]]);ctx.fill(new Path2D("M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z"),"evenodd");ctx.restore();
-  for(const side of [-1,1]){
-   ctx.save();ctx.scale(side,1);ctx.rotate(-.85);
-   for(let i=0;i<12;i++){ctx.rotate(.14);ctx.fillStyle=metal;ctx.beginPath();ctx.ellipse(173,0,14,5,-.73,0,Math.PI*2);ctx.fill()}
-   ctx.restore();
-  }
-  ctx.restore();
-  const hero=d.records[pick],line=B-(story?534:490);
-  text(hero?"PERSONAL BEST":"SESSION COMPLETE",540,line,story?128:108,foil,W,"display","center");
-  text((hero?hero.name:d.name).toUpperCase(),540,line+76,56,white,W,"bold","center",1);
-  text(hero?hero.text||num(hero.w)+" KG × "+hero.r:d.hero?whole:d.volume?num(d.volume)+" KG":num(d.reps)+(d.reps===1?" REP":" REPS"),540,B-239,story?194:161,foil,W,"display","center");
-  rect(X,B-167,W,2,"#906b36");stats(B-112,white,gold);grain(10);
- }else if(style==="apex"){
-  const orange="#ff5218",cut=T+(story?850:671);
-  rect(0,0,1080,H,orange);
-  ctx.save();ctx.translate(0,cut);ctx.transform(1,-.17,0,1,0,0);
-  for(let i=0;i<7;i++)rect(0,-143+i*22,1080,3+i*2,black);
-  rect(0,0,1080,H,black);
-  ctx.restore();
-  header(black);rect(X,T+116,W,4,black);
-  label(d.cardio?"SESSION COMPLETE":"WORKOUT COMPLETE",X,T+179,black);
-  name(T+(story?480:359),story?372:215,black);
-  label(main.label,X,cut+66,orange);
-  metric(main.v,main.unit,X-5,B-207,story?277:249,white,orange,W);
-  rect(X,B-159,W,3,orange);stats(B-103,white,orange);grain(15);
- }else if(style==="dial"){
-  const blue="#2450ed",ice="#cefaff",y=T+(story?604:488),rad=story?422:337;
-  rect(0,0,1080,H,grad(0,0,160,H,[[0,"#101d70"],[.38,blue],[1,"#040f49"]]));
-  for(let x=0;x<1080;x+=60)rect(x,0,1,H,"#e3efff18");
-  for(let j=0;j<H;j+=60)rect(0,j,1080,1,"#e3efff18");
-  header(white);
-  ctx.save();ctx.translate(540,y);ctx.scale(rad/422,rad/422);
-  const ring=(r,c,w)=>{ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
-  ring(420,"#ffffff70",2);ring(340,"#ffffff70",2);ring(332,"#eefaff42",1);
-  for(let i=0;i<120;i++){rect(-2,-405,i%5?3:6,i%5?18:43,i%5?"#ffffff83":ice);ctx.rotate(Math.PI/60)}
-  const dial=d.dial||{n:d.sets,label:d.sets===1?"SET LOGGED":"SETS LOGGED"},n=Math.min(dial.n,60);
-  for(let i=0;i<n;i++){ctx.beginPath();ctx.arc(0,0,310,-Math.PI/2+i*2*Math.PI/n,-Math.PI/2+(i+.9)*2*Math.PI/n);ctx.lineWidth=14;ctx.strokeStyle=ice;ctx.stroke()}
-  text(num(dial.n),0,74,308,white,459,"display","center");label(dial.label,0,156,ice,440,"center");
-  ctx.restore();
-  name(B-224,story?217:177,white);
-  rect(X,B-161,W,2,"#ffffff83");
-  (d.stats||[[d.volume?"KG LIFTED":"REPS",num(d.volume||d.reps)], [d.time?"DURATION":"LIFTS",d.time||d.rows.length],["NEW PBs",d.records.length]]).forEach(([k,v],i)=>{
-   const x=X+329*i;label(k,x,B-105,ice,295);text(v,x,B-6,94,white,290);
-  });grain(8);
- }else if(style==="pulse"){
-  const mint="#6dffd2",muted="#a4c9c4";
-  rect(0,0,1080,H,grad(0,0,850,H,[[0,"#133734"],[.68,"#061a1b"],[1,"#041011"]]));
-  header(white);name(T+(story?339:282),story?273:224,white);
-  const y=T+(story?458:380),base=B-576;
-  label(d.bars?d.bars.label:d.volume?"LOAD PER SET  /  KG":"REPS PER SET",X,y,mint,658);
-  const values=d.bars?d.bars.v:d.series.map(a=>d.volume?a.w:a.r),peak=Math.max(...values,d.bars?.001:1);
-  label(d.bars?d.bars.peak:"MAX "+num(peak),R,y,white,245,"right");
-  const width=W/values.length;
-  for(let j=0;j<5;j++)rect(X,base-j*(base-y-65)/4,W,1,"#b5efd445");
-  values.forEach((v,i)=>{
-   const h=Math.max(3,v/peak*(base-y-65));
-   rect(X+i*width,base-h,width*.79,h,grad(0,base-h,0,base,[[0,v===peak?"#fffef3":mint],[1,"#198d78"]]));
-  });
-  label("01",X,base+49,muted);label(String(d.bars?values.length:d.sets).padStart(2,"0"),R,base+49,muted,260,"right");
-  label(main.label,X,B-405,muted);
-  metric(main.v,main.unit,X,B-223,216,mint,white,W);
-  rect(X,B-160,W,2,"#a4c9c469");stats(B-104,white,muted);grain(7);
- }else if(style==="chrome"){
-  const cy=T+(story?528:404),size=story?1.13:.88;
-  const fog=ctx.createRadialGradient(540,cy,15,540,cy,875);
-  fog.addColorStop(0,"#596472");fog.addColorStop(.56,"#1f252c");fog.addColorStop(1,"#090a0e");
-  rect(0,0,1080,H,fog);header(white);
-  ctx.save();ctx.translate(540,cy);ctx.scale(size,size);ctx.translate(-245,-266);
-  const bp=new Path2D("M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z");
-  for(let i=20;i>0;i--){ctx.save();ctx.translate(i*.75,i);ctx.fillStyle=i>14?"#12141b":i>5?"#697683":"#222835";ctx.fill(bp,"evenodd");ctx.restore()}
-  ctx.fillStyle=grad(0,0,130,510,[[0,"#6c7989"],[.16,"#ffffff"],[.27,"#c7d8e8"],[.41,"#425569"],[.46,"#101720"],[.48,"#e3f7ff"],[.54,"#8495a5"],[.71,"#fbfdff"],[.88,"#526577"],[1,"#ccddee"]]);
-  ctx.fill(bp,"evenodd");ctx.lineWidth=2;ctx.strokeStyle="#ffffffdd";ctx.stroke(bp);ctx.restore();
-  text(d.name.toUpperCase(),540,B-399,story?186:148,white,W,"display","center");
-  text(d.hero?whole:num(d.volume||d.reps)+(d.volume?" KG LIFTED":" REPS"),540,B-264,102,"#c4d2df",W,"bold","center",1);
-  rect(X,B-179,W,2,"#ffffff50");stats(B-110,white,"#bdcbd7");grain(12);
- }else{
-  const red="#e63920";rect(0,0,1080,H,"#f2efe7");header(black);
-  rect(X,T+109,W,6,black);
-  name(T+(story?354:298),story?270:209,black);
-  const bar=T+(story?414:346);
-  rect(0,bar,1080,130,red);
-  text(d.hero?whole:d.volume?num(d.volume)+" KG":num(d.reps)+(d.reps===1?" REP":" REPS"),X,bar+91,84,white,429);
-  text(d.stats?d.stats[1][1]+" "+d.stats[1][0].replace(/^(PACE|AVG) /,""):[d.time,d.sets+(d.sets===1?" SET":" SETS")].filter(Boolean).join("   /   "),R,bar+84,53,white,442,"bold","right");
-  if(d.rows.length===1&&!d.cardio){
-   const row=d.rows[0],mid=(B+bar+130)/2;
-   stripes(X+10,mid-210,red);label(row.pb?"PERSONAL BEST":"BEST SET",X+86,mid-181,black);
-   font(122,"display");
-   const singleSize=Math.min(122,122*W*1.1/Math.max(1,ctx.measureText(row.name.toUpperCase()).width));
-   text(row.name.toUpperCase(),X,mid-54,singleSize,black,W);
-   text((row.w?num(row.w)+" KG":"BW")+" × "+row.r,X,mid+129,192,black,W);
-   rect(X,B-96,W,5,black);label("SESSION COMPLETE",X,B-23,black);
-   text(num(d.reps)+(d.reps===1?" REP":" REPS"),R,B-23,48,red,389,"display","right");
-   grain(12);return;
-  }
-  label(d.cardio?"SESSION":"EXERCISE",X,bar+215,black);if(!d.cardio)label("BEST SET",R,bar+215,black,260,"right");
-  const top=bar+245,end=B-96,shown=d.rows.slice(0,story?9:8);
-  const step=(end-top)/Math.max(d.cardio?6:1,shown.length),fs=Math.min(59,step*.55);
-  shown.forEach((row,i)=>{
-   const y=top+i*step;rect(X,y,W,2,"#c0bdb4");
-   const baseline=y+step*.5+fs*.35;
-   text(row.name,X,baseline,fs,black,row.pb?570:636,"label");
-   if(row.pb)text("PB",684,baseline,36,red,52);
-   text(row.text||(row.w?num(row.w)+" KG":"BW")+" × "+row.r,R,baseline,fs*.96,black,d.cardio?430:245,"bold","right");
-  });
-  rect(X,end,W,5,black);
-  const more=d.rows.length-shown.length;
-  label(d.cardio?d.records[0]?d.records[0].name.toUpperCase():"SESSION COMPLETE":more?"+"+more+" MORE EXERCISE"+(more===1?"":"S"):d.rows.length+" EXERCISE"+(d.rows.length===1?"":"S"),X,B-23,black,465);
-  text(d.records.length+" NEW PB"+(d.records.length===1?"":"s"),R,B-23,48,red,390,"display","right");
-  grain(12);
- }
+ function rod(g,x0,x1,y,r){const q=g.createLinearGradient(0,y-r,0,y+r);q.addColorStop(0,"rgba(120,180,225,.95)");q.addColorStop(.28,"rgba(240,252,255,1)");q.addColorStop(.55,"rgba(96,150,200,.95)");q.addColorStop(1,"rgba(14,40,86,.95)");g.save();g.shadowColor="rgba(2,8,24,.5)";g.shadowBlur=12;g.shadowOffsetY=4;g.fillStyle=q;g.fill(rounded(x0,y-r,x1-x0,2*r,r*.7));g.restore()}
+ /* the outer and inner edge of the track, with a little perspective: x, y and how near it is */
+ const OVAL=(()=>{const L=.74,per=4*L+TAU,at=(f,r)=>{let s=f*per,x,y;if(s<L)[x,y]=[s,r];else if((s-=L)<Math.PI)[x,y]=[L+r*Math.sin(s),r*Math.cos(s)];else if((s-=Math.PI)<2*L)[x,y]=[L-s,-r];else if((s-=2*L)<Math.PI)[x,y]=[-L-r*Math.sin(s),-r*Math.cos(s)];else[x,y]=[-L+s-Math.PI,r];const z=1/(1-.17*y);return [x*z,y*z,z]};return Array.from({length:240},(_,i)=>[...at(i/240,1),...at(i/240,.66)])})();
+
+ return {LIST,draw:(style,d,logo)=>DRAW[style](d,logo).canvas};
+})();
+/* the days trained in the week a workout belongs to, Monday first */
+function shareWeek(ts){
+ const day=t=>(new Date(t).getDay()+6)%7,monday=t=>{const m=new Date(t);m.setHours(0,0,0,0);m.setDate(m.getDate()-day(t));return +m},week=monday(ts),all=CV.everything().filter(s=>monday(s.ts)===week),days=Array(7).fill(false);
+ all.forEach(s=>{days[day(s.ts)]=true});days[day(ts)]=true;return {n:Math.max(1,all.length),days,at:day(ts)};
 }
-function openShareCard(session,best){
+/* what to draw for a lift: the plates that make up the weight, or a dumbbell */
+function shareGear(l){
+ const e={...(getE(l.id)||{}),id:l.id,n:l.name},kind=nKind(e);return {...l,kind,plates:kind==="db"?[]:nLoad(Math.max(0,(l.w-(kind==="bar"?pbFor(e)||0:0))/2)).slice(0,8)};
+}
+function openShareCard(session){
  if(!session)return;
- const data=session.act?CV.card(session,best):cardData(session);
+ const data=session.act?CV.card(session):cardData(session),kind=data.cardio?"cardio":"gym";
  if(!data.sets){toast("No logged sets to share");return}
+ const best=data.records.length?data.records:data.cardio?[]:data.rows.filter(l=>l.w>0).sort((a,b)=>b.w-a.w||b.r-a.r).slice(0,1),looks=CARDS.LIST[kind].filter(([k])=>k==="bar"?best.length:k==="map"?data.route:true);
+ if(!data.cardio)data.week=shareWeek(session.ts);
  sheet(`<div id="shareStudio">
- <h3>${data.cardio?data.records.length?"Share your best":"Share session":"Share workout"}</h3>
- <div class="scFrame"><img id="scArt" alt="Workout card preview"><span id="scStatus" role="status">Preparing image…</span></div>
- <div class="scOpts scStyles" aria-label="Card style"><button data-look="iron">Iron</button><button data-look="gold">Gold</button><button data-look="print">Print</button><button data-look="apex">Apex</button><button data-look="dial">Dial</button><button data-look="pulse">Pulse</button><button data-look="chrome">Chrome</button></div>
- <div class="scOpts" aria-label="Image format"><button data-size="1920">Story · 9:16</button><button data-size="1350">Feed · 4:5</button></div>
- <label id="scChoice" hidden>Featured PB<select>${data.records.map((r,i)=>'<option value="'+i+'">'+esc(r.name)+'</option>').join("")}</select></label>
- <div class="scDetails"><label><input type="checkbox" id="scDate" checked> Show date</label><span id="scDim"></span></div>
- <div class="sb"><button id="scSave" disabled>Save PNG</button><button id="scShare" class="red" disabled>Share</button></div>
+ <h3>${data.cardio?"Share session":"Share workout"}</h3>
+ <div class="scFrame ${kind}"><img id="scArt" alt="Your card, on a photo"><span id="scStatus" role="status">Making your card…</span></div>
+ <div class="scOpts scStyles" role="group" aria-label="Card">${looks.map(([k,n])=>`<button type="button" data-look="${k}">${k==="speed"?data.speed.name:n}</button>`).join("")}</div>
+ <label id="scChoice" hidden>Which best<select>${best.map((l,i)=>'<option value="'+i+'">'+esc(l.name)+'</option>').join("")}</select></label>
+ <p class="scHint" id="scHint"></p>
+ <div class="sb"><button type="button" id="scSave" disabled>Save</button><button type="button" id="scShare" hidden disabled>Share</button><button type="button" id="scCopy" class="red" disabled>Copy</button></div>
  </div>`);
- const root=$("#shareStudio"),art=$("#scArt"),status=$("#scStatus"),save=$("#scSave"),share=$("#scShare"),date=$("#scDate"),choice=$("#scChoice"),select=choice.querySelector("select");
- let look=data.cardio&&data.records.length?"gold":"iron",height=1920,revision=0,file=null,url="";
+ const root=$("#shareStudio"),art=$("#scArt"),status=$("#scStatus"),save=$("#scSave"),share=$("#scShare"),copy=$("#scCopy"),choice=$("#scChoice"),select=choice.querySelector("select"),kept=ls.get("gl-share",{})||{},canCopy=!!(navigator.clipboard?.write&&window.ClipboardItem);
+ copy.hidden=!canCopy;if(!canCopy)save.className=share.className="red";$("#scHint").textContent=canCopy?"See-through. Copy it, then paste it on your story.":"See-through, to go on top of your own photo.";
+ // a new best opens on the bar and a route on the map; otherwise the card you used last
+ let look=data.records.length?"bar":data.route&&!kept[kind]?"map":looks.some(([k])=>k===kept[kind])?kept[kind]:looks[0][0],revision=0,file=null,url="";
  const load=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src});
- const logos={},fonts=Promise.all(['italic 800','800','700'].map(w=>document.fonts.load(w+' 32px "Barlow Condensed"')));
- let background;
+ const mark=brandHeader.cloneNode(true);for(const part of mark.querySelectorAll("[fill]"))part.setAttribute("fill",part.getAttribute("fill").includes("--acc")?"#7eedff":"#ffffff");
+ const ready=Promise.all([load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(mark))),...['italic 800','700'].map(w=>document.fonts.load(w+' 32px "Barlow Condensed"'))]);
  function release(){if(url)URL.revokeObjectURL(url);url="";file=null}
  function dispose(){revision++;release();art.removeAttribute("src");observer.disconnect()}
  const observer=new MutationObserver(()=>{if(!root.isConnected||$("#sheet").classList.contains("hide"))dispose()});
  observer.observe($("#sheet"),{attributes:true,attributeFilter:["class"]});observer.observe($("#sheetIn"),{childList:true});
  async function update(){
   const id=++revision,style=look;
-  root.querySelectorAll("[data-look],[data-size]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.look===look||Number(b.dataset.size)===height)));
-  choice.hidden=look!=="gold"||data.records.length<2;
-  $("#scDim").textContent="1080 × "+height+" PNG";
-  release();save.disabled=share.disabled=true;art.hidden=true;status.textContent="Preparing image…";
+  root.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.look===look)));
+  choice.hidden=look!=="bar"||best.length<2;
+  release();save.disabled=share.disabled=copy.disabled=true;art.hidden=true;status.textContent="Making your card…";
   try{
-   const mark=brandHeader.cloneNode(true);
-   for(const part of mark.querySelectorAll("[fill]")){
-    const dark=style==="print"||style==="apex",green=part.getAttribute("fill").includes("--acc");
-    part.setAttribute("fill",style==="apex"?"#0a0b0d":style==="chrome"?"#efefef":style==="dial"?"#cefaff":style==="pulse"?"#6dffd2":green?(dark?"#e63920":style==="gold"?"#fbd48a":"#77effd"):dark?"#0a0b0d":"#ffffff");
-   }
-   const src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(mark));
-   const [logo,photo]=await Promise.all([logos[style]??=load(src),style==="iron"?(background??=load("brand/iron.webp")):null,fonts]);
-   if(id!==revision)return;
-   const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=height;
-   drawShare(canvas.getContext("2d"),{...data,date:date.checked?data.date:""},style,logo,photo,+select.value||0);
-   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+   const [logo]=await ready;if(id!==revision)return;
+   const canvas=CARDS.draw(style,style==="bar"?{...data,top:shareGear(best[+select.value||0])}:data,logo),blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
    canvas.width=canvas.height=1;
    if(id!==revision)return;
    if(!blob)throw Error();
-   file=new File([blob],"BothPlates-"+style+"-"+height+".png",{type:"image/png"});
+   file=new File([blob],"BothPlates-"+style+".png",{type:"image/png"});
    url=URL.createObjectURL(file);art.src=url;art.hidden=false;status.textContent="";
-   save.disabled=false;share.hidden=true;
-   try{share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}))}catch{}
-   share.disabled=false;
-  }catch(e){if(id===revision)status.textContent="Unable to render this card. Try another style."}
+   share.hidden=true;try{share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}))}catch{}
+   save.hidden=!share.hidden;save.disabled=share.disabled=copy.disabled=false;
+  }catch(e){if(id===revision)status.textContent="Couldn’t make this card. Try another one"}
  }
  root.addEventListener("click",event=>{
-  const b=event.target.closest("button");if(!b)return;
-  if(b.dataset.look){look=b.dataset.look;update()}
-  if(b.dataset.size){height=Number(b.dataset.size);update()}
+  const b=event.target.closest("[data-look]");if(!b)return;
+  look=b.dataset.look;ls.set("gl-share",{...(ls.get("gl-share",{})||{}),[kind]:look});update();
  });
- select.onchange=date.onchange=update;
+ select.onchange=update;
+ copy.onclick=async()=>{
+  if(!file)return;
+  try{await navigator.clipboard.write([new ClipboardItem({"image/png":file})]);toast("Copied. Paste it on your story")}
+  catch(e){toast("Couldn’t copy. Use "+(share.hidden?"Save":"Share")+" instead")}
+ };
  save.onclick=()=>{
   if(!file)return;
   const a=document.createElement("a");a.href=url;a.download=file.name;root.appendChild(a);a.click();a.remove();
@@ -7091,7 +7036,7 @@ function openShareCard(session,best){
  share.onclick=async()=>{
   if(!file)return;
   try{await navigator.share({files:[file]})}
-  catch(e){if(e.name!=="AbortError")toast("Sharing unavailable. Use Save PNG.")}
+  catch(e){if(e.name!=="AbortError")toast("Couldn’t share. Use Copy instead")}
  };
  update();
 }
@@ -7588,7 +7533,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=59,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=60,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9254,7 +9199,7 @@ function bar(t){
  $("#cvBarN").textContent=L.n+(p&&p.k!=="done"?" · "+PH[p.k].toLowerCase():on?"":" · paused");$("#cvBarT").textContent=K.clock(t);
 }
 /* ---- route maps. Off until the person turns them on. Each route has its own key, pk("gl-map-<session id>"), apart from the sessions, so it
-   is never in a backup code, a share card or the CSV. Streets are OpenStreetMap pictures: its server sees which area is being looked at,
+   is never in a backup code or the CSV, and a share card only gets its shape. Streets are OpenStreetMap pictures: its server sees which area is being looked at,
    not the line on top. Without a connection the line is still drawn, on a plain grid.
    Terms: https://operations.osmfoundation.org/policies/tiles/ (visible credit, nothing fetched ahead of time). To use another map
    company, change TILES. ---- */
@@ -9855,19 +9800,20 @@ DO.pb=b=>{
  <p class="mut">${pb.m?"From recorded splits, or a whole session of about this distance.":pb.by==="cont"?"The longest stretch without pausing. Interval sessions don’t count.":pb.by==="secs"?"Total moving time in one ride.":"From one session."}</p>${c.map((q,i)=>`<div class="recordEntry"><span>${recordDate(q)}<b>${K.pbText(pb,q.v,U())}</b></span><span>${esc(q.s.n)}</span><small>${i?"↑ "+K.pbGain(pb,q.v,c[i-1].v,U()):"First record"}</small></div>`).reverse().join("")}
  <div class="sb"><button type="button" data-c="detail" data-id="${esc(c.at(-1).s.id)}">See session</button><button type="button" class="red" data-c="sharePb" data-id="${esc(c.at(-1).s.id)}" data-k="${pb.k}">Share</button></div></div>`);
 };
-DO.sharePb=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)openShareCard(s,b.dataset.k)};
-/* What a share card may show. Notes, heart rate, weight and the route never leave the app. */
-function card(s,key){
- const a=A(s.act),d=s.dist?K.dist(s.dist,U(),a.pace):null,p=s.dist&&!s.iv?K.pace(s.secs,s.dist,a.pace,U()):null,won=K.newBests(C,s.id).filter(x=>!x.first||x.pb.k===key),day=new Date(s.ts);
- won.sort((x,y)=>(y.pb.k===key)-(x.pb.k===key)||(y.pb.m||0)-(x.pb.m||0));
- const rec=won.map(x=>({name:x.pb.n,text:K.pbText(x.pb,x.v,U()).toUpperCase(),pb:true})),W=weekView(s.ts),time=K.clock(s.secs);
- const rows=[["Time",time],["Distance",d&&K.txt(d)],[a.pace==="speed"?"Average speed":"Average pace",p&&K.txt(p)],["Rounds",s.iv&&String(s.iv.done??s.iv.rounds)],["Elevation gain",s.elev&&K.txt(K.elev(s.elev,U()))],["Floors",s.floors&&String(s.floors)],["Incline",s.inc&&s.inc+"%"],["Level",s.res&&!["row","skierg"].includes(s.act)&&String(s.res)],["Effort",s.rpe&&s.rpe+" / 10"]].filter(r=>r[1]).map(([name,text])=>({name,text}));
- const last=C.filter(x=>x.act===s.act&&x.ts<=s.ts).slice(0,10).reverse(),split=(s.laps||[]).map((l,i)=>[l[1]-(s.laps[i-1]?.[1]||0),l[0]-(s.laps[i-1]?.[0]||0)]).filter(x=>x[1]>0),top=split.slice().sort((x,y)=>x[0]/x[1]-y[0]/y[1])[0],topPace=top&&K.pace(...top,a.pace,U()),lapsOK=split.length>1&&topPace;
- return {cardio:true,name:s.n,date:day.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase(),time,sets:1,volume:0,reps:0,rows,records:rec,series:[],
-  hero:d?{label:"DISTANCE",v:d.v,unit:d.u.toUpperCase()}:{label:"TIME",v:time,unit:""},
-  stats:[d?["TIME",time]:["THIS WEEK",K.num(W.t.secs/60,0)+" MIN"],p?[a.pace==="speed"?"AVG "+p.u.toUpperCase():"PACE "+p.u.toUpperCase(),p.v]:s.iv?["ROUNDS",String(s.iv.done??s.iv.rounds)]:["SESSIONS",String(W.t.n)],["NEW PBs",String(K.newBests(C,s.id).filter(x=>!x.first).length)]],
-  dial:{n:Math.max(1,Math.round(s.secs/60)),label:Math.round(s.secs/60)===1?"MINUTE":"MINUTES"},
-  bars:lapsOK?{label:a.pace==="speed"?"SPEED PER SPLIT":"PACE PER SPLIT",v:split.map(x=>x[1]/x[0]),peak:"BEST "+topPace.v}:{label:last.length>1?"MINUTES, LAST "+last.length:"MINUTES",v:last.map(x=>x.secs/60),peak:"MAX "+K.num(Math.max(...last.map(x=>x.secs/60)),0)}};
+DO.sharePb=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)openShareCard(s)};
+/* What a share card may show. Notes, heart rate, weight and positions never leave the app. The Map card gets the shape of the route and nothing else:
+   it is moved, scaled to fit and stripped of where it was before the card sees it, because a map shows people where you live. */
+function routeShape(R,units){
+ R=R.filter(r=>r.p.length>1);if(K.routeLen(R)<100)return null;const P=R.flatMap(r=>r.p),c=Math.cos(P[0][0]*Math.PI/180),X=P.map(p=>p[1]*c),Y=P.map(p=>-p[0]),x0=X.reduce((a,b)=>Math.min(a,b)),y0=Y.reduce((a,b)=>Math.min(a,b)),w=X.reduce((a,b)=>Math.max(a,b))-x0,h=Y.reduce((a,b)=>Math.max(a,b))-y0,z=Math.max(w,h);if(!z)return null;
+ const at=p=>[(p[1]*c-x0)/z,(-p[0]-y0)/z],lines=[];for(const r of R){const l=r.p.map(at);if(r.joined&&lines.length)lines.at(-1).push(...l);else lines.push(l)}return {w:Math.max(w/z,.001),h:Math.max(h/z,.001),lines,units};
+}
+const SHARE_TOP={run:20,walk:8,ride:45,row:20,swim:5};
+function card(s){
+ const a=A(s.act),d=s.dist?K.dist(s.dist,U(),a.pace):null,p=s.dist&&!s.iv?K.pace(s.secs,s.dist,a.pace,U()):null,time=K.clock(s.secs),mins=s.secs/60;
+ const third=[s.elev&&[K.elev(s.elev,U()).v,K.elev(s.elev,U()).u+" up"],s.floors&&[String(s.floors),s.floors===1?"floor":"floors"],s.iv&&[String(s.iv.done??s.iv.rounds),"rounds"],s.rpe&&[String(s.rpe),"/ 10 effort"]].filter(Boolean),stats2=[[time,""],p&&[p.v,p.u],...third].filter(Boolean),hero2=d?[d.v,d.u]:[time,"",true];
+ /* with no distance there is no speed, so the dial shows how hard it felt, or the minutes out of an hour */
+ const speed=p?{name:"Speed",hero:[p.v,p.u],f:s.dist/s.secs*3.6/(SHARE_TOP[a.fam]||25),stats:[hero2,[time,""]]}:s.rpe?{name:"Effort",hero:[String(s.rpe),"/ 10 effort"],f:s.rpe/10,stats:[...(d?[hero2]:[]),[time,""],...third.filter(x=>x[1]!=="/ 10 effort")].slice(0,2)}:{name:"Minutes",hero:[String(Math.max(1,Math.round(mins))),"min"],f:mins/60,stats:d?[hero2]:third.slice(0,2)};
+ return {cardio:true,name:s.n||a.n,sets:1,records:[],clock:time,mins,hero2,stats2,speed,route:d?routeShape(mapOf(s),s.dist/(U()==="mi"?1609.344:1000)):null,laps:d?s.dist/400:Math.max(.1,mins/10)};
 }
 
 /* ---- Today ---- */
@@ -9995,7 +9941,8 @@ document.addEventListener("click",ev=>{
  const n=document.activeElement;if(n&&n!==document.body&&n.isConnected)return;
  (own&&!inSheet("*")?back&&back():here())?.focus({preventScroll:true});
 });
-return {get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
+const everything=()=>{const ids=new Set(S.map(s=>s.id));return [...S,...C.filter(s=>!ids.has(s.sid))]};
+return {everything,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
  count:()=>C.length,busy:()=>run()||counting>0,pack:()=>({CX:C,CS}),
  /* Restores a backup: sessions this phone doesn't have, and any settings it hasn't set. Returns how many sessions were added, or -1 when
     there was no room for them. */

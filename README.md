@@ -21,6 +21,15 @@ Open the address in Safari, tap **Share → Add to Home Screen**, and tap **Add*
 ## Sign in and your own plan
 The first time someone opens the app, a short questionnaire (age, height, weight, goal, experience, days a week, session length, equipment, focus areas, anything to go easy on) builds their plan and protein target. After that the app opens straight to their next workout. Each person gets their own profile with an optional 4-digit PIN, so two people can even share one phone. Use the round button at the top right to switch person, add a person, or redo the questions.
 
+## Share cards
+
+After a workout, tap **Share workout**, or open any session in History. Small see-through cards go on top of your own photo: **Copy** one, then paste it on your story.
+
+- **Gym:** Plate (everything you lifted, a light for each set), Bar (your best lift, loaded with the plates it takes), Session and Week.
+- **Cardio:** Map (the outline of your route, for GPS sessions with route maps on), Track (a line of light for each lap), Speed, Strip and Time.
+
+Cards are drawn on the phone. They never show notes, heart rate, body weight or where you were: the Map card has no streets or place names.
+
 ## Customise navigation
 
 The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub opens Cardio, Photos, 360 scans, History, Settings, Plate calculator, Coach, Rest timer, Personal bests and Achievements.
