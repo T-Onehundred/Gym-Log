@@ -36,14 +36,22 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 - **Colours.** Pictures are rendered in lime and tinted with `--nf`. Anything drawn inside a tinted box must also be lime (`#c1f832`), or it is tinted twice. Where the tint sits in a list with other filters use `--nfx`, because `none` is not allowed in a list.
 - In the light theme the Hub's rooms (medals, scans, photos, bests, history, cardio) stay dark, like Today and Plan. Settings and Progress are light.
 
+## Which phone it is on
+
+- `nDevice` is the first script in the page. It works out the phone before anything is drawn: the size that can really be seen, iPhone or Android, Home Screen or browser, and whether it is short of power. It measures instead of looking phones up, so new ones fit too. The iPhone names are only for the line at the bottom of Settings.
+- Use `nVH()` (or `nDevice.h`), never `innerHeight`. An app opened from an iPhone's Home Screen can be told at first that the screen is taller than it is (62 points on a Pro Max), which pushed the welcome off the bottom.
+- Classes on `<html>`: `d-ios d-android d-home d-short d-tall d-slim d-wide d-flat d-lite`. `nDevice.on` holds what to run when the size changes.
+- `d-lite` draws moving pictures less sharp and with half the sparks. It is set for phones with little memory, or when the start screen cannot keep up.
+- Everything is drawn for 440 points wide and scaled by `--k`. Below 650 points tall the lifting screen draws in, so the button that logs the set is always in view.
+
 ## Start screen
 
 - A bar with a plate at each end (`bar-00` to `bar-31`, `bar-lit`), the two halves of the name above it and the welcome below. The three are one group in the middle of the screen with room all round; on a short screen only the bar gets smaller.
-- One tap anywhere starts it. A second tap hurries it along. The first time each day it waits for the tap; after that it opens by itself, but never before the welcome can be read (`READ`, from the number of words). `gym.opened` holds the date. Half way through a workout it is skipped.
+- One touch anywhere starts it, and more touches change nothing. The first time each day it waits for the touch; after that it opens by itself, but never before the welcome can be read (`READ`, from the number of words). `gym.opened` holds the date. Half way through a workout it is skipped. The glow round the edge says the whole screen is the button.
 - When the halves of the name touch it is like splitting an atom, but no atom is ever drawn: the two words are the thing that splits. `nSeam` lights the join; the words press together and buckle, light and dust are dragged in, there is a breath of dark from `BREATH` to `SPLIT` seconds, and then `nBlast` (a small WebGL shader) runs a wave out from the join that takes the black away and throws the words apart. Then they fly up and meet again as the name at the top. All of it runs off one clock, `fx.t`. Without WebGL the black fades.
 - `nWelcome` writes the message from the log. It never says what is next, because the next screen does.
 - With reduced motion nothing moves: the plates are already on and there is a button.
-- `nVH` is the height to use, not `innerHeight`. An app opened from an iPhone's Home Screen can be told at first that the screen is taller than it is (62 points on a Pro Max), which pushed the welcome off the bottom.
+- It listens on the whole window and goes when the finger lands. It needs only the first picture to start, and slides on whichever pictures have arrived (`bar-00`, `bar-31`, then the ones that halve the gaps).
 
 ## Hub rail
 

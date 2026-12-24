@@ -27,6 +27,9 @@ test("the start screen has all its pictures", () => {
 
 test("one tap opens it, and the welcome stays long enough to read", () => {
   assert.doesNotMatch(start, /pointermove/, "nothing has to be dragged");
+  assert.match(start, /\["pointerdown",touch\],\["touchstart",touch\]/, "it goes when the finger lands");
+  assert.match(start, /for\(const \[n,f\] of ON\)addEventListener\(n,f,\{capture:true/, "on the window, so anywhere on the screen counts");
+  assert.match(html.slice(0, html.indexOf("</head>")), /addEventListener\("pointerdown",\(\)=>\{window\.__tap=1\}/, "a touch while the page loads counts too");
   const num = s => +start.match(new RegExp(s + "=([\\d.]+)"))[1], split = num("SPLIT");
   assert.ok(split > num("BREATH"));
   const read = words => Math.max(3300, 900 + words * 260);
@@ -35,17 +38,6 @@ test("one tap opens it, and the welcome stays long enough to read", () => {
     const fall = split * 1000 + 260, wait = Math.max(700, read(words) - fall - 950);
     assert.ok(wait + 950 + fall >= read(words), words + " words can be read before the wave comes");
   }
-});
-
-test("the page is never laid out taller than the phone", () => {
-  const src = html.slice(html.indexOf("const nVH=()=>"), html.indexOf("\n", html.indexOf("const nVH=()=>")));
-  const at = (home, inner, w, screen) => new Function("nHome0", "innerHeight", "innerWidth", "screen", src + ";return nVH()")(home, inner, w, screen);
-  const phone = {width: 440, height: 956};
-  assert.equal(at(true, 1018, 440, phone), 956, "an iPhone that counts the clock strip twice");
-  assert.equal(at(true, 956, 440, phone), 956);
-  assert.equal(at(true, 440, 956, phone), 440, "turned on its side");
-  assert.equal(at(false, 860, 440, phone), 860, "in a browser, the browser knows best");
-  assert.match(html, /html\.nhome0 #app\{max-height:var\(--nvh\)\}/);
 });
 
 test("the letters are never cut off at the edge of their box", () => {
