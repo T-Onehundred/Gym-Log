@@ -1293,11 +1293,12 @@ button.wp:active{transform:scale(.94)}
 #photoBody .spTips{color:var(--silver);font-size:.94rem;line-height:1.45;padding-left:20px;margin:14px 0}
 #photoBody .spTips li{margin:7px 0;padding-left:3px}
 #photoBody .spTips li::marker{color:var(--acc);font-weight:700}
-#photoBody .spStage{height:min(58dvh,150vw,680px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#photoBody .spStage:not(.two){width:auto;max-width:100%;aspect-ratio:var(--ar,.5625);margin-inline:auto}
+#photoBody .spStage{height:min(51dvh,calc((100vw - 2*var(--pad))/var(--ar,.5625)),700px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #photoBody .spStage:active{cursor:grabbing}
 #photoBody .spStage:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #photoBody .spStage canvas{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#photoBody .spStage.check{height:min(43dvh,110vw,520px);position:sticky;top:0;z-index:2}
+#photoBody .spStage.check{height:min(43dvh,calc((100vw - 2*var(--pad))/var(--ar,.5625)),520px);position:sticky;top:0;z-index:2}
 #photoBody .spStage.two{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:auto}
 #photoBody .spStage.two canvas{width:auto;height:min(57dvh,calc((50vw - 19px)*15/7));max-width:100%;aspect-ratio:7/15;object-fit:cover;margin-left:auto}
 #photoBody .spStage.two canvas+canvas{margin:0 auto 0 0}
@@ -1314,7 +1315,7 @@ button.wp:active{transform:scale(.94)}
 #photoBody .spNudge button{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--s2);color:var(--acc);box-shadow:inset 0 0 0 1px var(--line)}
 #photoBody .spNudge button .ic{width:18px;height:18px}
 #photoBody .spNudge output{min-width:52px;text-align:center}
-#photoBody .spLive{height:min(54dvh,150vw,720px)}
+#photoBody .spLive{height:min(62dvh,calc((100vw - 2*var(--pad))/var(--ar,.5625)),780px);width:auto;max-width:100%;aspect-ratio:var(--ar,.5625);margin-inline:auto}
 #photoBody .spGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 #photoBody .spGrid img{aspect-ratio:9/14}
 #photoBody .spGrid time{font-size:.8rem;padding:9px 2px;text-align:center;white-space:nowrap}
@@ -2785,6 +2786,7 @@ html.nlogo #ttl svg{opacity:0}
 .spLive.rolling .spGuide img{opacity:0}
 .npace{position:absolute;z-index:3;right:0;bottom:8px;height:46%;width:auto;filter:drop-shadow(0 0 1px var(--acc)) drop-shadow(0 6px 14px rgba(0,0,0,.8));pointer-events:none;opacity:0;transition:opacity .4s}
 .spLive.rolling .npace{opacity:1}
+#photoBody .spLive .spCount.on{place-content:end start;text-align:left;padding:0 39% 24px 16px}#photoBody .spLive .spCount.on span{font-size:1.6rem}
 .nlapB{display:grid;grid-template-columns:54px 1fr 24px;gap:14px;align-items:center;width:100%;margin:0 0 14px;padding:12px 16px 12px 12px;border-radius:18px;text-align:left;color:#fff}
 .nlapB img{width:54px;height:54px;filter:var(--nf)}.nlapB b{display:block;font:italic 800 1.5rem/1 var(--fh);text-transform:uppercase}.nlapB small{font-size:.98rem;color:#d3d8ce}.nlapB .ic{color:var(--acc)}
 .nlap h3{padding:0 50px 0 0}.nlf{position:relative;width:min(100%,calc(330px*var(--k)));margin:6px auto 0;border-radius:10px;overflow:hidden;border:3px solid #2a2d2e;box-shadow:0 0 34px color-mix(in srgb,var(--acc) 22%,transparent)}
@@ -5610,11 +5612,17 @@ $("#v-settings").addEventListener("click",event=>{
 function savedFoodSummary(){const n=ls.get(pk("gl-mealplan"),null)?.foods?.likes?.length;return n?n+" selected · Edit preferences":"Choose from 131 foods"}
 /* 360 scans: a film of one slow turn becomes stills that spin under a finger. The sums sit here, apart from the screens, so the tests can run them. */
 const SPIN=(()=>{
- const KEEP=36,LEAST=12,TURN=16,TAIL=4,RATE=5,TALL=960,GW=30,GH=54,SIDES=["Front","Left side","Back","Right side"];
+ const KEEP=72,LEAST=24,TURN=16,TAIL=4,RATE=10,READ=7,TALL=960,GW=30,GH=54,SIDES=["Front","Left side","Back","Right side"];
  const wrap=(x,n)=>(x%n+n)%n;
- // Which still shows this many degrees of turn. Someone turning to their right (dir 1) shows the camera their left side first.
- const at=(s,deg)=>wrap(Math.round(s.front+s.dir*wrap(deg,360)/360*s.n),s.n);
- const angle=(s,i)=>wrap((i-s.front)*s.dir*360/s.n,360);
+ // Where this many degrees of turn falls among the stills: 4.5 is halfway from the fifth to the sixth. Someone turning to their right (dir 1) shows
+ // the camera their left side first. s.at, when a scan has it, says how far round each still was really taken, from 0 to 1.
+ const where=(s,deg)=>{
+  const u=s.dir*wrap(deg,360)/360;if(!s.at)return wrap(s.front+u*s.n,s.n);
+  const x=wrap(s.at[s.front]+u,1);let i=0,j=s.n;while(j-i>1){const m=(i+j)>>1;s.at[m]<=x?i=m:j=m}
+  return i+(x-s.at[i])/((i+1<s.n?s.at[i+1]:1)-s.at[i]||1);
+ };
+ const at=(s,deg)=>wrap(Math.round(where(s,deg)),s.n);
+ const angle=(s,i)=>s.at?wrap((s.at[i]-s.at[s.front])*s.dir*360,360):wrap((i-s.front)*s.dir*360/s.n,360);
  const side=deg=>SIDES[Math.round(wrap(deg,360)/90)%4];
  // Evenly timed stills across the turn. The last one shows the same view as the first, so it is left out.
  function pick(times,from,to,most=KEEP){
@@ -5656,8 +5664,139 @@ const SPIN=(()=>{
  }
  // The middle of the picture, no wider than three quarters of its height and no taller than it needs to be.
  function fit(w,h){const sw=Math.min(w,h*.75),k=Math.min(1,TALL/h);return {sx:(w-sw)/2,sw,w:Math.max(2,Math.round(sw*k)),h:Math.max(2,Math.round(h*k))}}
- return {KEEP,LEAST,TURN,TAIL,RATE,GW,GH,SIDES,wrap,at,angle,side,pick,turn,fit};
+ return {KEEP,LEAST,TURN,TAIL,RATE,READ,GW,GH,SIDES,wrap,where,at,angle,side,pick,turn,fit};
 })();
+
+/* In-between pictures for anything that turns. Two neighbouring pictures are compared to see how far each part moved (flow), then the
+   graphics chip slides both of them to meet at any point between. So a spin glides at the screen's own speed instead of jumping from
+   picture to picture. Without WebGL the two are faded into each other. */
+const TWEEN=(()=>{
+ const GX=60,GY=100,FH=128;let cv=null,g=null,pr,U,at,quad,idx,count;
+ /* How far things moved from a to b, halfway between them. Someone turning in front of a still camera moves almost entirely sideways, so
+    first every spot tries each sideways step (up to R) and neighbours have to agree unless there is an edge; then a finer pass settles the
+    fractions and the little there is up and down.
+    Cut-out figures have nothing behind them, marked with values over 290. A thin arm crossing nothing could just as well have vanished and
+    come back, so matching nothing with nothing costs a little and the arm wins. */
+ function flow(a,b,w,h,R){
+  const n=w*h,D=2*R+1,cost=new Float32Array(n*D),sum=new Float32Array(n*D),T=new Float32Array(n);
+  const blur=(s,r)=>{const q=2*r+1;for(let y=0;y<h;y++){const o=y*w;let m=s[o]*r;for(let x=0;x<r;x++)m+=s[o+x];for(let x=0;x<w;x++){m+=s[o+Math.min(w-1,x+r)];T[o+x]=m/q;m-=s[o+Math.max(0,x-r)]}}
+   for(let x=0;x<w;x++){let m=T[x]*r;for(let y=0;y<r;y++)m+=T[y*w+x];for(let y=0;y<h;y++){m+=T[Math.min(h-1,y+r)*w+x];s[y*w+x]=m/q;m-=T[Math.max(0,y-r)*w+x]}}return s};
+  const pick=(s,x,y)=>{x=x<0?0:x>w-1.001?w-1.001:x;y=y<0?0:y>h-1.001?h-1.001:y;const i=x|0,j=y|0,p=x-i,q=y-j,o=j*w+i;return (s[o]*(1-p)+s[o+1]*p)*(1-q)+(s[o+w]*(1-p)+s[o+w+1]*p)*q};
+  const slope=s=>{const o=new Float32Array(n);for(let y=0;y<h;y++)for(let x=0;x<w;x++)o[y*w+x]=s[y*w+Math.min(w-1,x+1)]-s[y*w+Math.max(0,x-1)];return o},ga=slope(a),gb=slope(b),C=new Float32Array(n);
+  for(let d=0;d<D;d++){const s=(d-R)/2,f=Math.floor(s),p=s-f;
+   for(let y=0;y<h;y++)for(let x=0,o=y*w;x<w;x++){const l=x-s,r=x+s,l0=Math.floor(l),r0=Math.floor(r),lp=l-l0,rp=r-r0,c=v=>v<0?0:v>=w?w-1:v,i0=o+c(l0),i1=o+c(l0+1),j0=o+c(r0),j1=o+c(r0+1);
+    const pa=a[i0]*(1-lp)+a[i1]*lp,pb=b[j0]*(1-rp)+b[j1]*rp;C[o+x]=(pa>290&&pb>290?32:0)+Math.min(46,Math.abs(pa-pb))+.8*Math.min(36,Math.abs(ga[i0]*(1-lp)+ga[i1]*lp-gb[j0]*(1-rp)-gb[j1]*rp))}
+   blur(C,1);const still=.06*Math.abs(d-R);for(let i=0;i<n;i++)cost[i*D+d]=C[i]+still}
+  // agree with the neighbours: from the left, the right, above and below
+  const line=(i0,step,len)=>{const p=new Float32Array(D),q=new Float32Array(D);let m=0,g0=0;for(let k=0,i=i0;k<len;k++,i+=step){const g1=(a[i]+b[i])/2,P2=16+50/(1+Math.abs(g1-g0)/9);g0=g1;let mm=1e9;
+    for(let d=0;d<D;d++){let v=p[d];if(d&&p[d-1]+4<v)v=p[d-1]+4;if(d<D-1&&p[d+1]+4<v)v=p[d+1]+4;if(m+P2<v)v=m+P2;v+=cost[i*D+d]-m;q[d]=v;sum[i*D+d]+=v;if(v<mm)mm=v}p.set(q);m=mm}};
+  for(let y=0;y<h;y++){line(y*w,1,w);line(y*w+w-1,-1,w)}for(let x=0;x<w;x++){line(x,w,h);line((h-1)*w+x,-w,h)}
+  let u=new Float32Array(n),v=new Float32Array(n);
+  for(let i=0;i<n;i++){let m=1e9,k=0;for(let d=0;d<D;d++)if(sum[i*D+d]<m){m=sum[i*D+d];k=d}let f=0;if(k&&k<D-1){const l=sum[i*D+k-1],r=sum[i*D+k+1],q=l+r-2*m;if(q>1e-3)f=Math.max(-.5,Math.min(.5,(l-r)/2/q))}u[i]=k-R+f}
+  // specks that disagree with everything round them are mistakes: take the middle value of each neighbourhood, twice
+  const K=new Float32Array(25),mid=(s,r)=>{const o=new Float32Array(n);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=0;for(let j=Math.max(0,y-r);j<=y+r&&j<h;j++)for(let i=Math.max(0,x-r);i<=x+r&&i<w;i++){const t=s[j*w+i];let k=m++;while(k&&K[k-1]>t){K[k]=K[k-1];k--}K[k]=t}o[y*w+x]=K[m>>1]}return o};
+  u=mid(mid(u,2),2);
+  const M=new Float32Array(n),E=new Float32Array(n),xx=new Float32Array(n),yy=new Float32Array(n),xy=new Float32Array(n),xt=new Float32Array(n),yt=new Float32Array(n);
+  for(let k=0;k<3;k++){
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,p=pick(a,x-u[i]/2,y-v[i]/2),q=pick(b,x+u[i]/2,y+v[i]/2);M[i]=(p+q)/2;E[i]=q-p}
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,gx=(M[y*w+Math.min(w-1,x+1)]-M[y*w+Math.max(0,x-1)])/2,gy=(M[Math.min(h-1,y+1)*w+x]-M[Math.max(0,y-1)*w+x])/2,s=1/(1+Math.abs(E[i])/14);xx[i]=gx*gx*s;yy[i]=gy*gy*s;xy[i]=gx*gy*s;xt[i]=gx*E[i]*s;yt[i]=gy*E[i]*s}
+   for(const s of [xx,yy,xy,xt,yt])blur(s,1);
+   for(let i=0;i<n;i++){const p=xx[i]+8,q=yy[i]+14,d=p*q-xy[i]*xy[i];u[i]-=Math.max(-.5,Math.min(.5,(q*xt[i]-xy[i]*yt[i])/d));v[i]-=Math.max(-.5,Math.min(.5,(p*yt[i]-xy[i]*xt[i])/d))}
+   blur(v,1);if(k<2)u=mid(u,1)}
+  blur(u,1);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;E[i]=Math.abs(pick(b,x+u[i]/2,y+v[i]/2)-pick(a,x-u[i]/2,y-v[i]/2))}blur(E,1);
+  // onto the mesh the graphics chip bends: movement as a share of the picture, and how badly the two still disagree
+  const o=new Float32Array((GX+1)*(GY+1)*3);let k=0;
+  for(let j=0;j<=GY;j++)for(let i=0;i<=GX;i++){const x=i/GX*w-.5,y=j/GY*h-.5;o[k++]=pick(u,x,y)/w;o[k++]=pick(v,x,y)/h;o[k++]=Math.min(1,Math.max(0,pick(E,x,y)-5)/22)}
+  return o;
+ }
+ /* The sums run on a thread of their own, so they never hold up what is moving. Where that isn't allowed they run here, one pair at a time. */
+ let hand=null,asked=0;const due=new Map();
+ function measure(a,b,R){
+  if(hand===null)try{
+   const u=URL.createObjectURL(new Blob([`const GX=${GX},GY=${GY};${flow};onmessage=e=>{const [k,a,b,w,h,R]=e.data;let o=null;try{o=flow(a,b,w,h,R)}catch(x){}postMessage([k,o],o?[o.buffer]:[])}`],{type:"text/javascript"}));
+   hand=new Worker(u);hand.onmessage=e=>{const f=due.get(e.data[0]);due.delete(e.data[0]);f?.(e.data[1])};hand.onerror=()=>{hand=false;for(const f of due.values())f(undefined);due.clear()};
+  }catch(e){hand=false}
+  if(!hand)return Promise.resolve(flow(a.o,b.o,a.W,a.H,R));
+  return new Promise(ok=>{const k=++asked;due.set(k,o=>ok(o===undefined?flow(a.o,b.o,a.W,a.H,R):o));hand.postMessage([k,a.o,b.o,a.W,a.H,R])});
+ }
+ function init(){
+  if(g||g===false)return !!g;
+  try{
+   cv=document.createElement("canvas");g=cv.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,preserveDrawingBuffer:false})||false;if(!g)return false;
+   const sh=(t,s)=>{const q=g.createShader(t);g.shaderSource(q,s);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(q));return q};
+   pr=g.createProgram();
+   g.attachShader(pr,sh(g.VERTEX_SHADER,"attribute vec2 p;attribute vec3 f;varying vec2 v;varying vec3 m;void main(){v=p;m=f;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}"));
+   g.attachShader(pr,sh(g.FRAGMENT_SHADER,"precision highp float;varying vec2 v;varying vec3 m;uniform sampler2D A,B;uniform float t;void main(){vec4 a=texture2D(A,v-t*m.xy),b=texture2D(B,v+(1.-t)*m.xy);float s=mix(1.,.34,m.z);gl_FragColor=mix(a,b,clamp((t-.5)/s+.5,0.,1.));}"));
+   g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error(g.getProgramInfoLog(pr));g.useProgram(pr);
+   U={A:g.getUniformLocation(pr,"A"),B:g.getUniformLocation(pr,"B"),t:g.getUniformLocation(pr,"t")};at={p:g.getAttribLocation(pr,"p"),f:g.getAttribLocation(pr,"f")};g.uniform1i(U.A,0);g.uniform1i(U.B,1);
+   const P=new Float32Array((GX+1)*(GY+1)*2),I=new Uint16Array(GX*GY*6);let k=0;for(let j=0;j<=GY;j++)for(let i=0;i<=GX;i++){P[k++]=i/GX;P[k++]=j/GY}
+   k=0;for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const q=j*(GX+1)+i;I[k++]=q;I[k++]=q+1;I[k++]=q+GX+1;I[k++]=q+1;I[k++]=q+GX+2;I[k++]=q+GX+1}
+   count=I.length;quad=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,quad);g.bufferData(g.ARRAY_BUFFER,P,g.STATIC_DRAW);idx=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,idx);g.bufferData(g.ELEMENT_ARRAY_BUFFER,I,g.STATIC_DRAW);
+   g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+   cv.addEventListener("webglcontextlost",e=>{e.preventDefault();g=null});
+  }catch(e){g=false}
+  return !!g;
+ }
+ const small=document.createElement("canvas"),sx=small.getContext("2d",{willReadFrequently:true});
+ /* n pictures round a full turn. load(i) gives picture i, or a promise of it; ready() is called when something better can be drawn. */
+ return (n,load,{ready=()=>{},keep=10}={})=>{
+  const pics=new Map(),greys=new Map(),flows=new Map(),tex=new Map();let gone=false,busy=0,near=0,gl=null,lone=0;
+  const wrap=i=>(i%n+n)%n,size=p=>[p.naturalWidth||p.width,p.naturalHeight||p.height];
+  const drop=i=>{const p=pics.get(i);pics.delete(i);p?.im?.close?.();const t=tex.get(i);tex.delete(i);if(t&&gl===g&&g)g.deleteTexture(t)};
+  const far=i=>{const d=Math.abs(i-near)%n;return Math.min(d,n-d)};
+  function want(i,then){
+   i=wrap(i);let p=pics.get(i);
+   if(!p){p={im:null,after:[]};pics.set(i,p);Promise.resolve(load(i)).then(im=>{if(gone||pics.get(i)!==p){im?.close?.();return}p.im=im;p.after.forEach(f=>f(im));p.after=[];if(far(i)<2)ready()}).catch(()=>{if(pics.get(i)===p)pics.delete(i)})}
+   if(then)p.im?then(p.im):p.after.push(then);
+   return p.im;
+  }
+  // forget pictures far from the one on screen: each takes a few megabytes once opened
+  const trim=()=>{if(pics.size>keep)for(const i of [...pics.keys()].sort((a,b)=>far(b)-far(a))){if(pics.size<=keep||far(i)<4)break;if(pics.get(i).im)drop(i)}};
+  function grey(i,im){
+   if(greys.has(i))return greys.get(i);const [w,h]=size(im),H=FH,W=Math.max(24,Math.round(FH*w/h));if(small.width!==W||small.height!==H){small.width=W;small.height=H}
+   sx.clearRect(0,0,W,H);sx.drawImage(im,0,0,W,H);const d=sx.getImageData(0,0,W,H).data,o=new Float32Array(W*H);let m=0,cut=0;for(let k=0;k<o.length;k++){const f=d[k*4+3]/255;if(f<.5)cut++;m+=o[k]=f*(d[k*4]*.3+d[k*4+1]*.6+d[k*4+2]*.1)+(1-f)*300}
+   if(!cut){m/=o.length;for(let k=0;k<o.length;k++)o[k]-=m}
+   const r={o,W,H};greys.set(i,r);return r;
+  }
+  // work out the movement for one pair at a time, nearest first, between frames
+  function work(){
+   if(gone||busy||flows.size>=n||!init())return;let i=-1,b=1e9;for(let k=0;k<n;k++)if(!flows.has(k)){const d=(k-near+n)%n,e=Math.min(d,(n-d)*1.6);if(e<b){b=e;i=k}}if(i<0)return;
+   busy=1;const j=wrap(i+1);let left=2;const both=()=>{if(--left||gone)return;const a=greys.get(i),b=greys.get(j),end=f=>{if(gone||flows.has(i))return;busy=0;flows.set(i,f);trim();if(far(i)<2)ready();work()};if(!a||!b||a.W!==b.W||a.H!==b.H)return end(null);measure(a,b,Math.max(4,Math.min(14,Math.ceil(FH*.27*2*Math.PI/n)+2))).then(end,()=>end(null))};
+   for(const k of [i,j])if(greys.has(k))both();else want(k,im=>{grey(k,im);both()});
+   clearTimeout(lone);lone=setTimeout(()=>{if(busy&&!gone&&!flows.has(i)){busy=0;flows.set(i,null);work()}},8000);
+  }
+  function texture(i,im){
+   let t=tex.get(i);if(t)return t;t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);
+   for(const [a,b] of [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);tex.set(i,t);return t;
+  }
+  let was=0;
+  return {
+   n,flows,
+   /* how big the pictures are, once one is here */
+   shape(pos){near=Math.floor(wrap(pos))%n;const im=want(near)||want(near+1)||[...pics.values()].find(p=>p.im)?.im;return im?size(im):null},
+   /* draws position pos (a picture number, with a fraction for between) into a box. False if nothing has arrived yet. */
+   draw(c,pos,x,y,w,h,alpha=1){
+    pos=wrap(pos);const go=pos>=was?1:-1;was=pos;let i=Math.floor(pos),t=pos-i;if(i>=n)i=0;const j=wrap(i+1);near=i;
+    let a=want(i),b=t>.002?want(j):null;for(let k=1;k<4;k++)want(i+(go>0?1+k:-k));trim();work();
+    if(!a&&!b){for(let k=1;k<n/2;k++){const q=pics.get(wrap(i+k))?.im||pics.get(wrap(i-k))?.im;if(q){a=q;break}}if(!a)return false}
+    const o=c.globalAlpha;c.globalAlpha=o*alpha;
+    if(!a||!b||t<.002){c.drawImage(a||b,x,y,w,h);c.globalAlpha=o;return true}
+    if(init()&&flows.get(i))try{
+     if(gl!==g){tex.clear();gl=g}const [W,H]=size(a);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}g.viewport(0,0,W,H);g.useProgram(pr);
+     g.activeTexture(g.TEXTURE2);const ta=texture(i,a),tb=texture(j,b);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,ta);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,tb);g.uniform1f(U.t,t);
+     g.bindBuffer(g.ARRAY_BUFFER,quad);g.enableVertexAttribArray(at.p);g.vertexAttribPointer(at.p,2,g.FLOAT,false,0,0);
+     let f=flows.get(i);if(f instanceof Float32Array){const q=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,q);g.bufferData(g.ARRAY_BUFFER,f,g.STATIC_DRAW);f={q,on:g,raw:f};flows.set(i,f)}else if(f.on!==g){flows.set(i,f.raw);c.globalAlpha=o;return this.draw(c,pos,x,y,w,h,alpha)}
+     g.bindBuffer(g.ARRAY_BUFFER,f.q);g.enableVertexAttribArray(at.f);g.vertexAttribPointer(at.f,3,g.FLOAT,false,0,0);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,idx);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawElements(g.TRIANGLES,count,g.UNSIGNED_SHORT,0);
+     c.drawImage(cv,x,y,w,h);c.globalAlpha=o;return true}catch(e){}
+    // not worked out yet: fade, but quickly, so it never looks doubled for long
+    c.drawImage(a,x,y,w,h);c.globalAlpha=o*alpha*Math.max(0,Math.min(1,(t-.5)/.5+.5));c.drawImage(b,x,y,w,h);c.globalAlpha=o;return true;
+   },
+   stop(){gone=true;clearTimeout(lone);for(const i of [...pics.keys()])drop(i);if(gl===g&&g)for(const f of flows.values())if(f?.q)g.deleteBuffer(f.q);flows.clear();greys.clear()}
+  }};
+})();
+/* a stored picture, opened off to the side so the screen never waits for it */
+TWEEN.open=blob=>{const slow=()=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(blob);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(Error("Picture"))};i.src=u});return window.createImageBitmap?createImageBitmap(blob).catch(slow):slow()};
 
 /* Progress photos are profile-local, separate from workout data and backup codes. */
 function bpMark(){
@@ -5919,13 +6058,40 @@ const progressPhotos=(()=>{
    const a=document.createElement("a");a.href=$("#photoBody .phShare").src;a.download=cardName;a.click();
   }catch(e){if(e.name!=="AbortError")error("Press and hold the preview to save the card.")}
  }
+ /* The camera, standing up. An iPhone reads width and height off its sideways sensor and turns the picture afterwards, so asking for a tall
+    picture can bring a wide one, and now and then it comes out sideways whatever was asked. So look at the picture itself, and ask another way
+    until it is upright. If it never is, the frame shows the upright middle of it, which is also what a scan keeps. */
+ let askedFor=0;
+ const heldUp=()=>matchMedia("(pointer:coarse)").matches&&innerHeight>innerWidth,quit=media=>media?.getTracks().forEach(t=>t.stop());
+ async function shapeOf(media){
+  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");
+  v.style.cssText="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none";root.append(v);
+  try{
+   v.srcObject=media;v.play().catch(()=>{});
+   for(let i=0;i<50&&!v.videoWidth;i++)await new Promise(ok=>setTimeout(ok,50));
+   await new Promise(ok=>setTimeout(ok,280)); // the first pictures can arrive before the phone has turned them
+   return [v.videoWidth,v.videoHeight];
+  }finally{v.srcObject=null;v.remove()}
+ }
+ async function uprightCamera(facing,long,short,live){
+  const a={width:{ideal:long},height:{ideal:short}},sizes=[a,{width:{ideal:short},height:{ideal:long}},a,{}];let media=null;
+  const ask=k=>navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},frameRate:{ideal:30},...sizes[k]},audio:false});
+  for(let i=0;i<sizes.length;i++){
+   const k=(askedFor+i)%sizes.length;quit(media);
+   try{media=await ask(k)}catch(e){if(!i)throw e;media=await ask(askedFor);return media}
+   if(!live())return media;
+   const [w,h]=await shapeOf(media);
+   if(!live()||!heldUp()||h>=w){if(heldUp())askedFor=k;return media}
+  }
+  return media;
+ }
  async function ghostCamera(index){
   const active=++cycle;
   release();
   draw(phBack("Match pose")+loadingBP("Starting camera…"));
   try{
-   const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:prefs.camera},width:{ideal:1440},height:{ideal:1920}},audio:false});
-   if(active!==cycle||document.hidden){media.getTracks().forEach(t=>t.stop());return}
+   const media=await uprightCamera(prefs.camera,1920,1440,()=>active===cycle&&!document.hidden);
+   if(active!==cycle||document.hidden){quit(media);return}
    stream=media;
    const front=(media.getVideoTracks()[0].getSettings().facingMode||prefs.camera)==="user";
    draw(phBack("Match pose")+`<div class="phFrame"><video id="phLive" muted playsinline autoplay class="${front?"front":""}" style="object-fit:contain"></video>
@@ -5962,7 +6128,7 @@ const progressPhotos=(()=>{
     A section of its own in the Hub that shares this gallery's rules: saved on this device, behind the photo PIN, covered when photos are hidden, never in backup codes.
     They have their own database, so an older version of the app can still open the photos. */
  const film=$("#photoFilm"),spinName=name.replace("photos","spins"),spins=(mode,run)=>store(mode,run,spinName);
- const spinNote='<p class="photo-info">'+ic("phone")+'<span>360 scans stay in this browser on this device, and only the pictures are kept, 3 to 4 MB a scan. Backup codes exclude them.</span></p>';
+ const spinNote='<p class="photo-info">'+ic("phone")+'<span>360 scans stay in this browser on this device, and only the pictures are kept, 6 to 8 MB a scan. Backup codes exclude them.</span></p>';
  const spinArt=`<svg viewBox="-210 -30 1260 1130" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="15" stroke-linecap="round"><path opacity=".3" d="M96 905C-60 935-122 975-88 1010 -20 1078 214 1088 420 1088s440-10 508-78c34-35-28-75-184-105"/><path d="M96 905C-60 935-122 975-88 1010-52 1046 22 1066 120 1077M62 1022l62 55-70 45" transform="translate(0 -34)"/></g>${pairArt.match(/<path fill="currentColor"[^>]*>/)[0]}</svg>`;
  const spinBack=(title,to="spins",label="All scans")=>`<div class="photo-heading"><button class="photo-link" data-photo="${to}">${ic("left")}${label}</button><h2>${title}</h2></div>`;
  // Kept as plain bytes: Safari can refuse or lose Blobs kept in a database.
@@ -5972,7 +6138,7 @@ const progressPhotos=(()=>{
  const readScans=()=>spins("readonly",(rows,_,done)=>{const all=rows.getAll();all.onsuccess=()=>done(newest(all.result))}).catch(()=>null);
  let scans=null,spinDraft=null,spinHeld=null,spinTimer=0,spinFrame=0,spinOn=false,spinWait=10,stage=null;
  function stopSpin(){
-  clearInterval(spinTimer);cancelAnimationFrame(spinFrame);spinTimer=spinFrame=0;stage=null;
+  clearInterval(spinTimer);cancelAnimationFrame(spinFrame);spinTimer=spinFrame=0;stage?.stop();stage=null;
   if(spinOn){spinOn=false;keepAwake()}
  }
  const spinActions=()=>`<div class="photo-actions pair"><button type="button" class="btn-p" data-photo="spinFilm">${cameraIcon}Film a turn</button><button type="button" class="btn-s" data-photo="spinPick">${ic("img")}Use a video</button></div>`;
@@ -6001,44 +6167,60 @@ const progressPhotos=(()=>{
  const spinSurface=(count,label,kind="")=>`<div class="phFrame spStage${count>1?" two":kind}" id="spStage" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">${"<canvas></canvas>".repeat(count)}<img id="spGhost" alt="" hidden><span class="phTag" id="spSide" aria-hidden="true"></span></div>`;
  const spinSides=`<div class="seg spSides" role="group" aria-label="View">${SPIN.SIDES.map((s,i)=>`<button type="button" data-photo="spinSide" data-deg="${i*90}" aria-pressed="false">${s.replace(" side","")}</button>`).join("")}</div>`;
  const pictures=blobs=>blobs.map(b=>{const im=new Image();im.src=imageURL(b);return im});
+ const tweenOf=(s,few)=>s.tween||(s.tween=TWEEN(s.n,i=>TWEEN.open(s.blobs[i]),{keep:few?8:12,ready:()=>stage?.soon()}));
  function spinStage(sets,deg=0){
   const el=$("#spStage"),canvases=[...el.querySelectorAll("canvas")],me={deg,sets,playing:false};
-  let drag=null,speed=0;
+  let drag=null,speed=0,pace=0,soon=0,said=-1,shaped=0;
+  const fit=(canvas,w,h)=>{if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}return canvas.getContext("2d",{alpha:false})};
+  // one picture as it is, for setting the start and end
   function picture(canvas,im){
    canvas.want=im;
    if(!im.complete||!im.naturalWidth){im.onload=()=>{if(canvas.want===im)picture(canvas,im)};return}
-   if(canvas.width!==im.naturalWidth||canvas.height!==im.naturalHeight){canvas.width=im.naturalWidth;canvas.height=im.naturalHeight}
-   canvas.getContext("2d",{alpha:false}).drawImage(im,0,0);
+   fit(canvas,im.naturalWidth,im.naturalHeight).drawImage(im,0,0);
   }
   me.paint=()=>{
-   sets.forEach((s,i)=>{const im=s.pics[SPIN.at(s,me.deg+(s.nudge||0))];if(canvases[i].want!==im)picture(canvases[i],im)});
-   const now=Math.round(SPIN.wrap(me.deg,360))%360,view=SPIN.side(me.deg);
-   $("#spSide").textContent=view;el.setAttribute("aria-valuenow",now);el.setAttribute("aria-valuetext",view+", "+now+" degrees");
-   root.querySelectorAll('[data-photo="spinSide"]').forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===view.replace(" side",""))));
+   sets.forEach((s,i)=>{
+    const t=tweenOf(s,sets.length>1),at=SPIN.where(s,me.deg+(s.nudge||0)),size=t.shape(at);canvases[i].want=null;
+    if(size&&!i&&size[0]/size[1]!==shaped){shaped=size[0]/size[1];el.style.setProperty("--ar",shaped.toFixed(4))}
+    if(size)t.draw(fit(canvases[i],...size),at,0,0,...size);else t.draw(canvases[i].getContext("2d",{alpha:false}),at,0,0,canvases[i].width,canvases[i].height);
+   });
+   const now=Math.round(SPIN.wrap(me.deg,360))%360;if(now===said)return;said=now;const view=SPIN.side(me.deg);
+   if($("#spSide").textContent!==view){
+    $("#spSide").textContent=view;
+    root.querySelectorAll('[data-photo="spinSide"]').forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===view.replace(" side",""))));
+   }
+   el.setAttribute("aria-valuenow",now);el.setAttribute("aria-valuetext",view+", "+now+" degrees");
   };
+  // however often something asks, draw once for each picture the screen shows
+  me.soon=()=>{if(!soon)soon=requestAnimationFrame(()=>{soon=0;if(stage===me&&!canvases[0].want)me.paint()})};
+  me.stop=()=>{cancelAnimationFrame(soon);sets.forEach(s=>{s.tween?.stop();s.tween=null})};
   me.still=im=>picture(canvases[0],im);
-  me.halt=()=>{cancelAnimationFrame(spinFrame);spinFrame=0;speed=0;if(me.playing){me.playing=false;label()}};
   const label=()=>{const b=$('[data-photo="spinPlay"]');if(b)b.innerHTML=ic(me.playing?"pause":"play")+(me.playing?"Pause":sets.length>1?"Spin both":"Spin")};
-  const run=step=>{let last=0;const go=t=>{const dt=last?Math.min(50,t-last):0;last=t;if(step(dt)){me.paint();spinFrame=requestAnimationFrame(go)}else{me.paint();me.halt()}};spinFrame=requestAnimationFrame(go)};
+  me.halt=()=>{cancelAnimationFrame(spinFrame);spinFrame=0;speed=pace=0;if(me.playing){me.playing=false;label()}};
+  const run=step=>{cancelAnimationFrame(spinFrame);let last=0;const go=t=>{const dt=last?Math.min(50,t-last):0;last=t;if(step(dt)){me.paint();spinFrame=requestAnimationFrame(go)}else{me.paint();me.halt()}};spinFrame=requestAnimationFrame(go)};
   me.turnTo=to=>{
-   me.halt();const from=SPIN.wrap(me.deg,360),by=SPIN.wrap(to-from+180,360)-180;let spent=0;
+   me.halt();const from=SPIN.wrap(me.deg,360),by=SPIN.wrap(to-from+180,360)-180,ms=460+Math.abs(by)*3.2;let spent=0;
    if(reduced){me.deg=to;return me.paint()}
-   run(dt=>{spent=Math.min(1,spent+dt/420);me.deg=from+by*(1-(1-spent)**3);return spent<1});
+   run(dt=>{spent=Math.min(1,spent+dt/ms);const e=spent<.5?4*spent**3:1-(2-2*spent)**3/2;me.deg=from+by*e;return spent<1});
   };
-  me.play=()=>{if(me.playing)return me.halt();me.halt();me.playing=true;label();run(dt=>{me.deg+=dt*.04;return true})};
+  // gathers speed, holds it, and glides to a stop
+  me.play=()=>{
+   me.playing=!me.playing;label();if(!me.playing&&reduced)return me.halt();if(!me.playing&&spinFrame)return;speed=0;
+   run(dt=>{pace+=((me.playing?.045:0)-pace)*(1-Math.exp(-dt/(me.playing?320:240)));me.deg+=pace*dt;return me.playing||pace>.0015});
+  };
   el.onpointerdown=e=>{if(e.button)return;me.halt();me.onhold?.();el.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,t:e.timeStamp}};
   el.onpointermove=e=>{
    if(drag?.id!==e.pointerId)return;
    // Your finger moves the side nearest you, so a drag across the whole surface is three quarters of a turn.
    const by=(drag.x-e.clientX)*270/el.clientWidth,dt=Math.max(1,e.timeStamp-drag.t);
    if(!by)return;
-   speed=speed*.6+by/dt*.4;me.deg+=by;drag.x=e.clientX;drag.t=e.timeStamp;me.paint();
+   speed=speed*.6+by/dt*.4;me.deg+=by;drag.x=e.clientX;drag.t=e.timeStamp;canvases[0].want=null;me.soon();
   };
   el.onpointerup=e=>{
    if(drag?.id!==e.pointerId)return;
    const rest=e.timeStamp-drag.t>90;drag=null;
-   if(reduced||rest||Math.abs(speed)<.03)return;
-   let v=Math.max(-.9,Math.min(.9,speed));run(dt=>{v*=Math.exp(-dt/330);me.deg+=v*dt;return Math.abs(v)>.012});
+   if(reduced||rest||Math.abs(speed)<.02)return;
+   let v=Math.max(-.9,Math.min(.9,speed));run(dt=>{v*=Math.exp(-dt/460);me.deg+=v*dt;return Math.abs(v)>.003});
   };
   el.onpointercancel=()=>{drag=null};
   el.onkeydown=e=>{
@@ -6079,21 +6261,25 @@ const progressPhotos=(()=>{
    done(){c.width=c.height=s.width=s.height=1}
   };
  }
- async function spinCamera(facing=prefs.camera){
+ async function spinCamera(facing=prefs.camera,again=0){
   const active=++cycle;release();spinDraft=null;preparing=null;
   draw(spinBack("Film a turn")+loadingBP("Starting camera…"));
   try{
-   const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1080},height:{ideal:1920}},audio:false});
-   if(active!==cycle||document.hidden){media.getTracks().forEach(t=>t.stop());return}
+   const media=await uprightCamera(facing,1920,1080,()=>active===cycle&&!document.hidden);
+   if(active!==cycle||document.hidden){quit(media);return}
    stream=media;
    const front=(media.getVideoTracks()[0].getSettings().facingMode||facing)==="user";
-   draw(`${spinBack("Film a turn")}<div class="phFrame spLive"><video id="phLive" muted playsinline autoplay class="${front?"front":""}" style="object-fit:contain"></video><span class="spGuide"></span><div class="spCount" id="spCount" role="status"></div><i class="spBar" id="spBar"></i></div>
+   draw(`${spinBack("Film a turn")}<div class="phFrame spLive"><video id="phLive" muted playsinline autoplay class="${front?"front":""}"></video><span class="spGuide"></span><div class="spCount" id="spCount" role="status"></div><i class="spBar" id="spBar"></i></div>
    <div class="photo-actions"><button type="button" class="btn-p" data-photo="spinGo" disabled><span>Start countdown</span></button></div>
    <div id="spSet"><div class="phDial"><span id="spWaitName">Countdown</span><div class="seg" role="group" aria-labelledby="spWaitName">${[5,10,20].map(s=>`<button type="button" data-photo="spinWait" data-s="${s}" aria-pressed="${s===spinWait}">${s} s</button>`).join("")}</div></div>
    <ol class="spTips"><li>Prop your phone up and step back until head and feet are inside the box.</li><li>Face the camera, arms slightly out.</li><li>After the double beep, turn slowly to your right. ${prefs.sound?`Each beep is a quarter turn, ${SPIN.TURN} seconds in all. Switch silent mode off so you hear it.`:`Timer sounds are off in Settings, so take ${SPIN.TURN/4} seconds for each quarter turn.`}</li></ol>${phButton("spinFlip",front?"Use the back camera":"Use the front camera","swap")}</div>`);
    root.querySelector('[data-photo="spinFlip"]').dataset.to=front?"environment":"user";
    const video=$("#phLive");video.srcObject=media;video.muted=true;
-   await video.play();if(active===cycle)$('[data-photo="spinGo"]').disabled=false;
+   // The frame is the shape of the picture that is kept, so what you see is what you get. If the phone changes its mind later, ask once more.
+   let lying=0;const shape=()=>{const w=video.videoWidth,h=video.videoHeight;if(!w)return;const f=SPIN.fit(w,h);video.parentElement.style.setProperty("--ar",(f.sw/h).toFixed(4));
+    clearTimeout(lying);if(w>h&&heldUp()&&again<2)lying=setTimeout(()=>{if(active===cycle&&!spinOn&&video.videoWidth>video.videoHeight){askedFor=(askedFor+1)%4;spinCamera(facing,again+1)}},700)};
+   video.onresize=shape;video.onloadedmetadata=shape;
+   await video.play();shape();if(active===cycle)$('[data-photo="spinGo"]').disabled=false;
   }catch{
    if(active!==cycle)return;
    release();draw(spinBack("Film a turn")+`<p class="phNote">Filming here needs camera access. Allow it in your browser, or film yourself with your camera app and choose the video.</p>${phButton("spinPick","Use a video","img")}`);
@@ -6108,7 +6294,20 @@ const progressPhotos=(()=>{
   button.className="btn-s";button.lastElementChild.textContent="Stop";
   $("#v-photos").scrollTop=0;
   const maker=stillMaker(),stills=[],count=$("#spCount"),bar=$("#spBar"),start=performance.now()+spinWait*1000,end=SPIN.TURN+SPIN.TAIL;
-  let said="",due=0,taking=false,quarter=0;
+  let said="",due=0,taking=false,quarter=0,clock=null;
+  const shoot=t=>{
+   if(t<due||taking||t>=end)return;
+   due=Math.max(due+1/SPIN.RATE,t-.5/SPIN.RATE);
+   taking=maker.take(video,t).then(s=>{stills.push(s)});
+   taking.catch(()=>{}).finally(()=>{taking=false});
+  };
+  // On the camera's own beat where the phone offers it, so the pictures are evenly spaced; by the clock where it doesn't.
+  const beat=video.requestVideoFrameCallback?(now,meta)=>{
+   if(active!==cycle||!spinOn)return;const by=(now-start)/1000;
+   if(!clock||meta.mediaTime<=clock.last||Math.abs(meta.mediaTime+clock.off-by)>.25)clock={off:by-meta.mediaTime};clock.last=meta.mediaTime;
+   if(by>=0)shoot(Math.max(0,meta.mediaTime+clock.off));video.requestVideoFrameCallback(beat);
+  }:null;
+  if(beat)video.requestVideoFrameCallback(beat);
   const say=text=>{if(text!==said){said=text;count.innerHTML=text}};
   spinTimer=setInterval(async()=>{
    const t=(performance.now()-start)/1000;
@@ -6128,10 +6327,7 @@ const progressPhotos=(()=>{
     spinCue(988,3);spinOn=false;keepAwake();stopStudio();
     return spinFound(stills,true);
    }
-   if(t<due||taking)return;
-   due=Math.max(due+1/SPIN.RATE,t);
-   taking=maker.take(video,t).then(s=>{stills.push(s)});
-   taking.catch(()=>{}).finally(()=>{taking=false});
+   if(!beat||t-due>.6)shoot(t);
   },50);
  }
 
@@ -6165,7 +6361,7 @@ const progressPhotos=(()=>{
    const secs=video.duration;
    if(!(secs>=3)){problem="That video is too short. Film one slow turn of about 16 seconds.";throw Error()}
    if(secs>90){problem="That video is over 90 seconds. Trim it to the turn in your photos app, then choose it again.";throw Error()}
-   const n=Math.max(24,Math.min(140,Math.round(secs*SPIN.RATE))),stills=[];
+   const n=Math.max(32,Math.min(120,Math.round(secs*SPIN.READ))),stills=[];
    for(let i=0;i<n;i++){
     const t=(i+.5)*secs/n;await seek(video,t);if(active!==cycle)return;
     stills.push(await maker.take(video,t));if(active!==cycle)return;
@@ -6202,12 +6398,13 @@ const progressPhotos=(()=>{
    </details>
    <label class="photo-date">Scan date<input type="date" id="photoDate" class="inp" required value="${d.date}" max="${today()}"></label>
    <div class="photo-actions"><button type="button" class="btn-p" data-photo="spinSave">Save scan</button></div>${spinNote}`);
-  const ghost=$("#spGhost"),set={pics:[],n:1,front:0,dir:1};
+  const ghost=$("#spGhost"),set={blobs:[],n:1,front:0,dir:1};
   d.build=()=>{
    const ids=SPIN.pick(times,d.from,d.to);
    const front=d.front??d.from; // until someone marks their front, it is wherever the turn starts
    let near=0;ids.forEach((id,i)=>{if(Math.abs(id-front)<Math.abs(ids[near]-front))near=i});
-   Object.assign(set,{ids,pics:ids.map(i=>pics[i]),n:ids.length,front:near,dir:d.dir});
+   const span=times[d.to]-times[d.from]||1;set.tween?.stop();
+   Object.assign(set,{ids,blobs:ids.map(i=>d.stills[i].blob),at:ids.map(i=>(times[i]-times[d.from])/span),n:ids.length,front:near,dir:d.dir,tween:null});
    const secs=i=>(times[i]-times[0]).toFixed(1)+" s";
    $("#spFromAt").textContent=secs(d.from);$("#spToAt").textContent=secs(d.to);
   };
@@ -6231,11 +6428,11 @@ const progressPhotos=(()=>{
  async function spinSave(button){
   const d=spinDraft,date=$("#photoDate");
   if(!d||!date.value||date.value>today()||!date.validity.valid)return error("Choose a scan date up to today.");
-  const active=cycle,{ids,n,front,dir}=d.set,frames=ids.map(i=>d.stills[i].blob);
+  const active=cycle,{ids,n,front,dir,at}=d.set,frames=ids.map(i=>d.stills[i].blob);
   d.date=date.value;busy=true;button.disabled=true;buttonBusy(button,true);
   try{
    const bytes=await pack(frames),day=d.date;
-   await spins("readwrite",(rows,images)=>{const add=rows.add({date:day,n,front,dir,thumb:bytes[front]});add.onsuccess=()=>images.add(bytes,add.result)});
+   await spins("readwrite",(rows,images)=>{const add=rows.add({date:day,n,front,dir,at,thumb:bytes[front]});add.onsuccess=()=>images.add(bytes,add.result)});
    if(spinHeld?.stills===d.stills)spinHeld=null; // Covered while saving: it's stored, so don't offer it again.
    if(active!==cycle)return;
    revealed=true;toast("360 scan saved");spinHome(true);
@@ -6255,7 +6452,7 @@ const progressPhotos=(()=>{
    if(covered())return gallery();
    if(rows.some(r=>!r)||ids.some((_,i)=>!frames[i]?.length))throw Error();
    busy=false;
-   const sets=rows.map((r,i)=>({n:frames[i].length,front:r.front,dir:r.dir,pics:pictures(frames[i])}));
+   const sets=rows.map((r,i)=>({n:frames[i].length,front:r.front,dir:r.dir,at:r.at?.length===frames[i].length?r.at:null,blobs:frames[i]}));
    if(ids.length===1){
     const others=scans.length>1;
     draw(`${spinBack(dateLabel(rows[0].date))}${spinSurface(1,"Turn the scan")}${spinSides}
@@ -6294,7 +6491,7 @@ const progressPhotos=(()=>{
    case "spinWith":openScans(spinPair(stage.ids[0]),stage.deg);break;
    case "spinSide":stage.turnTo(+b.dataset.deg);break;
    case "spinPlay":stage.play();break;
-   case "spinNudge":{const s=stage.sets[1],step=360/s.n;s.nudge=(s.nudge||0)+step*b.dataset.by;if(Math.abs(s.nudge)>179)s.nudge=0;stage.paint();$("#spNudged").textContent=(s.nudge>0?"+":"")+Math.round(s.nudge)+"°";break}
+   case "spinNudge":{const s=stage.sets[1],step=5;s.nudge=(s.nudge||0)+step*b.dataset.by;if(Math.abs(s.nudge)>179)s.nudge=0;stage.paint();$("#spNudged").textContent=(s.nudge>0?"+":"")+Math.round(s.nudge)+"°";break}
    case "spinMark":spinMark(b);break;
    case "spinDelete":spinDelete(b);break;
    default:return false;
@@ -10855,11 +11052,11 @@ function nSpinner(el,o){
  s.step=dt=>{if(!s.held){s.deg+=s.v*dt;s.v*=Math.exp(-(nCalm()?9:1.5)*dt);if(Math.abs(s.v)<4)s.v=0}const c=Math.floor(s.deg/10);if(c!==s.c){if(s.c!=null&&(s.held||Math.abs(s.v)>20)){const q=((c%9)+9)%9===0;q?(nS.clip(),nBuzz(10)):(nS.hiss(.008,3400,3,.10),nBuzz(3))}s.c=c}return s.held||s.v!==0};return s}
 function nTurnIntro(box){
  box.classList.add("nturnI");box.innerHTML=`<div class="nstg"><img alt="" src="${NI}studio.webp"><canvas aria-hidden="true"></canvas><div class="nsti"><h2>Spin him round</h2><p>Yours works the same way.</p></div></div>`;
- const st=box.firstChild,cv=st.querySelector("canvas"),g=cv.getContext("2d"),d=Math.min(2,(devicePixelRatio||1)*nK);if(ME()?.info?.sex==="f")st.querySelector("h2").textContent="Spin her round";cv.width=440*d;cv.height=620*d;let im=null,key="",t0=performance.now(),seen=false;const s=nSpinner(st,{deg:0,touch:()=>{seen=true},tap:q=>{q.v=460}});
- nDummy(nMe()).then(a=>{im=a;if(nCalm())return;s.v=640});
- nLoop("turn",(dt,t)=>{if(!st.isConnected||view!=="scans")return false;if(document.hidden)return true;const go=s.step(dt);if(!seen&&!go&&!nCalm()&&t-t0>5200){t0=t;s.v=300}
+ const st=box.firstChild,cv=st.querySelector("canvas"),g=cv.getContext("2d"),d=Math.min(2,(devicePixelRatio||1)*nK);if(ME()?.info?.sex==="f")st.querySelector("h2").textContent="Spin her round";cv.width=440*d;cv.height=620*d;let im=null,tw=null,key="",t0=performance.now(),seen=false;const s=nSpinner(st,{deg:0,touch:()=>{seen=true},tap:q=>{q.v=460}});
+ nDummy(nMe()).then(a=>{im=a;tw=TWEEN(36,i=>a[i],{keep:36,ready:()=>{key=""}});if(nCalm())return;s.v=640});
+ nLoop("turn",(dt,t)=>{if(!st.isConnected||view!=="scans"){tw?.stop();return false}if(document.hidden)return true;const go=s.step(dt);if(!seen&&!go&&!nCalm()&&t-t0>5200){t0=t;s.v=300}
   const k=s.deg.toFixed(2)+!!im;if(k===key)return true;key=k;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,440,620);nDialDraw(g,s.deg);
-  if(im){const f=((36-s.deg/10)%36+36)%36,i=Math.floor(f),w=f-i;g.save();g.globalAlpha=.55;const sh=g.createRadialGradient(220,566,4,220,566,92);sh.addColorStop(0,"rgba(0,0,0,.95)");sh.addColorStop(1,"rgba(0,0,0,0)");g.translate(0,566*.72);g.scale(1,.28);g.fillStyle=sh;g.fillRect(100,440,240,260);g.restore();if(im[i])g.drawImage(im[i],70,20,300,560);if(w>.04&&im[(i+1)%36]){g.globalAlpha=w;g.drawImage(im[(i+1)%36],70,20,300,560);g.globalAlpha=1}}
+  if(im){const f=((36-s.deg/10)%36+36)%36;g.save();g.globalAlpha=.55;const sh=g.createRadialGradient(220,566,4,220,566,92);sh.addColorStop(0,"rgba(0,0,0,.95)");sh.addColorStop(1,"rgba(0,0,0,0)");g.translate(0,566*.72);g.scale(1,.28);g.fillStyle=sh;g.fillRect(100,440,240,260);g.restore();tw.draw(g,f,70,20,300,560)}
   return true})}
 /* a real scan stands on the same turntable */
 function nDial(st){
@@ -10868,18 +11065,24 @@ function nDial(st){
 /* filming: stand in the outline, then turn at his pace. Big enough to follow from across the room. */
 function nPacer(box){
  const v=box.querySelector("video"),n=box.querySelector("#spCount"),gd=box.querySelector(".spGuide"),mir=v?.classList.contains("front"),k=nMe();gd.innerHTML=`<img alt="" src="${NI}${k}-00.webp">`;
- const c=document.createElement("canvas");c.className="npace";c.width=300;c.height=560;c.setAttribute("aria-hidden","true");box.append(c);const g=c.getContext("2d");let im=null,t0=0,last=-1;if(mir)c.style.transform="scaleX(-1)";nDummy(k).then(a=>{im=a;last=-1});
- nLoop("pace",(dt,t)=>{if(!box.isConnected)return false;const on=n?.classList.contains("on");if(on&&!t0){t0=t;box.classList.add("rolling")}const deg=on?nClamp((t-t0)/1000/SPIN.TURN,0,1)*360:0,i=((36-Math.round(deg/10))%36+36)%36;if(im&&i!==last){last=i;g.clearRect(0,0,300,560);if(im[i])g.drawImage(im[i],0,0,300,560)}return true})}
+ const c=document.createElement("canvas");c.className="npace";c.width=300;c.height=560;c.setAttribute("aria-hidden","true");box.append(c);const g=c.getContext("2d");let im=null,tw=null,t0=0,last=-1;const mid=[];if(mir)c.style.transform="scaleX(-1)";
+ // the camera needs the phone's full attention once it is rolling, so his in-between poses are drawn while you set up. After that he is only ever a plain picture over another.
+ nDummy(k).then(a=>{im=a;if(!t0)tw=TWEEN(36,i=>a[i],{keep:36});last=-1});
+ const ahead=()=>{if(!tw)return;const i=mid.length;if(i>=36){tw.stop();tw=null;return}const m=document.createElement("canvas");m.width=225;m.height=420;const x=m.getContext("2d");if(!tw.flows.get(i)){tw.draw(x,i+.5,0,0,225,420);return}if(tw.draw(x,i+.5,0,0,225,420))mid.push(m)};
+ const pose=q=>{q=(q%72+72)%72;return q&1?mid[q>>1]:im[q>>1]};
+ nLoop("pace",(dt,t)=>{if(!box.isConnected){tw?.stop();return false}const on=n?.classList.contains("on");if(on&&!t0){t0=t;box.classList.add("rolling");if(tw){tw.stop();tw=null}}if(!t0)ahead();if(!im||!on&&last>=0)return true;
+  const deg=on?nClamp((t-t0)/1000/SPIN.TURN,0,1)*360:0,at=Math.round((72-deg/5)*8)/8;if(at===last)return true;last=at;const i=Math.floor(at),f=at-i,a=pose(i)||pose(i-1),b=pose(i+1)||pose(i+2);
+  g.globalAlpha=1;g.clearRect(0,0,300,560);g.drawImage(a,0,0,300,560);if(f&&b!==a){g.globalAlpha=f;g.drawImage(b,0,0,300,560)}return true})}
 /* every scan on one bar: slide through the months, spin at any point */
 function nLapse(){
  sheet(`<div class="nlap"><h3>Your progress</h3><div class="nlf"><canvas width="540" height="720"></canvas><b class="nlt"></b></div><div class="nbarS" role="slider" tabindex="0" aria-label="Date" aria-valuemin="1" aria-valuenow="1"><i class="nbx"></i><span class="nts"></span><img alt="" src="${NI}plate.webp"></div><p class="cap">Slide the plate through the dates. Drag the picture to turn.</p></div>`);
- const box=document.querySelector("#sheetIn .nlap"),cv=box.querySelector("canvas"),g=cv.getContext("2d"),bar=box.querySelector(".nbarS"),pl=bar.querySelector("img"),lab=box.querySelector(".nlt"),nm="gym-log.spins:"+location.pathname.replace(/[^/]*$/,"")+":"+pk("gallery");let R=[],T_=new NSpring(0,170,24),key="",held=false;const pics=new Map(),name=d=>new Date(d+"T12:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"});
+ const box=document.querySelector("#sheetIn .nlap"),cv=box.querySelector("canvas"),g=cv.getContext("2d"),bar=box.querySelector(".nbarS"),pl=bar.querySelector("img"),lab=box.querySelector(".nlt"),nm="gym-log.spins:"+location.pathname.replace(/[^/]*$/,"")+":"+pk("gallery");let R=[],T_=new NSpring(0,170,24),key="",held=false;const tws=new Map(),name=d=>new Date(d+"T12:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"});
  const s=nSpinner(cv,{deg:0});
  const op=indexedDB.open(nm);op.onsuccess=()=>{const db=op.result,tx=db.transaction(["timeline","images"]),a=tx.objectStore("timeline").getAll(),im=tx.objectStore("images");a.onsuccess=()=>{R=a.result.sort((x,y)=>x.date<y.date?-1:1);R.forEach(r=>{const q=im.get(r.id);q.onsuccess=()=>{r.f=q.result||[]}})};tx.oncomplete=()=>{db.close();if(!box.isConnected||R.length<2)return;bar.setAttribute("aria-valuemax",R.length);bar.querySelector(".nts").innerHTML=R.map((r,i)=>`<em style="left:${i/(R.length-1)*100}%"></em>`).join("");if(nCalm())T_.x=T_.to=R.length-1;else setTimeout(()=>{T_.k=12;T_.c=7;T_.to=R.length-1},500)}};
- const pic=(i,f)=>{const k=i+":"+f;let p=pics.get(k);if(!p){p={im:null};pics.set(k,p);if(pics.size>90)pics.delete(pics.keys().next().value);const m=new Image(),u=URL.createObjectURL(new Blob([R[i].f[f]],{type:"image/jpeg"}));m.onload=()=>{p.im=m;key="";URL.revokeObjectURL(u)};m.src=u}return p.im};
- const put=(i,al)=>{const r=R[i];if(!r?.f?.length)return;const f=SPIN.at({front:r.front,dir:r.dir,n:r.f.length},s.deg),m=pic(i,f);if(!m)return;const w=m.naturalWidth,h=m.naturalHeight,q=Math.max(540/w,720/h);g.globalAlpha=al;g.drawImage(m,(540-w*q)/2,(720-h*q)/2,w*q,h*q);g.globalAlpha=1};
+ const near2=i=>[...tws.keys()].sort((a,b)=>Math.abs(b-i)-Math.abs(a-i))[0],put=(i,al)=>{const r=R[i];if(!r?.f?.length)return;const n=r.f.length;let q=tws.get(i);if(!q){while(tws.size>2){const k=near2(i);tws.get(k).stop();tws.delete(k)}q=TWEEN(n,f=>TWEEN.open(new Blob([r.f[f]],{type:"image/jpeg"})),{keep:6,ready:()=>{key=""}});tws.set(i,q)}
+  const at=SPIN.where({front:r.front,dir:r.dir,n,at:r.at?.length===n?r.at:null},s.deg),z=q.shape(at);if(!z){q.draw(g,at,0,0,0,0);return}const [w,h]=z,m=Math.max(540/w,720/h);q.draw(g,at,(540-w*m)/2,(720-h*m)/2,w*m,h*m,al)};
  const slide=p=>{T_.k=170;T_.c=24;const r=bar.getBoundingClientRect(),u=nClamp((p.x*nK-r.left-26)/(r.width-52),0,1)*(R.length-1);T_.to=u};nDrag(bar,{down:s0=>{if(!R.length)return false;held=true;slide(s0)},move:slide,up:()=>{held=false;T_.to=Math.round(T_.to);nS.clank(10,.4);nBuzz(12)}});bar.addEventListener("keydown",e=>{const q={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(q&&R.length){e.preventDefault();T_.to=nClamp(Math.round(T_.to)+q,0,R.length-1)}});
- let near=-1;nLoop("lapse",dt=>{if(!box.isConnected||!cv.offsetParent)return false;if(document.hidden){closeSheet();return false}s.step(dt);const x=T_.step(dt),k=x.toFixed(3)+"|"+Math.round(s.deg);if(!R.length)return true;const i=nClamp(Math.floor(x),0,R.length-1),w=nClamp(x-i,0,1),n=Math.round(nClamp(x,0,R.length-1));if(n!==near){near=n;lab.textContent=name(R[n].date);bar.setAttribute("aria-valuenow",n+1);bar.setAttribute("aria-valuetext",lab.textContent);if(held)nS.tick(n)}
+ let near=-1;nLoop("lapse",dt=>{if(!box.isConnected||!cv.offsetParent){tws.forEach(q=>q.stop());tws.clear();return false}if(document.hidden){closeSheet();return false}s.step(dt);const x=T_.step(dt),k=x.toFixed(3)+"|"+s.deg.toFixed(2);if(!R.length)return true;const i=nClamp(Math.floor(x),0,R.length-1),w=nClamp(x-i,0,1),n=Math.round(nClamp(x,0,R.length-1));if(n!==near){near=n;lab.textContent=name(R[n].date);bar.setAttribute("aria-valuenow",n+1);bar.setAttribute("aria-valuetext",lab.textContent);if(held)nS.tick(n)}
   const W=bar.clientWidth-52,px=nClamp(x,0,R.length-1)/(R.length-1)*W;pl.style.transform=`translateX(${px.toFixed(1)}px) rotate(${(px*2.2).toFixed(1)}deg)`;if(k!==key){key=k;g.fillStyle="#0c0d0d";g.fillRect(0,0,540,720);put(i,1);if(w>.01&&i+1<R.length)put(i+1,w)}return true})}
 const nDays=d=>Math.round((Date.parse(today()+"T12:00:00Z")-Date.parse(d+"T12:00:00Z"))/864e5);
 nLine.scans=()=>{const d=[...nScanDates].sort().at(-1);if(!d)return ["One slow turn","Film it, then spin it like this."];const n=nDays(d);return n<28?[n===0?"Scanned today":n===1?"Scanned yesterday":`Day ${n} of 28`,`Next scan in ${28-n} day${28-n===1?"":"s"}. A month shows the change.`]:["Time to scan",`Last one was ${n} days ago. Same spot, same light.`]};
