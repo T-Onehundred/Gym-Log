@@ -55,7 +55,9 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 
 ## Hub rail
 
-- A hook is two pictures, `hook-back` and `hook-front`, with the rail (`rail-bar`) laid between them. That is what makes the wire go round it.
+- A hook is two pictures, `hook-back2` and `hook-front2`, with the rail (`rail-bar`) laid between them. That is what makes the wire go round it. Both are cut from **one** render of one unbroken wire and overlap at the top of the arch, so there is no join to see. Never render the halves apart: their light won't match and the wire looks snapped.
+- `hook-cast` is what the wire does to the rail: the shade where it touches and its bent reflection. It sits exactly over the rail, slides with the hook and leans (`skewX`) with the swing.
+- From back to front: the lit wall and the rows (-4), tool shadows (-3), hook backs (-2), rails and `hook-cast` (-1), then the buttons. The lit wall once sat at -1 and painted over the backs of the top row of hooks.
 - Each tool is a strip of 13 renders, 5 degrees apart (`tool-*.webp`). `nTurn` mixes the two nearest.
 - `nSway` moves everything: `a` is the swing, `t` the turn on the swivel, `x` the slide along the rail, `p` the press. The hook's front, back, tool and shadow always get the same move in the same frame. A press only shrinks the tool below the swivel; nothing may scale the button itself, or the front of the hook comes away from the rail.
 - Hooks on one rail can touch but never pass (`nBump`, 88 points apart). Let go of one and it keeps its speed, knocks its neighbours and glides home.

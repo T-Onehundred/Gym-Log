@@ -1,6 +1,6 @@
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
-const {readFileSync} = require("node:fs");
+const {existsSync, readFileSync} = require("node:fs");
 const {join} = require("node:path");
 
 const html = readFileSync(join(__dirname, "..", "index.html"), "utf8");
@@ -56,4 +56,19 @@ test("reduced motion keeps everything still", () => {
   const r = rail(true);
   r.run(.2);
   for (const o of r.tools) assert.equal(o.e.style.transform, "");
+});
+
+test("nothing but the rail is painted over the back of a hook", () => {
+  const z = sel => +new RegExp(sel.replace(/[.#:]/g, "\\$&") + "\\{[^}]*?z-index:(-?\\d+)").exec(html)[1];
+  const back = z("\n.nhkb"), rail = z("#hubGrid .nbar"), wall = z("#hubGrid::before");
+  assert.ok(wall < back, "the lit wall is behind the hooks");
+  assert.ok(back < rail && rail < 0, "the rail is between the back and the front");
+});
+
+test("both halves of the hook and its reflection are kept for offline", () => {
+  const sw = readFileSync(join(__dirname, "..", "sw.js"), "utf8");
+  for (const f of ["hook-back2.webp", "hook-front2.webp", "hook-cast.webp"]) {
+    assert.ok(existsSync(join(__dirname, "..", "night", f)), f);
+    assert.ok(html.includes(f) && sw.includes("'" + f + "'"), f);
+  }
 });

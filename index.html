@@ -2450,10 +2450,12 @@ body::before{display:none}
 .nhks,.nhkb,.nhkc{position:absolute;pointer-events:none;will-change:transform}
 .nhkb{z-index:-2;left:calc(var(--ox) - 24px*var(--u));top:calc(var(--oy) - 10px*var(--u));width:calc(48px*var(--u));height:calc(64px*var(--u));transform-origin:50% 12.5%;filter:var(--nf)}
 .nhks{z-index:-3;left:calc(var(--ox) - 84px*var(--u));top:calc(var(--oy) + 44px*var(--u));width:calc(140px*var(--u));height:calc(140px*var(--u));transform-origin:60% -32.8%;background:url(night/tool-shades2.webp) calc(var(--t)/13*100%) 0/1400% 100%;opacity:.8}
-.nhkc{z-index:-1;left:calc(var(--ox) - 7px*var(--u));top:calc(var(--oy) - 2px*var(--u));width:calc(30px*var(--u));height:calc(16px*var(--u));background:radial-gradient(ellipse 34% 62% at 56% 46%,rgba(0,0,0,.75),rgba(0,0,0,0) 100%)}
+/* the wire touching the rail: its shade and its bent reflection. Exactly over the rail, and no colour, so it needs no tint */
+.nhkc{z-index:-1;left:calc(var(--ox) - 24px*var(--u));top:calc(var(--oy) - 2px*var(--u));width:calc(48px*var(--u));height:calc(16px*var(--u));transform-origin:50% 0;background:url(night/hook-cast.webp) 0 0/100% 100% no-repeat}
 .nsw .nhkt{position:absolute;left:calc(8px*var(--u));top:calc(42.4px*var(--u));width:calc(112px*var(--u));height:calc(112px*var(--u));transform-origin:50% 0}
 .nsw .nhkf{position:absolute!important;left:calc(40px*var(--u))!important;top:calc(-10px*var(--u))!important;width:calc(48px*var(--u))!important;height:calc(64px*var(--u))!important;max-width:none}
-#hubGrid::before{content:"";position:absolute;z-index:-1;left:0;top:-320px;width:100%;height:calc(78px*var(--k) + 321px);background:url(night/rail-led.webp) 0 100%/100% calc(78px*var(--k) + 1px) no-repeat,url(night/rail-up.webp) 0 0/100% 321px no-repeat;filter:var(--nf);pointer-events:none;will-change:transform}
+/* the lit wall sits behind everything: any higher and it paints over the backs of the top row of hooks */
+#hubGrid::before{content:"";position:absolute;z-index:-4;left:0;top:-320px;width:100%;height:calc(78px*var(--k) + 321px);background:url(night/rail-led.webp) 0 100%/100% calc(78px*var(--k) + 1px) no-repeat,url(night/rail-up.webp) 0 0/100% 321px no-repeat;filter:var(--nf);pointer-events:none;will-change:transform}
 #hubGrid>button{grid-column:auto!important;position:relative;display:block!important;height:calc(222px*var(--k))!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;border-radius:16px;text-align:center;overflow:visible!important;touch-action:pan-y;scale:none!important;filter:none!important;transform:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #hubGrid>button::before,#hubGrid>button::after{display:none!important}
 #hubGrid>button>.ic{display:none}
@@ -10401,8 +10403,8 @@ const nTools=["cardio","photos","scans","hist","settings","plates","coach","time
 const nToolPic=id=>{if(!nToolPics.has(id)){const q={im:new Image(),ok:false,wait:new Set()};q.im.onload=()=>{q.ok=true;q.wait.forEach(f=>f());q.wait.clear()};q.im.src=`${NI}tool-${id==="settings"?"set":id}.webp`;nToolPics.set(id,q)}return nToolPics.get(id)};
 /* one picture of the thing, turned by d degrees: the two nearest renders, mixed */
 function nTurn(cv,id,d){const q=nToolPic(id);if(!q.ok){q.wait.add(()=>{cv._f=null;nTurn(cv,id,d)});return}const f=nClamp(6+d/5,0,NTF-1),n=Math.round(f*24)/24;if(cv._f===n)return;cv._f=n;const g=cv.getContext("2d"),h=q.im.naturalHeight,i=Math.floor(n),r=n-i;if(cv.width!==h)cv.width=cv.height=h;g.clearRect(0,0,h,h);g.globalAlpha=1;g.drawImage(q.im,i*h,0,h,h,0,0,h,h);if(r>.02){g.globalAlpha=r;g.drawImage(q.im,(i+1)*h,0,h,h,0,0,h,h)}}
-const nToolFront=id=>`<canvas class="nhkt" data-t="${id}" width="288" height="288"></canvas><img class="nhkf" src="${NI}hook-front.webp" alt="">`;
-const nToolBack=id=>[`<i class="nhks" style="--t:${nTools.indexOf(id)}"></i>`,`<img class="nhkb" src="${NI}hook-back.webp" alt="">`,'<i class="nhkc"></i>'];
+const nToolFront=id=>`<canvas class="nhkt" data-t="${id}" width="288" height="288"></canvas><img class="nhkf" src="${NI}hook-front2.webp" alt="">`;
+const nToolBack=id=>[`<i class="nhks" style="--t:${nTools.indexOf(id)}"></i>`,`<img class="nhkb" src="${NI}hook-back2.webp" alt="">`,'<i class="nhkc"></i>'];
 const nFact={
  home:()=>P[ST.next]?.n+" is next",prog:()=>Object.keys(bests(S)).length+" lifts tracked",plan:()=>P.length+" days a week",meals:()=>protDay().g+" of "+(ST.pt||155)+" g protein",cardio:()=>CV.count()?CV.count()+" sessions":"Log a run or a ride",photos:()=>"Take today’s photo",scans:()=>"Film a slow turn",hist:()=>S.length?S.length+(S.length===1?" workout":" workouts"):"Nothing yet",settings:()=>"Make it yours",plates:()=>"Work out any bar",coach:()=>RV.length?RV.length+(RV.length===1?" review":" reviews"):"Ask anything",timer:()=>T?"Counting down":"Rest between sets",bests:()=>Object.keys(bests(S)).length+" lifts",awards:()=>{const m=milestones(S);return m.filter(b=>b.earned).length+" of "+m.length+" earned"}};
 const nSwing=new Map(),nGAP=88;
@@ -10421,7 +10423,7 @@ function nSwayStep(dt){let live=false;const calm=nCalm(),rows=new Map();
  for(const o of nSwing.values()){if(!o.el)continue;const p=calm?1:o.p.step(dt).toFixed(4);if(o.cv){if(o.pw!==p){o.pw=p;o.cv.style.transform=p==1?"":`scale(${p})`}if(o.row==null||nSeen(o))nTurn(o.cv,o.cv.dataset.t,calm?0:nClamp(o.t,-30,30))}
   if(calm){for(const e of [o.el,...(o.parts||[])])if(e)e.style.transform="";continue}
   if(o.tx!=null||o.x||o.xv||Math.abs(o.v)>.25||Math.abs(o.a)>.05||o.p.v||Math.abs(o.tv)>.6||Math.abs(o.t)>.12)live=true;else o.hot=false;
-  const m=`translate3d(${(o.x*nK).toFixed(2)}px,0,0) rotate(`,w=m+o.a.toFixed(3)+"deg)";o.el.style.transform=w;if(o.parts){const [sh,bk,ct]=o.parts;if(sh)sh.style.transform=m+(o.a*1.06).toFixed(3)+"deg)";if(bk)bk.style.transform=w;if(ct)ct.style.transform=m+"0deg)"}}
+  const m=`translate3d(${(o.x*nK).toFixed(2)}px,0,0) rotate(`,w=m+o.a.toFixed(3)+"deg)";o.el.style.transform=w;if(o.parts){const [sh,bk,ct]=o.parts;if(sh)sh.style.transform=m+(o.a*1.06).toFixed(3)+"deg)";if(bk)bk.style.transform=w;if(ct)ct.style.transform=m+"0deg) skewX("+(-o.a).toFixed(3)+"deg)"}}
  return live}
 /* two hooks on one rail can touch but never pass: they shove, knock and pass on their speed */
 function nBump(L){for(let r=0;r<2;r++)for(let i=0;i<L.length-1;i++){const A=L[i],B=L[i+1],ov=nGAP-(B.home+B.x-A.home-A.x);if(ov<=0)continue;const ha=A.tx!=null,hb=B.tx!=null;if(ha)B.x+=ov;else if(hb)A.x-=ov;else{A.x-=ov/2;B.x+=ov/2}
