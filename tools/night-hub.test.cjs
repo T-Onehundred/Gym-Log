@@ -59,6 +59,8 @@ test("the bottom bar has a solid icon for every shortcut, and all its metal", ()
   assert.equal(ids.length, 14);
   assert.deepEqual(icons.sort(), ids.sort());
   for (const f of ["base", "key", "key-lit", "hub", "hub-on"]) assert.ok(files.has(`nav-${f}.webp`), f + " is missing");
+  const tall = +nav.match(/class="nled" viewBox="0 0 440 (\d+)"/)[1];
+  assert.ok(tall - 20 <= 58, "the light ends inside the bar, or the page grows taller than the screen");
   const at = JSON.parse(nav.match(/AT=(\[[^\]]+\])/)[1]);
   assert.equal(at.length, 5);
   at.forEach((v, i) => assert.ok(!i || v > at[i - 1], "the light goes left to right"));

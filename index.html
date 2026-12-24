@@ -2180,7 +2180,8 @@ body::before{display:none}
 #dock .tabs .nhk::after{content:"";position:absolute;inset:0;background:url(night-ice/nav-hub-on.webp) 0 0/100% 100%;opacity:0;transition:opacity .3s}
 #dock .tabs>.on .nhk{filter:drop-shadow(0 0 calc(9*var(--u)) rgba(59,150,255,.75))}#dock .tabs>.on .nhk::after{opacity:1}
 #dock .tabs>[data-tab=hub]:active .nhk{transform:scale(.94);transition-duration:.06s}
-/* the light: many soft strokes on one path, so the glow has no edge to it */
+/* the light: many soft strokes on one path, so the glow has no edge to it. It must end above the bottom of the bar: anything lower makes the page
+   taller than the screen, and then the whole app can slide up and show a strip underneath */
 #dock .nled{position:absolute;left:0;top:calc(-20*var(--u));width:100%;height:auto;overflow:visible;pointer-events:none;z-index:1;fill:none;stroke-linecap:round}
 #dock .nled .l{stroke-dasharray:var(--l) 2000;stroke-dashoffset:calc(var(--l)/2 - var(--s));transition:stroke-dashoffset .52s cubic-bezier(.45,.05,.2,1),stroke-dasharray .4s,opacity .3s}
 #dock.editing .nled .l{opacity:0}
@@ -7610,7 +7611,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=64,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=65,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -10729,7 +10730,7 @@ const nNav=(()=>{
   bests:"<path fill-rule='evenodd' d='M6.3 2.5h11.4v1.7h3.9v3.1a4.9 4.9 0 0 1-4.5 4.9 6 6 0 0 1-3.7 2.8v2.7h2.5a1.6 1.6 0 0 1 1.6 1.6v2.2h-11v-2.2a1.6 1.6 0 0 1 1.6-1.6h2.5V15a6 6 0 0 1-3.7-2.8 4.9 4.9 0 0 1-4.5-4.9V4.2h3.9zM6.3 6.3H4.5v1a2.8 2.8 0 0 0 1.9 2.6zM17.7 6.3h1.8v1a2.8 2.8 0 0 1-1.9 2.6z'/>",
   awards:"<path d='M3.6 1.9h5.7l2.7 4.5 2.7-4.5h5.7l-4.9 7.7H8.5z'/><path fill-rule='evenodd' d='M12 8.6a6.7 6.7 0 1 1 0 13.4 6.7 6.7 0 0 1 0-13.4zM12 11.2l-1.3 2.6-2.9.4 2.1 2-.5 2.9 2.6-1.4 2.6 1.4-.5-2.9 2.1-2-2.9-.4z'/>"};
  for(const f of ["base","key","key-lit","hub","hub-on"])nIm(NI+`nav-${f}.webp`);
- bar.insertAdjacentHTML("beforeend",`<svg class="nled" viewBox="0 0 440 132" aria-hidden="true">${GLOW.map(([w,c])=>`<path class="l" d="M-20 27L178.20 27.00A26 26 0 0 0 196.88 19.09A32.2 32.2 0 0 1 243.12 19.09A26 26 0 0 0 261.80 27.00L460 27" stroke-width="${w}" stroke="${c}" data-w="${w}"/>`).join("")}<g class="r" transform="rotate(-90 220 41.5)"><circle cx="220" cy="41.5" r="22.7" style="--r:200" stroke="#0a1420" stroke-width="3.4" pathLength="100"/><circle class="a" cx="220" cy="41.5" r="22.7" stroke="rgba(70,170,255,.35)" stroke-width="7" pathLength="100"/><circle class="a" cx="220" cy="41.5" r="22.7" stroke="#d9f6ff" stroke-width="2.6" pathLength="100"/></g></svg>`);
+ bar.insertAdjacentHTML("beforeend",`<svg class="nled" viewBox="0 0 440 76" aria-hidden="true">${GLOW.map(([w,c])=>`<path class="l" d="M-20 27L178.20 27.00A26 26 0 0 0 196.88 19.09A32.2 32.2 0 0 1 243.12 19.09A26 26 0 0 0 261.80 27.00L460 27" stroke-width="${w}" stroke="${c}" data-w="${w}"/>`).join("")}<g class="r" transform="rotate(-90 220 41.5)"><circle cx="220" cy="41.5" r="22.7" style="--r:200" stroke="#0a1420" stroke-width="3.4" pathLength="100"/><circle class="a" cx="220" cy="41.5" r="22.7" stroke="rgba(70,170,255,.35)" stroke-width="7" pathLength="100"/><circle class="a" cx="220" cy="41.5" r="22.7" stroke="#d9f6ff" stroke-width="2.6" pathLength="100"/></g></svg>`);
  const rays=[...bar.querySelectorAll(".l")],ring=[...bar.querySelectorAll(".a")];let was=-1;
  function dress(){
   const b=[...bar.querySelectorAll("button")];for(const x of b){const o=x.querySelector(".ic");if(!o)continue;const id=x.dataset.tab;o.outerHTML=id==="hub"?'<i class="nhk" aria-hidden="true"></i>':`<svg class="nic" viewBox="0 0 24 24" aria-hidden="true">${IC[id]||IC.home}</svg>`}
