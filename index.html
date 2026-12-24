@@ -7584,7 +7584,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=61,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=62,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -10860,14 +10860,19 @@ startLaunch=()=>{
    because it carries your name and your numbers. */
 const nMint=(()=>{
  const TAU=Math.PI*2,DIR="medals/",KEYS=Object.keys(MEDALS),Z=256,METAL={bronze:[.80,.525,.36],silver:[.84,.87,.91],gold:[.98,.74,.36],elite:[.74,.90,.98]},GROUND={bronze:[.070,.0305,.0145],silver:[.026,.031,.040],gold:[.050,.029,.008],elite:[.0055,.013,.026]};
- let cv,g=null,pr,U,va,count=0,pk_,asked=null;const small=new Map(),big=new Map(),coins=new Map(),backs=new Map(),st=(a,b,v)=>{v=nClamp((v-a)/(b-a),0,1);return v*v*(3-2*v)},lin=c=>c.map(v=>v**2.2);
- /* ---- engraving: a shape is softened a little, and that is its bevel ---- */
- const soft=(a,N,r)=>{const t=new Float32Array(N*N),w=2*r+1,e=N-1;for(let k=0;k<2;k++){for(let y=0;y<N;y++){const o=y*N;let s=0;for(let q=-r;q<=r;q++)s+=a[o+nClamp(q,0,e)];for(let q=0;q<N;q++){t[o+q]=s/w;s+=a[o+Math.min(e,q+r+1)]-a[o+Math.max(0,q-r)]}}for(let q=0;q<N;q++){let s=0;for(let y=-r;y<=r;y++)s+=t[nClamp(y,0,e)*N+q];for(let y=0;y<N;y++){a[y*N+q]=s/w;s+=t[Math.min(e,y+r+1)*N+q]-t[Math.max(0,y-r)*N+q]}}}return a};
- const clay=N=>({N,H:new Float32Array(N*N),G:new Float32Array(N*N),E:new Float32Array(N*N),S:new Float32Array(N*N)}),copy=c=>({N:c.N,H:c.H.slice(),G:c.G.slice(),E:c.E.slice(),S:c.S.slice()});
- function cut(c,draw,{h,r=1,g=0,ink=0,en=0,sh=0}){const N=c.N,k=document.createElement("canvas");k.width=k.height=N;const x=k.getContext("2d",{willReadFrequently:true});x.setTransform(N/2,0,0,N/2,N/2,N/2);x.fillStyle=x.strokeStyle="#fff";x.lineCap=x.lineJoin="round";draw(x);const d=x.getImageData(0,0,N,N).data,m=new Float32Array(N*N);for(let i=0;i<m.length;i++)m[i]=d[i*4+3]/255;soft(m,N,r);
-  for(let i=0;i<m.length;i++){const t=m[i];if(t<.004)continue;c.H[i]+=h*t;c.G[i]=c.G[i]*(1-t)+g*t;if(ink)c.S[i]=Math.max(c.S[i],ink*st(.3,.9,t));if(en&&t>.5){c.E[i]=1;c.S[i]=sh((i%N+.5)/N*2-1,(Math.floor(i/N)+.5)/N*2-1)}else if(!ink&&t>.5)c.E[i]=0}return c}
- function slopes({N,H,G,E,S}){const z=N/1024,lo=soft(H.slice(),N,Math.max(1,Math.round(13*z))),mid=soft(H.slice(),N,Math.max(1,Math.round(4.5*z))),A=new Uint8Array(N*N*4),B=new Uint8Array(N*N*4),k=N/4,e=N-1;
-  for(let y=0,i=0;y<N;y++)for(let q=0;q<N;q++,i++){const dx=(H[y*N+Math.min(e,q+1)]-H[y*N+Math.max(0,q-1)])*k,dy=(H[Math.min(e,y+1)*N+q]-H[Math.max(0,y-1)*N+q])*k,l=Math.hypot(dx,dy,1),j=i*4;A[j]=127.5-dx/l*127.5;A[j+1]=127.5+dy/l*127.5;A[j+2]=127.5+127.5/l;A[j+3]=nClamp(255*(1-nClamp((lo[i]-H[i])*24,0,.60)-nClamp((mid[i]-H[i])*30,0,.42)),30,255);B[j]=nClamp(127.5+H[i]*127.5/.06,0,255);B[j+1]=E[i]*255;B[j+2]=G[i]*255;B[j+3]=nClamp(S[i],0,1)*255}return {A,B,N}}
+ let cv,g=null,pr,U,va,count=0,pk_,en_,asked=null,link=null,flat=null;const small=new Map(),big=new Map(),coins=new Map(),backs=new Map(),lin=c=>c.map(v=>v**2.2);
+ /* ---- engraving. Three layers are drawn flat, one in each colour, and the chip softens them, which is what gives every edge its bevel ----
+    h: how far each layer stands up (or is sunk), ink darkens what is cut into the back, win turns the first layer into an enamel window */
+ function engrave(N,draw,h,{ink=0,win=0}={}){
+  en_??=(()=>{const p=program(FLAT,`#version 300 es
+precision highp float;in vec2 u;uniform sampler2D S;uniform vec3 h;uniform float ink,win,N;uniform int w;out vec4 o;
+vec3 at(vec2 p,float l,float k){vec3 s=textureLod(S,p,l).rgb*4.;for(int i=0;i<4;i++){float a=float(i)*1.5708;vec2 d=vec2(cos(a),sin(a))*k/N,e=vec2(cos(a+.7854),sin(a+.7854))*k*1.2/N;s+=textureLod(S,p+d,l).rgb*2.+textureLod(S,p+e,l).rgb;}return s/16.;}
+float H(vec2 p){return dot(at(p,0.,1.5),h);}
+void main(){vec2 p=u;vec3 m=at(p,0.,1.5);float z=dot(m,h);
+if(w==0){float e=1./N;vec2 d=vec2(H(p+vec2(e,0.))-H(p-vec2(e,0.)),H(p+vec2(0.,e))-H(p-vec2(0.,e)))*N*.25;float lo=dot(at(p,3.,8.),h),mi=dot(at(p,1.6,3.),h);vec3 n=normalize(vec3(-d.x,d.y,1.));o=vec4(n*.5+.5,clamp(1.-clamp((lo-z)*24.,0.,.6)-clamp((mi-z)*30.,0.,.42),.12,1.));}
+else{float up=max(m.g,m.b),cn=win*step(.5,m.r)*(1.-smoothstep(.35,.6,up));vec2 q=p*2.-1.;o=vec4(.5+z/.12,cn,mix(smoothstep(.2,.7,up),.15,ink*m.r),mix(ink*smoothstep(.3,.9,m.r),1.-smoothstep(.10,.66,length(q+vec2(0.,.10))),cn));}}`);return {p,...Object.fromEntries(["S","h","ink","win","N","w"].map(k=>[k,g.getUniformLocation(p,k)]))}})();
+  const c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,N,N);x.setTransform(N/2,0,0,N/2,N/2,N/2);x.lineCap=x.lineJoin="round";x.globalCompositeOperation="lighter";draw(x,v=>{x.fillStyle=x.strokeStyle=v});
+  g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);const t=tex(c,N);return bake(en_.p,()=>{g.activeTexture(g.TEXTURE4);g.bindTexture(g.TEXTURE_2D,t);g.uniform1i(en_.S,4);g.uniform3fv(en_.h,h);g.uniform1f(en_.ink,ink);g.uniform1f(en_.win,win);g.uniform1f(en_.N,N)},en_.w,[[N,()=>{}]],[t])[0]}
  const line=(r,w=.007)=>x=>{x.lineWidth=w;x.beginPath();x.arc(0,0,r,0,TAU);x.stroke()};
  const face=(x,f)=>{x.font=`${f} 100px "Barlow Condensed"`;x.textBaseline="alphabetic"},wide=(x,s,sp)=>[...s].map(c=>x.measureText(c).width+sp*100);
  /* straight words, by the height of a capital */
@@ -10911,10 +10916,12 @@ vec3 u=min(env(reflect(-E,wg),.20),vec3(2.2));float fr=.04+.96*pow(1.-max(.02,do
 if(W.x<1.&&W.y<.5)c+=L*(1.5*exp(-fy*fy*2600.)+.42*exp(-fy*fy*150.))*step(0.,W.x-.004);
 if(W.z>0.){float nz=sin(qp.x*7.+1.7*sin(qp.y*5.+1.))+sin(qp.y*8.-1.5*sin(qp.x*6.)),k=W.z*(1.28-1.05*dot(qp,qp))*(1.+.10*nz);vec3 hot=vec3(1.15,.045,.003)*smoothstep(.10,.62,k)+vec3(1.1,.40,.012)*smoothstep(.36,.95,k)+vec3(1.2,1.5,.8)*smoothstep(.8,1.4,k);hot*=(.42+.58*ao*ao)*(.55+.65*max(0.,dot(w,K)));c=c*(1.-min(1.,k*mix(2.4,4.5,en))*mix(.45,.98,en))+hot;}
 c=film(c*1.12);c=pow(c,vec3(.4545));c+=(h1(gl_FragCoord.xy)-.5)/255.;o=vec4(c,1.);}`;
+ const FLAT=`#version 300 es
+out vec2 u;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;u=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
  const VS=`#version 300 es
 precision highp float;layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in float k;uniform mat3 R;uniform vec4 V;uniform vec2 O;out vec3 q,m,P;flat out float id;
 void main(){id=k;q=p;m=n;P=R*p;float w=V.z-P.z;gl_Position=vec4(P.xy*V.xy*V.z+O*w,(w-V.z)*.3*w*.5,w);}`;
- const shader=(t,s)=>{const q=g.createShader(t);g.shaderSource(q,s);g.compileShader(q);return q},program=(a,b)=>{const p=g.createProgram();g.attachShader(p,shader(g.VERTEX_SHADER,a));g.attachShader(p,shader(g.FRAGMENT_SHADER,b));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p)||"medal shader");return p};
+ const shader=(t,s)=>{const q=g.createShader(t);g.shaderSource(q,s);g.compileShader(q);return q},begin=(a,b)=>{const p=g.createProgram();g.attachShader(p,shader(g.VERTEX_SHADER,a));g.attachShader(p,shader(g.FRAGMENT_SHADER,b));g.linkProgram(p);return p},ready=p=>{if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p)||"medal shader");return p},program=(a,b)=>ready(begin(a,b));
  function mesh(){
   const T=.088,RF=.885,RP=.908,NA=288,NR=6,F=T-.040,P=[],I=[],v=(...a)=>(P.push(...a),P.length/7-1);
   for(const s of [1,-1]){const b0=P.length/7;for(let i=0;i<=NR;i++)for(let j=0;j<=NA;j++){const r=RP*Math.pow(i/NR,.72),a=j/NA*TAU;v(r*Math.cos(a),r*Math.sin(a),s*T,0,0,s,s>0?0:3)}for(let i=0;i<NR;i++)for(let j=0;j<NA;j++){const a=b0+i*(NA+1)+j,b=a+NA+1;s>0?I.push(a,b,b+1,a,b+1,a+1):I.push(a,b+1,b,a,a+1,b+1)}}
@@ -10924,38 +10931,38 @@ void main(){id=k;q=p;m=n;P=R*p;float w=V.z-P.z;gl_Position=vec4(P.xy*V.xy*V.z+O*
   const lathe=(L,k)=>{const b0=P.length/7;for(const [r,z,nr,nz] of L)for(let j=0;j<=NA;j++){const a=j/NA*TAU,c=Math.cos(a),s=Math.sin(a);v(r*c,r*s,z,nr*c,nr*s,nz,k)}for(let i=0;i<L.length-1;i++)for(let j=0;j<NA;j++){const a=b0+i*(NA+1)+j,b=a+NA+1;I.push(a,b,b+1,a,b+1,a+1)}};
   lathe(L,1);lathe(L.map(([r,z,a,b])=>[r,-z,a,-b]).reverse(),1);lathe([[.986,T-.048,1,0],[.986,-(T-.048),1,0]],2);
   va=g.createVertexArray();g.bindVertexArray(va);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(P),g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),g.STATIC_DRAW);for(const [i,n,o] of [[0,3,0],[1,3,12],[2,1,24]]){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,n,g.FLOAT,false,28,o)}count=I.length}
+ /* asking whether a shader is ready stops everything until it is, so warm() starts it early and init() asks when it is needed */
+ function warm(){if(g||g===false||link)return;cv=document.createElement("canvas");cv.width=cv.height=192;g=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true})||false;if(!g)return;link=begin(VS,FS);cv.addEventListener("webglcontextlost",e=>{e.preventDefault();g=null;pk_=en_=asked=link=pr=flat=null;for(const m of [small,big,coins,backs])m.clear()},{once:true})}
  function init(){
-  if(g||g===false)return g;cv=document.createElement("canvas");cv.width=cv.height=192;g=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true})||false;if(!g)return false;
-  try{pr=program(VS,FS);g.useProgram(pr);mesh();U=Object.fromEntries(["R","V","O","A0","B0","A1","B1","C","L","D","G","W","tt","ST"].map(k=>[k,g.getUniformLocation(pr,k)]));["A0","B0","A1","B1"].forEach((k,i)=>g.uniform1i(U[k],i));g.enable(g.DEPTH_TEST);cv.addEventListener("webglcontextlost",e=>{e.preventDefault();g=null;pk_=asked=null;for(const m of [small,big,coins,backs])m.clear()},{once:true})}catch(e){console.warn(e);g=false}
+  warm();if(!g||pr)return g;
+  try{pr=ready(link);g.useProgram(pr);mesh();U=Object.fromEntries(["R","V","O","A0","B0","A1","B1","C","L","D","G","W","tt","ST"].map(k=>[k,g.getUniformLocation(pr,k)]));["A0","B0","A1","B1"].forEach((k,i)=>g.uniform1i(U[k],i));g.enable(g.DEPTH_TEST)}catch(e){console.warn(e);g=false}
   return g}
  /* sharpness is always looked up by hand (never by the stretched-pixel filter: Safari's engine leaves dots with it) */
- function tex(d,N){const t=g.createTexture();g.activeTexture(g.TEXTURE6);g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,N,N,0,g.RGBA,g.UNSIGNED_BYTE,d);if(d)g.generateMipmap(g.TEXTURE_2D);for(const [a,b] of [[g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,b);return t}
- const hold=s=>({a:tex(s.A,s.N),b:tex(s.B,s.N)}),drop=t=>{if(t){g.deleteTexture(t.a);g.deleteTexture(t.b)}};
+ function tex(d,N){const t=g.createTexture();g.activeTexture(g.TEXTURE6);g.bindTexture(g.TEXTURE_2D,t);d?g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,d):g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,N,N,0,g.RGBA,g.UNSIGNED_BYTE,null);if(d)g.generateMipmap(g.TEXTURE_2D);for(const [a,b] of [[g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,b);return t}
+ const drop=t=>{if(t){g.deleteTexture(t.a);g.deleteTexture(t.b)}};
+ /* run a flat shader twice into two new pictures: the slopes, then the soft maps */
+ function bake(p,set,w,list,used){const f=g.createFramebuffer();g.useProgram(p);set();g.bindVertexArray(flat??=g.createVertexArray());g.disable(g.DEPTH_TEST);g.bindFramebuffer(g.FRAMEBUFFER,f);const out=list.map(([N,each])=>{const [a,b]=[0,1].map(i=>{const t=tex(null,N);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);g.viewport(0,0,N,N);g.uniform1i(w,i);each();g.drawArrays(g.TRIANGLES,0,3);g.bindTexture(g.TEXTURE_2D,t);g.generateMipmap(g.TEXTURE_2D);return t});return {a,b}});
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.deleteFramebuffer(f);used.forEach(t=>g.deleteTexture(t));g.enable(g.DEPTH_TEST);g.useProgram(pr);g.bindVertexArray(va);return out}
  /* the pictures hold a medal as grey tiles. The chip puts them back together, so a phone never has to read the dots back */
  function unpack(n,m,list){
-  pk_??=(()=>{const p=program(`#version 300 es
-out vec2 u;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;u=p;gl_Position=vec4(p*2.-1.,0.,1.);}`,`#version 300 es
+  pk_??=(()=>{const p=program(FLAT,`#version 300 es
 precision highp float;in vec2 u;uniform sampler2D S,Q;uniform int w,N;uniform ivec2 c;out vec4 o;float t(int x,int y){return texelFetch(S,(c*ivec2(3,2)+ivec2(x,y))*N+ivec2(u*float(N)),0).r;}float s(int x){return texelFetch(Q,(c*ivec2(2,1)+ivec2(x,0))*N+ivec2(u*float(N)),0).r;}
-void main(){if(w==0){vec2 n=(vec2(s(0),s(1))*255.-127.)/127.5;n*=step(.0001,dot(n,n));o=vec4(vec3(n,sqrt(max(0.,1.-dot(n,n))))*.5+.5,t(0,0));}else o=vec4(t(1,0),t(2,0),t(0,1),t(1,1));}`);return {p,v:g.createVertexArray(),...Object.fromEntries(["S","Q","w","N","c"].map(k=>[k,g.getUniformLocation(p,k)]))}})();
-  const src=[n,m].map((im,k)=>{const t=g.createTexture();g.activeTexture(g.TEXTURE4+k);g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,im);for(const f of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,f,g.NEAREST);return t}),f=g.createFramebuffer(),out=[];
-  g.useProgram(pk_.p);g.uniform1i(pk_.Q,4);g.uniform1i(pk_.S,5);g.bindVertexArray(pk_.v);g.disable(g.DEPTH_TEST);g.bindFramebuffer(g.FRAMEBUFFER,f);
-  for(const [x,y,N] of list){const r=[0,1].map(w=>{const t=tex(null,N);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);g.viewport(0,0,N,N);g.uniform1i(pk_.w,w);g.uniform1i(pk_.N,N);g.uniform2i(pk_.c,x,y);g.drawArrays(g.TRIANGLES,0,3);g.bindTexture(g.TEXTURE_2D,t);g.generateMipmap(g.TEXTURE_2D);return t});out.push({a:r[0],b:r[1]})}
-  g.bindFramebuffer(g.FRAMEBUFFER,null);g.deleteFramebuffer(f);src.forEach(t=>g.deleteTexture(t));g.enable(g.DEPTH_TEST);g.useProgram(pr);g.bindVertexArray(va);return out}
+void main(){if(w==0){vec2 n=(vec2(s(0),s(1))*255.-127.)/127.5;n*=step(.0001,dot(n,n));o=vec4(vec3(n,sqrt(max(0.,1.-dot(n,n))))*.5+.5,t(0,0));}else o=vec4(t(1,0),t(2,0),t(0,1),t(1,1));}`);return {p,...Object.fromEntries(["S","Q","w","N","c"].map(k=>[k,g.getUniformLocation(p,k)]))}})();
+  const src=[n,m].map((im,k)=>{const t=g.createTexture();g.activeTexture(g.TEXTURE4+k);g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,im);for(const f of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,f,g.NEAREST);return t});
+  return bake(pk_.p,()=>{g.uniform1i(pk_.Q,4);g.uniform1i(pk_.S,5)},pk_.w,list.map(([x,y,N])=>[N,()=>{g.uniform1i(pk_.N,N);g.uniform2i(pk_.c,x,y)}]),src)}
  const pic=f=>nIm(DIR+f+".webp").then(i=>i?.decode?i.decode().then(()=>i,()=>i):i),two=k=>Promise.all([pic(k+"-n"),pic(k+"-m")]);
  /* one sheet holds a small copy of all of them, for the cabinet */
  const sheets=()=>asked??=two("small").then(([n,m])=>{if(!n||!m||!init()){asked=null;return false}if(!small.size)unpack(n,m,KEYS.map((_,i)=>[i%3,i/3|0,Z])).forEach((t,i)=>small.set(KEYS[i],t));document.dispatchEvent(new Event("nmint"));return true});
  /* ---- the back: brushed, and engraved with whose it is ---- */
- let plain=null;
  function back(b){
   const f=nMedalBack(b),k=[b.name,...f].join("|");if(!backs.has(k)){
-   const N=nDevice.lite?512:768,r=N>600?1:1;plain??=(()=>{const c=clay(N);cut(c,x=>{line(.835)(x);line(.665)(x)},{h:-.007,r,ink:.8});cut(c,x=>{round(x,"BOTHPLATES",.75,.082,{sp:.30});for(const s of [-1,1]){x.beginPath();x.arc(s*.75,0,.016,0,TAU);x.fill()}},{h:-.011,r,g:.15,ink:1});cut(c,x=>{const z=.30/532;x.translate(-245*z,-.545);x.scale(z,z);x.fill(new Path2D(nMark),"evenodd")},{h:.016,r:r+1,g:1});return c})();
-   const c=cut(copy(plain),x=>{round(x,f[4],.75,.062,{top:false,sp:.20});words(x,f[0],-.075,.165,{max:1.05,sp:.02});words(x,f[1],.115,.092,{f:"800",sp:.06,max:1.1});words(x,f[2],.262,.066,{f:"700",sp:.08,max:1.02});words(x,f[3],.372,.066,{f:"700",sp:.08,max:.94})},{h:-.012,r,g:.15,ink:1});
-   for(const [q,t] of backs)if(backs.size>2){drop(t);backs.delete(q)}backs.set(k,hold(slopes(c)))}return backs.get(k)}
+   const t=engrave(nDevice.lite?512:1024,(x,ink)=>{ink("#990000");line(.835)(x);line(.665)(x);ink("#ff0000");round(x,"BOTHPLATES",.75,.082,{sp:.30});for(const s of [-1,1]){x.beginPath();x.arc(s*.75,0,.016,0,TAU);x.fill()}round(x,f[4],.75,.062,{top:false,sp:.20});words(x,f[0],-.075,.165,{max:1.05,sp:.02});words(x,f[1],.115,.092,{f:"800",sp:.06,max:1.1});words(x,f[2],.262,.066,{f:"700",sp:.08,max:1.02});words(x,f[3],.372,.066,{f:"700",sp:.08,max:.94});
+    ink("#00ff00");x.save();const z=.30/532;x.translate(-245*z,-.545);x.scale(z,z);x.fill(new Path2D(nMark),"evenodd");x.restore()},[-.012,.016,0],{ink:1});
+   for(const [q,o] of backs)if(backs.size>2){drop(o);backs.delete(q)}backs.set(k,t)}return backs.get(k)}
  /* ---- the coins in Personal bests carry a live number, so they are pressed on the spot ---- */
- function coin(b){const k=b.name+b.icon;if(!coins.has(k)){const N=448,c=clay(N);cut(c,x=>{x.beginPath();x.arc(0,0,.590,0,TAU);x.fill()},{h:-.012,r:2,en:1,sh:(X,Y)=>1-st(.10,.66,Math.hypot(X,Y+.10))});cut(c,x=>{line(.600,.016)(x);line(.850,.008)(x)},{h:.010,r:1,g:1});
-   cut(c,x=>{for(let i=0;i<32;i++){x.save();x.rotate(i/32*TAU);x.beginPath();x.moveTo(.42,-.004);x.lineTo(.575,-.013);x.lineTo(.575,.013);x.lineTo(.42,.004);x.fill();x.restore()}},{h:.014,r:1,g:1});cut(c,x=>words(x,b.icon,0,.50,{max:.84}),{h:.030,r:2,g:1});
-   cut(c,x=>{round(x,b.name.toUpperCase(),.725,.120,{sp:.16});round(x,nMedalFoot(b).toUpperCase(),.725,.092,{top:false,sp:.12});for(const s of [-1,1]){x.beginPath();x.arc(s*.725,0,.018,0,TAU);x.fill()}},{h:.018,r:1,g:1});coins.set(k,hold(slopes(c)))}return coins.get(k)}
- return {ok:()=>!!init(),sheets,
+ function coin(b){const k=b.name+b.icon;if(!coins.has(k))coins.set(k,engrave(512,(x,ink)=>{ink("#ff0000");x.beginPath();x.arc(0,0,.590,0,TAU);x.fill();ink("#00ff00");line(.600,.016)(x);line(.850,.008)(x);for(let i=0;i<32;i++){x.save();x.rotate(i/32*TAU);x.beginPath();x.moveTo(.42,-.004);x.lineTo(.575,-.013);x.lineTo(.575,.013);x.lineTo(.42,.004);x.fill();x.restore()}
+   round(x,b.name.toUpperCase(),.725,.120,{sp:.16});round(x,nMedalFoot(b).toUpperCase(),.725,.092,{top:false,sp:.12});for(const s of [-1,1]){x.beginPath();x.arc(s*.725,0,.018,0,TAU);x.fill()}ink("#0000ff");words(x,b.icon,0,.50,{max:.84})},[-.012,.018,.030],{win:1}));return coins.get(k)}
+ return {ok:()=>!!init(),warm,sheets,
   /* the full size face, fetched the first time a medal is taken out. The last two are kept */
   async load(b){const k=b.name;if(!MEDALS[k]||!init())return;await Promise.all(["italic 800","800","700"].map(f=>document.fonts.load(f+' 40px "Barlow Condensed"'))).catch(()=>{});if(big.has(k))return;const [n,m]=await two(MEDALS[k].n);if(!n||!m||!init()||big.has(k))return;const t=unpack(n,m,[[0,0,n.naturalHeight]])[0];for(const [q,o] of big)if(big.size>1){drop(o);big.delete(q)}big.set(k,t)},
   /* draw one medal into a canvas of its own. ry, rx turn and tip it, fill is how far it is earned, iron leaves it raw, heat glows, blank has nothing on it yet */
@@ -11007,7 +11014,7 @@ document.addEventListener("nmint",()=>nCabPaint(true));
 /* light runs across the medals as the cabinet scrolls */
 function nCabPaint(all){if(view!=="awards"&&!all)return;const d=Math.min(2,(devicePixelRatio||1)*nK),px=Math.round(96*d),H=nVH();document.querySelectorAll("#cabinet .nmed").forEach((c,i)=>{const r=c.getBoundingClientRect();if(!r.width&&!all||r.bottom<-60||r.top>H+60)return;if(c.width!==px)c.width=c.height=px;const u=(r.top+r.height/2)/H-.5;nMint.draw(c,c._b,{rx:nCalm()?-.12:-.10-u*.55,ry:nCalm()?.12:.16+Math.sin(u*5+i)*.22,fill:c._n?1:undefined,iron:c._n?1:undefined,heat:c._n?.42:0})})}
 {const v=document.getElementById("v-awards");let q=0;v.addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(()=>{q=0;nCabPaint()})},{passive:true});addEventListener("resize",()=>nCabPaint())}
-{const w=show;show=v=>{w(v);if(v==="awards"){nCabPaint();if(!nCalm()){const t0=performance.now();document.querySelectorAll("#cabinet .badgeSlot").forEach((s,i)=>s.animate([{filter:"brightness(.12)"},{filter:"brightness(1.5)",offset:.5},{filter:"brightness(.6)",offset:.7},{filter:"none"}],{duration:300,delay:120+Math.floor(i/3)*110,fill:"backwards"}));nS.buzz(.5)}}if(v==="hub"||v==="home")nMedDots()}}
+{const w=show;show=v=>{w(v);if(v==="awards"){nCabPaint();if(!nCalm()){const t0=performance.now();document.querySelectorAll("#cabinet .badgeSlot").forEach((s,i)=>s.animate([{filter:"brightness(.12)"},{filter:"brightness(1.5)",offset:.5},{filter:"brightness(.6)",offset:.7},{filter:"none"}],{duration:300,delay:120+Math.floor(i/3)*110,fill:"backwards"}));nS.buzz(.5)}}if(v==="hub"||v==="home")nMedDots();if(v==="hub")setTimeout(nMint.warm,500)}}
 /* what is engraved on the back: whose it is, the day, the workout and what was lifted */
 function nMedalBack(b){const f=nMedalFacts(b),me=(ME()?.name||"").toUpperCase(),n=Object.keys(MEDALS).indexOf(b.name)+1,edge=`MEDAL ${n} OF ${Object.keys(MEDALS).length}`;return b.earned?[me||"WELL EARNED",f.when,f.s?f.a:medalTitle(b).toUpperCase(),f.s&&f.b!==me?f.b:"",edge]:["NOT YET",f.a,f.b,"",edge]}
 /* three plain facts under an earned medal */
@@ -11027,7 +11034,7 @@ function nMedalOpen(i){
  const size=()=>{W=st.clientWidth/nK||440;H=st.clientHeight/nK||392;R=Math.min(W,H)*.43;c.width=Math.round(W*d);c.height=Math.round(H*d);floor.style.top=pool.style.top=((H/2+R*1.02)*nK).toFixed(1)+"px"};size();
  /* a heavy coin: it follows the finger exactly, keeps its speed when you let go, and settles on a face */
  const s={ry:0,vy:0,rx:-.10,vx:0,show:fresh||calm?1:0,goal:null,held:0,heat:0,struck:!fresh,y:new NSpring(fresh?1:0,46,11),drop:null,up:fresh?1:0,pw:0};let last=0,T=0;
- const turn=()=>{s.goal=Math.round(s.ry/Math.PI)*Math.PI+Math.PI;s.vy=Math.max(s.vy,5);nS.ring(1)};nMint.load(b);
+ const turn=()=>{s.goal=Math.round(s.ry/Math.PI)*Math.PI+Math.PI;s.vy=Math.max(s.vy,5);nS.ring(1)};/* it waits face up until its full size picture is in, so nothing hitches while it spins */let there=false;nMint.load(b).finally(()=>there=true);setTimeout(()=>there=true,700);
  nDrag(st,{down:()=>{if(!s.struck)return false;s.held=1;s.vy=s.vx=0;s.goal=null;s.show=1;s.g=s.ry;s.gx=s.rx},move:p=>{if(!s.held)return;s.ry=s.g+p.dx/R;const x=s.gx+p.dy/R,o=Math.abs(x)-.55;s.rx=nClamp(o>0?Math.sign(x)*(.55+o*.35):x,-1.15,1.15)},
   up:p=>{if(!s.held)return;s.held=0;if(p.cancelled)return;if(p.tap)return turn();s.vy=nClamp(p.vx/R,-26,26);s.vx=nClamp(p.vy/R,-8,8);if(Math.abs(s.vy)>3)nS.ring(Math.min(5,Math.abs(s.vy)/4))}});
  const press=on=>{if(s.struck||s.drop!=null)return;s.pw_=on;if(on){initAudio();nS.hiss(.8,160,1.2,.16,520)}};
@@ -11045,7 +11052,7 @@ function nMedalOpen(i){
   s.heat=Math.max(0,s.heat-dt*(s.heat>.5?.34:.42));
   if(s.struck&&!s.up){
    /* it spins in and always lands face up */
-   if(s.show<1){const at=q=>-4*Math.PI*Math.pow(1-q,3),a=s.show;s.show=Math.min(1,a+dt/2.3);s.ry=at(s.show);s.vy=(at(s.show)-at(a))/Math.max(dt,.001);s.vx+=((-.10-s.rx)*46-s.vx*9)*dt;s.rx+=s.vx*dt}
+   if(s.show<1&&!there&&s.show===0);else if(s.show<1){const at=q=>-4*Math.PI*Math.pow(1-q,3),a=s.show;s.show=Math.min(1,a+dt/2.3);s.ry=at(s.show);s.vy=(at(s.show)-at(a))/Math.max(dt,.001);s.vx+=((-.10-s.rx)*46-s.vx*9)*dt;s.rx+=s.vx*dt}
    else if(!s.held){const n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;for(let i=0;i<n;i++){if(s.goal!=null){s.vy+=((s.goal-s.ry)*34-s.vy*9.5)*h;if(Math.abs(s.goal-s.ry)<.02&&Math.abs(s.vy)<.1)s.goal=null}else if(Math.abs(s.vy)>3.2)s.vy*=Math.exp(-.95*h);else{const to=Math.round((s.ry+s.vy*.28)/Math.PI)*Math.PI;s.vy+=((to+(calm?0:Math.sin(T*.9)*.20)-s.ry)*15-s.vy*5.6)*h}s.ry+=s.vy*h;s.vx+=((-.10+(calm?0:Math.sin(T*.63+1)*.035)-s.rx)*46-s.vx*9)*h;s.rx+=s.vx*h}}
    const face=Math.floor((s.ry+Math.PI/2)/Math.PI);if(face!==s.face){if(s.face!=null&&Math.abs(s.vy)>2)nS.tone(1500,.06,.03,"triangle");s.face=face}}
   const flat=nClamp(s.y.step(dt),0,1);nMint.draw(c,b,{ry:s.ry*(1-flat),rx:nMix(s.rx,-1.12,flat),big:true,scale:nMix(R*2/Math.min(W,H),.40,flat),y:nMix(.0,-.42,flat),heat:s.heat,blank:s.struck?0:1,t:t/300});
