@@ -34,7 +34,7 @@ test("Header follows theme and startup keeps brand colours",()=>{
 });
 test("Every card on the list can be drawn, and nothing else is left over",()=>{
  const cards=between("const CARDS=(()=>{","\nfunction shareWeek("),list=require("node:vm").runInNewContext("("+/const LIST=(\{.*\});/.exec(cards)[1]+")"),names=[...cards.matchAll(/^  (\w+)\(d(?:,logo)?\)\{$/gm)].map(m=>m[1]);
- assert.deepEqual([...list.gym,...list.cardio].map(([k])=>k).sort(),names.sort());assert.equal(list.gym.length,4);assert.equal(list.cardio.length,5);
+ assert.deepEqual([...list.gym,...list.cardio].map(([k])=>k).concat("medal").sort(),names.sort());assert.equal(list.gym.length,4);assert.equal(list.cardio.length,5);
 });
 test("The Map card gets a shape, never a position",()=>{
  const start=[-31.95432,115.85791],R=[{joined:false,p:Array.from({length:60},(_,i)=>[start[0]+.004*Math.sin(i/59*6.283),start[1]+.009*(1-Math.cos(i/59*6.283))])}];

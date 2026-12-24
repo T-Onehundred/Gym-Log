@@ -2682,17 +2682,26 @@ html.nlogo #ttl svg{opacity:0}
 .nstk b{font:italic 800 1.5rem/1 var(--fh);text-transform:uppercase;color:var(--acc)}.nstk span{grid-row:2;font-size:1rem}.nstk .ic{grid-row:1/3;grid-column:2;color:var(--acc)}
 #hubGrid .nnew::before{content:"";position:absolute;z-index:3;right:calc(28px*var(--k));top:calc(58px*var(--k));width:13px;height:13px;border-radius:50%;background:#ff7a22;box-shadow:0 0 12px #ff7a22,inset 0 1px 0 #ffd0a8}
 .nmo{text-align:center;color:#fff}
-.nms{position:relative;height:calc(330px*var(--k));margin:-8px calc(-1*var(--sheet-pad,20px)) 0;overflow:hidden;cursor:grab}
-.nms canvas{position:absolute;left:50%;top:0;width:calc(440px*var(--k));height:calc(330px*var(--k));margin-left:calc(-220px*var(--k));filter:drop-shadow(0 18px 16px rgba(0,0,0,.65))}
-.nms img{position:absolute;left:50%;top:0;width:calc(440px*var(--k));height:calc(330px*var(--k));margin-left:calc(-220px*var(--k));opacity:0;transition:opacity .35s;pointer-events:none}
+.nms{position:relative;height:clamp(calc(250px*var(--k)),calc(100dvh - 458px*var(--k)),calc(392px*var(--k)));margin:-8px calc(-1*var(--sheet-pad,20px)) 0;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none}
+.nms:active{cursor:grabbing}
+.nms canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.nms img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity .35s;pointer-events:none}
 .nmo.press .nms img{opacity:1}
-.nmo h3{margin:4px 0 2px!important;font:italic 800 2.5rem/1 var(--fh)!important;text-transform:uppercase;text-align:center;padding:0!important}
-.nmo .g{margin:0;color:#cdd2c9}
-.nmo .w{margin:14px 0 0;font-size:1.06rem;line-height:1.35}.nmo .w b{display:block;font:700 1.5rem/1.2 var(--fh);color:var(--acc)}
+/* the light on the shelf and the shadow the medal leaves in it */
+.nms .po,.nms .fl{position:absolute;left:50%;border-radius:50%}
+.nms .po{width:calc(430px*var(--k));height:calc(84px*var(--k));margin:calc(-36px*var(--k)) 0 0 calc(-215px*var(--k));background:radial-gradient(closest-side,rgba(130,190,255,.20),transparent)}
+.nms .fl{width:calc(300px*var(--k));height:calc(24px*var(--k));margin:calc(-7px*var(--k)) 0 0 calc(-150px*var(--k));background:radial-gradient(closest-side,rgba(0,0,0,.95),rgba(0,0,0,.6) 45%,transparent)}
+.nmo h3{margin:2px 0 0!important;font:italic 800 3.5rem/.95 var(--fh)!important;text-transform:uppercase;text-align:center;padding:0!important}
+.nmo .g{margin:8px auto 0;max-width:22em;color:#d3dae0;font-size:1.12rem;line-height:1.35;text-wrap:balance}
+.nmo .w{margin:14px 0 0;font-size:1.06rem;line-height:1.35}.nmo .w b{display:block;font:800 1.75rem/1.15 var(--fh);color:var(--acc)}
+.nmf{display:flex;justify-content:center;gap:clamp(16px,6vw,28px);margin:16px 0 0;padding:0;list-style:none;transition:opacity .4s .5s}.nmf b{display:block;font:800 1.65rem/1 var(--fh);color:#7eedff;white-space:nowrap}.nmf span{display:block;margin-top:5px;color:#aab4bd;font-size:.9rem;line-height:1.2}
+.nmo.nmw .nmf{opacity:0}.nmo .h{transition:translate .4s}.nmo.nmw .h{translate:0 calc(-34px*var(--k));color:#e6ecf1;font-size:1.06rem}
+.nmb [data-m=share]{color:#0b0d07;font:italic 800 1.6rem var(--fh);text-transform:uppercase}
+.nmo .h{margin:14px 0 0;color:#aab4bd;font-size:.95rem}
 .nmb{display:flex;gap:10px;margin-top:16px}.nmb>button{flex:1;min-height:56px;border-radius:16px;color:#fff;font:700 1.06rem var(--f)}
 .nmb .hold{position:relative;overflow:hidden;color:#0b0d07;font:italic 800 1.6rem var(--fh);text-transform:uppercase;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .nmb .hold i{position:absolute;inset:0;background:#fff;opacity:.55;transform-origin:0 50%;transform:scaleX(var(--p,0))}.nmb .hold span{position:relative}
-#earnedList .nmed{width:70px;height:70px;margin:0;order:0}
+#earnedList .nmed{width:86px;height:86px;margin:-6px 0 -6px -4px;order:0}#earnedList [role=button]{cursor:pointer}#earnedList [role=button] small{color:#7eedff;letter-spacing:.02em;font-size:15px}
 [hidden]{display:none!important}
 /* 360 scans */
 .photo-intro.nturnI{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;margin:0 calc(-1*var(--pad))!important;border-radius:0!important;max-width:none!important;overflow:visible}
@@ -4368,6 +4377,29 @@ function saveStale(){
  return true;
 }
 // Derive the cabinet from this profile's saved sessions, including imported workouts.
+/* The medals. The name on the left is the key a medal is kept under on the phone, so it must never change. n: its files in medals/, t: what it is called,
+   l: what it says once it is yours, c: the short line on a share card, eye: the middle of the pattern in its enamel. tools/medals makes the pictures, in this order. */
+const MEDALS={
+ "First Blood":{n:"dayone",t:"Day One",l:"Your first workout. The hardest one to start.",c:"First workout done",eye:[0,-.115]},
+ "Double Digits":{n:"ten",t:"Ten Deep",l:"Ten workouts. This is a habit now.",c:"10 workouts in"},
+ "Iron Discipline":{n:"four",t:"Four Straight",l:"Four weeks in a row. Nobody had to remind you.",c:"Never missed a week"},
+ "Century Club":{n:"triple",t:"Triple Figures",l:"100 kg on a single set. Welcome to three digits.",c:"100 kg in one set"},
+ "Heavy Hitter":{n:"whale",t:"The Whale",l:"You’ve lifted a blue whale. 100 tonnes, set by set.",c:"100 tonnes lifted",eye:[-.1,.35]},
+ "Gold Rush":{n:"heights",t:"New Heights",l:"Ten old bests, beaten.",c:"10 bests beaten",eye:[.03,.3]},
+ "Unbreakable":{n:"hundred",t:"The Hundred",l:"100 workouts. That’s not luck.",c:"100 workouts done"},
+ "Millionaire":{n:"million",t:"Millionaire",l:"A million kilos. Every one of them picked up by you.",c:"1,000,000 kg lifted"},
+ "BothPlates":{n:"both",t:"Both Plates",l:"100 kg off your chest. This one has our name on it.",c:"100 kg bench"},
+ "First Mile":{n:"mark",t:"Off the Mark",l:"First cardio session done. Your lungs will catch up.",c:"First cardio done",eye:[.12,.03]},
+ "Five K":{n:"five",t:"Five K",l:"5 km in one session. Go on, tell people.",c:"5 km in one go"},
+ "Long Hauler":{n:"haul",t:"The Long Haul",l:"100 km, all on your own engine.",c:"100 km covered"},
+ "Full House":{n:"house",t:"Full House",l:"Every session in the plan, inside one week. Nothing skipped.",c:"Every day, done",eye:[0,-.36]},
+ "Protein Week":{n:"fuel",t:"Fully Fuelled",l:"Protein target hit, seven days straight.",c:"7 days on target"},
+ "Night Shift":{n:"night",t:"Night Shift",l:"Five workouts after 10 pm. The gym was yours.",c:"5 late ones",eye:[-.12,.21]},
+ "Full Turn":{n:"circle",t:"Full Circle",l:"First scan saved. This is your before.",c:"First 360 scan"},
+ "Side by Side":{n:"proof",t:"The Proof",l:"Two scans, a month apart. Now you can see it.",c:"28 days apart"},
+ "Paper Trail":{n:"notes",t:"Field Notes",l:"Ten notes. Future you says thanks.",c:"10 notes written"}
+};
+const medalTitle=b=>MEDALS[b.name]?.t||b.name;
 function milestones(history){
  let sessions=0,volume=0,records=0,max=0,bench=0,run=0,longest=0,last=-Infinity;
  const weeks=new Set();
@@ -4414,13 +4446,13 @@ function badgeProgress(b){
 function renderCabinet(){
  const list=milestones(S),n=list.filter(b=>b.earned).length;
  $("#cabinet").innerHTML=`<div class="caseTop card"><div><p class="lbl">Trophy cabinet</p><b>${n} <span>/ ${list.length} earned</span></b></div><div class="caseTrack" aria-hidden="true">${list.map((b,i)=>'<i class="'+(i<n?'lit':'')+'"></i>').join("")}</div></div>
- <div class="badgeGrid">${list.map((b,i)=>`<button class="card badgeSlot" data-badge="${i}" aria-label="${b.name}, ${b.earned?"Earned":badgeProgress(b)}" style="--delay:${i*45}ms">${medal(b)}<b>${b.name}</b><small>${b.earned?"Earned":Math.floor(b.value/b.target*100)+"%"}</small></button>`).join("")}</div>
+ <div class="badgeGrid">${list.map((b,i)=>`<button class="card badgeSlot" data-badge="${i}" aria-label="${medalTitle(b)}, ${b.earned?"Earned":badgeProgress(b)}" style="--delay:${i*45}ms">${medal(b)}<b>${medalTitle(b)}</b><small>${b.earned?"Earned":Math.floor(b.value/b.target*100)+"%"}</small></button>`).join("")}</div>
  <p class="cap">Tap a badge to see its goal and your progress.</p>`;
 }
 $("#cabinet").addEventListener("click",e=>{
  const item=e.target.closest("[data-badge]");if(!item)return;
  const b=milestones(S)[+item.dataset.badge];
- sheet(`<div class="badgeDetail">${medal(b)}<p class="lbl">${b.earned?"Achievement earned":"Locked"}</p><h3>${b.name}</h3><p>${b.goal}</p><progress max="${b.target}" value="${Math.min(b.value,b.target)}"></progress><b>${badgeProgress(b)}</b></div>`);
+ sheet(`<div class="badgeDetail">${medal(b)}<p class="lbl">${b.earned?"Achievement earned":"Locked"}</p><h3>${medalTitle(b)}</h3><p>${b.earned&&MEDALS[b.name]?MEDALS[b.name].l:b.goal}</p><progress max="${b.target}" value="${Math.min(b.value,b.target)}"></progress><b>${badgeProgress(b)}</b></div>`);
 });
 
 function recapVolume(session){
@@ -4442,7 +4474,7 @@ async function finish(){
  const beforeAwards=milestones(S),saved=commitDraft();
  if(!saved){storageFull();return}
  const {id,ts,d,log,prs,prevB,nb,sess,before}=saved;
- $("#earnedList").innerHTML=earnedNow(beforeAwards,milestones(S)).map(b=>`<div class="card">${medal(b)}<div><small>Achievement unlocked</small>${b.name}</div></div>`).join("");
+ $("#earnedList").innerHTML=earnedNow(beforeAwards,milestones(S)).map(b=>`<div class="card" data-medal="${b.name}">${medal(b)}<div><small>New medal</small>${medalTitle(b)}</div></div>`).join("");
  stopTimer();
  const change=recapChange(sess,S),volume=recapVolume(sess);
  $("#dfV").style.fontSize=volume>=100000||!Number.isInteger(volume)?".73em":"";
@@ -4637,7 +4669,7 @@ function progressOverview(T,LP){
  const badges=milestones(S),fresh=S.length?earnedNow(milestones(S.slice(1)),badges):[];
  const next=badges.filter(b=>!b.earned).sort((a,b)=>b.value/b.target-a.value/a.target)[0];
  const prize=fresh.at(-1)||next||badges.at(-1),award=$("#pAward");
- award.innerHTML=ic("trophy")+'<span><span class="pKey">'+(fresh.length?"Last workout · unlocked":next?"Closest milestone":"All milestones earned")+'</span>'+prize.name+'<small>'+prize.goal+'</small>'+(prize.earned?"":'<progress aria-label="'+prize.name+'" value="'+prize.value+'" max="'+prize.target+'"></progress><small>'+badgeProgress(prize)+'</small>')+'</span>'+ic("right");
+ award.innerHTML=ic("trophy")+'<span><span class="pKey">'+(fresh.length?"Last workout · unlocked":next?"Closest milestone":"All milestones earned")+'</span>'+medalTitle(prize)+'<small>'+(prize.earned?MEDALS[prize.name].l:prize.goal)+'</small>'+(prize.earned?"":'<progress aria-label="'+medalTitle(prize)+'" value="'+prize.value+'" max="'+prize.target+'"></progress><small>'+badgeProgress(prize)+'</small>')+'</span>'+ic("right");
  awardObserver.unobserve(award);
  award.classList.toggle("unlocked",!!fresh.length);
  if(fresh.length&&!reduced)awardObserver.observe(award);
@@ -6877,6 +6909,14 @@ const CARDS=(()=>{
  const sets=d=>[num(d.sets),d.sets===1?"set":"sets"],load=d=>d.volume?[num(Math.round(d.volume)),"kg"]:[num(d.reps),d.reps===1?"rep":"reps"],rest=d=>d.stats2.filter(s=>s[0]!==d.hero2[0]).slice(0,2);
 
  const DRAW={
+  /* ---- medals ---- */
+  /* the medal itself, standing on a pane with its name, what it took and the day */
+  medal(d,logo){
+   const g=canvas(1000,1130),c=500;pane(g,rounded(60,470,880,620,64),[60,470,880,620]);
+   g.save();g.shadowColor="rgba(1,8,26,.75)";g.shadowBlur=46;g.shadowOffsetY=22;g.drawImage(d.medal,c-370,14,740,740);g.restore();
+   ink(g,()=>{type(g,d.title.toUpperCase(),c,905,150,WHITE,{align:"center",max:790});type(g,d.line,c,976,58,ICE,{align:"center",face:"text",max:780})});
+   const w=width(g,d.when,46,"text"),L=168,gap=26,x=c-(L+(d.when?gap+w:0))/2;ink(g,()=>{g.drawImage(logo,x,1008,L,36);if(d.when)type(g,d.when,x+L+gap,1041,46,WHITE,{face:"text"})});return g;
+  },
   /* ---- gym ---- */
   /* a weight plate: the number is everything you lifted, and each light round the rim is a set in the order you did them, gold for a best */
   plate(d){
@@ -7544,7 +7584,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=60,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=61,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -10573,7 +10613,7 @@ const nLine={
  cardio:()=>["Easy miles count","Cardio is kept apart from your lifting numbers."],photos:()=>["Same spot, same light","Photos stay on this phone."],scans:()=>["One slow turn","Film it, then spin it with a finger."],
  settings:()=>{const m=ME();return [m?`${m.name}’s gym`:"Your gym","Change anything. It saves as you go."]},
  bests:()=>{const n=Object.keys(bests(S)).length;return n?[n+(n===1?" lift":" lifts"),"with a best. Beat one to move it up a metal."]:["No bests yet","Log a set with weight on it and your first one goes up."]},
- awards:()=>{const m=milestones(S),n=m.filter(b=>b.earned).length,q=m.filter(b=>!b.earned).sort((a,b)=>b.value/b.target-a.value/a.target)[0];return [n+" of "+m.length,q?q.value?`${q.name} is closest, ${Math.floor(q.value/q.target*100)}% there.`:"Finish a workout to get started.":"Every one earned."]},
+ awards:()=>{const m=milestones(S),n=m.filter(b=>b.earned).length,q=m.filter(b=>!b.earned).sort((a,b)=>b.value/b.target-a.value/a.target)[0];return [n+" of "+m.length,q?q.value?`${medalTitle(q)} is closest, ${Math.floor(q.value/q.target*100)}% there.`:"Finish a workout to get started.":"Every one earned."]},
  rev:()=>RV.length?[RV.length+(RV.length===1?" review":" reviews"),"What went well and what to do next time."]:null};
 function nHang(v){
  const pane=document.getElementById("v-"+(v==="scans"?"photos":v));if(!pane)return;pane.querySelectorAll(":scope>.nhang").forEach(x=>x.remove());const f=nLine[v]?.();if(!f)return;
@@ -10814,46 +10854,116 @@ startLaunch=()=>{
    HUB, ROUND TWO
    Every tool behind the Hub gets its own real object. Nothing here changes what is saved.
    ===================================================================================================== */
-/* ---------- the mint: real struck medals, drawn from today's numbers ---------- */
+/* ---------- the mint: solid medals ----------
+   A medal here is a real coin: the rim and the edge are turned on a lathe, and the face is cut dot by dot out of a height map. The graphics chip does the
+   perspective, so nothing can bend however it is turned. The faces are sculpted by tools/medals and kept in medals/. The back is engraved on the phone,
+   because it carries your name and your numbers. */
 const nMint=(()=>{
- let N=256;const M={bronze:[.86,.46,.24],silver:[.86,.89,.94],gold:[1,.70,.24],elite:null,iron:[.115,.12,.125]};let cv,g=null,pr,U,A;const tex=new Map();
- const blur=(a,r)=>{r=Math.max(1,Math.round(r));const t=new Float32Array(N*N),w=2*r+1;for(let k=0;k<2;k++){for(let y=0;y<N;y++){let s=0,o=y*N;for(let x=-r;x<=r;x++)s+=a[o+Math.min(N-1,Math.max(0,x))];for(let x=0;x<N;x++){t[o+x]=s/w;s+=a[o+Math.min(N-1,x+r+1)]-a[o+Math.max(0,x-r)]}}for(let x=0;x<N;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(N-1,Math.max(0,y))*N+x];for(let y=0;y<N;y++){a[y*N+x]=s/w;s+=t[Math.min(N-1,y+r+1)*N+x]-t[Math.max(0,y-r)*N+x]}}}return a};
- const arc=(x,s,R,top,fs)=>{x.font=`800 ${fs}px "Barlow Condensed"`;x.textAlign="center";x.textBaseline="alphabetic";const sp=fs*.09,W=[...s].map(c=>x.measureText(c).width+sp),tot=W.reduce((a,b)=>a+b,0);let a=-tot/2/R;[...s].forEach((c,i)=>{const m=a+W[i]/2/R;x.save();if(top){x.rotate(m);x.translate(0,-R)}else{x.rotate(-m);x.translate(0,R+fs*.70)}x.fillText(c,0,0);x.restore();a+=W[i]/R})};
- const icon=(x,b,k)=>{if(/^\d/.test(b.icon)){x.font=`italic 800 ${b.icon.length>2?.44*N*k:.54*N*k}px "Barlow Condensed"`;x.textAlign="center";x.textBaseline="middle";x.fillText(b.icon,-N*.008,N*.022);return}
-  const d=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${ICP[b.icon]||ICP.medal}</svg>`,"image/svg+xml"),z=N*.40*k/24;x.save();x.scale(z,z);x.translate(-12,-12);x.lineWidth=2.3;x.lineCap=x.lineJoin="round";x.strokeStyle="#fff";for(const e of d.documentElement.children){const f=n=>+e.getAttribute(n)||0,p=new Path2D();if(e.tagName==="path")p.addPath(new Path2D(e.getAttribute("d")));else if(e.tagName==="circle")p.arc(f("cx"),f("cy"),f("r"),0,7);else if(e.tagName==="rect"){p.rect(f("x"),f("y"),f("width"),f("height"))}else continue;x.stroke(p)}x.restore()};
- /* the relief: a rim, a ring of beads, the lettering and the picture, each one bevelled */
- const relief=draw=>{const c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d",{willReadFrequently:true});x.translate(N/2,N/2);x.fillStyle="#fff";draw(x);const d=x.getImageData(0,0,N,N).data,m=new Float32Array(N*N);for(let i=0;i<m.length;i++)m[i]=d[i*4+3]/255;const z=N/320,s=blur(Float32Array.from(m),.9*z),w=blur(Float32Array.from(m),2.6*z),H=new Float32Array(N*N),st=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
-  for(let y=0;y<N;y++)for(let q=0;q<N;q++){const i=y*N+q,X=(q+.5)/N*2-1,Y=(y+.5)/N*2-1,r=Math.hypot(X,Y),a=Math.atan2(Y,X),nb=78,ba=(a/(2*Math.PI)*nb%1+1)%1-.5,bd=Math.hypot(ba*2*Math.PI*.835/nb,r-.835),bead=bd<.029?Math.sqrt(1-(bd/.029)**2):0;H[i]=.9*st(.868,.90,r)*(1-st(.965,1,r)*.9)+bead*.55+(.16-.16*r*r)*(r<.868?1:0)+(s[i]*.74+w[i]*.26)*.95}
-  const o=new Uint8Array(N*N*4),lo=blur(Float32Array.from(H),5*z);for(let y=0;y<N;y++)for(let q=0;q<N;q++){const i=y*N+q,dx=(H[y*N+Math.min(N-1,q+1)]-H[y*N+Math.max(0,q-1)])*4.6*z,dy=(H[Math.min(N-1,y+1)*N+q]-H[Math.max(0,y-1)*N+q])*4.6*z,l=Math.hypot(dx,dy,1);o[i*4]=127.5-dx/l*127;o[i*4+1]=127.5+dy/l*127;o[i*4+2]=Math.min(255,H[i]*170);o[i*4+3]=Math.max(0,Math.min(255,190+(H[i]-lo[i])*420))}return o};
- const init=()=>{if(g||g===false)return g;cv=document.createElement("canvas");g=cv.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:true})||false;if(!g)return false;try{
-  const sh=(t,s)=>{const q=g.createShader(t);g.shaderSource(q,s);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(q));return q};pr=g.createProgram();
-  g.attachShader(pr,sh(g.VERTEX_SHADER,`attribute vec4 q;uniform mat3 R;uniform vec2 S;uniform vec3 O;varying vec4 v;void main(){v=q;vec3 p=R*q.xyz;float z=7./(7.-p.z);gl_Position=vec4((p.xy*z*O.z+O.xy)*S,-p.z*.2,1.);}`));
-  g.attachShader(pr,sh(g.FRAGMENT_SHADER,`precision highp float;varying vec4 v;uniform sampler2D F,B;uniform mat3 R;uniform vec3 C,L;uniform float fill,heat,t,iron,ray;
-float bx(vec2 q,vec2 c,vec2 s,float e){vec2 d=abs(q-c)-s;return smoothstep(e,-e,d.x)*smoothstep(e,-e,d.y);}
-float hash(float n){return fract(sin(n*91.7)*4375.5);}
-vec3 env(vec3 r,float e){vec2 q=r.xy/(1.05+r.z);vec3 c=mix(vec3(.012),vec3(.20,.21,.20),smoothstep(-.5,1.1,r.y));c+=vec3(2.9,2.85,2.7)*bx(q,vec2(-.30,.42),vec2(.34,.11),e);c+=vec3(1.5,1.6,1.55)*bx(q,vec2(.66,.10),vec2(.045,.44),e);c+=vec3(.55,.56,.54)*exp(-pow((q.y-.16+.10*q.x)*3.2,2.));c+=vec3(.9)*bx(q,vec2(-.78,-.05),vec2(.04,.30),e);c+=L*1.5*bx(q,vec2(.05,-.60),vec2(.50,.05),e);return c;}
-void main(){vec3 n;float h=.5,ao=1.,al=1.,y=v.y,r=length(v.xy);
-if(v.w<1.5){if(r>1.)discard;al=smoothstep(1.,.985,r);vec2 u=vec2(v.w>.5?-v.x:v.x,-v.y)*.5+.5;vec4 s=v.w>.5?texture2D(B,u):texture2D(F,u);n=vec3(s.xy*2.-1.,1.);float a=atan(v.y,v.x),f=smoothstep(.34,.12,s.z)*step(r,.80);float w=((hash(floor(a*150.))-.5)*.10+(hash(floor(a*61.))-.5)*.07)*ray;n.xy+=vec2(-sin(a),cos(a))*w*f;n=normalize(n*vec3(1.,1.,.92));h=s.z;ao=s.a;if(v.w>.5)n=vec3(-n.x,n.y,-n.z);}
-else{float a=atan(v.y,v.x);n=normalize(vec3(v.xy+vec2(-sin(a),cos(a))*sin(a*110.)*.55,v.z*2.));y=v.y;ao=.8;}
-vec3 w=R*n;if(w.z<0.&&v.w>1.5)w.z=abs(w.z)*.2;vec3 rf=reflect(vec3(0.,0.,-1.),w);
-float up=smoothstep(-.012,.012,y-(fill*2.-1.)+.012*sin(v.x*9.+t));up=max(up,iron);if(fill>=1.&&iron<.5)up=0.;
-vec3 M=mix(C,vec3(.115,.12,.125),up);float e=mix(.10,.30,up);if(v.w<1.5)M*=mix(.42,1.22,smoothstep(.12,.70,h));
-vec3 c=M*env(rf,e)*mix(.35,1.,ao)+M*(.10+.22*max(0.,dot(w,normalize(vec3(-.45,.7,.6)))))*mix(.5,1.,ao);
-if(fill>0.&&fill<1.&&iron<.5)c+=L*.9*exp(-pow((y-(fill*2.-1.)+.012*sin(v.x*9.+t))*26.,2.));
-float ht=heat*(1.-.35*r);c=mix(c,vec3(1.6,.42,.05)*(.35+1.5*h)*ht+vec3(1.2,.9,.4)*pow(ht,4.)*h*1.6,min(1.,heat*1.4));
-c=pow(1.-exp(-c*1.25),vec3(.4545));gl_FragColor=vec4(c*al,al);}`));g.linkProgram(pr);g.useProgram(pr);
-  const P=[];const T=.075,n=96;for(const [z,k] of [[T,0],[-T,1]])for(const [x,y] of [[-1,-1],[1,-1],[-1,1],[-1,1],[1,-1],[1,1]])P.push(x*1.02,y*1.02,z,k);for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,p=(q,z)=>[Math.cos(q)*.994,Math.sin(q)*.994,z,2];P.push(...p(a,T),...p(a,-T),...p(b,T),...p(b,T),...p(a,-T),...p(b,-T))}A=P.length/4;
-  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(P),g.STATIC_DRAW);const l=g.getAttribLocation(pr,"q");g.enableVertexAttribArray(l);g.vertexAttribPointer(l,4,g.FLOAT,false,0,0);U=Object.fromEntries(["R","S","O","C","L","F","B","fill","heat","t","iron","ray"].map(k=>[k,g.getUniformLocation(pr,k)]));g.uniform1i(U.F,0);g.uniform1i(U.B,1);g.enable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
-  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();g=null;tex.clear()})}catch(e){g=false}return g};
- const lin=c=>c.map(v=>v**2.2);
- const upload=o=>{const t=g.createTexture();g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,N,N,0,g.RGBA,g.UNSIGNED_BYTE,o);for(const [a,b] of [[g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,b);g.generateMipmap(g.TEXTURE_2D);return t};
- const front=b=>{const k=N+"f"+b.name+b.icon;if(!tex.has(k))tex.set(k,upload(relief(x=>{icon(x,b,.86);const n=b.name.toUpperCase();arc(x,n,N*.5*.655,true,Math.min(N*.122,N*2.3/n.length));arc(x,nMedalFoot(b).toUpperCase(),N*.5*.655,false,N*.094)})));return tex.get(k)};
- const back=b=>{const f=nMedalFacts(b),k=N+"b"+b.name+b.icon+f.when;if(!tex.has(k))tex.set(k,upload(relief(x=>{x.save();x.translate(-N*.108,-N*.30);x.scale(N*.00044,N*.00044);x.fill(new Path2D(nMark),"evenodd");x.restore();x.textAlign="center";x.textBaseline="alphabetic";const L=(s,y,fs)=>{x.font=`800 ${fs}px "Barlow Condensed"`;const w=x.measureText(s).width,m=N*(.66-Math.max(0,y/N-.12)*.9);if(w>m)x.font=`800 ${fs*m/w}px "Barlow Condensed"`;x.fillText(s,0,y)};L(f.when||"NOT YET",N*.095,N*.135);L(f.a,N*.195,N*.095);L(f.b,N*.285,N*.088)})));return tex.get(k)};
- return {ok:()=>!!init(),
-  /* draw one medal into a canvas of its own */
-  draw(to,b,o={}){if(!init())return false;N=o.big?512:256;const w=to.width,h=to.height;if(cv.width<w||cv.height<h){cv.width=Math.max(cv.width,w);cv.height=Math.max(cv.height,h)}const f=front(b),k=back(b);g.viewport(0,cv.height-h,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,f);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,k);
-   const a=o.ry||0,x=o.rx||0,ca=Math.cos(a),sa=Math.sin(a),cx=Math.cos(x),sx=Math.sin(x),z=o.scale??.90;g.uniformMatrix3fv(U.R,false,[ca,sx*sa,-cx*sa,0,cx,sx,sa,-sx*ca,cx*ca]);g.uniform2f(U.S,Math.min(1,h/w),Math.min(1,w/h));g.uniform3f(U.O,0,o.y||0,z);const acc=lin(nAccRGB().split(",").map(v=>v/255));g.uniform3fv(U.C,M[b.metal]?lin(M[b.metal]):acc.map(v=>v*.9+.03));g.uniform3fv(U.L,acc);g.uniform1f(U.fill,o.fill??(b.earned?1:Math.min(.985,b.value/b.target)));g.uniform1f(U.iron,o.iron??(b.value>0?0:1));g.uniform1f(U.heat,o.heat||0);g.uniform1f(U.t,o.t||0);g.uniform1f(U.ray,o.big?1:.35);
-   g.drawArrays(g.TRIANGLES,0,A);const c=to.getContext("2d");c.clearRect(0,0,w,h);c.drawImage(cv,0,0,w,h,0,0,w,h);return true}}})();
+ const TAU=Math.PI*2,DIR="medals/",KEYS=Object.keys(MEDALS),Z=256,METAL={bronze:[.80,.525,.36],silver:[.84,.87,.91],gold:[.98,.74,.36],elite:[.74,.90,.98]},GROUND={bronze:[.070,.0305,.0145],silver:[.026,.031,.040],gold:[.050,.029,.008],elite:[.0055,.013,.026]};
+ let cv,g=null,pr,U,va,count=0,pk_,asked=null;const small=new Map(),big=new Map(),coins=new Map(),backs=new Map(),st=(a,b,v)=>{v=nClamp((v-a)/(b-a),0,1);return v*v*(3-2*v)},lin=c=>c.map(v=>v**2.2);
+ /* ---- engraving: a shape is softened a little, and that is its bevel ---- */
+ const soft=(a,N,r)=>{const t=new Float32Array(N*N),w=2*r+1,e=N-1;for(let k=0;k<2;k++){for(let y=0;y<N;y++){const o=y*N;let s=0;for(let q=-r;q<=r;q++)s+=a[o+nClamp(q,0,e)];for(let q=0;q<N;q++){t[o+q]=s/w;s+=a[o+Math.min(e,q+r+1)]-a[o+Math.max(0,q-r)]}}for(let q=0;q<N;q++){let s=0;for(let y=-r;y<=r;y++)s+=t[nClamp(y,0,e)*N+q];for(let y=0;y<N;y++){a[y*N+q]=s/w;s+=t[Math.min(e,y+r+1)*N+q]-t[Math.max(0,y-r)*N+q]}}}return a};
+ const clay=N=>({N,H:new Float32Array(N*N),G:new Float32Array(N*N),E:new Float32Array(N*N),S:new Float32Array(N*N)}),copy=c=>({N:c.N,H:c.H.slice(),G:c.G.slice(),E:c.E.slice(),S:c.S.slice()});
+ function cut(c,draw,{h,r=1,g=0,ink=0,en=0,sh=0}){const N=c.N,k=document.createElement("canvas");k.width=k.height=N;const x=k.getContext("2d",{willReadFrequently:true});x.setTransform(N/2,0,0,N/2,N/2,N/2);x.fillStyle=x.strokeStyle="#fff";x.lineCap=x.lineJoin="round";draw(x);const d=x.getImageData(0,0,N,N).data,m=new Float32Array(N*N);for(let i=0;i<m.length;i++)m[i]=d[i*4+3]/255;soft(m,N,r);
+  for(let i=0;i<m.length;i++){const t=m[i];if(t<.004)continue;c.H[i]+=h*t;c.G[i]=c.G[i]*(1-t)+g*t;if(ink)c.S[i]=Math.max(c.S[i],ink*st(.3,.9,t));if(en&&t>.5){c.E[i]=1;c.S[i]=sh((i%N+.5)/N*2-1,(Math.floor(i/N)+.5)/N*2-1)}else if(!ink&&t>.5)c.E[i]=0}return c}
+ function slopes({N,H,G,E,S}){const z=N/1024,lo=soft(H.slice(),N,Math.max(1,Math.round(13*z))),mid=soft(H.slice(),N,Math.max(1,Math.round(4.5*z))),A=new Uint8Array(N*N*4),B=new Uint8Array(N*N*4),k=N/4,e=N-1;
+  for(let y=0,i=0;y<N;y++)for(let q=0;q<N;q++,i++){const dx=(H[y*N+Math.min(e,q+1)]-H[y*N+Math.max(0,q-1)])*k,dy=(H[Math.min(e,y+1)*N+q]-H[Math.max(0,y-1)*N+q])*k,l=Math.hypot(dx,dy,1),j=i*4;A[j]=127.5-dx/l*127.5;A[j+1]=127.5+dy/l*127.5;A[j+2]=127.5+127.5/l;A[j+3]=nClamp(255*(1-nClamp((lo[i]-H[i])*24,0,.60)-nClamp((mid[i]-H[i])*30,0,.42)),30,255);B[j]=nClamp(127.5+H[i]*127.5/.06,0,255);B[j+1]=E[i]*255;B[j+2]=G[i]*255;B[j+3]=nClamp(S[i],0,1)*255}return {A,B,N}}
+ const line=(r,w=.007)=>x=>{x.lineWidth=w;x.beginPath();x.arc(0,0,r,0,TAU);x.stroke()};
+ const face=(x,f)=>{x.font=`${f} 100px "Barlow Condensed"`;x.textBaseline="alphabetic"},wide=(x,s,sp)=>[...s].map(c=>x.measureText(c).width+sp*100);
+ /* straight words, by the height of a capital */
+ function words(x,s,cy,cap,{f="italic 800",sp=0,max=9}={}){if(!s)return;face(x,f);x.save();const W=wide(x,s,sp),w=W.reduce((a,b)=>a+b,0)-sp*100,z=Math.min(cap/70,max/w);let q=-w/2;x.translate(0,cy+cap/2*z/(cap/70));x.scale(z,z);x.textAlign="left";[...s].forEach((c,i)=>{x.fillText(c,q,0);q+=W[i]});x.restore()}
+ /* words round the rim: the top reads clockwise, the bottom the right way up */
+ function round(x,s,R,cap,{top=true,f="800",sp=.16}={}){face(x,f);const k=cap/70,W=wide(x,s,sp).map(w=>w*k),tot=W.reduce((a,b)=>a+b,0)-sp*100*k;let a=-tot/2/R;x.textAlign="center";[...s].forEach((c,i)=>{const w=W[i]-sp*100*k,m=a+w/2/R;x.save();if(top){x.rotate(m);x.translate(0,-R+cap/2)}else{x.rotate(-m);x.translate(0,R+cap/2)}x.scale(k,k);x.fillText(c,0,0);x.restore();a+=W[i]/R})}
+ /* ---- the coin, and how light falls on it ---- */
+ const FS=`#version 300 es
+precision highp float;in vec3 q,m,P;flat in float id;uniform mat3 R;uniform vec4 V;uniform sampler2D A0,B0,A1,B1;uniform vec3 C,L,D;uniform vec4 W;uniform vec2 G;uniform float tt;uniform int ST;out vec4 o;
+float bx(vec3 d,vec3 c,vec3 u,vec2 s,float e){float t=dot(d,c);if(t<=0.)return 0.;vec3 v=cross(c,u);vec2 p=abs(vec2(dot(d,u),dot(d,v))/t)-s;float k=smoothstep(e,-e,p.x)*smoothstep(e,-e,p.y);return k*s.x/(s.x+e*.42)*s.y/(s.y+e*.42);}
+const vec3 K=vec3(-.5077,.6154,.6030);
+vec3 env(vec3 d,float r){float e=.035+r*1.5;vec3 c=mix(vec3(.010,.012,.017),vec3(.085,.092,.105),smoothstep(-1.,1.,d.y));
+c+=vec3(.98,.98,1.)*smoothstep(-.35-r,.95,d.z)*mix(.10,1.,smoothstep(-.34-r,.40+r,d.y*.85-d.x*.55+.10));
+c+=vec3(7.4,7.05,6.6)*bx(d,K,normalize(vec3(.77,.64,0.)),vec2(.40,.20),e);
+c+=vec3(5.2,5.4,5.7)*bx(d,normalize(vec3(.90,.20,.40)),vec3(.4061,0.,-.9138),vec2(.075,.70),e);
+c+=vec3(3.2,3.3,3.5)*bx(d,normalize(vec3(-.97,-.10,.24)),vec3(.24,0.,.97),vec2(.055,.60),e);
+c+=vec3(3.6,3.6,3.6)*bx(d,normalize(vec3(.10,.93,.36)),vec3(1.,0.,0.),vec2(.95,.13),e);
+c+=L*3.4*bx(d,normalize(vec3(.22,-.84,.50)),normalize(vec3(.97,.25,0.)),vec2(.85,.075),e);return c;}
+float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+const float RF=.903,HM=.040,LO=-.034;
+void main(){vec3 E=normalize(vec3(0.,0.,V.z)-P),n;vec2 qp=q.xy;float ro=.12,ao=1.,en=0.,sh=0.,gl=1.,lit=1.,h=0.,HS=.12*(1.-W.w);bool fa=id<.5,ba=id>2.5;vec3 tn=vec3(0.);
+if(fa||ba){float s3=ba?-1.:1.;vec2 fl=vec2(ba?-.5:.5,-.5),gx=dFdx(q.xy)*fl,gy=dFdy(q.xy)*fl;vec3 vo=E*R;float vz=vo.z*s3;if(vz<.015)discard;vec2 sl=vo.xy/vz;float pt=0.,pd=.01;bool hit=false;
+float ln=max(0.,log2(max(min(length(gx),length(gy)),1e-6)*float(textureSize(A0,0).x)*1.25));float lv=max(0.,log2(max(max(length(gx),length(gy)),1e-6)*float(textureSize(B0,0).x))-1.);
+for(int i=0;i<=ST;i++){float t=float(i)/float(ST)*(HM-LO);vec2 w=q.xy-sl*t;if(dot(w,w)>RF*RF){if(dot(w,sl)>0.)continue;discard;}float hh=((fa?textureLod(B0,w*fl+.5,lv):textureLod(B1,w*fl+.5,lv)).r-.5)*HS,dd=HM-t-hh;if(dd<=0.){float k=pd/(pd-dd);float t0=mix(pt,t,k);vec2 w1=q.xy-sl*t0;float h2=((fa?textureLod(B0,w1*fl+.5,lv):textureLod(B1,w1*fl+.5,lv)).r-.5)*HS,d2=HM-t0-h2;if(d2>0.){pt=t0;pd=d2;}else{t=t0;dd=d2;}k=pd/max(pd-dd,1e-5);t0=i==0?0.:mix(pt,t,clamp(k,0.,1.));qp=q.xy-sl*t0;hit=true;break;}pt=t;pd=dd;}
+if(!hit)qp=q.xy-sl*(HM-LO);
+vec2 u=qp*fl+.5;vec4 a=fa?textureLod(A0,u,ln):textureLod(A1,u,ln),b=fa?textureLod(B0,u,ln):textureLod(B1,u,ln);vec3 t=a.xyz*2.-1.;float l=clamp(length(t),.05,1.);t/=l;ao=a.w;en=b.g;gl=b.b;sh=b.a;h=(b.r-.5)*HS;if(W.w>0.){t.xy*=1.-W.w;t=normalize(t);en*=1.-W.w;sh*=1.-W.w;gl=mix(gl,.35,W.w);ao=mix(ao,1.,W.w);}
+float px=length(fwidth(q.xy)),gr=smoothstep(.012,.002,px)*(1.-gl)*(1.-en);vec2 s=qp*430.;t.xy+=(vec2(vn(s),vn(s+71.3))-.5)*.13*gr;t=normalize(t);
+t=normalize(t+vec3(qp*(ba?vec2(-.10,.10):vec2(.13))*gl*(1.-en),0.));ro=mix(fa?.40:.30,.075,gl);ro=sqrt(ro*ro+clamp((1.-l)*.55,0.,.16));n=ba?vec3(-t.x,t.y,-t.z):t;tn=n;
+vec3 lo=K*R;float s2=ba?-1.:1.;if(lo.z*s2>.12){vec2 d=lo.xy/(lo.z*s2);if(ba)d.x=-d.x;d=vec2(d.x,-d.y)*.5;float oc=0.,j0=h1(gl_FragCoord.xy);int sn=ST>20?12:6;for(int i=0;i<sn;i++){float z=.0432/float(sn)*(float(i)+j0+.35);vec2 w=u+d*z;float hh=((fa?textureLod(B0,w,1.6):textureLod(B1,w,1.6)).r-.5)*HS;oc=max(oc,smoothstep(0.,.007,hh-h-z)*(1.-float(i)/float(sn)*.54));}lit=1.-.62*oc;}
+}else{n=normalize(m);if(id>1.5){float a=atan(q.y,q.x),z=q.z;vec2 k=vec2(a/6.28318*132.,z*21.);float f1=fract(k.x+k.y),f2=fract(k.x-k.y),t1=abs(f1-.5)*2.,t2=abs(f2-.5)*2.;vec2 g1=vec2(1.,1.)*(f1>.5?1.:-1.),g2=vec2(1.,-1.)*(f2>.5?1.:-1.);float w=clamp((t1-t2)*3.+.5,0.,1.);vec2 gd=mix(g1,g2,w);float tt=min(t1,t2),fw=length(fwidth(k)),fd=smoothstep(.9,.25,fw);gd*=smoothstep(.0,.16,tt)*smoothstep(1.,.86,tt);vec3 ta=vec3(-sin(a),cos(a),0.);n=normalize(n-(ta*gd.x+vec3(0.,0.,1.)*gd.y)*.62*fd);ro=.17+.22*(1.-fd);ao=mix(.62,smoothstep(-.1,.75,tt)*.82+.18,fd);ao*=smoothstep(0.,.012,.040-abs(z)+.0);gl=.8;}}
+float fy=qp.y-(W.x*2.-1.)+.010*sin(qp.x*9.+tt),up=W.y>.5?1.:W.x>=1.?0.:smoothstep(-.006,.006,fy);ro=mix(ro,min(.5,ro+.16),up);
+vec3 w=normalize(R*n);float nv=dot(w,E);if(nv<.02){w=normalize(w+E*(.03-nv));nv=.02;}vec3 rf=reflect(-E,w);
+vec3 Cm=fa||ba?mix(ba?C*vec3(.60,.57,.55):D,min(vec3(1.),C*1.12+.07),gl):min(vec3(1.),C*1.04+.03);Cm=mix(Cm,mix(vec3(.030,.034,.041),vec3(.115,.125,.145),gl),up);vec3 F=Cm+(1.-Cm)*pow(1.-nv,5.),c;
+if(ba&&gl<.5){vec3 rd=R*vec3(normalize(qp+1e-4),0.);c=vec3(0.);float s=0.;for(int i=-3;i<=3;i++){float f=float(i),k=exp(-f*f*.16);c+=k*env(reflect(-E,normalize(w+rd*f*.165)),ro*.5);s+=k;}c*=F/s;}else c=F*env(rf,ro);
+float dif=max(0.,dot(w,K));vec3 pat=mix(vec3(.30,.22,.18),vec3(1.),smoothstep(.12,.92,ao));
+c=c*mix(.22,1.,ao*ao)*lit*pat+Cm*(.05+.40*dif*lit)*(1.-gl*.8)*ao*pat;
+if(ba||fa)c*=mix(1.,.10,sh*(1.-en));if(en>.01){vec2 y=qp-G;float a=atan(y.x,y.y),r=length(y);float gu=sin(a*132.+sin(r*38.)*1.25)*smoothstep(.03,.20,r);vec3 ng=normalize(vec3(cos(a),-sin(a),0.)*gu*.30+vec3(0.,0.,1.));vec3 wg=normalize(R*ng),we=normalize(R*vec3(tn.xy*.35,1.));vec3 tint=mix(vec3(.0015,.012,.060),vec3(.002,.185,.74),smoothstep(0.,.62,sh));tint=mix(tint,vec3(.10,.72,.95),smoothstep(.45,1.,sh)*.92);tint=mix(tint,vec3(.0045,.0055,.0075)*(1.+sh*2.4),up);
+vec3 u=min(env(reflect(-E,wg),.20),vec3(2.2));float fr=.04+.96*pow(1.-max(.02,dot(we,E)),5.);vec3 ec=tint*(u*.95+.10+.45*max(0.,dot(we,K))*lit)*mix(.35,1.,ao)*(.9+.10*gu);ec=ec*(1.-fr)+env(reflect(-E,we),.02)*fr*.55*mix(.4,1.,ao);c=mix(c,ec,en);}
+if(W.x<1.&&W.y<.5)c+=L*(1.5*exp(-fy*fy*2600.)+.42*exp(-fy*fy*150.))*step(0.,W.x-.004);
+if(W.z>0.){float nz=sin(qp.x*7.+1.7*sin(qp.y*5.+1.))+sin(qp.y*8.-1.5*sin(qp.x*6.)),k=W.z*(1.28-1.05*dot(qp,qp))*(1.+.10*nz);vec3 hot=vec3(1.15,.045,.003)*smoothstep(.10,.62,k)+vec3(1.1,.40,.012)*smoothstep(.36,.95,k)+vec3(1.2,1.5,.8)*smoothstep(.8,1.4,k);hot*=(.42+.58*ao*ao)*(.55+.65*max(0.,dot(w,K)));c=c*(1.-min(1.,k*mix(2.4,4.5,en))*mix(.45,.98,en))+hot;}
+c=film(c*1.12);c=pow(c,vec3(.4545));c+=(h1(gl_FragCoord.xy)-.5)/255.;o=vec4(c,1.);}`;
+ const VS=`#version 300 es
+precision highp float;layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in float k;uniform mat3 R;uniform vec4 V;uniform vec2 O;out vec3 q,m,P;flat out float id;
+void main(){id=k;q=p;m=n;P=R*p;float w=V.z-P.z;gl_Position=vec4(P.xy*V.xy*V.z+O*w,(w-V.z)*.3*w*.5,w);}`;
+ const shader=(t,s)=>{const q=g.createShader(t);g.shaderSource(q,s);g.compileShader(q);return q},program=(a,b)=>{const p=g.createProgram();g.attachShader(p,shader(g.VERTEX_SHADER,a));g.attachShader(p,shader(g.FRAGMENT_SHADER,b));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p)||"medal shader");return p};
+ function mesh(){
+  const T=.088,RF=.885,RP=.908,NA=288,NR=6,F=T-.040,P=[],I=[],v=(...a)=>(P.push(...a),P.length/7-1);
+  for(const s of [1,-1]){const b0=P.length/7;for(let i=0;i<=NR;i++)for(let j=0;j<=NA;j++){const r=RP*Math.pow(i/NR,.72),a=j/NA*TAU;v(r*Math.cos(a),r*Math.sin(a),s*T,0,0,s,s>0?0:3)}for(let i=0;i<NR;i++)for(let j=0;j<NA;j++){const a=b0+i*(NA+1)+j,b=a+NA+1;s>0?I.push(a,b,b+1,a,b+1,a+1):I.push(a,b+1,b,a,a+1,b+1)}}
+  /* the rim is one outline, spun */
+  const L=[],arc=(cx,cy,r,a,b,n)=>{for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;L.push([cx+r*Math.cos(t),cy+r*Math.sin(t),Math.cos(t),Math.sin(t)])}},ln=(x0,y0,x1,y1)=>{const l=Math.hypot(x1-x0,y1-y0),a=(y0-y1)/l,b=(x1-x0)/l;L.push([x0,y0,a,b],[x1,y1,a,b])};
+  ln(RF,F-.016,RF+.004,F-.016);ln(RF+.004,F-.016,RF+.014,T-.012);arc(RF+.024,T-.014,.010,Math.PI*.95,Math.PI*.60,5);{const x0=RF+.021,x1=.968,w=x1-x0,c=(x0+x1)/2,h=.0085,q=(w*w/4+h*h)/(2*h),A=Math.asin(w/2/q);arc(c,T-.0035+h-q,q,Math.PI/2+A,Math.PI/2-A,18)}arc(.966,T-.036,.034,Math.PI*.42,.06,12);ln(1,T-.034,1,T-.040);ln(1,T-.040,.986,T-.048);
+  const lathe=(L,k)=>{const b0=P.length/7;for(const [r,z,nr,nz] of L)for(let j=0;j<=NA;j++){const a=j/NA*TAU,c=Math.cos(a),s=Math.sin(a);v(r*c,r*s,z,nr*c,nr*s,nz,k)}for(let i=0;i<L.length-1;i++)for(let j=0;j<NA;j++){const a=b0+i*(NA+1)+j,b=a+NA+1;I.push(a,b,b+1,a,b+1,a+1)}};
+  lathe(L,1);lathe(L.map(([r,z,a,b])=>[r,-z,a,-b]).reverse(),1);lathe([[.986,T-.048,1,0],[.986,-(T-.048),1,0]],2);
+  va=g.createVertexArray();g.bindVertexArray(va);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(P),g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),g.STATIC_DRAW);for(const [i,n,o] of [[0,3,0],[1,3,12],[2,1,24]]){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,n,g.FLOAT,false,28,o)}count=I.length}
+ function init(){
+  if(g||g===false)return g;cv=document.createElement("canvas");cv.width=cv.height=192;g=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true})||false;if(!g)return false;
+  try{pr=program(VS,FS);g.useProgram(pr);mesh();U=Object.fromEntries(["R","V","O","A0","B0","A1","B1","C","L","D","G","W","tt","ST"].map(k=>[k,g.getUniformLocation(pr,k)]));["A0","B0","A1","B1"].forEach((k,i)=>g.uniform1i(U[k],i));g.enable(g.DEPTH_TEST);cv.addEventListener("webglcontextlost",e=>{e.preventDefault();g=null;pk_=asked=null;for(const m of [small,big,coins,backs])m.clear()},{once:true})}catch(e){console.warn(e);g=false}
+  return g}
+ /* sharpness is always looked up by hand (never by the stretched-pixel filter: Safari's engine leaves dots with it) */
+ function tex(d,N){const t=g.createTexture();g.activeTexture(g.TEXTURE6);g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,N,N,0,g.RGBA,g.UNSIGNED_BYTE,d);if(d)g.generateMipmap(g.TEXTURE_2D);for(const [a,b] of [[g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,b);return t}
+ const hold=s=>({a:tex(s.A,s.N),b:tex(s.B,s.N)}),drop=t=>{if(t){g.deleteTexture(t.a);g.deleteTexture(t.b)}};
+ /* the pictures hold a medal as grey tiles. The chip puts them back together, so a phone never has to read the dots back */
+ function unpack(n,m,list){
+  pk_??=(()=>{const p=program(`#version 300 es
+out vec2 u;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;u=p;gl_Position=vec4(p*2.-1.,0.,1.);}`,`#version 300 es
+precision highp float;in vec2 u;uniform sampler2D S,Q;uniform int w,N;uniform ivec2 c;out vec4 o;float t(int x,int y){return texelFetch(S,(c*ivec2(3,2)+ivec2(x,y))*N+ivec2(u*float(N)),0).r;}float s(int x){return texelFetch(Q,(c*ivec2(2,1)+ivec2(x,0))*N+ivec2(u*float(N)),0).r;}
+void main(){if(w==0){vec2 n=(vec2(s(0),s(1))*255.-127.)/127.5;n*=step(.0001,dot(n,n));o=vec4(vec3(n,sqrt(max(0.,1.-dot(n,n))))*.5+.5,t(0,0));}else o=vec4(t(1,0),t(2,0),t(0,1),t(1,1));}`);return {p,v:g.createVertexArray(),...Object.fromEntries(["S","Q","w","N","c"].map(k=>[k,g.getUniformLocation(p,k)]))}})();
+  const src=[n,m].map((im,k)=>{const t=g.createTexture();g.activeTexture(g.TEXTURE4+k);g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,im);for(const f of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,f,g.NEAREST);return t}),f=g.createFramebuffer(),out=[];
+  g.useProgram(pk_.p);g.uniform1i(pk_.Q,4);g.uniform1i(pk_.S,5);g.bindVertexArray(pk_.v);g.disable(g.DEPTH_TEST);g.bindFramebuffer(g.FRAMEBUFFER,f);
+  for(const [x,y,N] of list){const r=[0,1].map(w=>{const t=tex(null,N);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);g.viewport(0,0,N,N);g.uniform1i(pk_.w,w);g.uniform1i(pk_.N,N);g.uniform2i(pk_.c,x,y);g.drawArrays(g.TRIANGLES,0,3);g.bindTexture(g.TEXTURE_2D,t);g.generateMipmap(g.TEXTURE_2D);return t});out.push({a:r[0],b:r[1]})}
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.deleteFramebuffer(f);src.forEach(t=>g.deleteTexture(t));g.enable(g.DEPTH_TEST);g.useProgram(pr);g.bindVertexArray(va);return out}
+ const pic=f=>nIm(DIR+f+".webp").then(i=>i?.decode?i.decode().then(()=>i,()=>i):i),two=k=>Promise.all([pic(k+"-n"),pic(k+"-m")]);
+ /* one sheet holds a small copy of all of them, for the cabinet */
+ const sheets=()=>asked??=two("small").then(([n,m])=>{if(!n||!m||!init()){asked=null;return false}if(!small.size)unpack(n,m,KEYS.map((_,i)=>[i%3,i/3|0,Z])).forEach((t,i)=>small.set(KEYS[i],t));document.dispatchEvent(new Event("nmint"));return true});
+ /* ---- the back: brushed, and engraved with whose it is ---- */
+ let plain=null;
+ function back(b){
+  const f=nMedalBack(b),k=[b.name,...f].join("|");if(!backs.has(k)){
+   const N=nDevice.lite?512:768,r=N>600?1:1;plain??=(()=>{const c=clay(N);cut(c,x=>{line(.835)(x);line(.665)(x)},{h:-.007,r,ink:.8});cut(c,x=>{round(x,"BOTHPLATES",.75,.082,{sp:.30});for(const s of [-1,1]){x.beginPath();x.arc(s*.75,0,.016,0,TAU);x.fill()}},{h:-.011,r,g:.15,ink:1});cut(c,x=>{const z=.30/532;x.translate(-245*z,-.545);x.scale(z,z);x.fill(new Path2D(nMark),"evenodd")},{h:.016,r:r+1,g:1});return c})();
+   const c=cut(copy(plain),x=>{round(x,f[4],.75,.062,{top:false,sp:.20});words(x,f[0],-.075,.165,{max:1.05,sp:.02});words(x,f[1],.115,.092,{f:"800",sp:.06,max:1.1});words(x,f[2],.262,.066,{f:"700",sp:.08,max:1.02});words(x,f[3],.372,.066,{f:"700",sp:.08,max:.94})},{h:-.012,r,g:.15,ink:1});
+   for(const [q,t] of backs)if(backs.size>2){drop(t);backs.delete(q)}backs.set(k,hold(slopes(c)))}return backs.get(k)}
+ /* ---- the coins in Personal bests carry a live number, so they are pressed on the spot ---- */
+ function coin(b){const k=b.name+b.icon;if(!coins.has(k)){const N=448,c=clay(N);cut(c,x=>{x.beginPath();x.arc(0,0,.590,0,TAU);x.fill()},{h:-.012,r:2,en:1,sh:(X,Y)=>1-st(.10,.66,Math.hypot(X,Y+.10))});cut(c,x=>{line(.600,.016)(x);line(.850,.008)(x)},{h:.010,r:1,g:1});
+   cut(c,x=>{for(let i=0;i<32;i++){x.save();x.rotate(i/32*TAU);x.beginPath();x.moveTo(.42,-.004);x.lineTo(.575,-.013);x.lineTo(.575,.013);x.lineTo(.42,.004);x.fill();x.restore()}},{h:.014,r:1,g:1});cut(c,x=>words(x,b.icon,0,.50,{max:.84}),{h:.030,r:2,g:1});
+   cut(c,x=>{round(x,b.name.toUpperCase(),.725,.120,{sp:.16});round(x,nMedalFoot(b).toUpperCase(),.725,.092,{top:false,sp:.12});for(const s of [-1,1]){x.beginPath();x.arc(s*.725,0,.018,0,TAU);x.fill()}},{h:.018,r:1,g:1});coins.set(k,hold(slopes(c)))}return coins.get(k)}
+ return {ok:()=>!!init(),sheets,
+  /* the full size face, fetched the first time a medal is taken out. The last two are kept */
+  async load(b){const k=b.name;if(!MEDALS[k]||!init())return;await Promise.all(["italic 800","800","700"].map(f=>document.fonts.load(f+' 40px "Barlow Condensed"'))).catch(()=>{});if(big.has(k))return;const [n,m]=await two(MEDALS[k].n);if(!n||!m||!init()||big.has(k))return;const t=unpack(n,m,[[0,0,n.naturalHeight]])[0];for(const [q,o] of big)if(big.size>1){drop(o);big.delete(q)}big.set(k,t)},
+  /* draw one medal into a canvas of its own. ry, rx turn and tip it, fill is how far it is earned, iron leaves it raw, heat glows, blank has nothing on it yet */
+  draw(to,b,o={}){if(!init())return false;const M=MEDALS[b.name],w=to.width,h=to.height,f=M?o.big&&big.get(b.name)||small.get(b.name):coin(b);if(!f){sheets();return false}const k=o.big&&M?back(b):f;
+   if(cv.width<w||cv.height<h){cv.width=Math.max(cv.width,w);cv.height=Math.max(cv.height,h)}[f.a,f.b,k.a,k.b].forEach((t,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t)});g.viewport(0,cv.height-h,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+   const a=o.ry||0,x=o.rx||0,ca=Math.cos(a),sa=Math.sin(a),cx=Math.cos(x),sx=Math.sin(x),z=(o.scale??.90)/1.02;g.uniformMatrix3fv(U.R,false,[ca,sx*sa,-cx*sa,0,cx,sx,sa,-sx*ca,cx*ca]);g.uniform4f(U.V,z*Math.min(1,h/w),z*Math.min(1,w/h),7.5,0);g.uniform2f(U.O,0,o.y||0);
+   g.uniform3fv(U.C,lin(METAL[b.metal]));g.uniform3fv(U.D,GROUND[b.metal]);g.uniform3fv(U.L,lin([.23,.63,1]));g.uniform2fv(U.G,M?.eye||[0,0]);g.uniform4f(U.W,o.fill??(b.earned?1:Math.min(.985,b.value/b.target)),o.iron??(b.value>0?0:1),o.heat||0,o.blank||0);g.uniform1f(U.tt,o.t||0);g.uniform1i(U.ST,o.big?nDevice.lite?22:34:14);
+   g.drawElements(g.TRIANGLES,count,g.UNSIGNED_INT,0);const c=to.getContext("2d");c.clearRect(0,0,w,h);c.drawImage(cv,0,0,w,h,0,0,w,h);return true}}})();
 
 /* ---------- nine more medals: cardio, habits and looking back ---------- */
 const nMedK=pk("gl-medals"),nMed=ls.get(nMedK,null)||{got:{},struck:{}};
@@ -10869,8 +10979,7 @@ function nMoreMedals(h){
 const nBaseMiles=milestones;milestones=h=>[...nBaseMiles(h),...(h===S||h?.length!==undefined?nMoreMedals(h):[])];
 /* once earned it stays earned, even when an old day drops out of the food history */
 function nMedKeep(){const m=milestones(S);let ch=false;for(const b of m)if(b.earned&&!nMed.got[b.name]){nMed.got[b.name]=nMedalWhen(b)||Date.now();ch=true}if(ch)ls.set(nMedK,nMed);return m}
-const nFoot={"First Blood":"1 workout","Double Digits":"10 workouts","Iron Discipline":"4 weeks","Century Club":"100 kg set","Heavy Hitter":"100,000 kg","Gold Rush":"10 bests","Unbreakable":"100 workouts",Millionaire:"1,000,000 kg",BothPlates:"100 kg bench","First Mile":"Cardio","Five K":"One session","Long Hauler":"100 km","Full House":"Whole week","Protein Week":"7 days","Night Shift":"After 10 pm","Full Turn":"360 scan","Side by Side":"28 days","Paper Trail":"10 notes"};
-const nMedalFoot=b=>nFoot[b.name]||{Gold:"3 times better",Silver:"Beaten once",Bronze:"First mark"}[b.name]||"";
+const nMedalFoot=b=>({Gold:"3 times better",Silver:"Beaten once",Bronze:"First mark"})[b.name]||"";
 /* the workout that earned it: the first one after which the goal was met */
 function nMedalWhen(b){if(b.extra)return 0;const a=[...S].sort((x,y)=>x.ts-y.ts),i=nBaseMiles(S).findIndex(x=>x.name===b.name),ok=n=>nBaseMiles(a.slice(0,n))[i].earned;let lo=1,hi=a.length;if(!hi||!ok(hi))return 0;while(lo<hi){const m=(lo+hi)>>1;ok(m)?hi=m:lo=m+1}return a[lo-1].ts}
 function nMedalFacts(b){if(!b.earned)return {when:"",a:b.unit===" kg"?`${Math.round(b.value).toLocaleString("en-AU")} KG SO FAR`:`${Math.floor(b.value)} OF ${b.target}`,b:"KEEP GOING"};const ts=nMedalWhen(b)||nMed.got[b.name]||0,s=S.find(x=>x.ts===ts);return {ts,s,when:ts?new Date(ts).toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"}).toUpperCase():"EARNED",a:s?`${(s.dayN||s.day).toUpperCase()}, ${s.mins} MIN`:"EARNED",b:s&&recapVolume(s)?`${Math.round(recapVolume(s)).toLocaleString("en-AU")} KG LIFTED`:(ME()?.name||"").toUpperCase()}}
@@ -10894,40 +11003,69 @@ const nBaseCab=renderCabinet;renderCabinet=()=>{
  slots.forEach((s,i)=>{const b=list[i],m=s.querySelector(".medal"),c=document.createElement("canvas");c.className="nmed";c.setAttribute("aria-hidden","true");m.replaceWith(c);const new_=b.earned&&!nMed.struck[b.name];s.classList.toggle("nwait",new_);s.querySelector("small").textContent=new_?"Ready to strike":b.earned?new Date(nMedalWhen(b)||nMed.got[b.name]).toLocaleDateString("en-AU",{day:"numeric",month:"short"}):badgeProgress(b).replace(/ \/ /,"/");c._b=b;c._n=new_;if(i%3===0&&nShelfN[i/3]){const h=document.createElement("h3");h.className="nshn";h.textContent=nShelfN[i/3];s.before(h)}});
  if(wait.length){const w=document.createElement("button");w.type="button";w.className="nstk nglass";w.dataset.badge=list.findIndex(b=>b.name===wait[0].name);w.innerHTML=`<b>${wait.length===1?"1 medal":wait.length+" medals"} waiting</b><span>You earned ${wait.length===1?"it":"them"}. Now strike ${wait.length===1?"it":"them"}.</span>${ic("right")}`;grid.before(w)}
  box.querySelector(".cap").textContent="Tap a medal to take it out and turn it over.";nCabPaint(true);nMedDots()};
+document.addEventListener("nmint",()=>nCabPaint(true));
 /* light runs across the medals as the cabinet scrolls */
 function nCabPaint(all){if(view!=="awards"&&!all)return;const d=Math.min(2,(devicePixelRatio||1)*nK),px=Math.round(96*d),H=nVH();document.querySelectorAll("#cabinet .nmed").forEach((c,i)=>{const r=c.getBoundingClientRect();if(!r.width&&!all||r.bottom<-60||r.top>H+60)return;if(c.width!==px)c.width=c.height=px;const u=(r.top+r.height/2)/H-.5;nMint.draw(c,c._b,{rx:nCalm()?-.12:-.10-u*.55,ry:nCalm()?.12:.16+Math.sin(u*5+i)*.22,fill:c._n?1:undefined,iron:c._n?1:undefined,heat:c._n?.42:0})})}
 {const v=document.getElementById("v-awards");let q=0;v.addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(()=>{q=0;nCabPaint()})},{passive:true});addEventListener("resize",()=>nCabPaint())}
 {const w=show;show=v=>{w(v);if(v==="awards"){nCabPaint();if(!nCalm()){const t0=performance.now();document.querySelectorAll("#cabinet .badgeSlot").forEach((s,i)=>s.animate([{filter:"brightness(.12)"},{filter:"brightness(1.5)",offset:.5},{filter:"brightness(.6)",offset:.7},{filter:"none"}],{duration:300,delay:120+Math.floor(i/3)*110,fill:"backwards"}));nS.buzz(.5)}}if(v==="hub"||v==="home")nMedDots()}}
+/* what is engraved on the back: whose it is, the day, the workout and what was lifted */
+function nMedalBack(b){const f=nMedalFacts(b),me=(ME()?.name||"").toUpperCase(),n=Object.keys(MEDALS).indexOf(b.name)+1,edge=`MEDAL ${n} OF ${Object.keys(MEDALS).length}`;return b.earned?[me||"WELL EARNED",f.when,f.s?f.a:medalTitle(b).toUpperCase(),f.s&&f.b!==me?f.b:"",edge]:["NOT YET",f.a,f.b,"",edge]}
+/* three plain facts under an earned medal */
+const nMedalSaid={"First Mile":["","First session"],"Five K":["km","Furthest"],"Long Hauler":["km","Covered"],"Full House":["days","In one week"],"Protein Week":["days","In a row"],"Night Shift":["","Late ones"],"Full Turn":["","Scans saved"],"Side by Side":["days","Apart"],"Paper Trail":["","Notes written"]};
+function nMedalRow(b){const f=nMedalFacts(b),d=f.ts&&new Date(f.ts),L=d?[[d.toLocaleDateString("en-AU",{day:"numeric",month:"short"}),d.getFullYear()===new Date().getFullYear()?"Earned":`Earned ${d.getFullYear()}`]]:[];
+ if(f.s){L.push([`${f.s.mins} min`,f.s.dayN||f.s.day]);const v=Math.round(recapVolume(f.s));if(v)L.push([`${v.toLocaleString("en-AU")} kg`,"Lifted that day"])}
+ else if(nMedalSaid[b.name]&&b.name!=="First Mile"){const [u,w]=nMedalSaid[b.name];L.push([`${b.value.toLocaleString("en-AU",{maximumFractionDigits:1})}${u&&" "+u}`,w])}
+ return L.map(([v,l])=>`<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join("")}
 /* out of the cabinet: spin it, turn it over, strike it */
 function nMedalOpen(i){
- const b=nMedKeep()[i];if(!b)return;const f=nMedalFacts(b),fresh=b.earned&&!nMed.struck[b.name],who=b.earned?`Earned ${f.ts?fdate(f.ts):""}${f.s?` in ${f.s.dayN||f.s.day}`:""}`:`${badgeProgress(b)}`;
- sheet(`<div class="nmo${fresh?" press":""}"><div class="nms"><img class="fr" src="${NI}press-frame.webp" alt=""><canvas></canvas><img class="hd" src="${NI}press-head.webp" alt=""></div><h3>${esc(b.name)}</h3><p class="g">${esc(b.goal)}</p><p class="w"><b>${esc(fresh?"You’ve earned it":who)}</b><span>${esc(b.earned?fresh?"Press and hold to strike your medal.":"Drag to spin it. The back has the details.":nMedalLeft(b))}</span></p>
-  <div class="nmb">${b.earned?`<button type="button" class="go nslab hold" ${fresh?"":"hidden"}><i></i><span>Hold to strike</span></button><button type="button" class="nglass" data-m="again" ${fresh?"hidden":""}>Strike it again</button><button type="button" class="nglass" data-m="share" ${fresh?"hidden":""}>Share</button>`:""}</div></div>`);
- const box=document.querySelector("#sheetIn .nmo"),c=box.querySelector("canvas"),hd=box.querySelector(".hd"),st=box.querySelector(".nms"),hold=box.querySelector(".hold"),d=Math.min(2,(devicePixelRatio||1)*nK);c.width=Math.round(440*d);c.height=Math.round(330*d);
- const s={ry:fresh?0:-2.6,vy:fresh?0:5.4,rx:new NSpring(-.1,60,9),heat:0,struck:!fresh,held:0,y:new NSpring(fresh?1:0,46,11),drop:null,up:fresh?1:0,pw:0};let last=0;
- nDrag(st,{down:()=>{if(!s.struck)return;s.g=s.ry;s.held=1;s.vy=0},move:p=>{if(!s.held)return;s.ry=s.g+p.dx/70;s.rx.to=nClamp(p.dy/160,-.7,.7)},up:p=>{if(!s.held)return;s.held=0;s.vy=nClamp(p.vx/70,-22,22);s.rx.to=-.1;if(p.tap)s.vy=7;if(Math.abs(s.vy)>3)nS.ring(Math.min(5,Math.abs(s.vy)/4))}});st.style.touchAction="none";
+ const b=nMedKeep()[i];if(!b)return;const fresh=b.earned&&!nMed.struck[b.name],hint="Flick it to spin it. Tap to turn it over.",M=MEDALS[b.name];
+ sheet(`<div class="nmo${fresh?" press nmw":""}"><div class="nms" role="img" aria-label="${esc(medalTitle(b))} medal, ${b.metal==="elite"?"platinum":b.metal}${b.earned?"":", not earned yet"}"><i class="po"></i><i class="fl"></i><img class="fr" src="${NI}press-frame.webp" alt=""><canvas></canvas><img class="hd" src="${NI}press-head.webp" alt=""></div>
+  <h3>${esc(medalTitle(b))}</h3><p class="g">${esc(b.earned?M.l:b.goal)}</p>${b.earned?`<ul class="nmf">${nMedalRow(b)}</ul>`:`<p class="w"><b>${esc(badgeProgress(b))}</b><span>${esc(nMedalLeft(b))}</span></p>`}<p class="h">${fresh?"You’ve earned it. Hold the button to strike it.":hint}</p>
+  <div class="nmb">${b.earned?`<button type="button" class="go nslab hold" ${fresh?"":"hidden"}><i></i><span>Hold to strike</span></button><button type="button" class="nglass" data-m="again" ${fresh?"hidden":""}>Strike it again</button><button type="button" class="go nslab" data-m="share" ${fresh?"hidden":""}>Share</button>`:""}</div></div>`);
+ const box=document.querySelector("#sheetIn .nmo"),q=s=>box.querySelector(s),c=q("canvas"),hd=q(".hd"),st=q(".nms"),hold=q(".hold"),floor=q(".fl"),pool=q(".po"),calm=nCalm();let d=Math.min(3,(devicePixelRatio||1)*nK),slow=0,W=440,H=392,R=160;
+ /* the stage is as tall as the phone allows, and the medal fills it */
+ const size=()=>{W=st.clientWidth/nK||440;H=st.clientHeight/nK||392;R=Math.min(W,H)*.43;c.width=Math.round(W*d);c.height=Math.round(H*d);floor.style.top=pool.style.top=((H/2+R*1.02)*nK).toFixed(1)+"px"};size();
+ /* a heavy coin: it follows the finger exactly, keeps its speed when you let go, and settles on a face */
+ const s={ry:0,vy:0,rx:-.10,vx:0,show:fresh||calm?1:0,goal:null,held:0,heat:0,struck:!fresh,y:new NSpring(fresh?1:0,46,11),drop:null,up:fresh?1:0,pw:0};let last=0,T=0;
+ const turn=()=>{s.goal=Math.round(s.ry/Math.PI)*Math.PI+Math.PI;s.vy=Math.max(s.vy,5);nS.ring(1)};nMint.load(b);
+ nDrag(st,{down:()=>{if(!s.struck)return false;s.held=1;s.vy=s.vx=0;s.goal=null;s.show=1;s.g=s.ry;s.gx=s.rx},move:p=>{if(!s.held)return;s.ry=s.g+p.dx/R;const x=s.gx+p.dy/R,o=Math.abs(x)-.55;s.rx=nClamp(o>0?Math.sign(x)*(.55+o*.35):x,-1.15,1.15)},
+  up:p=>{if(!s.held)return;s.held=0;if(p.cancelled)return;if(p.tap)return turn();s.vy=nClamp(p.vx/R,-26,26);s.vx=nClamp(p.vy/R,-8,8);if(Math.abs(s.vy)>3)nS.ring(Math.min(5,Math.abs(s.vy)/4))}});
  const press=on=>{if(s.struck||s.drop!=null)return;s.pw_=on;if(on){initAudio();nS.hiss(.8,160,1.2,.16,520)}};
  if(hold){hold.addEventListener("pointerdown",e=>{e.preventDefault();press(true)});for(const k of ["pointerup","pointerleave","pointercancel"])hold.addEventListener(k,()=>press(false));hold.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();s.pw=1;s.auto=true}});hold.addEventListener("contextmenu",e=>e.preventDefault())}
- const reset=()=>{box.classList.add("press");s.struck=false;s.drop=null;s.pw=0;s.ry=0;s.vy=0;s.heat=0;s.y.to=1;s.up=1;hold.hidden=false;box.querySelectorAll("[data-m]").forEach(x=>x.hidden=true);box.querySelector(".w b").textContent="Once more";box.querySelector(".w span").textContent="Press and hold."};
- box.addEventListener("click",e=>{const q=e.target.closest("[data-m]");if(!q)return;if(q.dataset.m==="again"){reset();nS.clank(6,.4)}else nMedalShare(b,q)});
- const hit=()=>{s.struck=true;s.heat=1;nMed.struck[b.name]=Date.now();ls.set(nMedK,nMed);nS.thud(1);nS.clank(38,1);nS.hiss(.5,2600,1,.3,700);nBuzz([70,30,50]);const r=st.getBoundingClientRect(),a=nPhone.getBoundingClientRect().left,x=(r.left+r.width/2-a),y=r.top+r.height*.70;if(!nCalm()){for(const k of [-1,1])nFX.puff(x+k*60*nK,y,26,{sp:1,c:"255,214,140",a:k>0?-.35:Math.PI+.35,w:1.1,s:620,r:2.4,g:800,k:1.6,d:.7});nFX.puff(x,y,14,{sx:150,w:2.8,s:160,r:15,o:.16});if(nFX.cv)nFX.cv.style.zIndex=1000;st.animate([{translate:"0 9px"},{translate:"0 -5px"},{translate:"0 2px"},{translate:"0 0"}],{duration:240})}
-  setTimeout(()=>{if(!box.isConnected)return;s.up=0;s.y.to=0;s.vy=9.4;box.classList.remove("press");hold.hidden=true;box.querySelectorAll("[data-m]").forEach(x=>x.hidden=false);box.querySelector(".w b").textContent=who;box.querySelector(".w span").textContent="Drag to spin it. The back has the details.";nS.ring(4);renderCabinet()},nCalm()?0:620)};
- nLoop("medal",(dt,t)=>{if(!box.isConnected||!c.offsetParent)return false;
-  if(!s.struck){if(s.pw_||s.auto)s.pw=Math.min(1,s.pw+dt/(nCalm()?.01:.72));else if(s.drop==null)s.pw=Math.max(0,s.pw-dt*2.4);hold.style.setProperty("--p",s.pw);if(Math.floor(s.pw*9)!==last){last=Math.floor(s.pw*9);if(s.pw_)nS.tick(last)}
-   if(s.pw>=1&&s.drop==null){s.drop=0;s.dv=0;s.auto=false;s.pw_=false}if(s.drop!=null){s.dv+=9000*dt;s.drop+=s.dv*dt;if(s.drop>=150){s.drop=150;hit()}}
-   hd.style.transform=`translateY(${(s.drop!=null?-24+s.drop:-24*s.pw+Math.sin(t/16)*s.pw*1.2).toFixed(1)}px)`}
-  else if(s.up&&s.drop!=null)hd.style.transform="translateY(126px)";else if(s.drop!=null){s.drop=Math.max(0,s.drop-dt*420);hd.style.transform=`translateY(${(-24+s.drop).toFixed(1)}px)`}
-  s.heat=Math.max(0,s.heat-dt*(s.heat>.5?.34:.42));if(!s.held&&s.struck){s.ry+=s.vy*dt;s.vy*=Math.exp(-1.15*dt);if(Math.abs(s.vy)<2.2){const to=Math.round((s.ry-.0)/Math.PI)*Math.PI+Math.sin(t/1400)*.16;s.vy+=((to-s.ry)*13-s.vy*2.2)*dt}}
-  const face=Math.floor((s.ry+Math.PI/2)/Math.PI);if(face!==s.face){if(s.face!=null&&Math.abs(s.vy)>2)nS.tone(1500,.06,.03,"triangle");s.face=face}
-  const u=s.y.step(dt),flat=nClamp(u,0,1);nMint.draw(c,b,{ry:s.ry*(1-flat),rx:nMix(s.rx.step(dt),-1.12,flat),big:true,scale:nMix(.84,.40,flat),y:nMix(.0,-.42,flat),heat:s.struck?s.heat:0,fill:s.struck?undefined:1,iron:s.struck?undefined:1,t:t/300});return true})}
+ const buttons=on=>{hold.hidden=on;box.querySelectorAll("[data-m]").forEach(x=>x.hidden=!on)};
+ const reset=()=>{box.classList.add("press");Object.assign(s,{struck:false,drop:null,pw:0,ry:0,vy:0,vx:0,rx:-.10,heat:0,goal:null,up:1,held:0,show:1});s.y.to=1;buttons(false);q(".h").textContent="Once more. Press and hold."};
+ box.addEventListener("click",e=>{const k=e.target.closest("[data-m]");if(!k)return;if(k.dataset.m==="again"){reset();nS.clank(6,.4)}else nMedalShare(b)});
+ const hit=()=>{s.struck=true;s.heat=1;nMed.struck[b.name]=Date.now();ls.set(nMedK,nMed);nS.thud(1);nS.clank(38,1);nS.hiss(.5,2600,1,.3,700);nBuzz([70,30,50]);const r=st.getBoundingClientRect(),a=nPhone.getBoundingClientRect().left,x=(r.left+r.width/2-a),y=r.top+r.height*.70;if(!calm){for(const k of [-1,1])nFX.puff(x+k*72*nK,y,26,{sp:1,c:"255,214,140",a:k>0?-.35:Math.PI+.35,w:1.1,s:620,r:2.4,g:800,k:1.6,d:.7});nFX.puff(x,y,14,{sx:170,w:2.8,s:160,r:15,o:.16});if(nFX.cv)nFX.cv.style.zIndex=1000;st.animate([{translate:"0 9px"},{translate:"0 -5px"},{translate:"0 2px"},{translate:"0 0"}],{duration:240})}
+  setTimeout(()=>{if(!box.isConnected)return;s.up=0;s.y.to=0;s.show=calm?1:0;box.classList.remove("press","nmw");buttons(true);q(".h").textContent=hint;const e=document.querySelector(`#earnedList [data-medal="${b.name}"] small`);if(e)e.textContent="New medal, struck";nS.ring(4);renderCabinet()},calm?0:620)};
+ nLoop("medal",(dt,t)=>{if(!box.isConnected||!c.offsetParent)return false;T+=dt;/* a phone that can’t keep up draws fewer dots, not fewer frames */slow=slow*.94+(dt>.021?.06:0);if(slow>.6&&d>1.5){d=Math.max(1.5,d-.5);slow=0;size()}else if(Math.abs(st.clientHeight/nK-H)>1)size();
+  if(!s.struck){if(s.pw_||s.auto)s.pw=Math.min(1,s.pw+dt/(calm?.01:.72));else if(s.drop==null)s.pw=Math.max(0,s.pw-dt*2.4);hold.style.setProperty("--p",s.pw);if(Math.floor(s.pw*9)!==last){last=Math.floor(s.pw*9);if(s.pw_)nS.tick(last)}
+   if(s.pw>=1&&s.drop==null){s.drop=0;s.dv=0;s.auto=false;s.pw_=false}if(s.drop!=null){s.dv+=9000*dt;s.drop+=s.dv*dt;if(s.drop>=150){s.drop=150;hit()}}}
+  else if(!s.up&&s.drop!=null)s.drop=Math.max(0,s.drop-dt*420);
+  const hy=!s.struck?s.drop!=null?-24+s.drop:-24*s.pw+Math.sin(t/16)*s.pw*1.2:s.drop!=null?-24+s.drop:0;hd.style.transform=`translate(-50%,${(hy*H/330).toFixed(1)}px)`;
+  s.heat=Math.max(0,s.heat-dt*(s.heat>.5?.34:.42));
+  if(s.struck&&!s.up){
+   /* it spins in and always lands face up */
+   if(s.show<1){const at=q=>-4*Math.PI*Math.pow(1-q,3),a=s.show;s.show=Math.min(1,a+dt/2.3);s.ry=at(s.show);s.vy=(at(s.show)-at(a))/Math.max(dt,.001);s.vx+=((-.10-s.rx)*46-s.vx*9)*dt;s.rx+=s.vx*dt}
+   else if(!s.held){const n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;for(let i=0;i<n;i++){if(s.goal!=null){s.vy+=((s.goal-s.ry)*34-s.vy*9.5)*h;if(Math.abs(s.goal-s.ry)<.02&&Math.abs(s.vy)<.1)s.goal=null}else if(Math.abs(s.vy)>3.2)s.vy*=Math.exp(-.95*h);else{const to=Math.round((s.ry+s.vy*.28)/Math.PI)*Math.PI;s.vy+=((to+(calm?0:Math.sin(T*.9)*.20)-s.ry)*15-s.vy*5.6)*h}s.ry+=s.vy*h;s.vx+=((-.10+(calm?0:Math.sin(T*.63+1)*.035)-s.rx)*46-s.vx*9)*h;s.rx+=s.vx*h}}
+   const face=Math.floor((s.ry+Math.PI/2)/Math.PI);if(face!==s.face){if(s.face!=null&&Math.abs(s.vy)>2)nS.tone(1500,.06,.03,"triangle");s.face=face}}
+  const flat=nClamp(s.y.step(dt),0,1);nMint.draw(c,b,{ry:s.ry*(1-flat),rx:nMix(s.rx,-1.12,flat),big:true,scale:nMix(R*2/Math.min(W,H),.40,flat),y:nMix(.0,-.42,flat),heat:s.heat,blank:s.struck?0:1,t:t/300});
+  floor.style.transform=`scaleX(${(Math.max(.13,Math.abs(Math.cos(s.ry))+.10)*R/160).toFixed(3)})`;floor.style.opacity=pool.style.opacity=(1-flat).toFixed(2);return true})}
 $("#cabinet").addEventListener("click",e=>{const q=e.target.closest("[data-badge]");if(!q||!nMint.ok())return;e.stopImmediatePropagation();nS.clip();nMedalOpen(+q.dataset.badge)},true);
-async function nMedalShare(b,btn){
- const W=1080,H=1350,c=document.createElement("canvas"),x=c.getContext("2d");c.width=W;c.height=H;const g=x.createRadialGradient(W/2,560,60,W/2,560,900);g.addColorStop(0,"#2b2f2c");g.addColorStop(.5,"#121413");g.addColorStop(1,"#060707");x.fillStyle=g;x.fillRect(0,0,W,H);const m=document.createElement("canvas");m.width=m.height=900;nMint.draw(m,b,{big:true,rx:-.14,ry:.22,scale:.92});x.shadowColor="rgba(0,0,0,.8)";x.shadowBlur=60;x.shadowOffsetY=40;x.drawImage(m,90,110);x.shadowColor="transparent";
- const acc=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim(),f=nMedalFacts(b);x.textAlign="center";x.fillStyle="#fff";let fs=132;x.font=`italic 800 ${fs}px "Barlow Condensed"`;const w=x.measureText(b.name.toUpperCase()).width;if(w>960)x.font=`italic 800 ${fs*960/w}px "Barlow Condensed"`;x.fillText(b.name.toUpperCase(),W/2,1130);x.fillStyle="#d5dad0";x.font='600 44px Barlow';x.fillText(b.goal,W/2,1196);x.fillStyle=acc;x.font='700 46px "Barlow Condensed"';x.fillText(`${ME()?.name?ME().name+", ":""}${f.ts?fdate(f.ts):""}`,W/2,1268);x.save();x.translate(60,60);x.scale(.24,.24);x.fill(new Path2D(nMark),"evenodd");x.restore();
- const bl=await new Promise(r=>c.toBlob(r,"image/png"));if(!bl)return toast("Couldn’t make the picture. Try again");const file=new File([bl],`BothPlates ${b.name}.png`,{type:"image/png"});try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
- const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Picture saved")}
-/* the same medals on the finish screen */
-const nBaseFinish=finish;finish=async()=>{const p=nBaseFinish();const paint=()=>{if(!nMint.ok())return;const m=milestones(S);document.querySelectorAll("#earnedList .card").forEach(c=>{const n=c.textContent.replace("Achievement unlocked","").trim(),b=m.find(x=>x.name===n),o=c.querySelector(".medal");if(!b||!o)return;const k=document.createElement("canvas");k.className="nmed";k.width=k.height=140;o.replaceWith(k);nMint.draw(k,b,{rx:-.12,ry:.2})})};paint();setTimeout(paint,60);return p};
+/* a small see-through card with the medal on it, to paste on a photo of your own */
+async function nMedalShare(b){
+ const canCopy=!!(navigator.clipboard?.write&&window.ClipboardItem);let file=null,url="";
+ sheet(`<div id="shareStudio" class="nmshare"><h3>Share medal</h3><div class="scFrame ${["First Mile","Five K","Long Hauler"].includes(b.name)?"cardio":"gym"}"><img id="scArt" alt="Your medal, on a photo" hidden><span id="scStatus" role="status">Making your card…</span></div><p class="scHint">${canCopy?"See-through. Copy it, then paste it on your story.":"See-through, to go on top of your own photo."}</p><div class="sb"><button type="button" id="scSave" disabled>Save</button><button type="button" id="scShare" hidden disabled>Share</button><button type="button" id="scCopy" disabled ${canCopy?"":"hidden"}>Copy</button></div></div>`);
+ const root=$("#shareStudio"),art=$("#scArt"),save=$("#scSave"),share=$("#scShare"),copy=$("#scCopy");(canCopy?copy:save).className="red";if(!canCopy)share.className="red";
+ const gone=new MutationObserver(()=>{if(!root.isConnected||$("#sheet").classList.contains("hide")){gone.disconnect();if(url)URL.revokeObjectURL(url);url=""}});gone.observe($("#sheet"),{attributes:true,attributeFilter:["class"]});gone.observe($("#sheetIn"),{childList:true});
+ try{await Promise.all([nMint.load(b),nMint.sheets()]);const m=document.createElement("canvas");m.width=m.height=900;if(!nMint.draw(m,b,{big:true,rx:-.13,ry:.24,scale:.98}))throw Error();
+  const f=nMedalFacts(b),mark=brandHeader.cloneNode(true);for(const p of mark.querySelectorAll("[fill]"))p.setAttribute("fill",p.getAttribute("fill").includes("--acc")?"#7eedff":"#ffffff");const logo=await nIm("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(mark)));if(!logo)throw Error();
+  const c=CARDS.draw("medal",{medal:m,title:medalTitle(b),line:MEDALS[b.name].c,when:f.ts?new Date(f.ts).toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"}):""},logo),bl=await new Promise(r=>c.toBlob(r,"image/png"));if(!bl)throw Error();if(!root.isConnected)return;
+  file=new File([bl],`BothPlates-${MEDALS[b.name].n}.png`,{type:"image/png"});url=URL.createObjectURL(file);art.src=url;art.hidden=false;$("#scStatus").textContent="";try{share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}))}catch(e){}save.hidden=!share.hidden;save.disabled=share.disabled=copy.disabled=false}catch(e){if(root.isConnected)$("#scStatus").textContent="Couldn’t make this card. Try again"}
+ copy.onclick=async()=>{if(!file)return;try{await navigator.clipboard.write([new ClipboardItem({"image/png":file})]);toast("Copied. Paste it on your story")}catch(e){toast("Couldn’t copy. Use "+(share.hidden?"Save":"Share")+" instead")}};
+ save.onclick=()=>{if(!file)return;const a=document.createElement("a");a.href=url;a.download=file.name;root.appendChild(a);a.click();a.remove()};
+ share.onclick=async()=>{if(!file)return;try{await navigator.share({files:[file]})}catch(e){if(e.name!=="AbortError")toast("Couldn’t share. Use Copy instead")}}}
+/* new medals on the finish screen: tap one to strike it there and then */
+const nBaseFinish=finish;finish=async()=>{const p=nBaseFinish();const paint=()=>{if(!nMint.ok())return;const m=nMedKeep();document.querySelectorAll("#earnedList .card").forEach(c=>{const i=m.findIndex(x=>x.name===c.dataset.medal),b=m[i],o=c.querySelector(".medal");if(!b)return;let k=c.querySelector("canvas");if(!k){if(!o)return;k=document.createElement("canvas");k.className="nmed";k.width=k.height=216;o.replaceWith(k);if(!nMed.struck[b.name]){c.setAttribute("role","button");c.tabIndex=0;c.querySelector("small").textContent="New medal. Tap to strike it";c.onclick=()=>nMedalOpen(i);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();nMedalOpen(i)}}}}nMint.draw(k,b,{rx:-.12,ry:.2})})};paint();setTimeout(paint,60);document.addEventListener("nmint",paint,{once:true});return p};
 
 /* ---------- 360 scans: a turntable in a lit alcove ---------- */
 const nMe=()=>ME()?.info?.sex==="f"?"dummyF":"dummy",nDum=new Map(),nDummy=k=>{if(!nDum.has(k))nDum.set(k,Promise.all(Array.from({length:36},(_,i)=>nIm(`${NI}${k}-${String(i).padStart(2,"0")}.webp`))));return nDum.get(k)};
@@ -11001,7 +11139,7 @@ function nHalf(id,q){
  const n=Math.floor(kg/5+1e-6);return `<span class="sk">${Array.from({length:5},(_,j)=>{const v=(n-2+j)*5;return `<i class="${j===2?"on":j<2?"up":""}" style="background-image:url(${NI}slab-thin${j%3+1}.webp)">${v>0?v:""}</i>`}).join("")}<img alt="" src="${NI}pin.webp"></span>`}
 const nBaseBests=renderBests;renderBests=()=>{
  nBaseBests();const runs=[...recordRuns(S)],c={Gold:0,Silver:0,Bronze:0};runs.forEach(([,ch])=>c[pbGrade(ch.length-1)]++);
- $("#pbRanks").innerHTML=Object.entries(c).map(([g,n])=>`<div class="ncoin" data-grade="${g}"><canvas class="nmed" width="190" height="190" aria-hidden="true"></canvas><b>${n} ${g.toLowerCase()}</b></div>`).join("");if(nMint.ok())$("#pbRanks").querySelectorAll("canvas").forEach((k,i)=>{const [g,n]=Object.entries(c)[i];nMint.draw(k,{name:g,icon:String(n),metal:g.toLowerCase(),value:1,target:1,earned:true,extra:true,unit:""},{big:true,rx:-.14,ry:.24-i*.24,iron:n?0:1,fill:n?1:0})});
+ $("#pbRanks").innerHTML=Object.entries(c).map(([g,n])=>`<div class="ncoin" data-grade="${g}"><canvas class="nmed" width="190" height="190" aria-hidden="true"></canvas><b>${n} ${g.toLowerCase()}</b></div>`).join("");if(nMint.ok())$("#pbRanks").querySelectorAll("canvas").forEach((k,i)=>{const [g,n]=Object.entries(c)[i];nMint.draw(k,{name:g,icon:String(n),metal:g.toLowerCase(),value:1,target:1,earned:true,extra:true,unit:""},{big:true,rx:-.14,ry:.24-i*.24,scale:.94,iron:n?0:1,fill:n?1:0})});
  const g=new Map(Object.keys(pbGroups).map(k=>[k,[]]));for(const [id,ch] of runs){const m=pbMuscle(id,ch.at(-1).n);if(!g.has(m))g.set(m,[]);g.get(m).push([id,ch])}
  const row=([id,ch])=>{const q=ch.at(-1),o=ch.at(-2),gr=pbGrade(ch.length-1),fresh=o&&q.session===S[0];return `<button type="button" class="nrk" data-record="${esc(id)}" data-grade="${gr}" aria-haspopup="dialog"><span class="ld" aria-hidden="true"><span class="in">${nHalf(id,q)}</span></span><span class="tx"><strong>${esc(q.n)}</strong><b>${fw(q.w)}<em>kg</em> <small>× ${q.r}</small></b><small>${o?`Up ${esc(recordDelta(q,o))}`:"First mark, "+esc(recordDate(q))}</small></span><i class="tier" aria-hidden="true"></i>${fresh?'<u>New</u>':""}</button>`};
  const full=[...g].filter(([,l])=>l.length),none=[...g].filter(([,l])=>!l.length).map(([k])=>k);

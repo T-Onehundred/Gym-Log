@@ -19,17 +19,38 @@ test("moving figures have every frame", () => {
     for (let i = 0; i < n; i++) assert.ok(files.has(`${k}-${two(i)}.webp`), `${k} frame ${i} is missing`);
 });
 
-test("every medal has its engraving and a line that says what is left", () => {
+const MEDALS = require("node:vm").runInNewContext("(" + html.slice(html.indexOf("const MEDALS={") + 13, html.indexOf("};\nconst medalTitle") + 1) + ")");
+/* what a phone has saved is kept under these names. Changing one would take medals off people */
+const KEPT = ["First Blood", "Double Digits", "Iron Discipline", "Century Club", "Heavy Hitter", "Gold Rush", "Unbreakable", "Millionaire", "BothPlates", "First Mile", "Five K", "Long Hauler", "Full House", "Protein Week", "Night Shift", "Full Turn", "Side by Side", "Paper Trail"];
+
+test("every medal keeps its key, and has a title, a line and a line that says what is left", () => {
   const first = html.slice(html.indexOf("function milestones(history)"), html.indexOf("function earnedNow"));
   const more = block.slice(block.indexOf("function nMoreMedals"), block.indexOf("const nBaseMiles"));
   const names = [...first.matchAll(/^  \["([^"]+)"/gm), ...more.matchAll(/\["([A-Z][^"]+)","/g)].map(m => m[1]);
-  assert.equal(names.length, 18);
-  assert.equal(new Set(names).size, 18);
-  const foot = block.slice(block.indexOf("const nFoot="), block.indexOf("const nMedalFoot")), left = block.slice(block.indexOf("function nMedalLeft"), block.indexOf("/* only the dates"));
-  for (const n of names) {
-    assert.ok(foot.includes(`"${n}":`) || foot.includes(`${n}:`), n + " has no engraving");
+  assert.deepEqual(names, KEPT);
+  assert.deepEqual(Object.keys(MEDALS), KEPT);
+  const left = block.slice(block.indexOf("function nMedalLeft"), block.indexOf("/* only the dates"));
+  for (const [n, m] of Object.entries(MEDALS)) {
+    assert.ok(m.t && m.l && m.c, n + " is missing some words");
+    assert.ok(!/[\u2013\u2014]/.test(m.t + m.l + m.c), n + " has a dash in it");
     assert.ok(left.includes(`case "${n}"`), n + " does not say what is left");
   }
+  assert.equal(new Set(Object.values(MEDALS).map(m => m.t)).size, 18);
+});
+
+test("every medal has its carved face, full size and in the small sheet", () => {
+  const dir = join(root, "medals"), size = f => { const b = readFileSync(join(dir, f)), at = b.indexOf("VP8L"); if (at > 0) { const v = b.readUInt32LE(at + 9); return [(v & 16383) + 1, (v >> 14 & 16383) + 1]; } const k = b.indexOf("VP8 "); return [b.readUInt16LE(k + 14) & 16383, b.readUInt16LE(k + 16) & 16383]; };
+  assert.deepEqual(readdirSync(dir).sort(), [...Object.values(MEDALS).map(m => m.n), "small"].flatMap(n => [n + "-m.webp", n + "-n.webp"]).sort());
+  for (const { n } of Object.values(MEDALS)) { assert.deepEqual(size(n + "-n.webp"), [2048, 1024], n); assert.deepEqual(size(n + "-m.webp"), [3072, 2048], n); }
+  assert.deepEqual(size("small-n.webp"), [1536, 1536]); assert.deepEqual(size("small-m.webp"), [2304, 3072]);
+  assert.match(readFileSync(join(root, "sw.js"), "utf8"), /SHEETS=\['medals\/small-n\.webp','medals\/small-m\.webp'\]/);
+});
+
+test("a medal cannot bend", () => {
+  const mint = block.slice(block.indexOf("const nMint=("), block.indexOf("/* ---------- nine more medals"));
+  assert.match(mint, /gl_Position=vec4\(P\.xy\*V\.xy\*V\.z\+O\*w,\(w-V\.z\)\*\.3\*w\*\.5,w\)/, "the graphics chip has to do the perspective, or the face folds along its triangles");
+  assert.ok(!/anisotropic/i.test(mint), "Safari's engine leaves dots on the raised sides with it");
+  assert.ok(!/texture\(|dFdx\(uv/.test(mint), "sharpness is chosen by hand in the shader");
 });
 
 test("the road only ever gets longer", () => {
