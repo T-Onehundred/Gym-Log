@@ -16,7 +16,9 @@ This folder is the standalone version. It runs as a normal website, installs to 
 
 Requires **iOS 18 or later** on iPhone or **iPadOS 18 or later** on iPad. This is a web app. When the browser reports an older Apple mobile version, the app shows update instructions and lets existing users export a backup code for each profile. Photos are excluded. Browsers that hide the version can still open the app. Android and desktop browsers are unaffected.
 
-Open the address in Safari, tap **Share → Add to Home Screen**, and tap **Add**.
+Open the address in Safari, tap the three dots, then **Share → Add to Home Screen**, and tap **Add**. On iOS 18, Share is on the bar at the bottom.
+
+This matters on an iPhone. Safari can clear a site's storage once it hasn't been opened for seven days of browsing, and the whole log lives there. An app on the Home Screen is left alone, but it starts with an empty store of its own. So BothPlates shows the steps before the first setup question, and someone who already has a log in Safari gets a reminder on Today that carries it across in a backup. `HOMEWARD` in `index.html` holds all of it, including the steps for other browsers and for pages opened inside apps like Instagram.
 
 ## Sign in and your own plan
 The first time someone opens the app, a short questionnaire (age, height, weight, goal, experience, days a week, session length, equipment, focus areas, anything to go easy on) builds their plan and protein target. After that the app opens straight to their next workout. Each person gets their own profile with an optional 4-digit PIN, so two people can even share one phone. The PIN is asked for when switching person, not each time the app opens, and every fifth wrong try brings a longer wait. Use the round button at the top right to switch person, add a person, or redo the questions.
@@ -63,6 +65,16 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 - Scans stay on the phone and follow the photo PIN and **Hide saved photos**. Backup codes leave them out, so clearing site data removes them.
 
 [docs/360-scans.md](docs/360-scans.md) has the details.
+
+## Report an issue
+
+**Settings → Help → Report an issue** takes a few words and an optional screenshot, shows what goes with them (version, phone, system, last screens and any error) and sends it from the person's own phone. Nothing from the log is included, and there is no server.
+
+`SUPPORT` in `index.html` is the address reports go to. While it is empty, the phone's share sheet opens and the person picks who gets it. The address will be public, so use one made for this.
+
+## The picture in a shared link
+
+`link.jpg` shows when someone sends the address. Its source is `tools/link/card.html`, and `node tools/link/shoot.cjs` takes it again.
 
 ## Your log
 

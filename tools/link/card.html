@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- The picture that shows when someone sends the BothPlates link. 1200 x 630. The name and the bar stay inside the middle 630, because some
+     messages crop it to a square. Take it again with:  node tools/link/shoot.cjs  (needs Chrome) -->
+<html lang="en"><meta charset="utf-8"><title>BothPlates link picture</title>
+<style>
+@font-face{font-family:Barlow;font-weight:600;src:url(../../fonts/barlow-600.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#050608;color:#fff;position:relative}
+.wall{position:absolute;inset:0;background:radial-gradient(760px 430px at 50% 62%,#12315f 0,#0a1a33 38%,transparent 72%)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:118px;background:linear-gradient(#0a0e14,#050608 70%)}
+.floor::before{content:"";position:absolute;left:-40px;right:-40px;top:-2px;height:3px;background:#a9e9ff;box-shadow:0 0 14px 3px #4691ff,0 0 60px 14px #1d5fd0aa}
+.tube{position:absolute;top:-30px;bottom:118px;width:4px;background:#c8f4ff;box-shadow:0 0 14px 3px #4691ff,0 0 70px 18px #1d5fd077}
+.a{left:92px}.b{right:92px}
+.bar{position:absolute;left:50%;top:148px;width:588px;transform:translateX(-50%)}
+.shade{position:absolute;left:50%;bottom:74px;width:470px;height:34px;transform:translateX(-50%);background:radial-gradient(closest-side,#000c,transparent)}
+.name{position:absolute;left:50%;top:54px;width:588px;transform:translateX(-50%);filter:drop-shadow(0 2px 0 #0a1a33) drop-shadow(0 0 26px #4691ff66)}
+.line{position:absolute;left:0;right:0;bottom:24px;text-align:center;font:600 30px/1 Barlow;color:#dbe9f5;letter-spacing:.005em}
+</style>
+<div class="wall"></div><i class="tube a"></i><i class="tube b"></i><div class="floor"></div><div class="shade"></div>
+<img class="bar" src="../../night-ice/bar-lit.webp" alt="">
+<img class="name" src="../../brand/wordmark.svg" alt="">
+<p class="line">One for the bar. One for the table.</p>
+</html>

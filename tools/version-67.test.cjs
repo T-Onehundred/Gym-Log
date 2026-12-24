@@ -144,13 +144,14 @@ test("a restore counts as the last backup only on a phone with nothing of its ow
 });
 
 /* ---------- f. The reminder ---------- */
-function today({lifts = 0, cardio = 0, last = 0, off = 0, top = [6, 60], low = 300} = {}) {
+function today({lifts = 0, cardio = 0, last = 0, off = 0, top = [6, 60], low = 300, risk = false} = {}) {
   let made = null; const where = [], many = n => Array.from({length: n}, (_, i) => ({ts: 100 + i})), nhi = {offsetTop: top[0], offsetHeight: top[1], append: () => where.push("greeting")}, hero = {querySelector: q => q === ".nhi" ? nhi : {offsetTop: low}, after: () => where.push("below")};
-  const ctx = {S: many(lifts), CV: {n: {C: many(cardio)}}, xLast: () => last, pk: k => k, ls: {get: () => off, set() {}}, ic: () => "", toast() {}, backupSheet() {}, document: {querySelector: () => null, getElementById: () => hero, createElement: () => made = {querySelector: () => ({}), remove() {}}}};
+  const ctx = {S: many(lifts), CV: {n: {C: many(cardio)}}, xLast: () => last, pk: k => k, ls: {get: () => off, set() {}}, ic: () => "", toast() {}, backupSheet() {}, HOMEWARD: {atRisk: () => risk, nag: () => made = {innerHTML: "moving"}}, document: {querySelector: () => null, getElementById: () => hero, createElement: () => made = {querySelector: () => ({}), remove() {}}}};
   vm.createContext(ctx); vm.runInContext(cut("function xNag(){", "\nconst xh0=") + ";xNag()", ctx); return {html: made?.innerHTML || "", at: where.at(-1)};
 }
 test("the reminder counts cardio, and only what came after the last backup", () => {
   assert.equal(today({lifts: 9}).html, ""); assert.match(today({lifts: 10}).html, /<p>10 workouts<\/p>/); assert.match(today({cardio: 40}).html, /<p>40 cardio<\/p>/); assert.match(today({lifts: 6, cardio: 4}).html, /<p>6 workouts, 4 cardio<\/p>/);
+  assert.equal(today({lifts: 2, risk: true}).html, "moving", "a log that is only in Safari comes first");
   assert.equal(today({lifts: 20, last: 111}).html, ""); assert.equal(today({lifts: 30, off: Date.now() - 864e5}).html, ""); assert.match(today({lifts: 10}).html, /aria-label="Remind me in 3 weeks"/);
 });
 test("it sits under the greeting, and moves below the Start button's screen when there is no room", () => {

@@ -44,11 +44,25 @@ if(!window.claude&&/^https?:$/.test(location.protocol)&&!/(^|\.)claude/.test(loc
  let n=0;const t=setInterval(()=>{D.read();if(++n>16)clearInterval(t)},250);
 })();
 </script>
+<script>
+/* The last few things that went wrong, so a report can say so. They stay in memory and only leave the phone inside a report the person sends. */
+window.nErr=[];
+{const add=(m,at)=>{m=String(m||"").slice(0,160);if(m&&!/^Script error/.test(m)&&nErr.at(-1)?.m!==m){nErr.push({m,at});if(nErr.length>3)nErr.shift()}};
+ addEventListener("error",e=>{if(e.message)add(e.message,e.lineno?"line "+e.lineno:"")});
+ addEventListener("unhandledrejection",e=>add(e.reason?.message||e.reason,""))}
+</script>
 <title>BothPlates</title>
 <meta name="application-name" content="BothPlates">
 <meta name="description" content="Plan your workouts and meals, log sets and track progress with BothPlates.">
 <meta property="og:title" content="BothPlates">
 <meta property="og:description" content="One for the bar. One for the table. Track workouts and plan meals in one app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://t-onehundred.github.io/Gym-Log/">
+<meta property="og:image" content="https://t-onehundred.github.io/Gym-Log/link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The BothPlates name over a loaded bar, in a dark gym lit icy blue">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="BothPlates is a phone-friendly gym workout logger for a five-day Upper, Arms, Legs, Push, Pull muscle-building program. Pick the day, step through one exercise or superset at a time, log weight and reps for each set, and a rest timer starts on its own. It shows last session's numbers with add-weight hints, tracks a 6-week block with a deload, keeps a workout history with CSV export, charts strength per lift, tracks personal bests and daily protein, and has a barbell plate calculator. Each person can set up their own profile and plan from a short questionnaire. Premium dark sport design: matte black and charcoal, one electric-blue accent, bold italic condensed type with a 3D workout title, animated rings and rest timer and a meal tracker; a training log or workout tracker app.">
 <meta name="theme-color" content="#101214">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2932,6 +2946,43 @@ html.nlogo #ttl svg{opacity:0}
 .xlk{position:relative;width:min(150px,14.5vh);aspect-ratio:196/420;margin:14px auto 18px}.xlk::before{content:"";position:absolute;inset:0;border-radius:9px;background:url(night-ice/locker.webp) 0 0/100% 100%}.xlk .av{position:absolute;left:50%;top:32%;width:43%;height:auto;aspect-ratio:1;transform:translateX(-50%);display:grid;place-items:center;border-radius:50%;background:#101418;color:#fff;box-shadow:0 0 0 2px #0d0e0f,0 0 0 4px var(--acc),0 10px 16px rgba(0,0,0,.6);font:italic 800 min(30px,3vh)/1 var(--fh)}.xlk .nname{position:absolute;left:13%;right:13%;top:77.6%;height:11.6%;display:grid;place-items:center;font:italic 800 min(18px,1.9vh)/1 var(--fh);text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden}.xlk .nname.e{color:#7d8a95}.xpin{margin-top:16px;border-radius:14px;background:rgba(255,255,255,.04);padding:0 16px}.xpin summary{min-height:52px;display:flex;align-items:center;font-weight:600;color:#9fdcff}.xpin[open]{padding-bottom:14px}
 /* Delete kept out of the way */
 #sheetIn .mlist:has([data-s=pdel]){grid-template-columns:1fr 1fr}#sheetIn .mlist:has([data-s=pdel])>*{grid-column:1/-1}#sheetIn .mlist:has([data-s=pdel])>#editMe,#sheetIn .mlist:has([data-s=pdel])>[data-s=pswitch]{grid-column:auto;order:-1;min-height:96px;display:grid!important;place-items:center;align-content:center;gap:9px;text-align:center;font-weight:700;border-radius:18px}#sheetIn .mlist #editMe .ic,#sheetIn .mlist [data-s=pswitch] .ic{width:28px;height:28px;margin:0}#sheetIn .mlist [data-s=pdel]{margin-top:22px;background:none!important;box-shadow:none!important;border:0!important;justify-content:center;opacity:.9;order:9}
+/* ---- version 68: a place on the Home Screen, and Report an issue ---- */
+.hs{position:relative;margin:18px 0 20px;padding:16px 12px 12px;border-radius:26px;overflow:hidden;background:radial-gradient(120% 90% at 84% 0,#1c4d8f 0,#0d2342 42%,#080d15 78%);box-shadow:inset 0 0 0 1px rgba(170,225,255,.16),inset 0 1px 0 rgba(255,255,255,.2),0 18px 40px -22px #1d5fd0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;justify-items:center}
+.hs span{display:grid;justify-items:center;gap:7px;min-width:0}.hs span::after{content:"";width:34px;height:5px;border-radius:3px;background:rgba(255,255,255,.17)}
+.hs span i{width:clamp(48px,14.9vw,60px);height:auto;aspect-ratio:1;border-radius:23%;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.hs .own{position:relative}.hs .own::after{display:none}.hs .own b{font:600 clamp(10.5px,3vw,12px)/1 var(--f);color:#fff;white-space:nowrap}
+.hs .own i{background:rgba(119,239,253,.05);box-shadow:inset 0 0 0 1.5px rgba(119,239,253,.34)}
+.hs .own i{position:relative}.hs .own img{position:absolute;inset:0;width:100%;height:100%;border-radius:23%;box-shadow:0 6px 18px -4px #2e9bffb0,0 0 0 .5px #ffffff2e}
+.hs.in .own img{animation:hsin .82s .5s both cubic-bezier(.3,.7,.3,1)}.hs.in .own b{animation:hsnm .3s 1.05s both}.hs.in::after{content:"";position:absolute;right:calc(12.5% - 92px);top:-54px;width:200px;height:200px;background:radial-gradient(closest-side,rgba(126,237,255,.8),rgba(70,145,255,.35) 45%,transparent);opacity:0;animation:hsgl .7s .95s both;pointer-events:none}
+@keyframes hsin{0%{transform:translateY(-104px) rotate(-9deg) scale(1.34);opacity:0}30%{opacity:1}58%{transform:translateY(0) rotate(0) scale(.9,.86)}76%{transform:translateY(-7px) scale(1.03)}90%{transform:translateY(0) scale(.985)}100%{transform:none}}
+@keyframes hsnm{from{opacity:0;transform:translateY(-4px)}}@keyframes hsgl{0%{opacity:0}25%{opacity:.5}100%{opacity:0}}
+.hw{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:hw}
+.hw li{counter-increment:hw;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;min-height:66px;position:relative}
+.hw li+li::before{content:"";position:absolute;left:25.5px;top:-12px;height:20px;width:1px;background:linear-gradient(rgba(119,239,253,.5),rgba(119,239,253,.12))}
+.hw .k{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#a9e6ff;background:linear-gradient(#252b31,#14181c);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 3px 0 #06080a}
+.hw .k .ic{width:27px;height:27px}.hw .k img{width:52px;height:52px;border-radius:12px;display:block}
+.hw b{display:block;font:600 1.075rem/1.25 var(--f);color:#fff}.hw small{display:block;margin-top:2px;font-size:.9rem;line-height:1.3;color:var(--mute)}
+.hw .do{justify-self:start;min-height:46px;margin:8px 0 4px;padding:0 18px;border-radius:14px;background:rgba(59,161,255,.2);box-shadow:inset 0 0 0 1px rgba(119,239,253,.4);color:#c4eaff;font:italic 800 1.2rem/1 var(--fh);text-transform:uppercase}
+.hw .do.ok{background:none;box-shadow:none;padding:0;color:#8fe9b8}
+#v-setup.hfirst .subar{visibility:hidden;height:0;margin:0}#v-setup.hfirst .sb{margin-top:20px}#v-setup.hfirst #suBack{display:none}#v-setup.hfirst #suNext:not(.red){background:none;box-shadow:none;color:#dfe3da;font:600 1.02rem var(--f);text-transform:none;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:5px}
+#v-setup.hfirst h2{font-size:clamp(2.2rem,11vw,2.75rem);line-height:.98}
+@media (max-width:350px){.rkind{grid-template-columns:1fr 1fr}}
+@media (max-height:700px){.hs{margin:12px 0;padding:12px 10px 9px}.hw li{min-height:58px}.hw .k,.hw .k img{width:46px;height:46px}.hw li{grid-template-columns:46px minmax(0,1fr)}.hw li+li::before{left:22.5px}}
+.rtag{position:relative;margin:10px 0 4px;padding:30px 16px 14px;border-radius:12px;background:linear-gradient(172deg,#f3f8fb,#cfdde6);color:#0b1622;box-shadow:0 18px 34px -18px #000,inset 0 1px 0 #fff;transform-origin:50% 12px}
+.rtag::before{content:"";position:absolute;left:50%;top:7px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#101316;box-shadow:inset 0 2px 3px #000,0 0 0 3.5px #aebdc7,0 1px 0 3.500px #fff}
+.rtag.in{animation:rtag 1.15s both cubic-bezier(.3,.6,.4,1)}@keyframes rtag{0%{transform:rotate(-7deg) translateY(-16px);opacity:0}18%{opacity:1}34%{transform:rotate(3.6deg)}56%{transform:rotate(-1.900deg)}78%{transform:rotate(.8deg)}100%{transform:none}}
+.rtag.gone{animation:rgone .34s both cubic-bezier(.5,0,.9,.4)}@keyframes rgone{to{transform:translateY(-190px) rotate(5deg);opacity:0}}
+.rkind{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}
+.rkind button{min-height:46px;padding:0 4px;border-radius:9px;color:#1c2c3a;background:rgba(11,22,34,.07);box-shadow:inset 0 0 0 1px rgba(11,22,34,.16);font:600 .9rem/1.1 var(--f);transition:translate .09s}.rkind button:active{translate:0 2px}
+.rkind button[aria-checked=true]{background:#0b1622;color:#a9ecff;box-shadow:inset 0 0 0 1px #0b1622,0 3px 10px -4px #0b1622}
+.rtag textarea{display:block;width:100%;min-height:118px;padding:0 2px;border:0;border-radius:4px;resize:none;color:#0b1622;font:500 1.0625rem/32px var(--f);background:repeating-linear-gradient(transparent 0 31px,rgba(11,22,34,.17) 31px 32px);background-attachment:local;outline-offset:6px}
+.rtag textarea::placeholder{color:#586a79;opacity:1}
+.rwith{margin:12px 0 0}.rwith summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink);font-weight:600;list-style:none;cursor:pointer}.rwith summary::-webkit-details-marker{display:none}.rwith summary .ic{width:18px;height:18px;color:var(--mute);transition:transform .2s}.rwith[open] summary .ic{transform:rotate(180deg)}
+.rwith dl{margin:0;padding:2px 0 6px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:.92rem;line-height:1.35}.rwith dt{color:var(--mute)}.rwith dd{margin:0;color:#e6ebef;overflow-wrap:anywhere}
+.rpic{display:flex;align-items:center;gap:12px;min-height:54px;margin-top:8px;padding:0 14px 0 8px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line-2);position:relative;font-weight:600}.rpic input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}.rpic .th{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:var(--s2) center/cover;color:#a9e6ff}.rpic .th .ic{width:21px;height:21px}.rpic.has .th .ic{display:none}.rpic button{position:relative;margin-left:auto;width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}.rpic button .ic{width:18px;height:18px}.rpic:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
+.rerr{min-height:1.2em;margin:10px 0 0;color:#ffc9a8;font-size:.95rem}.rerr:empty{display:none}
+@media (prefers-reduced-motion:reduce){.hs.in .own img,.hs.in .own b,.hs.in::after,.rtag.in,.rtag.gone{animation:none}}
+html.calm :is(.hs.in .own img,.hs.in .own b,.hs.in::after,.rtag.in,.rtag.gone){animation:none}
 /* Buttons a sweaty thumb can hit */
 html[data-text=large] #nStart{white-space:nowrap;font-size:min(2.15rem,7vw);padding:0 10px}
 .view .seg button,.view [role=group]>button,.ntog button,#chartRange button,#pRange button{min-height:44px}.chips .chip,button.chip{min-height:44px!important;height:auto}#sheetIn .seg button{min-height:46px}#nWg,#nPg{position:relative}#nWg::after,#nPg::after{content:"";position:absolute;inset:-8px -6px}#pRange button,#chartRange button{min-width:44px}#sheetIn .acts button{min-height:44px}#weekBtn{min-height:44px}#hList .del{min-height:46px;padding-left:16px;padding-right:16px}.cv-lk{min-width:44px}#hList .sharePast,#hList .tb{min-height:46px}small.ld{font-size:.8rem!important}#streak small{font-size:12px;letter-spacing:.08em}.wd small{font-size:12px!important}
@@ -5025,7 +5076,8 @@ $("#heatList").onclick=e=>{
  $(".chartc").scrollIntoView({behavior:reduced?"instant":"smooth",block:"center"});
 };
 const dec=c=>JSON.parse(decodeURIComponent(escape(atob(String(c).replace(/\s+/g,"")))));
-function backupSheet(){const code=enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,PH,PR,AP,ML,water:drinks(),MPL:ls.get(pk("gl-mealplan"),null),...CV.pack(),prefs,MD:medalsOf(ls.get(pk("gl-medals"),null)),...(ME()?{prof:{name:ME().name,plan:ME().plan,info:ME().info}}:{})});sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${CV.count()?CV.count()+" cardio session"+(CV.count()===1?"":"s")+", ":""}${RV.length} review${RV.length===1?"":"s"}, ${ME()?"your plan and setup answers (such as age and weight), ":""}settings, protein, water, your food log and meal plans. Photos and your PIN are excluded. On a new phone, choose “I have a backup code” when BothPlates asks for your name.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><p class="mut sm" id="bkSay" role="status"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
+const backupCode=()=>enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,PH,PR,AP,ML,water:drinks(),MPL:ls.get(pk("gl-mealplan"),null),...CV.pack(),prefs,MD:medalsOf(ls.get(pk("gl-medals"),null)),...(ME()?{prof:{name:ME().name,plan:ME().plan,info:ME().info}}:{})});
+function backupSheet(){const code=backupCode();sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${CV.count()?CV.count()+" cardio session"+(CV.count()===1?"":"s")+", ":""}${RV.length} review${RV.length===1?"":"s"}, ${ME()?"your plan and setup answers (such as age and weight), ":""}settings, protein, water, your food log and meal plans. Photos and your PIN are excluded. On a new phone, choose “I have a backup code” when BothPlates asks for your name.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><p class="mut sm" id="bkSay" role="status"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
 // Backup codes are pasted in by hand, so check every field of a plan before it can replace a working one.
 function cleanPlan(plan){
  if(plan==="builtin")return plan;
@@ -7753,7 +7805,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=67,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=68,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -8736,6 +8788,8 @@ const FAQ=[
 // Questions about the app come before food and training ones, which share words such as "swap", "water" and "target".
 const APPQ=[
  ["How do I back up my log?",/\bback(ing)? ?up\b|(new|different|another|change|switch) (phone|device)|lose my (log|data|workouts)/,"In Settings, under Your data, tap Back up and save the file somewhere private. On a new phone, choose “I have a backup” when BothPlates asks for your name. Photos and your PIN aren't included."],
+ ["How do I report an issue?",/\b(report|send|flag)\b.*\b(issue|problem|bug|fault|feedback|idea)\b|\b(bug|glitch|crash(es|ed|ing)?|contact|support)\b|\bnot working\b/,"Open Settings, scroll to Help and tap Report an issue. Say what happened in your own words. You see everything before it’s sent, and nothing from your log goes with it."],
+ ["How do I put BothPlates on my Home Screen?",/\bhome ?screen\b|\binstall\b/,"Open Settings, scroll to App and tap Add to Home Screen. It shows the steps for the browser you’re in. If you already have workouts in Safari, copy your backup first, because the Home Screen app starts empty."],
  ["How do I swap an exercise?",/\b(swap|change|replace|switch) (an? |my |the |this )?(exercise|lift|movement)s?\b/,"Open the workout, tap Swap on the exercise and pick an alternative. The app remembers your choice next time."],
  ["How do I delete a workout?",/\b(delete|remove) (an? |my |the )?(last |old )?(workout|session)s?\b/,"Open History, tap the workout, then tap Delete workout twice."],
  ["How do I delete my profile?",/\b(delete|remove) (an? |my |the |this )?(profile|account|person)\b/,"Tap your profile button at the top right, then Delete this profile. That removes the workouts, meals and photos on this device for good, so create a backup code first."],
@@ -11511,6 +11565,125 @@ nLine.cardio=()=>null;
 nFact.cardio=()=>{const k=CV.n.C.reduce((a,s)=>a+(+s.dist||0),0)/1000;return k>=1?`${k.toFixed(k<100?1:0)} km so far`:CV.n.C.length?`${CV.n.C.length} session${CV.n.C.length===1?"":"s"}`:"Run, ride or row"};
 
 /* ==========================================================================
+   VERSION 68: READY FOR FRIENDS
+   A place on the Home Screen before the first question, a way across for a log that already lives in Safari, and Report an issue.
+   ========================================================================== */
+ICP.dots='<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></g>';
+ICP.iosShare='<path d="M12 15V3.200M8.200 6.800 12 3l3.800 3.800M8.500 10H6.800A1.800 1.800 0 0 0 5 11.800v7.400A1.800 1.800 0 0 0 6.800 21h10.400a1.800 1.800 0 0 0 1.800-1.800v-7.400a1.800 1.800 0 0 0-1.800-1.800h-1.700"/>';
+ICP.addHome='<rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><path d="M12 8v8M8 12h8"/>';
+ICP.compass='<circle cx="12" cy="12" r="9"/><path d="m15.800 8.200-2.300 5.300-5.300 2.300 2.300-5.300z"/>';
+ICP.flagIt='<path d="M6 21V4.500M6 5c4-2.300 7 2 12 0v9c-5 2-8-2.300-12 0"/>';
+
+/* ---- Home Screen. Safari may clear a site's storage when it hasn't been opened for seven days of browsing. Something on the Home Screen is left alone,
+   but it starts with a store of its own, so the time to say it is before the first question. ---- */
+const HOMEWARD=(()=>{
+ const UA=navigator.userAgent||"",ver=+(UA.match(/Version\/(\d+)/)||[])[1]||0,pad=/iPad|Macintosh/.test(UA),app=()=>`<img src="icon-180.png" alt="" width="52" height="52">`;
+ let ask=null,past=false;
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;if(view==="setup"&&stp===0&&document.activeElement?.tagName!=="INPUT"&&!A?.name)renderSetup()});
+ addEventListener("appinstalled",()=>{ask=null;if(view==="settings")renderSettings()});
+ /* safari, another iPhone browser, a page inside someone else's app, or an Android phone that offers to install */
+ const way=()=>nDevice.home||!canUpdate?"":nDevice.ios?/FBAN|FBAV|FB_IAB|Instagram|Snapchat|musical_ly|BytedanceWebview|TikTok|Twitter|LinkedInApp|Pinterest|MicroMessenger|Line\//.test(UA)||!/Safari\//.test(UA)?"inapp":/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|Brave|GSA\//.test(UA)?"other":"safari":ask?"android":"";
+ const step=(k,b,s)=>`<li><span class="k">${k}</span><span><b>${b}</b>${s?`<small>${s}</small>`:""}</span></li>`;
+ const last=()=>step(app(),"Tap Add, then open it from there","You can close this page after that.");
+ const steps=(w=way())=>`<ol class="hw">${w==="inapp"?step(ic("dots"),"Tap the menu","Three dots, or a Share or Safari button.")+step(ic("compass"),"Tap Open in Safari","It might say Open in browser."):
+  (w==="safari"&&ver>=26&&!pad?step(ic("dots"),"Tap the three dots","Beside the address. Can’t see them? Tap Share instead."):"")+
+  step(ic("iosShare"),"Tap Share",w==="other"?"In the address bar, or in the menu.":pad?"At the top of the screen.":ver>=26?"":"At the bottom of the screen.")+step(ic("addHome"),"Tap Add to Home Screen","Scroll down if you can’t see it.")+last()}</ol>`;
+ const scene=()=>`<div class="hs${reduced?"":" in"}" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span class="own"><i><img src="icon-180.png" alt=""></i><b>BothPlates</b></span></div>`;
+ const first=()=>!past&&stp===0&&!A?._redo&&!ME()&&!PROFILES.length&&!!way();
+ async function install(){const p=ask;if(!p)return false;ask=null;try{p.prompt();return (await p.userChoice)?.outcome==="accepted"}catch(e){return false}}
+ function draw(){
+  const w=way(),b=$("#suBody"),nx=$("#suNext"),bk=$("#suBack");$("#v-setup").classList.add("hfirst");$("#suErr").textContent="";bk.disabled=true;nx.disabled=false;
+  b.innerHTML=w==="inapp"?`<h2>Open it in Safari first</h2><p class="mut">You’re in another app’s browser. It can lose your log when it closes, and it can’t put BothPlates on your Home Screen.</p><div style="height:22px"></div>${steps(w)}<button type="button" class="go" id="hwCopy" style="margin-top:18px">Copy the link</button>`:
+   w==="android"?`<h2>Put it on your Home Screen</h2><p class="mut">It opens full screen like any other app, and it works with no signal.</p>${scene()}<button type="button" class="go" id="hwAdd" style="margin-top:6px">Add BothPlates</button>`:
+   `<h2>First, put it on your Home Screen</h2><p class="mut">${w==="safari"?"Safari":"Your browser"} can wipe your log if you don’t open it for a week. On your Home Screen it stays put, and opens like a real app.</p>${scene()}${steps(w)}`;
+  nx.classList.remove("red");nx.textContent=w==="android"?"Not now":"Carry on here for now";
+  const c=$("#hwCopy"),a=$("#hwAdd");
+  if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);c.textContent="Copied. Paste it in Safari"}catch(e){toast("Couldn’t copy. Type the address into Safari")}};
+  if(a)a.onclick=async()=>{a.disabled=true;if(await install()){past=true;renderSetup();toast("Added. You’ll find it with your apps")}else{past=true;renderSetup()}};
+ }
+ const r0=renderSetup;renderSetup=()=>{if(first()){draw();return}const v=$("#v-setup");if(v.classList.contains("hfirst")){v.classList.remove("hfirst");$("#suNext").classList.add("red")}r0()};
+ /* the setup screen's own Next button would ask for a name first */
+ $("#suNext").addEventListener("click",e=>{if(!$("#v-setup").classList.contains("hfirst"))return;e.stopImmediatePropagation();e.preventDefault();past=true;renderSetup();$("#v-setup").scrollTop=0},true);
+ $("#v-setup").addEventListener("click",e=>{if($("#v-setup").classList.contains("hfirst")&&e.target.closest("#suNext")){e.stopImmediatePropagation();past=true;renderSetup();$("#v-setup").scrollTop=0}},true);
+ const got=()=>S.length+CV.count(),NAG="gl-home-nag";
+ const atRisk=()=>nDevice.ios&&!!way()&&!!ME()&&got()>0&&Date.now()-(+ls.get(pk(NAG),0)||0)>7*864e5;
+ function nag(){
+  const d=document.createElement("div");d.className="xnag";d.innerHTML=`<div><b>Only in ${way()==="safari"?"Safari":"this browser"}</b><p>It can clear your log. Move it somewhere safe.</p></div><button type="button" class="x1">Move it</button><button type="button" class="x2" aria-label="Remind me in a week">${ic("x")}</button>`;
+  d.querySelector(".x1").onclick=()=>open();d.querySelector(".x2").onclick=()=>{ls.set(pk(NAG),Date.now());d.remove();toast("I’ll remind you in a week")};return d}
+ /* A log that is already here has to be carried over by hand, because the Home Screen app starts empty. */
+ async function open(){
+  const w=way();if(!w)return;
+  if(w==="android"){if(await install())toast("Added. You’ll find it with your apps");return}
+  if(w==="inapp"){sheet(`<h3>Open it in Safari first</h3><p class="mut">This page is inside another app, which can’t add to your Home Screen.${got()?" Back up here first, so your log can come with you.":""}</p>${steps(w)}<div class="sb">${got()?'<button type="button" id="hwBk">Back up</button>':""}<button type="button" class="red" data-s="close">Done</button></div>`);const b=$("#hwBk");if(b)b.onclick=()=>backupSheet();return}
+  if(!got()){sheet(`<h3>Add to Home Screen</h3>${scene()}${steps(w)}<p class="mut sm">You’ll answer the setup questions once more there, because the Home Screen app starts fresh.</p><div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);return}
+  sheet(`<h3>Move to your Home Screen</h3><p class="mut">The Home Screen app starts empty, so your log goes across in a backup.</p><ol class="hw" style="margin-top:14px"><li style="align-items:start"><span class="k" style="margin-top:5px">${ic("copy")}</span><span><b>Copy your backup</b><small>${S.length} workout${S.length===1?"":"s"}${CV.count()?`, ${CV.count()} cardio`:""}, your plan, meals and medals.</small><button type="button" class="do" id="hwCode">Copy backup</button></span></li></ol>${steps(w).replace(/<li>(?:(?!<li>)[\s\S])*<\/li><\/ol>$/,step(app(),"Tap Add, then open it from there","Tap I have a backup and paste it in.")+"</ol>")}<p class="mut sm" style="margin-top:14px">Photos, 360 scans and route maps don’t come across. Leave this page open until you’ve checked everything arrived.</p><div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+  $("#hwCode").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(backupCode());b.textContent="Copied";b.classList.add("ok");ls.set(pk("gl-backup-at"),Date.now())}catch(x){backupSheet()}};
+ }
+ return {way,first,atRisk,nag,open,steps,install,draw};
+})();
+
+/* ---- Report an issue. The person writes it, sees everything that goes with it, and their own phone sends it: the app has no server to send it to.
+   SUPPORT is where reports go. With an address, Send opens an email to it. While it is empty, the share sheet opens and they pick who gets it. ---- */
+const SUPPORT="";
+const REPORT=(()=>{
+ const KIND=[["broken","Broken","What were you doing, and what went wrong?"],["looks","Looks off","Which screen, and what looks wrong?"],["lost","Confusing","What were you trying to do?"],["idea","An idea","What would make BothPlates better?"]];
+ const NAME={home:"Today",work:"Workout",done:"Workout finished",prog:"Progress",hist:"History",plan:"Plan",meals:"Meals",photos:"Photos",scans:"360 scans",cardio:"Cardio",clive:"Live cardio",cdone:"Cardio saved",awards:"Achievements",bests:"Personal bests",settings:"Settings",look:"Display",setup:"Setup",who:"Profiles",rev:"Review",coach:"Coach"};
+ let kind="broken",text="",pic=null,url="";const seen=[];
+ {const s0=show;show=function(v,...a){const r=s0.call(this,v,...a);if(seen.at(-1)!==v){seen.push(v);if(seen.length>4)seen.shift()}return r}}
+ function system(){
+  const UA=navigator.userAgent||"",v=(UA.match(/Version\/([\d.]+)/)||[])[1],os=((UA.match(/ OS (\d+[_\d]*)/)||[])[1]||"").replace(/_/g,".");
+  if(window.BPApp?.os)return window.BPApp.os;
+  // From iOS 26 on, Safari goes on saying 18.6 or 18.7. The browser's own version number tells the two apart, and the Home Screen app has none.
+  if(nDevice.ios)return v&&parseInt(v)>=26?"iOS "+v:/^18\.[67]/.test(os)&&!v?"iOS "+os+" or later":os?"iOS "+os:"iPadOS";
+  return (UA.match(/Android [\d.]+/)||UA.match(/Windows NT [\d.]+/)||UA.match(/Mac OS X [\d_]+/)||["Unknown"])[0].replace(/_/g,".")}
+ const where=()=>window.BPApp?"iPhone app "+window.BPApp.version:nDevice.home?"Home Screen":{safari:"Safari",inapp:"inside another app",other:"iPhone browser"}[HOMEWARD.way()]||"browser";
+ const facts=()=>[["App",`BothPlates ${BUILD}, ${where()}`],["Phone",`${nDevice.name()[0]}, ${nDevice.w} × ${nDevice.h}${nDevice.lite?", light mode":""}`],["System",system()],["Screens",seen.map(v=>NAME[v]||v).join(" → ")||"Settings"],...(window.nErr||[]).map(e=>["Error",e.m+(e.at?` (${e.at})`:"")])];
+ const body=()=>`${text.trim()}\n\n--\n${facts().map(([k,v])=>`${k}: ${v}`).join("\n")}`,subject=()=>`BothPlates: ${KIND.find(k=>k[0]===kind)[1]}`;
+ const drop=()=>{if(url)URL.revokeObjectURL(url);url="";pic=null};
+ /* a picture can only go along where something can carry it: the iPhone app's own mail sheet, or the share sheet */
+ const canPic=()=>{if(window.BPApp?.mail)return true;try{return !SUPPORT&&!!navigator.canShare?.({files:[new File([new Blob(["x"])],"a.png",{type:"image/png"})]})}catch(e){return false}};
+ const dataURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+ /* true when it went, false when they backed out */
+ async function send(){
+  if(window.BPApp?.mail&&SUPPORT)return window.BPApp.mail({to:SUPPORT,subject:subject(),body:body(),pic:pic?await dataURL(pic):null});
+  if(SUPPORT){const a=document.createElement("a");a.href=`mailto:${SUPPORT}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`;a.click();return true}
+  if(navigator.share){try{await navigator.share({title:subject(),text:`${subject()}\n\n${body()}`,...(pic&&canPic()?{files:[pic]}:{})});return true}catch(e){if(e.name==="AbortError")return false}}
+  await navigator.clipboard.writeText(`${subject()}\n\n${body()}`);return "copied"}
+ function open(){
+  const share=!SUPPORT&&!!navigator.share;
+  sheet(`<h3>Report an issue</h3><p class="mut">${SUPPORT?"Goes out as an email from you, so you see it before it’s sent.":share?"Pick who gets it on the next screen. You see it before it’s sent.":"Copies your report, ready to paste into a message."}</p>
+  <div class="rtag${reduced?"":" in"}"><div class="rkind" role="radiogroup" aria-label="What kind of issue">${KIND.map(k=>`<button type="button" role="radio" aria-checked="${k[0]===kind}" data-k="${k[0]}">${k[1]}</button>`).join("")}</div><textarea id="rpT" rows="4" maxlength="2000" aria-label="What happened"></textarea></div>
+  ${canPic()?`<label class="rpic"><span class="th">${ic("img")}</span><span class="tx">Add a screenshot</span><input type="file" accept="image/*" aria-label="Add a screenshot"></label>`:""}
+  <details class="rwith"><summary>What goes with it${ic("dn")}</summary><dl>${facts().map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl><p class="mut sm" style="margin:0 0 6px">Nothing from your log, meals or photos is included.</p></details>
+  <p class="rerr" role="alert"></p><div class="sb"><button type="button" class="red" id="rpGo">${SUPPORT||share?"Send report":"Copy report"}</button></div>`);
+  const box=$("#sheetIn"),t=$("#rpT"),err=box.querySelector(".rerr"),p=box.querySelector(".rpic"),ph=()=>{t.placeholder=KIND.find(k=>k[0]===kind)[2]};
+  t.value=text;ph();const grow=()=>{t.style.height="auto";t.style.height=Math.min(256,Math.max(128,Math.ceil(t.scrollHeight/32)*32))+"px"};grow();
+  t.oninput=()=>{text=t.value;err.textContent="";grow()};
+  box.querySelector(".rkind").onclick=e=>{const b=e.target.closest("button");if(!b)return;kind=b.dataset.k;for(const x of b.parentElement.children)x.setAttribute("aria-checked",String(x===b));ph()};
+  if(p){const inp=p.querySelector("input"),tx=p.querySelector(".tx"),th=p.querySelector(".th"),paint=()=>{p.classList.toggle("has",!!pic);th.style.backgroundImage=url?`url(${url})`:"";tx.textContent=pic?"Screenshot added":"Add a screenshot";p.querySelector("button")?.remove();if(pic){const x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Remove the screenshot");x.innerHTML=ic("x");x.onclick=e=>{e.preventDefault();e.stopPropagation();drop();inp.value="";paint()};p.append(x)}};
+   inp.onchange=()=>{const f=inp.files[0];if(!f)return;if(!/^image\//.test(f.type)||f.size>12e6){err.textContent="That picture is too big to send. A normal screenshot is fine.";inp.value="";return}drop();pic=f;url=URL.createObjectURL(f);err.textContent="";paint()};paint()}
+  const go=$("#rpGo");go.onclick=async()=>{
+   if(text.trim().length<4){err.textContent=kind==="idea"?"Tell us the idea first.":"Say what happened first. One line is enough.";t.focus();return}
+   go.disabled=true;let r;try{r=await send()}catch(e){r=null}go.disabled=false;
+   if(r===false)return;
+   if(r==null){err.textContent="That didn’t open. Take a screenshot of this and send it instead.";return}
+   if(!reduced)box.querySelector(".rtag").classList.replace("in","gone")||box.querySelector(".rtag").classList.add("gone");
+   setTimeout(()=>{text="";drop();closeSheet();toast(r==="copied"?"Copied. Paste it into a message":"Thanks. That helps us fix it")},reduced?0:300)};
+ }
+ return {open,facts,body,system,seen};
+})();
+
+/* ---- where both live in Settings ---- */
+{
+const r0=renderSettings;renderSettings=(...a)=>{const r=r0(...a),B=$("#settingsBody"),row=(id,i,n,s)=>`<button type="button" class="pref-row" data-help="${id}">${ic(i)}<span class="pref-name">${n}<small>${s}</small></span>${ic("right")}</button>`;
+ const up=B.querySelector("[data-pref=update]"),w=HOMEWARD.way(),end=up?up.closest(".pref-group"):B.querySelector("[data-pref=csvCopy]").closest(".pref-group");
+ if(w&&up)up.insertAdjacentHTML("beforebegin",row("home","addHome",S.length+CV.count()&&w!=="android"?"Move to your Home Screen":"Add to Home Screen",w==="android"?"Opens full screen, like any other app":"So your browser can’t clear your log"));
+ end.insertAdjacentHTML("afterend",`<p class="lbl">Help</p><div class="pref-group card">${row("report","flagIt","Report an issue","Something broken, confusing or missing")}</div>`);return r};
+$("#v-settings").addEventListener("click",e=>{const b=e.target.closest("[data-help]");if(!b)return;if(b.dataset.help==="home")HOMEWARD.open();else if(b.dataset.help==="report")REPORT.open()});
+}
+
+
+/* ==========================================================================
    VERSION 66: THE ONE AGAINST ONE ROUND
    Every screen met a challenger and Joe picked the winners. Each block below is
    one winner and stands alone: any of them can be taken out without the others noticing.
@@ -11610,9 +11783,11 @@ const xb0=backupSheet;backupSheet=()=>{xb0();const box=$("#sheetIn"),ta=$("#bkCo
 const xq0=restoreSheet;restoreSheet=(...a)=>{xq0(...a);const ta=$("#bkPaste");$("#sheetIn h3").textContent="Restore a backup";const b=document.createElement("label");b.className="go xpick";b.style.cssText="display:grid;place-items:center;margin-top:16px;min-height:58px;position:relative;text-align:center";b.innerHTML='<span>Choose backup file</span><input type="file" accept=".txt,text/plain" aria-label="Choose backup file" style="position:absolute;inset:0;opacity:0;width:100%;height:100%">';b.querySelector("input").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e7){$("#bkMsg").textContent="That file is too big to be a backup.";return}ta.value=(await f.text()).trim();$("#bkMsg").textContent=typeof readCode(ta.value)==="string"?readCode(ta.value):"File ready. Tap Restore."};ta.before(b);ta.placeholder="Or paste a code here";ta.style.height="72px"};
 const xs0=renderSettings;renderSettings=(...a)=>{xs0(...a);const b=document.querySelector('[data-pref=backup] .pref-name'),r=document.querySelector('[data-pref=restore] .pref-name');if(b)b.innerHTML=`Back up<small>${xLast()?"Last saved "+xAgo(xLast()):"Not backed up yet"}</small>`;if(r)r.innerHTML="Restore a backup<small>From a file or a code</small>"};
 /* Under the greeting, well clear of the Start button. Where the screen is too short for that, it is the first card below. */
-function xNag(){document.querySelector(".xnag")?.remove();const l=xLast(),w=S.filter(s=>s.ts>l).length,c=CV.n.C.filter(s=>s&&s.ts>l).length,z=+ls.get(pk("gl-backup-nag"),0)||0;if(w+c<10||Date.now()-z<21*864e5)return;
+function xNag(){document.querySelector(".xnag")?.remove();if(HOMEWARD.atRisk()){xPut(HOMEWARD.nag());return}const l=xLast(),w=S.filter(s=>s.ts>l).length,c=CV.n.C.filter(s=>s&&s.ts>l).length,z=+ls.get(pk("gl-backup-nag"),0)||0;if(w+c<10||Date.now()-z<21*864e5)return;
  const d=document.createElement("div");d.className="xnag";d.innerHTML=`<div><b>Not backed up</b><p>${[w&&`${w} workout${w===1?"":"s"}`,c&&`${c} cardio`].filter(Boolean).join(", ")}</p></div><button type="button" class="x1">Back up</button><button type="button" class="x2" aria-label="Remind me in 3 weeks">${ic("x")}</button>`;
  d.querySelector(".x1").onclick=()=>backupSheet();d.querySelector(".x2").onclick=()=>{ls.set(pk("gl-backup-nag"),Date.now());d.remove();toast("I’ll remind you in 3 weeks")};
+ xPut(d)}
+function xPut(d){
  const h=document.getElementById("nHero"),top=h?.querySelector(".nhi"),low=h?.querySelector(".nhb");if(!h){document.querySelector("#v-home .wrap").append(d);return}
  top.append(d);if(!top.offsetHeight||top.offsetTop+top.offsetHeight+10>low.offsetTop)h.after(d)}
 const xh0=renderHome;renderHome=(...a)=>{const r=xh0(...a);xNag();return r};
@@ -11624,7 +11799,7 @@ const xp0=plateSheet;plateSheet=(w,bar)=>{let from="";if(!w){for(const s of S){c
 /* Search your settings */
 {
 let xQ="";const xg0=renderSettings;renderSettings=(...a)=>{const had=document.activeElement?.id==="xSearch";xg0(...a);const B=$("#settingsBody"),d=document.createElement("div");d.className="xfind";d.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input id="xSearch" class="inp" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off" value="${esc(xQ)}"><button type="button" aria-label="Clear search" hidden>${ic("x")}</button>`;const pb=B.querySelector(".lbl");(pb||B.firstChild).before(d);const i=d.querySelector("input"),x=d.querySelector("button"),none=document.createElement("p");none.className="xnone";none.hidden=true;none.textContent="Nothing matches that.";B.append(none);
- const also={backup:"backup copy save file code",restore:"backup restore import",csvSave:"export spreadsheet excel",csvCopy:"export spreadsheet excel"},tidy=t=>String(t||"").toLowerCase().replace(/[\s-]+/g,""),fits=(q,name,id)=>!q||tidy(name).includes(q)||(also[id]||"").split(" ").some(k=>k.startsWith(q)),go=()=>{xQ=i.value;const q=tidy(xQ);x.hidden=!q;let any=0;B.querySelectorAll(".pref-group").forEach(g=>{const t=tidy(g.previousElementSibling?.textContent);let n=0;g.querySelectorAll(".pref-row").forEach(r=>{const m=t.includes(q)||fits(q,r.querySelector(".pref-name")?.textContent,r.dataset.pref);r.style.display=m?"":"none";n+=m?1:0});g.style.display=n?"":"none";if(g.previousElementSibling?.classList.contains("lbl"))g.previousElementSibling.style.display=n?"":"none";any+=n});none.hidden=!!any;const bn=d.previousElementSibling;if(bn)bn.style.display=q?"none":"";B.querySelectorAll(".photo-info").forEach(p=>p.style.display=q?"none":"")};i.oninput=go;x.onclick=()=>{i.value="";go();i.focus()};if(xQ)go();if(had)i.focus({preventScroll:true})};
+ const also={report:"bug problem broken fault feedback help contact support idea wrong",home:"install app safari phone",backup:"backup copy save file code",restore:"backup restore import",csvSave:"export spreadsheet excel",csvCopy:"export spreadsheet excel"},tidy=t=>String(t||"").toLowerCase().replace(/[\s-]+/g,""),fits=(q,name,id)=>!q||tidy(name).includes(q)||(also[id]||"").split(" ").some(k=>k.startsWith(q)),go=()=>{xQ=i.value;const q=tidy(xQ);x.hidden=!q;let any=0;B.querySelectorAll(".pref-group").forEach(g=>{const t=tidy(g.previousElementSibling?.textContent);let n=0;g.querySelectorAll(".pref-row").forEach(r=>{const m=t.includes(q)||fits(q,r.querySelector(".pref-name")?.textContent,r.dataset.pref||r.dataset.help);r.style.display=m?"":"none";n+=m?1:0});g.style.display=n?"":"none";if(g.previousElementSibling?.classList.contains("lbl"))g.previousElementSibling.style.display=n?"":"none";any+=n});none.hidden=!!any;const bn=d.previousElementSibling;if(bn)bn.style.display=q?"none":"";B.querySelectorAll(".photo-info").forEach(p=>p.style.display=q?"none":"")};i.oninput=go;x.onclick=()=>{i.value="";go();i.focus()};if(xQ)go();if(had)i.focus({preventScroll:true})};
 {const f1=show;show=function(v,...a){if(v!=="settings")xQ="";return f1.call(this,v,...a)}}
 }
 /* An empty locker to add someone */
