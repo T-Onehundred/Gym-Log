@@ -19,7 +19,7 @@ Requires **iOS 18 or later** on iPhone or **iPadOS 18 or later** on iPad. This i
 Open the address in Safari, tap **Share → Add to Home Screen**, and tap **Add**.
 
 ## Sign in and your own plan
-The first time someone opens the app, a short questionnaire (age, height, weight, goal, experience, days a week, session length, equipment, focus areas, anything to go easy on) builds their plan and protein target. After that the app opens straight to their next workout. Each person gets their own profile with an optional 4-digit PIN, so two people can even share one phone. Use the round button at the top right to switch person, add a person, or redo the questions.
+The first time someone opens the app, a short questionnaire (age, height, weight, goal, experience, days a week, session length, equipment, focus areas, anything to go easy on) builds their plan and protein target. After that the app opens straight to their next workout. Each person gets their own profile with an optional 4-digit PIN, so two people can even share one phone. The PIN is asked for when switching person, not each time the app opens, and every fifth wrong try brings a longer wait. Use the round button at the top right to switch person, add a person, or redo the questions.
 
 ## Share cards
 

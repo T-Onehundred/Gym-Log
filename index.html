@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
+/* What this page may load and contact: its own files, and OpenStreetMap's pictures for route maps. If hostile code ever got in, this stops it
+   loading more code or posting the log to another server. Claude's own viewer has its own rules, so it is left alone there. A new outside address has to be added here. */
+if(!window.claude&&/^https?:$/.test(location.protocol)&&!/(^|\.)claude/.test(location.hostname)){const m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";
+ m.content="default-src 'none'; script-src 'unsafe-inline'; worker-src 'self' blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'";
+ document.head.append(m)}
+</script>
+<script>
 /* Works out what it is running on before anything is drawn, and hands everything else honest numbers. It measures rather than
    looking the phone up in a list, so a phone that comes out next year fits too. Nothing it learns leaves the phone.
    nDevice.h  the height that can really be seen          nDevice.w  the width
@@ -3107,7 +3114,42 @@ html.nlogo #ttl svg{opacity:0}
 const SEEN={},ls={get(k,d){try{const v=localStorage.getItem(k);SEEN[k]=v;return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{const t=JSON.stringify(v);localStorage.setItem(k,t);SEEN[k]=t;return true}catch(e){return false}}};
 // True when another tab has saved this key since this tab last read or wrote it. A failed save, or a cleared key, doesn't count.
 const moved=k=>{try{const v=localStorage.getItem(k);return v!==null&&v!==(SEEN[k]??null)}catch(e){return false}};
-async function hashPin(pin,id){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id+":"+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return "x"+btoa(id+":"+pin)}}
+// Saved data can be damaged. Keep what can still be read, so one bad entry never stops the app from opening.
+const isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v),rowsOf=v=>(Array.isArray(v)?v:[]).filter(isObj);
+const peopleOf=v=>rowsOf(v).filter(q=>typeof q.id==="string"&&q.id).map(q=>typeof q.name==="string"&&q.name.trim()?q:Object.assign({},q,{name:"Me"}));
+const planOK=p=>Array.isArray(p)&&p.length>0&&p.every(d=>isObj(d)&&typeof d.id==="string"&&typeof d.n==="string"&&Array.isArray(d.b)&&d.b.length>0&&d.b.every(b=>Array.isArray(b)&&b.length>0&&b.every(e=>Array.isArray(e)&&typeof e[0]==="string"&&typeof e[1]==="string")));
+const protOf=v=>isObj(v)?Object.assign({},v,{g:+v.g||0,adds:Array.isArray(v.adds)?v.adds:[]}):{date:"",g:0,adds:[]},protDays=v=>rowsOf(v).filter(x=>typeof x.date==="string");
+function mealsOf(v){const o=isObj(v)?v:{};for(const k of Object.keys(o))o[k]=rowsOf(o[k]);return o}
+// Sets already logged in an open workout are kept, whatever else is wrong with it.
+function draftOf(d){
+ if(!isObj(d))return null;if(!isObj(d.ex))d.ex={};
+ for(const k of Object.keys(d.ex)){const x=d.ex[k];if(!isObj(x)){delete d.ex[k];continue}if(!Array.isArray(x.s))x.s=[];if(!(x.n>0))x.n=Math.max(1,x.s.length)}
+ return d;
+}
+/* Profile PINs. A PIN is stored as "2:salt:hash", with a random salt and a slow hash. The older kinds were quick to guess from the stored copy, so
+   they are only read, and replaced the next time that person types their PIN. */
+const hexOf=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hashPin(pin,salt){
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveBits"]);
+ return hexOf(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",iterations:600000,salt:new TextEncoder().encode(salt)},key,256));
+}
+async function makePin(pin){const salt=hexOf(crypto.getRandomValues(new Uint8Array(16)));return "2:"+salt+":"+await hashPin(pin,salt)}
+async function pinFits(q,pin){
+ const saved=String(q.pin),[kind,salt,hash]=saved.split(":");if(kind==="2")return await hashPin(pin,salt)===hash;
+ return saved[0]==="x"?saved==="x"+btoa(q.id+":"+pin):saved===hexOf(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(q.id+":"+pin)));
+}
+/* Returns "" when the PIN is right, or what to say. Every fifth miss brings a wait: 30 seconds, then twice as long each time, up to 16 minutes.
+   A try is counted before it is checked, and kept on the phone, so tapping fast or reloading gains nothing. */
+async function tryPin(q,pin){
+ const key="p."+q.id+".gl-pin-tries",now=Date.now(),t=ls.get(key,null),left=Math.min((isObj(t)&&+t.until||0)-now,96e4);
+ if(left>0)return "Too many tries. Wait "+(left>9e4?Math.ceil(left/6e4)+" minutes.":Math.ceil(left/1e3)+(left>1e3?" seconds.":" second."));
+ if(!/^\d{4}$/.test(pin))return "The PIN is 4 digits.";
+ const n=(isObj(t)&&t.n>0?Math.floor(t.n):0)+1;ls.set(key,{n,until:n%5?0:now+3e4*2**Math.min(n/5-1,5)});
+ try{if(!await pinFits(q,pin))return "That PIN doesn't match."}catch(e){return "This browser can't check a PIN. Update it and try again."}
+ try{localStorage.removeItem(key)}catch(e){}
+ if(!/^2:/.test(q.pin))try{const pin2=await makePin(pin),list=ls.get("gym.profiles",[]);if(Array.isArray(list))ls.set("gym.profiles",list.map(x=>x&&x.id===q.id&&x.pin===q.pin?Object.assign({},x,{pin:pin2}):x))}catch(e){}
+ return "";
+}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const minimumIOS=18;
 function appleRelease(ua,touchPoints){
@@ -3133,8 +3175,8 @@ if(deviceOS&&deviceOS.major<minimumIOS){
   '<button type="button" class="btn-p">Copy code</button></div></form></section></main>';
  const form=document.querySelector("#iosUpdate form"),select=form.elements.profile,pin=form.elements.pin;
  const status=form.querySelector("[role=status]"),code=form.querySelector("textarea");
- const profiles=ls.get("gym.profiles",[]);
- if(Array.isArray(profiles)&&profiles.length){
+ const profiles=peopleOf(ls.get("gym.profiles",[]));
+ if(profiles.length){
   profiles.forEach((p,i)=>select.add(new Option(p.name,String(i))));
   const selected=()=>profiles[select.selectedIndex];
   function resetBackup(){
@@ -3146,12 +3188,12 @@ if(deviceOS&&deviceOS.major<minimumIOS){
    event.preventDefault();
    const p=selected(),entered=pin.value;
    resetBackup();
-   if(p.pin&&await hashPin(entered,p.id)!==p.pin){status.textContent="Check your profile PIN and try again.";return}
+   const wrong=p.pin?await tryPin(p,entered):"";if(wrong){status.textContent=wrong;return}
    if(p!==selected())return;
    const read=(key,fallback)=>ls.get("p."+p.id+".gl-"+key,fallback);
    code.value=enc({app:"gym-log",v:1,at:Date.now(),S:read("sessions",[]),RV:read("reviews",[]),
     ST:read("state"),PH:read("prot-hist",[]),PR:read("prot"),AP:read("appearance"),
-    ML:read("meals",{}),MPL:read("mealplan",null),CX:read("cardio",[]),CS:read("cardio-set",null),prefs:read("preferences"),prof:{name:p.name,plan:p.plan,info:p.info}});
+    ML:read("meals",{}),water:read("water",null),MPL:read("mealplan",null),CX:read("cardio",[]),CS:read("cardio-set",null),prefs:read("preferences"),prof:{name:p.name,plan:p.plan,info:p.info}});
    status.textContent="Paste this private code into Restore on your new device.";
    code.parentNode.hidden=false;code.scrollIntoView({block:"nearest"});
   };
@@ -3763,7 +3805,15 @@ function fit(b,step){
 }
 
 /* ---- TCX and GPX: XML with a fixed shape ---- */
-const el=(s,n)=>{const m=s.match(new RegExp("<(?:\\w+:)?"+n+"(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?"+n+">"));return m?m[1].trim():""},els=(s,n)=>[...s.matchAll(new RegExp("<(?:\\w+:)?"+n+"(\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?"+n+">","g"))].map(m=>[m[2],m[1]||""]);
+/* Each element as [inside, attributes]. Once an end is missing there can be no later one, so it stops: a damaged file is read once, not once for every tag in it. */
+const TAGS=new Map();
+function els(s,n,most=Infinity){
+ if(!TAGS.has(n))TAGS.set(n,[new RegExp("<(?:\\w+:)?"+n+"(?=[\\s>])","g"),new RegExp("</(?:\\w+:)?"+n+">","g")]);
+ const [open,shut]=TAGS.get(n),out=[];open.lastIndex=0;
+ while(out.length<most&&open.exec(s)){const a=open.lastIndex,b=s.indexOf(">",a);if(b<0)break;shut.lastIndex=b+1;const end=shut.exec(s);if(!end)break;out.push([s.slice(b+1,end.index),s.slice(a,b)]);open.lastIndex=shut.lastIndex}
+ return out;
+}
+const el=(s,n)=>(els(s,n,1)[0]||[""])[0].trim();
 const val=s=>s===""?undefined:OK(+s)?+s:undefined,attr=(s,n)=>(s.match(new RegExp(n+'="([^"]*)"'))||[])[1]||"";
 function tcx(s,step){
  return els(s,"Activity").map(([a,at])=>{
@@ -3788,20 +3838,25 @@ function gpx(s,step){
 }
 
 /* ---- containers ---- */
-const inflate=async(b,kind)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream(kind))).arrayBuffer());
-async function unzip(b){
- const v=new DataView(b.buffer,b.byteOffset,b.length),out=[];let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error("type");
+/* Stops as soon as a file unpacks to more than the limit, whatever size it says it is. */
+async function inflate(b,kind){
+ const r=new Blob([b]).stream().pipeThrough(new DecompressionStream(kind)).getReader(),parts=[];let n=0,at=0;
+ for(;;){const {done,value}=await r.read();if(done)break;n+=value.length;if(n>LIMIT){r.cancel().catch(()=>{});throw Error("big")}parts.push(value)}
+ const out=new Uint8Array(n);for(const p of parts){out.set(p,at);at+=p.length}return out;
+}
+/* One file at a time, so a zip with many in it never has them all in memory. */
+async function* unzip(b){
+ const v=new DataView(b.buffer,b.byteOffset,b.length);let all=0,e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error("type");
  for(let i=0,p=v.getUint32(e+16,true),n=v.getUint16(e+10,true);i<n&&i<200&&p+46<=b.length&&v.getUint32(p,true)===0x02014b50;i++){
   const how=v.getUint16(p+10,true),size=v.getUint32(p+20,true),full=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),at=v.getUint32(p+42,true),name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true);
-  if(!/\.(fit|tcx|gpx)$/i.test(name)||full>LIMIT||at+30>b.length)continue;const s=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true),raw=b.subarray(s,s+size);out.push(how===8?await inflate(raw,"deflate-raw"):raw);
+  if(!/\.(fit|tcx|gpx)$/i.test(name)||full>LIMIT||at+30>b.length)continue;const s=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true),raw=b.subarray(s,s+size),f=how===8?await inflate(raw,"deflate-raw"):raw;if((all+=f.length)>5*LIMIT)throw Error("big");yield f;
  }
- return out;
 }
 /* Everything in one file. step is the split length in metres. Throws "type", "other", "cut" or "big" when there is nothing to read. */
 async function read(buf,step=1000,deep=0){
  let b=buf instanceof Uint8Array?buf:new Uint8Array(buf);if(b.length>LIMIT)throw Error("big");
  if(b[0]===31&&b[1]===139)b=await inflate(b,"gzip");
- if(b[0]===80&&b[1]===75){if(deep)throw Error("type");const out=[];for(const f of await unzip(b))out.push(...await read(f,step,1));if(!out.length)throw Error("type");return out}
+ if(b[0]===80&&b[1]===75){if(deep)throw Error("type");const out=[];for await(const f of unzip(b))out.push(...await read(f,step,1));if(!out.length)throw Error("type");return out}
  if(b.length>=14&&String.fromCharCode(...b.subarray(8,12))===".FIT")return fit(b,step);
  const s=new TextDecoder().decode(b),head=s.slice(0,3000),l=/<(\w+:)?TrainingCenterDatabase/.test(head)?tcx(s,step):/<gpx[\s>]/i.test(head)?gpx(s,step):null;
  if(!l)throw Error("type");if(!l.length)throw Error("cut");return l;
@@ -3835,21 +3890,20 @@ const fw=w=>(+w)?String(+(+w).toFixed(2)):"BW";
 const nSets=(e,wk)=>wk===6?Math.ceil(e.s/2):e.s;
 const daySets=(d,wk)=>d.b.flat().reduce((a,e)=>a+nSets(E[e[0]],wk),0);
 const inClaude=!!(window.claude&&window.claude.use);
-let PROFILES=inClaude?[]:ls.get("gym.profiles",[]),PID=inClaude?null:ls.get("gym.active",null);
-if(!Array.isArray(PROFILES))PROFILES=[];
+let PROFILES=inClaude?[]:peopleOf(ls.get("gym.profiles",[])),PID=inClaude?null:ls.get("gym.active",null);
 const ME=()=>PROFILES.find(q=>q.id===PID)||null;
 if(!ME())PID=null;
-if(ME()&&Array.isArray(ME().plan)&&ME().plan.length)P=ME().plan;
+if(ME()&&planOK(ME().plan))P=ME().plan;
 buildE();
 const LEN=(ME()&&ME().info&&+ME().info.len)||45;
 const pk=k=>PID?`p.${PID}.${k}`:k;
 let AP=GLA.apply(ls.get(pk("gl-appearance"),null));
 let reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let ST=ls.get(pk("gl-state"),{week:1,block:1,next:0});
-// One damaged entry must not stop the whole log from opening.
+let ST=ls.get(pk("gl-state"),null);if(!isObj(ST))ST={week:1,block:1,next:0};
+// One damaged entry must not stop the whole log from opening. A set filed under a name JavaScript objects already use, such as "constructor", is one.
 function cleanSessions(list){
- return (Array.isArray(list)?list:[]).filter(s=>s&&typeof s==="object").map(s=>({...s,ts:+s.ts||0,log:(Array.isArray(s.log)?s.log:[]).filter(x=>x&&typeof x==="object"&&x.ex!=null)}));
+ return (Array.isArray(list)?list:[]).filter(s=>s&&typeof s==="object").map(s=>({...s,ts:+s.ts||0,log:(Array.isArray(s.log)?s.log:[]).filter(x=>x&&typeof x==="object"&&x.ex!=null&&!(String(x.ex).split("~")[0] in {}))}));
 }
 // A swap is saved as "exercise~alt", "exercise~alt2"... and the plan decides which exercise that is. After a plan
 // change the same ID can mean a different lift, so match saved sets to the current plan by the name they were logged under.
@@ -3868,8 +3922,8 @@ function alignSwaps(list){
  });
 }
 let S=alignSwaps(cleanSessions(ls.get(pk("gl-sessions"),[])));
-let RV=ls.get(pk("gl-reviews"),[]);
-let PR=ls.get(pk("gl-prot"),{date:"",g:0,adds:[]}),PH=ls.get(pk("gl-prot-hist"),[]),pq=Promise.resolve(),chartData=[];
+let RV=rowsOf(ls.get(pk("gl-reviews"),[]));
+let PR=protOf(ls.get(pk("gl-prot"),null)),PH=protDays(ls.get(pk("gl-prot-hist"),[])),pq=Promise.resolve(),chartData=[];
 const PB={"bench":20,"rdl":20,"ez-curl":10,"smith-sq":0,"lp":0,"hack":0,"ht-machine":0,"seat-calf":0,"lp-calf":0,"leg-press":0,"rev-curl":10};
 // Swaps go by name: the first swap for an exercise differs between the built-in and questionnaire plans.
 const pbFor=e=>{if(!e)return undefined;if(!altN(e.id)&&PB[e.id]!==undefined)return PB[e.id];const n=e.n||"";return /leg press|hack squat|pendulum|belt squat|hip thrust machine|plate-loaded|smith machine|t-bar row/i.test(n)?0:/ez-bar/i.test(n)?10:/barbell|trap-bar|^close-grip bench press$/i.test(n)?20:undefined};
@@ -3880,7 +3934,7 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICP[n]||""
 const dnum=i=>String(i+1).padStart(2,"0");
 const dbadge=(i,st="")=>`<span class="dn${st?" "+st:""}" aria-hidden="true">${st==="ok"?ic("check"):i>=0?dnum(i):"–"}</span>`;
 const e1=(w,r)=>(+w)*(1+(+r)/30);
-let D=ls.get(pk("gl-draft"),null);
+let D=draftOf(ls.get(pk("gl-draft"),null));
 // A draft left for 8 hours is a workout someone forgot to finish. Logged sets are saved at start-up (see saveStale); an empty draft is dropped.
 const STALE=8*3600e3,isStale=d=>!!d&&Date.now()-(+d.at||+d.start||0)>STALE,hasSets=d=>Object.values(d&&d.ex||{}).some(x=>Array.isArray(x.s)&&x.s.some(s=>s&&s.done));
 if(isStale(D)&&!hasSets(D)){D=null;ls.set(pk("gl-draft"),null)}
@@ -4892,7 +4946,7 @@ function backupSheet(){const code=enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,P
 // Backup codes are pasted in by hand, so check every field of a plan before it can replace a working one.
 function cleanPlan(plan){
  if(plan==="builtin")return plan;
- const txt=(v,max)=>typeof v==="string"&&v.trim()!==""&&v.length<=max&&!/[<>"]/.test(v),id=v=>typeof v==="string"&&/^[a-z0-9-]{1,30}$/.test(v);
+ const txt=(v,max)=>typeof v==="string"&&v.trim()!==""&&v.length<=max&&!/[<>"]/.test(v),id=v=>typeof v==="string"&&/^[a-z0-9-]{1,30}$/.test(v)&&!(v in {});
  const num=(v,lo,hi)=>Number.isFinite(v)&&v>=lo&&v<=hi,start=v=>v==null||num(v,0,999);
  const lift=e=>Array.isArray(e)&&id(e[0])&&txt(e[1],80)&&num(e[2],1,10)&&num(e[3],1,99)&&num(e[4],e[3],99)&&txt(e[5],20)&&txt(e[6],80)&&start(e[7])&&start(e[8]);
  const day=d=>d&&id(d.id)&&txt(d.n,40)&&txt(d.f,80)&&Array.isArray(d.b)&&d.b.length>0&&d.b.every(b=>Array.isArray(b)&&b.length>0&&b.every(lift));
@@ -5076,7 +5130,8 @@ async function saveProfile(plan){const redo=!!(A._redo&&ME()),id=redo?PID:"p"+Da
  // Sets already logged in an open workout go to History before the plan under them changes.
  if(redo&&D&&hasSets(D)&&!commitDraft(+D.at||0)){storageFull();$("#suNext").disabled=false;return}
  if(redo)D=null;
- const pin=A.pin?await hashPin(A.pin,id):(redo?ME().pin:null),info=Object.assign({},A);delete info.pin;delete info._redo;
+ let pin=redo?ME().pin:null;if(A.pin)try{pin=await makePin(A.pin)}catch(e){$("#suErr").textContent="This browser can't lock a profile. Go back and leave the PIN blank.";$("#suNext").disabled=false;return}
+ const info=Object.assign({},A);delete info.pin;delete info._redo;
  const pt=plan==="builtin"?155:protFor(A),prof={id,name:A.name.trim(),pin,plan,info,created:redo?ME().created:Date.now()};
  if(!redo&&!PROFILES.length)adoptLegacy(id);
  const people=redo?PROFILES.map(q=>q.id===id?prof:q):[...PROFILES,prof];
@@ -5094,7 +5149,7 @@ function swapsFor(plan){
 }
 function renderWho(){$("#whoList").innerHTML=PROFILES.map(q=>`<button class="day" data-pid="${esc(q.id)}"><span class="av">${portraitHTML(q,true)}</span><span><b>${esc(q.name)}</b><small>${esc(planLine(q))}</small></span><small class="ld">${q.pin?"PIN":""}</small></button>`).join("")||'<p class="mut">No one set up yet.</p>'}
 function pickProfile(id){const q=PROFILES.find(x=>x.id===id);if(!q)return;if(!q.pin){ls.set("gym.active",id);reloadProfile();return}
- sheet(`<h3>${esc(q.name)}'s PIN</h3><div class="sb"><input id="pinIn" class="inp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN"><button class="red" data-s="pin" data-id="${esc(id)}">Open</button></div><p class="mut sm" id="pinMsg"></p><div class="sb"><button data-s="close">Cancel</button></div>`);setTimeout(()=>{const i=$("#pinIn");if(i)i.focus()},60)}
+ sheet(`<h3>${esc(q.name)}'s PIN</h3><div class="sb"><input id="pinIn" class="inp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN"><button class="red" data-s="pin" data-id="${esc(id)}">Open</button></div><p class="mut sm" id="pinMsg" role="status"></p><div class="sb"><button data-s="close">Cancel</button></div>`);setTimeout(()=>{const i=$("#pinIn");if(i)i.focus()},60)}
 function meSheet(){const me=ME();if(!me)return;sheet(`<div class="member-sheet"><span class="av">${portraitHTML(me)}</span><h3>${esc(me.name)}</h3></div><p class="mut">${esc(planLine(me))} · protein target ${ST.pt||155} g</p><div class="mlist"><button id="editMe">${ic("camera")}Edit name and photo</button><button data-s="predo">${ic("file")}Redo my questions and rebuild my plan</button><button data-s="look">${ic("layers")}Display</button><button data-s="padd">${ic("plus")}Add a person</button><button data-s="pswitch">${ic("user")}Switch person</button><button class="danger" data-s="pdel">${ic("x")}Delete this profile</button></div><div class="sb"><button data-s="close">Close</button></div>`)}
 $("#sheetIn").addEventListener("click",e=>{if(e.target.closest("#editMe"))editIdentity()});
 // Profile portraits are separate from progress photos and never enter backup codes.
@@ -7129,7 +7184,7 @@ function renderHist(){
 function histRows(from,to){
  const w0=wkStart(0),w1=wkStart(1),week=ts=>{const m=new Date(ts);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return m},H=CV.history();let gk=from?week(H[from-1].ts).getTime():null;
  return H.slice(from,to).map((s,i)=>{const k=from+i;
-  const lg=s.log||[],vol=lg.reduce((a,x)=>a+(+x.w||0)*(+x.r||0),0),di=P.findIndex(p=>sameDay(s,p)),g={};
+  const lg=s.log||[],vol=lg.reduce((a,x)=>a+(+x.w||0)*(+x.r||0),0),di=P.findIndex(p=>sameDay(s,p)),g=Object.create(null);
   lg.forEach(x=>{(g[x.ex]=g[x.ex]||{n:x.n,a:[]}).a.push(fw(x.w)+" × "+x.r)});
   const m=week(s.ts),key=m.getTime(),hd=key!==gk?`<p class="hgrp">${key>=w0?"This week":key>=w1?"Last week":"Week of "+esc(m.toLocaleDateString("en-AU",{day:"numeric",month:"short"}))}</p>`:"";gk=key;
   if(s.act)return hd+CV.histRow(s,k);
@@ -7137,7 +7192,8 @@ function histRows(from,to){
  }).join("")+(H.length>to?`<button type="button" class="older" data-older="${to}">Show older workouts<small>${H.length-to} more</small></button>`:"");
 }
 function csv(){
- const q=v=>{v=String(v??"");return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ // Text that starts like a formula gets a quote mark in front, so a spreadsheet shows it instead of running it.
+ const q=v=>{if(typeof v==="string"&&/^[=+\-@\t\r]/.test(v))v="'"+v;v=String(v??"");return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
  const rows=[["date","block","week","day","exercise","set","weight_kg","reps","minutes","effort_1_10","notes"]];
  [...S].reverse().forEach(s=>{const c={};(s.log||[]).forEach(x=>{c[x.ex]=(c[x.ex]||0)+1;rows.push([s.date,s.block,s.week,s.dayN||s.day,x.n,c[x.ex],x.w,x.r,s.mins,s.rpe||"",s.note||""])})});
  return rows.map(r=>r.map(q).join(",")).join("\n");
@@ -7188,7 +7244,7 @@ $("#sheet").addEventListener("click",ev=>{
  else if(a==="discard"){D=null;ls.set(pk("gl-draft"),null);stopTimer();closeSheet();renderHome()}
  else if(a==="start"){closeSheet();stopTimer();launchWorkout(+b.dataset.i)}
  else if(a==="week"){ST.week=+b.dataset.i;ST.next=nextDay();saveState();closeSheet();renderHome()}
- else if(a==="pin"){const id=b.dataset.id,q=PROFILES.find(x=>x.id===id),v=$("#pinIn").value;hashPin(v,id).then(h=>{if(q&&h===q.pin){ls.set("gym.active",id);reloadProfile()}else{$("#pinMsg").textContent="That PIN doesn't match.";$("#pinIn").value=""}})}
+ else if(a==="pin"){const id=b.dataset.id,q=PROFILES.find(x=>x.id===id),i=$("#pinIn"),m=$("#pinMsg");if(!q)return;b.disabled=true;m.textContent="Checking…";tryPin(q,i.value).then(no=>{if(!no){ls.set("gym.active",id);reloadProfile();return}b.disabled=false;m.textContent=no;i.value="";i.focus()})}
  else if(a==="swpick"){const id=b.dataset.id,n=+b.dataset.n||0;ST.sw=ST.sw||{};if(!n)delete ST.sw[id];else ST.sw[id]=n===1?true:n;saveState();closeSheet();const k=SL.findIndex(z=>z.id===id);if(k>=0){renderSlide(k);if(SL[k].partner)renderSlide(SL.findIndex(z=>z.id===SL[k].partner))}updNav()}
  else if(a==="pswitch"){ls.set("gym.active",null);reloadProfile()}
  else if(a==="padd"){closeSheet();startSetup()}
@@ -7248,15 +7304,15 @@ const redrawView=()=>({home:renderHome,cardio:CV.render,hist:renderHist,prog:ren
 function syncTabs(){
  if(inClaude)return;
  if(moved("gym.profiles")){
-  const mine=JSON.stringify(ME()),list=ls.get("gym.profiles",[]);PROFILES=Array.isArray(list)?list:[];
+  const mine=JSON.stringify(ME()),list=ls.get("gym.profiles",[]);PROFILES=peopleOf(list);
   if(PID&&JSON.stringify(ME())!==mine){D=null;clearTimeout(dT);reloadProfile();return}
   if(view==="who")renderWho();
  }
  if(!PID)return;
  const take=(k,f)=>{k=pk(k);const m=moved(k);if(m)f(k);return m};
- const draft=take("gl-draft",k=>{clearTimeout(dT);D=ls.get(k,null);if(D&&!P.some(q=>q.id===D.day))D=null});
- const other=[take("gl-sessions",k=>{S=alignSwaps(cleanSessions(ls.get(k,[])))}),take("gl-reviews",k=>{RV=ls.get(k,[])}),take("gl-state",k=>{ST=ls.get(k,null)||ST}),
-  take("gl-prot",k=>{PR=ls.get(k,null)||PR}),take("gl-prot-hist",k=>{PH=ls.get(k,[])}),take("gl-meals",k=>{ML=ls.get(k,null)||{}})].some(Boolean);
+ const draft=take("gl-draft",k=>{clearTimeout(dT);D=draftOf(ls.get(k,null));if(D&&!P.some(q=>q.id===D.day))D=null});
+ const other=[take("gl-sessions",k=>{S=alignSwaps(cleanSessions(ls.get(k,[])))}),take("gl-reviews",k=>{RV=rowsOf(ls.get(k,[]))}),take("gl-state",k=>{const v=ls.get(k,null);if(isObj(v))ST=v}),
+  take("gl-prot",k=>{const v=ls.get(k,null);if(v)PR=protOf(v)}),take("gl-prot-hist",k=>{PH=protDays(ls.get(k,[]))}),take("gl-meals",k=>{ML=mealsOf(ls.get(k,null))})].some(Boolean);
  if(view==="work"){if(!D){stopTimer();closeSheet();show("home");toast("This workout was closed in another tab")}else if(draft)openWork()}
  else if(draft||other)redrawView();
 }
@@ -7338,7 +7394,7 @@ const QF=[
 ["Lactose-free milk","1 cup (250 ml)",155,8,7,0,"Lactose free · still dairy"],["Soy milk","1 cup (250 ml)",130,8,7,0,"Dairy free · contains soy"],["Almond milk, unsweetened","1 cup (250 ml)",40,1,7,0,"Dairy free · contains nuts"],
 ["Rice milk","1 cup (250 ml)",120,1,7,0,"Dairy free · Nut free · Egg free"],["Coconut yoghurt","½ cup (125 g)",160,1,7,0,"Dairy free"],["Dairy-free cheese","1 slice (20 g)",60,0,7,10,"Dairy free"],
 ["Plant protein shake","1 scoop (30 g) with water",115,22,7,0,"Dairy free · Egg free"],["Sunflower seed butter","1 tbsp",95,3,7,0,"Nut free · Peanut free"],["Pumpkin seeds","1 handful (30 g)",170,9,7,0,"Nut free"],["Egg-free mayonnaise","1 tbsp",90,0,7,0,"Egg free"]];
-let ML=ls.get(pk("gl-meals"),{});if(!ML||typeof ML!=="object"||Array.isArray(ML))ML={};
+let ML=mealsOf(ls.get(pk("gl-meals"),{}));
 let mlType="",mlRec=[],mlCat=-1;
 const mealsDay=d=>Array.isArray(ML[d])?ML[d]:[];
 const mealName=k=>(MEALS.find(m=>m[0]===k)||MEALS[3])[1];
@@ -7611,7 +7667,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=65,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=66,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9301,9 +9357,9 @@ function mapCard(s,bare=false){
 function drawMap(root,play=false){
  const box=root?.querySelector(".cv-map"),s=box&&C.find(x=>x.id===box.dataset.map),R=mapOf(s),b=box?.querySelector(".cv-mapb");if(!R.length||!b.clientWidth)return;
  const w=b.clientWidth,h=b.clientHeight,f=K.mapFit(R,w,h,38),step=U()==="mi"?K.MI:1000,n1=v=>v.toFixed(1),xy=p=>f.at(p).map(n1).join(" "),L1=R.map(r=>r.p.map((p,i)=>(i?"L":"M")+xy(p)).join(""));
- // Streets
+ // Streets. With route maps off nothing is asked of the map server, and a route saved earlier is drawn on the plain grid.
  const t=b.querySelector(".cv-tiles"),by=b.querySelector(".cv-osm");t.innerHTML="";by.hidden=true;
- for(const x of f.tiles){const i=new Image;i.alt="";i.decoding="async";i.draggable=false;i.style.cssText=`left:${n1(x.left)}px;top:${n1(x.top)}px;width:${n1(x.size+.6)}px;height:${n1(x.size+.6)}px`;i.onload=()=>{i.classList.add("on");by.hidden=false};i.onerror=()=>i.remove();i.src=TILES.url(x);t.append(i)}
+ if(mapping())for(const x of f.tiles){const i=new Image;i.alt="";i.decoding="async";i.draggable=false;i.style.cssText=`left:${n1(x.left)}px;top:${n1(x.top)}px;width:${n1(x.size+.6)}px;height:${n1(x.size+.6)}px`;i.onload=()=>{i.classList.add("on");by.hidden=false};i.onerror=()=>i.remove();i.src=TILES.url(x);t.append(i)}
  // Where nothing was tracked, a dashed line joins the two ends
  const gaps=R.slice(1).map((r,i)=>"M"+xy(R[i].p.at(-1))+"L"+xy(r.p[0])),A1=f.at(R[0].p[0]),Z=f.at(R.at(-1).p.at(-1)),far=(p,q,d)=>Math.hypot(p[0]-q[0],p[1]-q[1])>=d;
  const marks=K.routeMarks(R,step,s.dist),every=[1,2,5,10,25,50].find(k=>marks.length/k<=9)||100,used=[A1,Z];
@@ -9318,7 +9374,7 @@ DO.map=()=>{if(set({map:!mapping()}))setupDraw()};
 DO.mapNext=b=>{if(!set({map:true,gps:true}))return;b.closest(".cv-ask1").remove();toast("Route maps are on")};
 DO.mapSwitch=()=>{
  const on=!mapping(),n=mapIDs().length;if(!set({map:on}))return;renderSettings();
- if(!on&&n)sheet(`<h3>Delete the saved maps too?</h3><p class="mut">${plural(n,"route map")} ${n===1?"is":"are"} on this phone. New sessions won’t save one.</p><div class="sb"><button type="button" class="danger" data-c="mapWipe">Delete ${n===1?"it":"all "+n}</button><button type="button" class="red" data-s="close">Keep ${n===1?"it":"them"}</button></div>`);
+ if(!on&&n)sheet(`<h3>Delete the saved maps too?</h3><p class="mut">${plural(n,"route map")} ${n===1?"is":"are"} on this phone. New sessions won’t save one, and saved routes show without streets.</p><div class="sb"><button type="button" class="danger" data-c="mapWipe">Delete ${n===1?"it":"all "+n}</button><button type="button" class="red" data-s="close">Keep ${n===1?"it":"them"}</button></div>`);
 };
 DO.mapWipe=()=>{mapDrop(mapIDs());closeSheet();toast("Route maps deleted")};
 
@@ -11029,9 +11085,9 @@ void main(){if(w==0){vec2 n=(vec2(s(0),s(1))*255.-127.)/127.5;n*=step(.0001,dot(
    g.drawElements(g.TRIANGLES,count,g.UNSIGNED_INT,0);const c=to.getContext("2d");c.clearRect(0,0,w,h);c.drawImage(cv,0,0,w,h,0,0,w,h);return true}}})();
 
 /* ---------- nine more medals: cardio, habits and looking back ---------- */
-const nMedK=pk("gl-medals"),nMed=ls.get(nMedK,null)||{got:{},struck:{}};
+const nMedK=pk("gl-medals"),nMed=(v=>({...v,got:isObj(v.got)?v.got:{},struck:isObj(v.struck)?v.struck:{}}))(ls.get(nMedK,null)||{});
 ICP.moon='<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>';ICP.pen='<path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/>';ICP.weekg='<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>';
-let nScanDates=nMed.scans||[];
+let nScanDates=(Array.isArray(nMed.scans)?nMed.scans:[]).filter(d=>typeof d==="string");
 function nMoreMedals(h){
  const good=h.filter(s=>Array.isArray(s.log)&&s.log.some(x=>x&&+x.r>0)),cx=CV.history().filter(s=>s.act),km=s=>(+s.m||0)/1000,seq=(list,ok)=>{let run=0,best=0,last=null;for(const x of [...list].sort((a,b)=>a.date<b.date?-1:1)){const d=Date.parse(x.date+"T12:00:00Z")/864e5;run=ok(x)?(last!==null&&d===last+1?run+1:1):0;last=ok(x)?d:null;best=Math.max(best,run)}return best};
  const weeks={};good.forEach(s=>{(weeks[s.block+"."+s.week]??=new Set()).add(s.day)});const full=Math.max(0,...Object.values(weeks).map(w=>P.filter(d=>w.has(d.id)).length)),late=good.filter(s=>{const q=new Date(s.ts).getHours();return q>=22||q<4}).length,sc=[...nScanDates].sort(),gap=sc.length>1?Math.round((Date.parse(sc.at(-1))-Date.parse(sc[0]))/864e5):0;
