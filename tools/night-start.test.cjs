@@ -21,14 +21,14 @@ test("the start screen has all its pictures", () => {
   const n = +start.match(/const N=(\d+)/)[1];
   assert.equal(n, 32);
   for (let i = 0; i < n; i++) assert.ok(files.has(`bar-${String(i).padStart(2, "0")}.webp`));
-  for (const f of ["bar-lit.webp", "atom.webp"]) assert.ok(files.has(f), f + " is missing");
-  assert.ok(![...files].some(f => /^plates-/.test(f)), "the old pictures are gone");
+  assert.ok(files.has("bar-lit.webp"));
+  assert.ok(![...files].some(f => /^(plates-|atom)/.test(f)), "the old pictures are gone");
 });
 
 test("one tap opens it, and the welcome stays long enough to read", () => {
   assert.doesNotMatch(start, /pointermove/, "nothing has to be dragged");
   const num = s => +start.match(new RegExp(s + "=([\\d.]+)"))[1], split = num("SPLIT");
-  assert.ok(split > num("PULL"));
+  assert.ok(split > num("BREATH"));
   const read = words => Math.max(3300, 900 + words * 260);
   assert.match(start, /READ=Math\.max\(3300,900\+\(big\+" "\+small\)\.split\(\/\\s\+\/\)\.length\*260\)/);
   for (const words of [6, 10, 16]) {

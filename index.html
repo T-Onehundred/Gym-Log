@@ -10494,8 +10494,9 @@ const nMark="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M1
 /* =====================================================================================================
    START SCREEN: BOTH PLATES
    Black, a bar, and a welcome. Tap, and a plate slides on from each end with half of the name riding above it.
-   When the two halves meet they fuse into an atom. It spins up, stretches and splits: the words are thrown apart
-   again, the blast wave runs out across the screen, and the gym is behind it.
+   When the two halves touch it is like splitting an atom, without an atom to be seen: they strain against each other,
+   the seam goes white hot and drags everything towards it, there is one breath of dark, and then it lets go. The words
+   are thrown apart, the blast runs out across the screen, and the gym is behind it.
    ===================================================================================================== */
 const nWord=[...document.querySelectorAll("#ttl svg g[transform='translate(27 2) skewX(-21)'] path")].map(p=>p.outerHTML);
 /* the letters lean out of their own box, so nothing may be cut off at its edge */
@@ -10527,45 +10528,43 @@ function nBlast(cv){
  try{gl=cv.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:true});if(!gl)return null;
   const mk=(ty,s)=>{const q=gl.createShader(ty);gl.shaderSource(q,s);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(q));return q};pr=gl.createProgram();
   gl.attachShader(pr,mk(gl.VERTEX_SHADER,"attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}"));
-  gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D I,L;uniform vec2 R,O,J;uniform float K,Q,G,F,S,N;varying vec2 u;
+  gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D I,L;uniform vec2 R,O,J;uniform float K,Q,G,F,S,N,P,C;varying vec2 u;
 float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/max(dot(d,d),1.),0.,1.));}
 void main(){vec2 p=u*R,d=p-O;float r=length(d),a=atan(d.y,d.x);vec3 lime=vec3(.757,.973,.196);
  float rim=Q*(1.+.045*sin(a*5.+S*3.1)+.030*sin(a*11.-S*5.3)+.016*sin(a*23.+S*8.)),x=r-rim,on=step(.5,Q),far=Q/(length(R));
- vec2 dir=d/max(r,1.);float push=on*exp(-x*x/(K*K*5200.))*52.*K;vec2 q=(p-dir*push+J)/R;vec2 ch=dir*push*.10/R;
+ vec2 dir=d/max(r,1.);float push=on*exp(-x*x/(K*K*5200.))*52.*K;float cx=(r-C)/(20.*K),rip=step(1.,C)*exp(-cx*cx)*(1.-smoothstep(200.*K,760.*K,C))*8.*K;vec2 q=(p-dir*(push+rip)+dir*P*min(r*.45,34.*K)*exp(-r*r/(K*K*52000.))+J)/R;vec2 ch=dir*push*.10/R;
  float heat=clamp(G*(.35+.65*exp(-r/(330.*K)))+on*exp(-max(x,0.)/(90.*K)),0.,1.);
  vec3 c=vec3(mix(texture2D(I,q+ch).r,texture2D(L,q+ch).r,heat),mix(texture2D(I,q).g,texture2D(L,q).g,heat),mix(texture2D(I,q-ch).b,texture2D(L,q-ch).b,heat));
  c*=1.+heat*.10;c+=lime*G*(.20*exp(-r/(80.*K))+.07*exp(-r/(260.*K)));
  float al=mix(1.,smoothstep(-7.*K,4.*K,x),on);
  float life=on*(1.-smoothstep(.55,1.05,far)),e=exp(-abs(x)/(5.*K)),w=exp(-abs(x)/(30.*K)),tr=exp(-max(-x,0.)/(120.*K))*step(x,0.);
  vec3 add=life*(mix(lime,vec3(1.),.7)*e*1.25+lime*w*.42+lime*tr*.16);
- if(N>0.&&N<1.)for(int i=0;i<3;i++){float g=float(i)*2.25+.55;vec2 v=vec2(cos(g),sin(g)),A=O+v*K*720.*N,B=O+v*K*720.*max(0.,N-.16);float m=seg(p,B,A),h=length(p-A);add+=(1.-N)*(vec3(1.)*exp(-h/(4.*K))*1.6+mix(lime,vec3(1.),.5)*exp(-m/(1.8*K))*.8);}
+ if(N>0.&&N<1.)for(int i=0;i<9;i++){float h=fract(sin(float(i)*91.7)*437.5),g=float(i)*.698+h*.6;vec2 v=vec2(cos(g),sin(g));float far2=(380.+520.*h)*K;float m=seg(p,O+v*far2*max(0.,N-.10-.10*h),O+v*far2*N);add+=(1.-N)*(1.-N)*mix(lime,vec3(1.),.65)*exp(-m/(1.3*K))*.9;}
  add+=F*(vec3(1.)*exp(-r*r/(K*K*15000.))*1.2+mix(lime,vec3(1.),.45)*exp(-r/(150.*K))*.62);
  gl_FragColor=vec4(c*al+add,clamp(al+max(max(add.r,add.g),add.b)*.35,0.,1.));}`));
-  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);for(const k of ["I","L","R","O","J","K","Q","G","F","S","N"])un[k]=gl.getUniformLocation(pr,k);
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);for(const k of ["I","L","R","O","J","K","Q","G","F","S","N","P","C"])un[k]=gl.getUniformLocation(pr,k);
  }catch(x){return null}
  const tex=(n,im)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b)};
  return {load(im,lit,w,h,x,y,k,d){W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);tex(0,im);tex(1,lit);gl.uniform1i(un.I,0);gl.uniform1i(un.L,1);gl.uniform2f(un.R,w,h);gl.uniform2f(un.O,x,y);gl.uniform1f(un.K,k)},
-  draw(o){gl.uniform2f(un.J,o.jx||0,o.jy||0);gl.uniform1f(un.Q,o.ring);gl.uniform1f(un.G,o.glow);gl.uniform1f(un.F,o.flash);gl.uniform1f(un.S,o.t);gl.uniform1f(un.N,o.n);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)},
+  draw(o){gl.uniform2f(un.J,o.jx||0,o.jy||0);gl.uniform1f(un.Q,o.ring);gl.uniform1f(un.G,o.glow);gl.uniform1f(un.F,o.flash);gl.uniform1f(un.S,o.t);gl.uniform1f(un.N,o.n);gl.uniform1f(un.P,o.pull||0);gl.uniform1f(un.C,o.rip||0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)},
   end(){try{gl.getExtension("WEBGL_lose_context")?.loseContext()}catch(x){}}}}
-/* the atom: fourteen balls packed together, three electrons on their orbits. o.e how much of it is there, o.d how far its two halves have moved apart */
-const nAtomB=(()=>{const B=[];for(let i=0;i<14;i++){const y=1-(i+.5)/7,r=Math.sqrt(1-y*y),a=i*2.39996,k=i<2?.35:1;B.push([y*k,Math.cos(a)*r*k,Math.sin(a)*r*k,i%2])}return B})();
-function nAtomDraw(g,im,o){
- const {t,e,d,s,orb,out}=o,TAU=Math.PI*2;g.save();
- const gr=(x,r,a)=>{const q=g.createRadialGradient(x,0,0,x,0,r);[[0,1,"240,255,190"],[.12,.72,"225,252,140"],[.28,.36,"200,249,70"],[.46,.16,"193,248,50"],[.66,.055,"193,248,50"],[.85,.012,"193,248,50"],[1,0,"193,248,50"]].forEach(([p,v,c])=>q.addColorStop(p,`rgba(${c},${a*v})`));g.fillStyle=q;g.beginPath();g.arc(x,0,r,0,TAU);g.fill()};
- g.globalCompositeOperation="lighter";if(d>4){gr(-d,92*e,.6*e*(1-out));gr(d,92*e,.6*e*(1-out))}else gr(0,140*e,.72*e);
- const ring=(i,front)=>{const a=80*(1+out*2.2)*(.35+.65*orb),b=a*.30,th=i*Math.PI/3+t*.35+.3,w=4.4+orb*7.5,ph=o.ph*(i===1?-1:1)+i*2.1,A=orb*(1-out);if(A<=.01)return;g.save();g.rotate(th);g.lineCap="round";
-  g.lineWidth=1.2;g.strokeStyle=`rgba(193,248,50,${.30*A})`;g.beginPath();g.ellipse(0,0,a,b,0,front?0:Math.PI,front?Math.PI:TAU);g.stroke();
-  const dir=i===1?1:-1,n=26;for(let j=0;j<n;j++){const p0=ph+dir*j*.075,p1=p0+dir*.09,m=(p0+p1)/2;if((Math.sin(m)>0)!==front)continue;const f=1-j/n;g.lineWidth=.6+3.4*f*f;g.strokeStyle=`rgba(${f>.8?"255,255,255":"205,250,90"},${f*f*A})`;g.beginPath();g.moveTo(a*Math.cos(p0),b*Math.sin(p0));g.lineTo(a*Math.cos(p1),b*Math.sin(p1));g.stroke()}
-  if((Math.sin(ph)>0)===front){const x=a*Math.cos(ph),y=b*Math.sin(ph),q=g.createRadialGradient(x,y,0,x,y,11);q.addColorStop(0,`rgba(255,255,255,${A})`);q.addColorStop(.3,`rgba(235,255,170,${.75*A})`);q.addColorStop(1,"rgba(193,248,50,0)");g.fillStyle=q;g.beginPath();g.arc(x,y,11,0,TAU);g.fill()}g.restore()};
- for(let i=0;i<3;i++)ring(i,false);g.globalCompositeOperation="source-over";
- const rr=9.8*e,R=16.5*e,cx=Math.cos(t*2.6),sx=Math.sin(t*2.6),P=nAtomB.map(([x,y,z,k],i)=>{const Y=y*cx-z*sx,Z=y*sx+z*cx,q=Math.sin(t*31+i*2.4)*o.jit;return [x*R*(1+s)+(x<0?-d:d)+q,Y*R*(1-Math.min(.34,s*.36))+Math.cos(t*27+i*3.1)*o.jit,Z,k]}).sort((a,b)=>a[2]-b[2]);
- /* the neck between the halves, just before it goes */
- if(d>1&&d<38&&!out){const nw=Math.max(0,12*(1-d/38))*e;g.fillStyle="rgba(214,252,120,.9)";g.beginPath();g.moveTo(-d,-11*e);g.quadraticCurveTo(0,-nw,d,-11*e);g.lineTo(d,11*e);g.quadraticCurveTo(0,nw,-d,11*e);g.fill()}
- if(im&&out<1){g.globalAlpha=1-out;for(const [x,y,z,k] of P){const q=rr*(1+z*.10);g.drawImage(im,k*128,0,128,128,x-q*1.09,y-q*1.09,q*2.18,q*2.18);if(z<.5){g.fillStyle=`rgba(5,8,4,${(.5-z)*.34})`;g.beginPath();g.arc(x,y,q*1.01,0,TAU);g.fill()}}g.globalAlpha=1}
- for(let i=0;i<3;i++){g.globalCompositeOperation="lighter";ring(i,true)}
- if(o.core>0)gr(0,34+70*o.core,Math.min(1,o.core));g.restore()}
-const nFuseSound=()=>{nS.thud(.9);nS.clank(25,.9);nS.tone(52,1.25,.34,"sawtooth",190,.06);nS.tone(104,1.2,.16,"sine",420,.10);nS.hiss(1.15,300,1.4,.16,2600,.10);for(let i=0;i<9;i++)nS.tone(900+i*130,.05,.05+i*.006,"triangle",1500+i*160,.18+.95*Math.sqrt(i/9))};
-const nSplitSound=()=>{nS.thud(1);nS.tone(74,1.1,.8,"sine",26);nS.tone(150,.5,.34,"triangle",36);nS.hiss(.05,5200,.5,.9,1500);nS.hiss(1.1,1500,.5,.55,130,.02);for(let i=0;i<7;i++)nS.tone(1700+Math.random()*2600,.14+Math.random()*.2,.05,"sine",700+Math.random()*900,.05+Math.random()*.5)};
+/* the seam where the two halves press together. o.r how far the strain has built, o.c the breath before it goes, o.a seconds since it went */
+function nSeam(g,o){
+ const {t,r,c,a}=o,TAU=Math.PI*2,rnd=(i,k=0)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};g.save();g.globalCompositeOperation="lighter";
+ const soft=(R,A)=>{if(A<=.004)return;const q=g.createRadialGradient(0,0,0,0,0,R);[[0,1,"250,255,232"],[.12,.7,"228,252,150"],[.28,.34,"200,249,70"],[.46,.15,"193,248,50"],[.68,.045,"193,248,50"],[1,0,"193,248,50"]].forEach(([p,v,k])=>q.addColorStop(p,`rgba(${k},${A*v})`));g.fillStyle=q;g.beginPath();g.arc(0,0,R,0,TAU);g.fill()};
+ /* a blade of light on the slant of the letters */
+ const blade=(L,W,A,k)=>{if(A<=.004||L<1)return;g.save();g.transform(1,0,-.384,1,0,0);g.scale(W/L,1);const q=g.createRadialGradient(0,0,0,0,0,L);q.addColorStop(0,`rgba(255,255,255,${A})`);q.addColorStop(.45,`rgba(${k},${A*.75})`);q.addColorStop(1,`rgba(${k},0)`);g.fillStyle=q;g.beginPath();g.arc(0,0,L,0,TAU);g.fill();g.restore()};
+ if(a<0){const on=1-c,fl=.88+.12*Math.sin(t*73)*Math.sin(t*41),hit=Math.exp(-t*12);
+  soft(60+120*r*on+70*hit,(.30+.62*r)*on*fl+.7*hit);blade(26+70*r*on+34*hit,16+16*r,(.35+.4*r)*on*fl+.5*hit,"193,248,50");blade(24+58*r*on+30*hit,3.2+4.2*r,Math.min(1,.7+.3*r)*(on*.98+.02),"240,255,190");
+  /* light and dust dragged in, faster the nearer it gets */
+  g.lineCap="round";for(let i=0;i<64;i++){const s=.05+rnd(i)*.46,p=(t-s)/(.26+rnd(i,1)*.18);if(p<=0||p>=1)continue;const w=rnd(i,2)*TAU,R=70+rnd(i,3)*150,at=u=>R*(1-Math.pow(nClamp(u,0,1),2.3)),r0=at(p),r1=at(p-.07-.05*p),x=Math.cos(w),y=Math.sin(w)*.72,A=Math.min(1,p*3.2)*(.35+.65*p);g.lineWidth=.7+1.5*p*rnd(i,4);g.strokeStyle=i%3?`rgba(205,250,90,${A})`:`rgba(255,255,255,${A})`;g.beginPath();g.moveTo(x*r1,y*r1);g.lineTo(x*r0,y*r0);g.stroke()}
+  /* it jumps along the letters */
+  const f=Math.floor(t*24);if(r>.12&&on>.3)for(let i=0;i<5;i++){const h=n=>rnd(f*7+i,n);if(h(0)>.35+.6*r)continue;const s=i%2?1:-1,n=6,len=(26+70*h(1))*(.45+.55*r);let y=(h(2)-.5)*30,x=-.384*y;g.beginPath();g.moveTo(x,y);for(let j=1;j<=n;j++){x+=s*len/n*(.7+.6*h(10+j));y+=(h(20+j)-.5)*17;g.lineTo(x,y)}g.lineJoin="round";g.lineWidth=3.4;g.strokeStyle=`rgba(193,248,50,${.30*on})`;g.stroke();g.lineWidth=1.1;g.strokeStyle=`rgba(255,255,255,${.95*on})`;g.stroke()}
+ }else{soft(120+260*a,.95*Math.exp(-a*10));const k=Math.exp(-a*9);if(k>.01){g.save();g.scale(1,.018+.01*k);const L=230,q=g.createRadialGradient(0,0,0,0,0,L);q.addColorStop(0,`rgba(255,255,255,${k})`);q.addColorStop(.5,`rgba(220,252,130,${.7*k})`);q.addColorStop(1,"rgba(193,248,50,0)");g.fillStyle=q;g.beginPath();g.arc(0,0,L,0,TAU);g.fill();g.restore()}}
+ g.restore()}
+/* the touch and the strain, drawn in; then nothing for a moment; then all of it */
+const nTouchSound=()=>{nS.thud(.9);nS.clank(25,.9);nS.tone(46,.64,.34,"sawtooth",150,.06);nS.tone(92,.62,.18,"sine",330,.08);nS.hiss(.62,260,1.3,.24,3600,.08);for(let i=0;i<8;i++)nS.hiss(.015,3000+Math.random()*3500,1.2,.10+.03*i,2400,.14+.52*Math.sqrt(i/8))};
+const nBlastSound=()=>{nS.thud(1);nS.tone(78,1.3,.9,"sine",24);nS.tone(150,.5,.36,"triangle",34);nS.hiss(.05,5200,.5,.95,1500);nS.hiss(1.3,1500,.5,.6,110,.02);nS.hiss(.8,420,.6,.3,60,.16)};
 
 const nBaseLaunch7=startLaunch;
 startLaunch=()=>{
@@ -10582,11 +10581,11 @@ startLaunch=()=>{
  const sc=el.querySelector(".ns-sc"),cv=el.querySelector(".ns-cv"),g=cv.getContext("2d"),hc=el.querySelector(".ns-hi"),glc=el.querySelector(".ns-gl"),word=el.querySelector(".ns-word"),[w0,w1]=word.children,at=el.querySelector(".ns-at"),tap=el.querySelector(".ns-tap"),skb=el.querySelector(".ns-skip");
  /* PW x PH is the picture of the bar in points. The plates are PL high in it, WH is the height of the name. */
  const N=32,PW=440,PH=320,PL=276,WH=40,GAP=22,TR=87.5,sq=new NSpring(0,800,18);
- /* after the two halves touch, in seconds: the atom stretches, splits, the words turn for home, and land */
- const PULL=.84,SPLIT=1.24,HOME=SPLIT+.60,LAND=HOME+.68,FALL=SPLIT*1000+260;
+ /* after the two halves touch, in seconds: a breath of dark, the blast, the words turn for home, and land */
+ const BREATH=.74,SPLIT=.84,HOME=SPLIT+.60,LAND=HOME+.68,FALL=SPLIT*1000+260;
  /* long enough to read every word at an easy pace */
  const READ=Math.max(3300,900+(big+" "+small).split(/\s+/).length*260);
- let jx=220,jy=220,H=956,left=0,top=0,dpr=2,fr=[],lit=null,Z=1,cy=440,wy=200,my=640,up=0,ready=false,gone=0,out=false,roll=null,want=0,u=0,tick=0,blast=null,fx=null,balls=null;
+ let jx=220,jy=220,H=956,left=0,top=0,dpr=2,fr=[],lit=null,Z=1,cy=440,wy=200,my=640,up=0,ready=false,gone=0,out=false,roll=null,want=0,u=0,tick=0,blast=null,fx=null;
  const puff=(x,y,n,q={})=>{nFX.puff(left+x*nK,y*nK,n,q);if(nFX.cv)nFX.cv.style.zIndex=90},sparks=(x,y,n,q={})=>puff(x,y,n,{sp:1,c:"255,250,232",w:6.28,s:430,r:2,g:900,k:1.5,d:.6,...q});
  /* the message is painted, so it can break with everything else */
  const say=()=>{const w=440,h=112;hc.width=w*dpr;hc.height=h*dpr;const q=hc.getContext("2d");q.setTransform(dpr,0,0,dpr,0,0);q.textAlign="center";q.fillStyle="#fff";const t=big.toUpperCase();let f=44;do{q.font=`italic 800 ${f}px "Barlow Condensed"`}while(q.measureText(t).width>360&&--f>24);q.fillText(t,220,42);q.font='600 19px Barlow';q.fillStyle="#d5dad0";const L=[""];for(const x of small.split(" ")){const z=(L.at(-1)+" "+x).trim();if(q.measureText(z).width>348&&L.at(-1))L.push(x);else L[L.length-1]=z}if(L.length===2){const a=small.split(" ");let bi=1,bd=1e9;for(let i=1;i<a.length;i++){const d=Math.abs(q.measureText(a.slice(0,i).join(" ")).width-q.measureText(a.slice(i).join(" ")).width);if(d<bd){bd=d;bi=i}}const e=small.indexOf(". ");if(e>8&&e<small.length-14)L.splice(0,2,small.slice(0,e+1),small.slice(e+2));else L.splice(0,2,a.slice(0,bi).join(" "),a.slice(bi).join(" "))}L.slice(0,2).forEach((x,i)=>q.fillText(x,220,72+i*25))};
@@ -10607,24 +10606,21 @@ startLaunch=()=>{
   /* where each half of the name has to end up, to become the one at the top of the app */
   const T=document.querySelector("#ttl svg"),r=T?.getBoundingClientRect(),q=w0.firstChild.getBoundingClientRect(),b=word.getBoundingClientRect();let to=null;
   if(r?.width&&view==="home"){const u=r.width/840,v=q.height/76,k=u/v,x0=(q.left+27*v-b.left)/nK,y0=(q.top+4*v-b.top)/nK;to={k,x:(r.left+232*u-(q.left+27*v))/nK+x0*(1-k),y:(r.top+56*u-(q.top+4*v))/nK+y0*(1-k),T};html.classList.add("nlogo")}
-  fx={t:0,ph:0,to,sp:false,rel:false,land:false,cx:[w0.offsetWidth/2,w0.offsetWidth+w1.offsetWidth/2]};w0.style.translate=w1.style.translate="";
-  nFuseSound();nBuzz([40,30,12,60,12,50,14,40,16,30,20,24,26]);for(const s of [-1,1]){puff(220+s*53*Z,cy-12*Z,14,{sx:12,sy:100*Z,w:6.28,s:140,r:11,o:.16});sparks(220+s*53*Z,cy,10,{s:340})}sparks(jx,jy,14,{s:420})};
- const back=(x,o=1.7)=>{x=nClamp(x,0,1)-1;return 1+(o+1)*x*x*x+o*x*x},ease=x=>{x=nClamp(x,0,1);return x<.5?4*x*x*x:1-(2-2*x)**3/2};
- const pose=(e,x,y,k,r,sx=1)=>{e.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg) scale(${(k*sx).toFixed(4)},${k.toFixed(4)})`};
+  fx={t:0,to,sp:false,rel:false,land:false,cx:[w0.offsetWidth/2,w0.offsetWidth+w1.offsetWidth/2],w:[w0.offsetWidth,w1.offsetWidth]};w0.style.translate=w1.style.translate="";
+  nTouchSound();nBuzz([40,40,12,50,14,40,18,30,24]);for(const s of [-1,1]){puff(220+s*53*Z,cy-12*Z,14,{sx:12,sy:100*Z,w:6.28,s:140,r:11,o:.16});sparks(220+s*53*Z,cy,10,{s:340})}sparks(jx,jy,18,{s:460})};
+ const ease=x=>{x=nClamp(x,0,1);return x<.5?4*x*x*x:1-(2-2*x)**3/2};
+ const pose=(e,x,y,k,r,sx=1,sy=1)=>{e.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg) scale(${(k*sx).toFixed(4)},${(k*sy).toFixed(4)})`};
  const run=dt=>{
-  const f=fx;f.t+=dt*(roll?.fast?2.1:1);const t=f.t,a=t-SPLIT,ramp=nClamp((t-.12)/(SPLIT-.12),0,1),pull=nClamp((t-PULL)/(SPLIT-PULL),0,1);f.ph+=dt*(5+24*ramp*ramp);
-  const e=back(t/.30),d0=38*pull**2.1,shake=a<0?1.7*ramp*ramp:0,jig=()=>(Math.random()-.5)*2;
-  if(a>=0&&!f.sp){f.sp=true;nLightsOn();nArrive(false,(LAND-SPLIT)*1000-60);nSplitSound();nBuzz([90,20,40,20,24]);sparks(jx,jy,34,{s:900,g:700,d:.9});sparks(jx,jy,30,{s:620,c:nAccRGB(),g:900,d:1});if(!blast)el.classList.add("plain")}
-  /* the words: held apart by the atom, then thrown */
-  const go1=a<0?0:1-Math.exp(-5.0*a),gap=27*Math.min(e,1.12)+(a<0?d0:38+84*go1),home=f.to?ease((t-HOME)/(LAND-HOME)):0;
-  [[w0,-1,0],[w1,1,1]].forEach(([el2,s,i])=>{const c=f.cx[i],X=s*gap+jig()*shake,Y=(a<0?0:-5*go1)+jig()*shake,R=s*(a<0?1.2*pull:9*go1),sq1=t<.10?.90+t:1,K=a<0?1:1+.10*Math.exp(-7*a);
-   if(!home){pose(el2,X,Y,K,R,sq1);if(!f.to&&a>.3)el2.style.opacity=nClamp(1-(a-.3)*3,0,1);return}
-   const S=[c+X,WH/2+Y],E=[f.to.k*c+f.to.x,f.to.k*WH/2+f.to.y],C=[S[0]*.72+E[0]*.28,E[1]-6],h=home,m=1-h,x=m*m*S[0]+2*m*h*C[0]+h*h*E[0],y=m*m*S[1]+2*m*h*C[1]+h*h*E[1];pose(el2,x-c,y-WH/2,nMix(K,f.to.k,h),R*m*m)});
-  /* the atom */
-  const out=nClamp(a/.40,0,1),core=a<0?Math.max(.85*Math.exp(-t*9),Math.max(0,(pull-.72)/.28)**2):.9*Math.exp(-a*11),A=at.getContext("2d");A.setTransform(1,0,0,1,0,0);A.clearRect(0,0,at.width,at.height);
-  if(a<.75){A.setTransform(dpr,0,0,dpr,220*dpr,150*dpr);nAtomDraw(A,balls,{t,e:Math.max(.01,e),d:a<0?d0:38+84*go1*.92,s:.13*Math.sin(t*19)*ramp+pull*.35,orb:nClamp((t-.14)/.45,0,1),out,ph:f.ph,jit:.35+1.1*ramp*ramp,core})}
+  const f=fx;f.t+=dt*(roll?.fast?1.9:1);const t=f.t,a=t-SPLIT,r=nClamp((t-.07)/(BREATH-.07),0,1),c=a<0?nClamp((t-BREATH)/(SPLIT-BREATH),0,1):0,shake=a<0?2.1*r*r*(1-c*.8):0,jig=()=>(Math.random()-.5)*2;
+  if(a>=0&&!f.sp){f.sp=true;nLightsOn();nArrive(false,(LAND-SPLIT)*1000-60);nBlastSound();nBuzz([90,20,40,20,24]);sparks(jx,jy,34,{s:900,g:700,d:.9});sparks(jx,jy,30,{s:620,c:nAccRGB(),g:900,d:1});if(!blast)el.classList.add("plain")}
+  /* the words: pressed together until they buckle, then thrown */
+  const go1=a<0?0:1-Math.exp(-5.4*a),gap=122*go1,home=f.to?ease((t-HOME)/(LAND-HOME)):0;
+  [[w0,-1,0],[w1,1,1]].forEach(([el2,s,i])=>{const cc=f.cx[i],sq1=a<0?1-.11*Math.exp(-t*16)-.055*r:1+.05*Math.exp(-9*a),sy=a<0?1+.10*Math.exp(-t*16)+.05*r:1,X=s*gap-(a<0?s*(1-sq1)*f.w[i]/2:0)+jig()*shake*.7,Y=(a<0?0:-5*go1)+jig()*shake,R=s*(a<0?1.1*r:1.1+8*go1),K=a<0?1:1+.12*Math.exp(-7*a);
+   if(!home){pose(el2,X,Y,K,R,sq1,sy);if(!f.to&&a>.3)el2.style.opacity=nClamp(1-(a-.3)*3,0,1);return}
+   const S=[cc+X,WH/2+Y],E=[f.to.k*cc+f.to.x,f.to.k*WH/2+f.to.y],C=[S[0]*.72+E[0]*.28,E[1]-6],h=home,m=1-h,x=m*m*S[0]+2*m*h*C[0]+h*h*E[0],y=m*m*S[1]+2*m*h*C[1]+h*h*E[1];pose(el2,x-cc,y-WH/2,nMix(K,f.to.k,h),R*m*m)});
+  const A=at.getContext("2d");A.setTransform(1,0,0,1,0,0);A.clearRect(0,0,at.width,at.height);if(a<.6){A.setTransform(dpr,0,0,dpr,220*dpr,150*dpr);nSeam(A,{t,r,c,a})}
   /* the wave */
-  if(blast&&!glc.hidden){if(a>1.05)glc.hidden=true;else blast.draw({ring:a<0?0:(8+900*a+760*a*a)*nK,glow:a<0?(.22+.78*ramp*ramp)*(.86+.14*Math.sin(t*(14+22*ramp))):1.1*Math.exp(-5*a),flash:a<0?.55*Math.exp(-t*13):1.1*Math.exp(-9.5*a),t,n:nClamp(a/.62,0,1),jx:(a<0?jig()*shake:9*Math.exp(-7*a)*Math.sin(a*70))*nK,jy:(a<0?jig()*shake:7*Math.exp(-7*a)*Math.cos(a*61))*nK})}
+  if(blast&&!glc.hidden){if(a>1.05)glc.hidden=true;else blast.draw({ring:a<0?0:(8+900*a+760*a*a)*nK,pull:a<0?r*r*(1+c*.9):0,rip:t<.62?t*1250*nK:0,glow:a<0?(.16+.84*r*r)*(1-.94*c)*(.88+.12*Math.sin(t*(20+30*r))):1.1*Math.exp(-5*a),flash:a<0?.55*Math.exp(-t*13):1.1*Math.exp(-9.5*a),t,n:nClamp(a/.62,0,1),jx:(a<0?jig()*shake:9*Math.exp(-7*a)*Math.sin(a*70))*nK,jy:(a<0?jig()*shake:7*Math.exp(-7*a)*Math.cos(a*61))*nK})}
   if(a>.55&&!f.rel){f.rel=true;app.inert=false;el.style.pointerEvents="none"}
   if(f.to&&t>=LAND&&!f.land){f.land=true;html.classList.remove("nlogo");word.style.visibility="hidden";nS.clip();const m=f.to.T.querySelector("path");if(m){m.style.transformBox="fill-box";m.style.transformOrigin="50% 50%";m.animate([{transform:"scale(.2) rotate(-24deg)",opacity:0},{transform:"scale(1.22)",opacity:1,offset:.55},{transform:"none",opacity:1}],{duration:340,easing:"cubic-bezier(.3,0,.2,1)"})}}
   if(t>LAND+.4)done(0)};
@@ -10638,7 +10634,7 @@ startLaunch=()=>{
  /* the first picture is enough to show the screen; the rest follow while the welcome is being read */
  const tiny=document.createElement("canvas").getContext("2d"),warm=im=>{if(im)tiny.drawImage(im,0,0,8,6);return im},pic=i=>nIm(`${NI}bar-${String(i).padStart(2,"0")}.webp`).then(warm),first=calm?N-1:0,show=()=>{if(up||!el.isConnected)return;up=performance.now()||1;u=calm?1:0;paint(u);el.classList.add("up")};
  pic(first).then(im=>{if(im){fr[first]=im;show()}});
- Promise.all([...Array.from({length:N},(_,i)=>pic(i)),nIm(NI+"bar-lit.webp").then(warm),nIm(NI+"atom.webp").then(warm)]).then(a=>{if(!el.isConnected||gone)return;balls=a.pop();lit=a.pop();if(a.some(x=>!x)){leave();return}fr=a;show();if(calm)return;blast=nBlast(glc);ready=true;if(want){want=0;go(performance.now())}});
+ Promise.all([...Array.from({length:N},(_,i)=>pic(i)),nIm(NI+"bar-lit.webp").then(warm)]).then(a=>{if(!el.isConnected||gone)return;lit=a.pop();if(a.some(x=>!x)){leave();return}fr=a;show();if(calm)return;blast=nBlast(glc);ready=true;if(want){want=0;go(performance.now())}});
  const frame=(dt,t)=>{
   if(!el.isConnected){stop();return false}
   if(gone){if(fx)run(dt);return true}
