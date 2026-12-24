@@ -72,3 +72,12 @@ test("both halves of the hook and its reflection are kept for offline", () => {
     assert.ok(html.includes(f) && sw.includes("'" + f + "'"), f);
   }
 });
+
+test("the Hub is never clipped on one side only, which Safari draws a point off", () => {
+  const css = html.slice(html.indexOf('<style id="night">'), html.indexOf("</style>", html.indexOf('<style id="night">'))).replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, sel, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (/hub/i.test(sel)) assert.doesNotMatch(body, /overflow-[xy]:\s*clip/, sel.trim());
+});
+
+test("every rail is the same rail, so every hook rests on it the same way", () => {
+  assert.equal((html.match(/#hubGrid \.nbar[^{]*\{[^}]*background-image:url\(([^)]+)\)/g) || []).length, 1);
+});

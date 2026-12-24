@@ -63,7 +63,7 @@ test("every Hub shortcut has a tool, and every tool a picture", () => {
   const names = JSON.parse(html.match(/const nTools=(\[[^\]]+\])/)[1]);
   assert.equal(names.length, 14);
   for (const n of names) assert.ok(files.has(`tool-${n === "settings" ? "set" : n}.webp`), n + " is missing");
-  for (const f of ["hook-front2", "hook-back2", "hook-cast", "rail-bar", "rail-bar1", "rail-plain", "rail-row", "rail-row1", "rail-led", "rail-top", "rail-up", "tool-shades2"]) assert.ok(files.has(f + ".webp"), f + " is missing");
+  for (const f of ["hook-front2", "hook-back2", "hook-cast", "rail-bar1", "rail-plain", "rail-row", "rail-row1", "rail-led", "rail-top", "rail-up", "tool-shades2"]) assert.ok(files.has(f + ".webp"), f + " is missing");
   const facts = html.slice(html.indexOf("const nFact={"), html.indexOf("const nSwing=new Map()"));
   for (const n of names) assert.match(facts, new RegExp(`[{,\\s]${n}:`), n + " has nothing to say");
 });

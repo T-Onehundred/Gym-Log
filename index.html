@@ -2444,9 +2444,10 @@ body::before{display:none}
 #hubGrid .nrow{z-index:-4}#hubGrid .nrow.r1{background-image:url(night/rail-row1.webp)}
 #hubGrid .nrow.end{-webkit-mask-image:linear-gradient(#000 82%,transparent 92%);mask-image:linear-gradient(#000 82%,transparent 92%)}
 /* the rail again, on its own, laid over the backs of the hooks */
-#hubGrid .nbar{z-index:-1;top:calc((72px + 222px*var(--r))*var(--k));height:calc(24px*var(--k));background-image:url(night/rail-bar.webp)}#hubGrid .nbar.r1{background-image:url(night/rail-bar1.webp)}
+#hubGrid .nbar{z-index:-1;top:calc((72px + 222px*var(--r))*var(--k));height:calc(24px*var(--k));background-image:url(night/rail-bar1.webp)}
 /* everything that hangs is placed from the point on the rail it hangs from */
-#hubGrid{--u:var(--k);overflow-x:clip}#hubGrid .nhks,#hubGrid .nhkb,#hubGrid .nhkc{--ox:calc((84px + 136px*var(--c))*var(--k));--oy:calc((78px + 222px*var(--r))*var(--k))}
+/* never clip the grid on one side only (overflow-x:clip): Safari then draws each button a point too high or too low, and the front of every hook comes away from its back. .hub-scroll already hides the sides */
+#hubGrid{--u:var(--k)}#hubGrid .nhks,#hubGrid .nhkb,#hubGrid .nhkc{--ox:calc((84px + 136px*var(--c))*var(--k));--oy:calc((78px + 222px*var(--r))*var(--k))}
 .nhks,.nhkb,.nhkc{position:absolute;pointer-events:none;will-change:transform}
 .nhkb{z-index:-2;left:calc(var(--ox) - 24px*var(--u));top:calc(var(--oy) - 10px*var(--u));width:calc(48px*var(--u));height:calc(64px*var(--u));transform-origin:50% 12.5%;filter:var(--nf)}
 .nhks{z-index:-3;left:calc(var(--ox) - 84px*var(--u));top:calc(var(--oy) + 44px*var(--u));width:calc(140px*var(--u));height:calc(140px*var(--u));transform-origin:60% -32.8%;background:url(night/tool-shades2.webp) calc(var(--t)/13*100%) 0/1400% 100%;opacity:.8}
@@ -10434,12 +10435,12 @@ const nSeen=o=>{const s=nSeen.e||(nSeen.e=document.querySelector(".hub-scroll"))
 /* when the hook speeds up or stops, what hangs from it lags behind */
 const nPush=(o,dv)=>{dv=nClamp(dv,-700,700);o.v+=dv*.21;o.tv+=dv*.17*o.s};
 {const grid=$("#hubGrid"),panel=$("#hubPanel"),dress=()=>{const bs=[...grid.querySelectorAll("button[data-tab]")];if(!bs.length||bs[0].querySelector(".nsw"))return;grid.querySelectorAll(".nrow,.nbar,.nhks,.nhkb,.nhkc").forEach(r=>r.remove());const put=(h,c,r)=>{const d=document.createElement("div");d.innerHTML=h;const e=d.firstChild;e.setAttribute("aria-hidden","true");e.style.setProperty("--c",c);e.style.setProperty("--r",r);grid.append(e);return e},rows=Math.ceil(bs.length/3);
-  for(let r=0;r<rows;r++){put(`<i class="nrow${r?"":" r1"}${r===rows-1?" end":""}"></i>`,0,r);put(`<i class="nbar${r?"":" r1"}"></i>`,0,r)}
+  for(let r=0;r<rows;r++){put(`<i class="nrow${r?"":" r1"}${r===rows-1?" end":""}"></i>`,0,r);put('<i class="nbar"></i>',0,r)}
   bs.forEach((b,i)=>{const id=b.dataset.tab,T=nToolOf(id),s=document.createElement("span");s.className="nsw";s.innerHTML=nToolFront(T);b.append(s);const f=document.createElement("span");f.className="nfac";try{f.textContent=nFact[id]?.()||""}catch(e){}b.append(f);const sp=b.querySelector("span:not(.nsw):not(.nfac)");if(sp&&destinations[id].short&&destinations[id].label.length>13)sp.textContent={plates:"Plates",bests:"Bests",awards:"Awards",timer:"Rest timer"}[id]||destinations[id].short;nSway("hub-"+id,s,0,nToolBack(T).map(h=>put(h,i%3,i/3|0)));const o=nSwing.get("hub-"+id),h=84+136*(i%3),w=i/3|0;if(o.home!=null&&!nCalm()&&!panel.closest("[hidden]")&&(o.home!==h||o.row!==w)){o.x=o.row===w?o.home-h+o.x:(i%3?1:-1)*(170+136*(i%3?2-i%3:0));o.xv=0;o.hot=false}o.home=h;o.row=w});};
  /* every time it opens, the hooks run in along their rails, one row from each side */
  const runIn=()=>{if(nCalm())return;grid.querySelectorAll("button[data-tab]").forEach((b,i)=>{const o=nSwing.get("hub-"+b.dataset.tab);if(!o)return;const d=(i/3|0)%2?-1:1,n=d>0?i%3:2-i%3;o.x=d*(150+n*46);o.xv=d*-700;o.a=d*-9;o.v=0;o.hot=false;nSway("hub-"+b.dataset.tab,o.el,0)});nS.hiss(.5,1900,2.6,.14,3200);[260,330,400].forEach((d,i)=>setTimeout(()=>nS.ring(i*2),d))};
  new MutationObserver(dress).observe(grid,{childList:true});let shut=true;new MutationObserver(()=>{const h=!!panel.closest("[hidden]");if(shut&&!h){dress();runIn()}shut=h}).observe($("#hubLayer"),{attributes:true,attributeFilter:["hidden"]});
- let y0=0;const sc=document.querySelector(".hub-scroll");sc.addEventListener("scroll",()=>{const d=sc.scrollTop-y0;y0=sc.scrollTop;let i=0;for(const [k,o] of nSwing)if(k.startsWith("hub-"))nSway(k,o.el,d*(i++%2?.8:-.8))},{passive:true});
+ let y0=0;const sc=document.querySelector(".hub-scroll");sc.addEventListener("scroll",()=>{if(sc.scrollLeft)sc.scrollLeft=0;const d=sc.scrollTop-y0;y0=sc.scrollTop;let i=0;for(const [k,o] of nSwing)if(k.startsWith("hub-"))nSway(k,o.el,d*(i++%2?.8:-.8))},{passive:true});
  const of=b=>b&&nSwing.get("hub-"+b.dataset.tab);
  grid.addEventListener("pointermove",e=>{if(slide||(e.pointerType!=="mouse"&&!e.isPrimary))return;const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("#hubGrid button[data-tab]"),o=of(b);if(o)nSway("hub-"+b.dataset.tab,o.el,nClamp(e.movementX||0,-14,14)*2.2)});
  /* push one along the rail: it shoves its neighbours, then they all slide home */
