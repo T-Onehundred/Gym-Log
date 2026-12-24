@@ -78,3 +78,15 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 - `rail-up` is the wall above the light. It fills the gap when the list is pulled down on an iPhone.
 - The settings tool is `tool-set.webp` and the shadows are `tool-shades2.webp`. A changed picture gets a new name, so phones fetch only that one.
 
+## Version 66: the one against one round
+
+Every screen, pop-up and button met a challenger, and Joe kept 26 of them. They live in one place, under the
+`VERSION 66` heading right before the app starts, and their styles sit under the same titles at the end of the
+night styles. Each is its own block, so any one can be removed on its own.
+
+- **The review after a workout** (`xReview`) compares with the last normal week of the same day. A lighter week is
+  never called a slip and never becomes the mark to beat. It is worked out on the phone each time and not stored.
+- **Backups** are still the same code, now saved as a text file. `gl-backup-at` is when the last one was made and
+  `gl-backup-nag` is when the reminder was last put off. The reminder shows after 10 workouts without a backup.
+- **The cardio medals** read `CV.n.C` and `dist`. `CV.history()` follows the History filter, so never count with it.
+- **Next** in a workout is lit by the class `xrdy`, only once every set of the lift is logged.
