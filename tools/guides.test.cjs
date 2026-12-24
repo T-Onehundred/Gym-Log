@@ -59,7 +59,7 @@ function boot({kept={},online=true,full=false}={}){
  const get=async path=>{let out;on.fetch({request:{url:scope+path,method:"GET",mode:"no-cors"},respondWith:p=>out=p,waitUntil(){}});return out};
  return {get,on,stores,asked,scope};
 }
-const pic="guides/w/hammer-curl-1.png",url="https://x.test/Gym-Log/"+pic;
+const pic="guides-ice/b/hammer-curl-1.webp",url="https://x.test/Gym-Log/"+pic;
 test("a picture is kept once fetched, then opens without signal or another download",async()=>{
  const a=boot();await a.get(pic);
  assert.equal(a.stores["gym-log-guides-v1"].get(url),"saved "+url);

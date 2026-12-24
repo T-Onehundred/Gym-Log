@@ -1,4 +1,4 @@
-# Makes the other two sets of the pictures in night/ and guides/b, icy (the default) and deep blue: python3 tools/relight.py [part of a name, ...]   (needs pillow and numpy)
+# Makes the icy blue pictures the app shows from the lime ones in night/ and guides/b: python3 tools/relight.py [part of a name, ...]   (needs pillow and numpy)
 # Swap the green light for blue light. In linear light a pixel is steel + lime light + whatever else; only the lime part is replaced.
 import numpy as np, sys, os, glob, shutil
 from PIL import Image
@@ -35,7 +35,7 @@ def one(q):
         if os.path.getsize(d)<n*1.12: break
     return s,a,n,os.path.getsize(d)
 if __name__=='__main__':
-    R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'')+'../'; J=[(f,f.replace('/night'+os.sep,'/night-'+k+os.sep)) for k in ('ice','blue') for f in glob.glob(R+'night/*')]+[(f,f.replace('/guides/','/guides-'+k+'/')) for k in ('ice','blue') for f in glob.glob(R+'guides/b/*')]
+    R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'')+'../'; J=[(f,f.replace('/night'+os.sep,'/night-'+k+os.sep)) for k in ('ice',) for f in glob.glob(R+'night/*')]+[(f,f.replace('/guides/','/guides-'+k+'/')) for k in ('ice',) for f in glob.glob(R+'guides/b/*')]
     if len(sys.argv)>1: J=[j for j in J if any(k in j[0] for k in sys.argv[1].split(','))]
     with Pool(2) as p: Q=p.map(one,J,chunksize=8)
     print(len(Q),'pictures, no green in',sum(q[1]<.004 for q in Q),'| before %.1f MB after %.1f MB'%(sum(q[2] for q in Q)/1e6,sum(q[3] for q in Q)/1e6))

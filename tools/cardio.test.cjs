@@ -266,7 +266,7 @@ test("every activity has an icon, a short name and only metrics the app can show
  assert.equal(K.ACTS.skip[6].includes("dist"),false,"no distance for skipping");assert.equal(K.ACTS.stair[6].includes("pace"),false);
 });
 test("saved Today layouts keep their order and gain the cardio card after the next workout",()=>{
- const from=html.indexOf("/* Appearance: each person's look"),js=html.slice(from,html.indexOf("</script>",from)),none=()=>null,window={};
+ const from=html.indexOf("/* Appearance: BothPlates has one look"),js=html.slice(from,html.indexOf("</script>",from)),none=()=>null,window={};
  vm.runInNewContext(js,{window,document:{documentElement:{style:{setProperty(){}},setAttribute(){}},querySelector:none},localStorage:{getItem:none},matchMedia:undefined});
  const o=x=>Array.from(window.GLA.norm(x).order);
  assert.deepEqual(o(null),["welcome","next","cardio","week","prot"]);assert.deepEqual(o({v:2,order:["prot","next","week","welcome"]}),["prot","next","cardio","week","welcome"]);assert.deepEqual(o({v:2,order:["cardio","prot","week","next","welcome"]}),["cardio","prot","week","next","welcome"]);

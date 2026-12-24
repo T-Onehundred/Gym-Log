@@ -30,29 +30,32 @@ test("the Night gym block sits right before the app starts", () => {
   assert.equal(html.split("\nstartLaunch();").length, 2);
 });
 
-test("all three sets of pictures are complete, exercise pictures too", () => {
+test("every picture has its icy blue version, exercise pictures too", () => {
   const same = (a, b) => assert.deepEqual(readdirSync(join(root, a)).sort(), readdirSync(join(root, b)).sort());
-  same("night", "night-blue");
   same("night", "night-ice");
-  same("guides/b", "guides-blue/b");
   same("guides/b", "guides-ice/b");
 });
 
-test("electric blue is the default, and each colour gets the set of pictures that suits it", () => {
-  const src = html.slice(html.indexOf("(function(){\nvar DK="), html.indexOf("apply(ap);\n})();") + 17);
-  const base = (accent, v = 3) => {
-    const win = {}, el = {style: {setProperty() {}}, setAttribute() {}};
-    new Function("window", "document", "localStorage", "matchMedia", src)(win, {documentElement: el, querySelector: () => null}, {getItem: k => k === "gl-appearance" ? JSON.stringify({v, accent}) : null}, undefined);
-    return win.GLA.base();
+test("the app has one look for everyone, whatever was picked before", () => {
+  const src = html.slice(html.indexOf("/* Appearance: BothPlates has one look"), html.indexOf("apply(ap);\n})();") + 17);
+  const seen = saved => {
+    const win = {}, css = {}, at = {}, el = {style: {setProperty: (k, v) => css[k] = v}, setAttribute: (k, v) => at[k] = v};
+    new Function("window", "document", "localStorage", src)(win, {documentElement: el, querySelector: () => null}, {getItem: k => k === "gl-appearance" ? JSON.stringify(saved) : null});
+    return {css, at, kept: win.GLA.norm(saved)};
   };
-  assert.match(html, /sport:\["Sport","dark","#2E9BFF"/);
-  assert.equal(base(""), "ice");
-  assert.equal(base("#2e9bff"), "ice");
-  for (const c of ["#ff5a1f", "#4d7cff", "#ee7a41"]) assert.equal(base(c), "blue", c);
-  for (const c of ["#c1f832", "#d4b97a", "#d5d9e0", "#93c4ee", "#e2b04a", "#d9a1a8", "#9dbe9a", "#b3a6e3"]) assert.equal(base(c), "lime", c);
-  // lime was the app's own colour before blue, so one saved back then moves over. Picked again since, it stays.
-  assert.equal(base("#c1f832", 2), "ice");
-  assert.equal(base("#ff5a1f", 2), "blue");
+  const plain = seen(null);
+  assert.equal(plain.css["--acc"], "#3ba1ff");
+  for (const old of [{v: 2, accent: "#c1f832"}, {v: 3, accent: "#ff5a1f", theme: "rose"}, {v: 3, theme: "ivory", mode: "light"}]) {
+    assert.deepEqual(seen(old), plain);
+  }
+  // text size and the order of Today still belong to each person
+  const own = seen({v: 3, accent: "#c1f832", text: "large", hide: ["week"]});
+  assert.equal(own.at["data-text"], "large");
+  assert.deepEqual(Array.from(own.kept.hide), ["week"]);
+  assert.ok(!("accent" in own.kept) && !("theme" in own.kept) && !("mode" in own.kept));
+  // and there is nothing left to pick a colour with
+  assert.doesNotMatch(html, /type="color"|data-acc=|data-th=|data-mode=light|Accent colour|Colours and appearance/);
+  assert.doesNotMatch(html + sw, /night-blue|guides-blue/);
 });
 
 test("an open app can tell when a newer version is out", () => {
@@ -61,7 +64,7 @@ test("an open app can tell when a newer version is out", () => {
   assert.match(sw, /r\.cache==='no-store'/);
 });
 
-test("nothing is left in green unless the person picked it", () => {
+test("nothing is left in the old green", () => {
   const found = [...html.matchAll(/#c1f832|193, ?248, ?50/gi)].map(m => html.slice(m.index - 40, m.index + 24));
-  assert.ok(found.every(x => /\["#c1f832","Lime"\]|hex:"#c1f832"|===?"#c1f832"|rgb:"193,248,50"|join\(\):"193,248,50"/.test(x)), found.join("\n"));
+  assert.ok(found.every(x => /lamp/.test(x)), found.join("\n"));
 });

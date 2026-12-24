@@ -14,7 +14,7 @@ const mark = color => `<path fill="${color}" d="${symbol}"/>`;
 const type = color => `<g fill="${color}" transform="translate(27 2) skewX(-21)">${wordmark.map(([x,d])=>`<path transform="translate(${x})" d="${d}"/>`).join('')}</g>`;
 const full = (a,b) => svg(618,644,`<g transform="translate(63 0)">${mark(a)}</g><g transform="translate(0 572)">${type(b)}</g>`);
 const horizontal = (a,b) => svg(840,180,`<g transform="scale(.338)">${mark(a)}</g><g transform="translate(205 54)">${type(b)}</g>`);
-// Use the same theme tokens as the plate, including in light mode.
+// Use the same tokens as the plate.
 const header = horizontal('var(--mark,var(--acc))','var(--ink)').replace('<path fill="var(--mark,var(--acc))"','<path fill="var(--mark,var(--acc))" stroke="var(--rim,none)" stroke-width="15" stroke-linejoin="round" paint-order="stroke"').replace('<svg ',`<svg role="img" aria-label="${name}" `);
 // The icon is the lit sign from the gym wall: icy letters, a deeper blue glow round them and a little of it on the wall behind.
 const icon = (size,scale) => svg(size,size,`<defs><filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34"/></filter><radialGradient id="w"><stop offset="0" stop-color="${backlight}"/><stop offset="1" stop-color="${background}"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#w)"/><g transform="translate(${size/2} ${size/2}) scale(${size*scale/532}) translate(-245.5 -266)"><g filter="url(#g)" opacity=".85">${mark(glow)}</g>${mark(accent)}</g>`);
@@ -49,7 +49,7 @@ async function build(){
     .replace(/<div class="gl-word">.*?<\/div>/,`<div class="gl-word"><span>${nameParts[0]}</span><span>${nameParts[1]}</span></div>`)
     .replace(/i<\d+\?'#e3e6e7':ink/,`i<${nameParts[0].length}?'#e3e6e7':ink`)
     .replace(/<h1 id="ttl" class="logo">.*?<\/h1>/,`<h1 id="ttl" class="logo">${header}</h1>`)
-    .replace(/sport:\["Sport","dark","#[\da-f]+"/i,`sport:["Sport","dark","${app}"`);
+    .replace(/var A="#[\da-f]+"/i,`var A="${app}"`);
   const version = str=>str.replace(/((?:icon-(?:\d+|maskable)\.png|manifest\.webmanifest)\?v=)[\w-]+/g,(_,prefix)=>prefix+rev);
   const sw=read('sw.js').replaceAll(prev,name);
   const next=version(sw);
