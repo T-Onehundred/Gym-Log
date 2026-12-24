@@ -7584,7 +7584,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=62,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=63,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -10591,7 +10591,7 @@ const nPush=(o,dv)=>{dv=nClamp(dv,-700,700);o.v+=dv*.21;o.tv+=dv*.17*o.s};
   bs.forEach((b,i)=>{const id=b.dataset.tab,T=nToolOf(id),s=document.createElement("span");s.className="nsw";s.innerHTML=nToolFront(T);b.append(s);const f=document.createElement("span");f.className="nfac";try{f.textContent=nFact[id]?.()||""}catch(e){}b.append(f);const sp=b.querySelector("span:not(.nsw):not(.nfac)");if(sp&&destinations[id].short&&destinations[id].label.length>13)sp.textContent={plates:"Plates",bests:"Bests",awards:"Awards",timer:"Rest timer"}[id]||destinations[id].short;nSway("hub-"+id,s,0,nToolBack(T).map(h=>put(h,i%3,i/3|0)));const o=nSwing.get("hub-"+id),h=84+136*(i%3),w=i/3|0;if(o.home!=null&&!nCalm()&&!panel.closest("[hidden]")&&(o.home!==h||o.row!==w)){o.x=o.row===w?o.home-h+o.x:(i%3?1:-1)*(170+136*(i%3?2-i%3:0));o.xv=0;o.hot=false}o.home=h;o.row=w});};
  /* every time it opens, the hooks run in along their rails, one row from each side */
  const runIn=()=>{if(nCalm())return;grid.querySelectorAll("button[data-tab]").forEach((b,i)=>{const o=nSwing.get("hub-"+b.dataset.tab);if(!o)return;const d=(i/3|0)%2?-1:1,n=d>0?i%3:2-i%3;o.x=d*(150+n*46);o.xv=d*-700;o.a=d*-9;o.v=0;o.hot=false;nSway("hub-"+b.dataset.tab,o.el,0)});nS.hiss(.5,1900,2.6,.14,3200);[260,330,400].forEach((d,i)=>setTimeout(()=>nS.ring(i*2),d))};
- new MutationObserver(dress).observe(grid,{childList:true});let shut=true;new MutationObserver(()=>{const h=!!panel.closest("[hidden]");if(shut&&!h){dress();runIn()}shut=h}).observe($("#hubLayer"),{attributes:true,attributeFilter:["hidden"]});
+ new MutationObserver(dress).observe(grid,{childList:true});let shut=true;new MutationObserver(()=>{const h=!!panel.closest("[hidden]");if(shut&&!h){dress();runIn();setTimeout(()=>nMint.warm(),600)}shut=h}).observe($("#hubLayer"),{attributes:true,attributeFilter:["hidden"]});
  let y0=0;const sc=document.querySelector(".hub-scroll");sc.addEventListener("scroll",()=>{if(sc.scrollLeft)sc.scrollLeft=0;const d=sc.scrollTop-y0;y0=sc.scrollTop;let i=0;for(const [k,o] of nSwing)if(k.startsWith("hub-"))nSway(k,o.el,d*(i++%2?.8:-.8))},{passive:true});
  const of=b=>b&&nSwing.get("hub-"+b.dataset.tab);
  grid.addEventListener("pointermove",e=>{if(slide||(e.pointerType!=="mouse"&&!e.isPrimary))return;const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("#hubGrid button[data-tab]"),o=of(b);if(o)nSway("hub-"+b.dataset.tab,o.el,nClamp(e.movementX||0,-14,14)*2.2)});
@@ -11014,7 +11014,7 @@ document.addEventListener("nmint",()=>nCabPaint(true));
 /* light runs across the medals as the cabinet scrolls */
 function nCabPaint(all){if(view!=="awards"&&!all)return;const d=Math.min(2,(devicePixelRatio||1)*nK),px=Math.round(96*d),H=nVH();document.querySelectorAll("#cabinet .nmed").forEach((c,i)=>{const r=c.getBoundingClientRect();if(!r.width&&!all||r.bottom<-60||r.top>H+60)return;if(c.width!==px)c.width=c.height=px;const u=(r.top+r.height/2)/H-.5;nMint.draw(c,c._b,{rx:nCalm()?-.12:-.10-u*.55,ry:nCalm()?.12:.16+Math.sin(u*5+i)*.22,fill:c._n?1:undefined,iron:c._n?1:undefined,heat:c._n?.42:0})})}
 {const v=document.getElementById("v-awards");let q=0;v.addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(()=>{q=0;nCabPaint()})},{passive:true});addEventListener("resize",()=>nCabPaint())}
-{const w=show;show=v=>{w(v);if(v==="awards"){nCabPaint();if(!nCalm()){const t0=performance.now();document.querySelectorAll("#cabinet .badgeSlot").forEach((s,i)=>s.animate([{filter:"brightness(.12)"},{filter:"brightness(1.5)",offset:.5},{filter:"brightness(.6)",offset:.7},{filter:"none"}],{duration:300,delay:120+Math.floor(i/3)*110,fill:"backwards"}));nS.buzz(.5)}}if(v==="hub"||v==="home")nMedDots();if(v==="hub")setTimeout(nMint.warm,500)}}
+{const w=show;show=v=>{w(v);if(v==="awards"){nCabPaint();if(!nCalm()){const t0=performance.now();document.querySelectorAll("#cabinet .badgeSlot").forEach((s,i)=>s.animate([{filter:"brightness(.12)"},{filter:"brightness(1.5)",offset:.5},{filter:"brightness(.6)",offset:.7},{filter:"none"}],{duration:300,delay:120+Math.floor(i/3)*110,fill:"backwards"}));nS.buzz(.5)}}if(v==="hub"||v==="home")nMedDots()}}
 /* what is engraved on the back: whose it is, the day, the workout and what was lifted */
 function nMedalBack(b){const f=nMedalFacts(b),me=(ME()?.name||"").toUpperCase(),n=Object.keys(MEDALS).indexOf(b.name)+1,edge=`MEDAL ${n} OF ${Object.keys(MEDALS).length}`;return b.earned?[me||"WELL EARNED",f.when,f.s?f.a:medalTitle(b).toUpperCase(),f.s&&f.b!==me?f.b:"",edge]:["NOT YET",f.a,f.b,"",edge]}
 /* three plain facts under an earned medal */
