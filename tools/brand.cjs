@@ -15,7 +15,7 @@ const type = color => `<g fill="${color}" transform="translate(27 2) skewX(-21)"
 const full = (a,b) => svg(618,644,`<g transform="translate(63 0)">${mark(a)}</g><g transform="translate(0 572)">${type(b)}</g>`);
 const horizontal = (a,b) => svg(840,180,`<g transform="scale(.338)">${mark(a)}</g><g transform="translate(205 54)">${type(b)}</g>`);
 // Use the same theme tokens as the plate, including in light mode.
-const header = horizontal('var(--acc)','var(--ink)').replace('<svg ',`<svg role="img" aria-label="${name}" `);
+const header = horizontal('var(--mark,var(--acc))','var(--ink)').replace('<path fill="var(--mark,var(--acc))"','<path fill="var(--mark,var(--acc))" stroke="var(--rim,none)" stroke-width="15" stroke-linejoin="round" paint-order="stroke"').replace('<svg ',`<svg role="img" aria-label="${name}" `);
 const icon = (size,scale) => svg(size,size,`<rect width="100%" height="100%" fill="${background}"/><g transform="translate(${size/2} ${size/2}) scale(${size*scale/532}) translate(-245.5 -266)">${mark(accent)}</g>`);
 async function build(){
   if(nameParts.length!==2 || !nameParts.every(p=>/^[A-Za-z0-9]+$/.test(p))) throw Error('Expected two alphanumeric name parts');

@@ -65,7 +65,7 @@ Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout l
 
 ## Exercise pictures
 
-Every exercise has a start and a move picture in `guides/b`, made for BothPlates, and a blue twin in `guides-blue/b`. The bright colour marks the main muscle, the same one the muscle map in Progress counts. The paler one marks the muscles that help. `tools/guides.test.cjs` fails if an exercise has no picture or the two disagree. If a picture changes but keeps its file name, raise the `GUIDES` number in `sw.js` so phones fetch the new one.
+Every exercise has a start and a move picture in `guides/b`, made for BothPlates, with the other two colour sets in `guides-ice/b` (the default) and `guides-blue/b`. The bright colour marks the main muscle, the same one the muscle map in Progress counts. The paler one marks the muscles that help. `tools/guides.test.cjs` fails if an exercise has no picture or the two disagree. If a picture changes but keeps its file name, raise the `GUIDES` number in `sw.js` so phones fetch the new one.
 
 ## Brand assets
 

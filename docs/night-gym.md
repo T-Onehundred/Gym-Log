@@ -8,7 +8,7 @@ It is a layer. The logic, the saved data and the backup codes are the same as be
 | --- | --- |
 | Styles | `<style id="night">` in `index.html`, just before `</head>` |
 | Behaviour | the `NIGHT GYM` block in `index.html`, just before the app starts |
-| Pictures | `night-blue/` (the default) and `night/` (lit in lime) |
+| Pictures | `night-ice/` (the default), `night-blue/` and `night/` (lit in lime) |
 | Extra lettering | `fonts/barlow-500.woff2`, `barlow-600.woff2`, `barlow-700.woff2` |
 
 **To go back to the earlier look**, delete those two blocks. The log is not touched.
@@ -17,9 +17,10 @@ It is a layer. The logic, the saved data and the backup codes are the same as be
 
 - The block swaps drawing functions such as `renderHome`, `renderSets` and `renderPlan` for its own. Each one calls the original first or fills the same boxes, so `tick`, `commitDraft` and the rest still do the saving.
 - Each room has a lights-on picture, a `-off` picture and a `-depth` picture. A small WebGL shader mixes them, so the lights can flicker, run down with the rest timer and shift as you drag. Without WebGL it falls back to the plain pictures.
-- Every picture comes in two sets: `night-blue/` is lit in electric blue (`#2e9bff`, the default) and `night/` in lime. `GLA.base()` picks the set: deep colours (Blaze, Cobalt, Ember) use the blue one, pale colours the lime one. The `--nf` filter then turns it to the exact colour a person picked in **Colours**; for electric blue and lime it is `none`. A filter alone can't do it, because it keeps the brightness: lime turned to blue comes out pale, and blue turned to lime comes out olive.
-- The exercise pictures work the same way: `guides-blue/b` and `guides/b`.
-- Made or changed a picture? Render it in lime into `night/` or `guides/b`, then run `python3 tools/relight.py NAME` to make its blue twin. It swaps only the lime light and leaves steel, skin and gold alone. The tests fail if the two folders don't match.
+- Every picture comes in three sets. `night-ice/` is the default, Joe's pick: things that light up are icy blue (`#77effd`, `--nb`) and throw a deeper blue glow (`--ng`), while buttons and text are electric blue (`#2e9bff`). Don't flatten the two into one blue. `night-blue/` is lit in deep blue and serves the other deep colours (Blaze, Cobalt, Ember); `night/` is lit in lime and serves the pale ones. `GLA.base()` picks the set. The `--nf` filter then turns it to the exact colour a person picked in **Colours**; for the default and for lime it is `none`. A filter alone can't do it, because it keeps the brightness: lime turned to blue comes out pale, and blue turned to lime comes out olive.
+- The exercise pictures work the same way: `guides-ice/b`, `guides-blue/b` and `guides/b`.
+- The BP mark at the top is `--mark` with a `--rim`, the same blue as the sign on the wall.
+- Made or changed a picture? Render it in lime into `night/` or `guides/b`, then run `python3 tools/relight.py NAME` to make the other two. It swaps only the lime light and leaves steel, skin and gold alone. The tests fail if the folders don't match.
 - **Reduce motion** stops all of it. Everything still works by tapping.
 - `sw.js` keeps the pictures in `gym-log-night-v1`. The page tells it which set is in use (`nKeepPics`) and only that one stays on the phone. If you change a picture but keep its name, raise that number.
 
