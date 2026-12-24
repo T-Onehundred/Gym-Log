@@ -38,10 +38,12 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 
 ## Start screen
 
-- Two halves of a bar and the two halves of the name. When they meet, the whole screen is copied into one picture and broken: `nGlass` cuts it into pieces along rays and rings from the join, and a small WebGL shader moves them. Without WebGL it fades instead.
-- The first time each day it waits for a push. After that the plates go on by themselves (`gym.opened` holds the date). Half way through a workout it is skipped.
+- A bar with a plate at each end (`bar-00` to `bar-31`, `bar-lit`), the two halves of the name above it and the welcome below. The three are one group in the middle of the screen with room all round; on a short screen only the bar gets smaller.
+- One tap anywhere starts it. A second tap hurries it along. The first time each day it waits for the tap; after that it opens by itself, but never before the welcome can be read (`READ`, from the number of words). `gym.opened` holds the date. Half way through a workout it is skipped.
+- When the halves of the name touch they fuse into an atom (`nAtomDraw`, balls from `atom.webp`). It spins up, stretches and splits at `SPLIT` seconds: the words are thrown apart, and `nBlast` (a small WebGL shader) runs a wave out from the join that takes the black away. Then the words fly up and meet again as the name at the top. All of it runs off one clock, `fx.t`. Without WebGL the black fades.
 - `nWelcome` writes the message from the log. It never says what is next, because the next screen does.
-- With reduced motion there is no crack: the plates are already on and there is a button.
+- With reduced motion nothing moves: the plates are already on and there is a button.
+- `nVH` is the height to use, not `innerHeight`. An app opened from an iPhone's Home Screen can be told at first that the screen is taller than it is (62 points on a Pro Max), which pushed the welcome off the bottom.
 
 ## Hub rail
 

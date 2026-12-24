@@ -11,15 +11,41 @@ const cut = (a, b) => start.slice(start.indexOf(a), start.indexOf(b));
 function welcome({now, sessions = [], name = "Joe Smith", me = {}, profiles = 2}) {
   const real = Date, at = real.parse(now);
   class Fake extends real { constructor(...a) { super(...(a.length ? a : [at])); } static now() { return at; } }
-  return new Function("Date", "ME", "S", "PROFILES", cut("function nWelcome(){", "/* ---------- the crack") + "return nWelcome()")(
+  return new Function("Date", "ME", "S", "PROFILES", cut("function nWelcome(){", "/* ---------- the split") + "return nWelcome()")(
     Fake, () => me && {name, ...me}, sessions, Array(profiles).fill({}));
 }
 const day = (ts, log = [{n: "Seated dip machine", r: 8, w: 75}], dayN = "Arms") => ({ts: Date.parse(ts), dayN, log});
 
 test("the start screen has all its pictures", () => {
   assert.ok(start.length > 9000);
-  for (let i = 0; i < 20; i++) assert.ok(files.has(`plates-${String(i).padStart(2, "0")}.webp`));
-  assert.ok(files.has("plates-lit.webp"));
+  const n = +start.match(/const N=(\d+)/)[1];
+  assert.equal(n, 32);
+  for (let i = 0; i < n; i++) assert.ok(files.has(`bar-${String(i).padStart(2, "0")}.webp`));
+  for (const f of ["bar-lit.webp", "atom.webp"]) assert.ok(files.has(f), f + " is missing");
+  assert.ok(![...files].some(f => /^plates-/.test(f)), "the old pictures are gone");
+});
+
+test("one tap opens it, and the welcome stays long enough to read", () => {
+  assert.doesNotMatch(start, /pointermove/, "nothing has to be dragged");
+  const num = s => +start.match(new RegExp(s + "=([\\d.]+)"))[1], split = num("SPLIT");
+  assert.ok(split > num("PULL"));
+  const read = words => Math.max(3300, 900 + words * 260);
+  assert.match(start, /READ=Math\.max\(3300,900\+\(big\+" "\+small\)\.split\(\/\\s\+\/\)\.length\*260\)/);
+  for (const words of [6, 10, 16]) {
+    const fall = split * 1000 + 260, wait = Math.max(700, read(words) - fall - 950);
+    assert.ok(wait + 950 + fall >= read(words), words + " words can be read before the wave comes");
+  }
+});
+
+test("the page is never laid out taller than the phone", () => {
+  const src = html.slice(html.indexOf("const nVH=()=>"), html.indexOf("\n", html.indexOf("const nVH=()=>")));
+  const at = (home, inner, w, screen) => new Function("nHome0", "innerHeight", "innerWidth", "screen", src + ";return nVH()")(home, inner, w, screen);
+  const phone = {width: 440, height: 956};
+  assert.equal(at(true, 1018, 440, phone), 956, "an iPhone that counts the clock strip twice");
+  assert.equal(at(true, 956, 440, phone), 956);
+  assert.equal(at(true, 440, 956, phone), 440, "turned on its side");
+  assert.equal(at(false, 860, 440, phone), 860, "in a browser, the browser knows best");
+  assert.match(html, /html\.nhome0 #app\{max-height:var\(--nvh\)\}/);
 });
 
 test("the letters are never cut off at the edge of their box", () => {
