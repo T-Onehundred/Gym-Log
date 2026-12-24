@@ -26,8 +26,8 @@ test("Offline install caches the new artwork exactly once and all files exist",(
 test("Header follows theme and startup keeps brand colours while seven cards use individual palettes",()=>{
  const header=line('    <h1 id="ttl"');
  assert(header.includes('var(--acc)')&&header.includes('var(--ink)'));
- assert(src.includes('#splash .gl-word{background:#000;color:#C1F832'));
- assert(src.includes("const ink='#C1F832'"));
+ assert(src.includes('#splash .gl-word{background:#000;color:#2E9BFF'));
+ assert(src.includes("const ink='#2E9BFF'"));
  assert.equal((src.match(/<button data-look="/g)||[]).length,7);
  assert(src.includes('logos[style]??=load(src)'));
 });

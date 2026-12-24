@@ -8,7 +8,10 @@ const files = new Set(readdirSync(join(root, "night")));
 
 test("every picture the Night gym styles ask for is there", () => {
   const css = html.slice(html.indexOf('<style id="night">'), html.lastIndexOf("</style>"));
-  for (const [, f] of css.matchAll(/url\(night\/([^)]+)\)/g)) assert.ok(files.has(f), f + " is missing");
+  const asked = [...css.matchAll(/url\(night-blue\/([^)]+)\)/g)];
+  assert.ok(asked.length > 20);
+  for (const [, f] of asked) assert.ok(files.has(f), f + " is missing");
+  assert.doesNotMatch(css.slice(0, css.indexOf("</style>")), /url\(night\//, "the styles name the blue set; the lime one is swapped in by script");
 });
 
 test("every room has lights on, lights off and depth", () => {
@@ -25,4 +28,28 @@ test("the Night gym block sits right before the app starts", () => {
   const a = html.indexOf("   NIGHT GYM\n"), b = html.indexOf("\nsaveStale();\nstartLaunch();");
   assert.ok(a > 0 && b > a);
   assert.equal(html.split("\nstartLaunch();").length, 2);
+});
+
+test("both sets of pictures are complete, exercise pictures too", () => {
+  const same = (a, b) => assert.deepEqual(readdirSync(join(root, a)).sort(), readdirSync(join(root, b)).sort());
+  same("night", "night-blue");
+  same("guides/b", "guides-blue/b");
+});
+
+test("electric blue is the default, and each colour gets the set of pictures that suits it", () => {
+  const src = html.slice(html.indexOf("(function(){\nvar DK="), html.indexOf("apply(ap);\n})();") + 17);
+  const base = accent => {
+    const win = {}, el = {style: {setProperty() {}}, setAttribute() {}};
+    new Function("window", "document", "localStorage", "matchMedia", src)(win, {documentElement: el, querySelector: () => null}, {getItem: k => k === "gl-appearance" ? JSON.stringify({v: 2, accent}) : null}, undefined);
+    return win.GLA.base();
+  };
+  assert.match(html, /sport:\["Sport","dark","#2E9BFF"/);
+  assert.equal(base(""), "blue");
+  for (const c of ["#ff5a1f", "#4d7cff", "#ee7a41"]) assert.equal(base(c), "blue", c);
+  for (const c of ["#c1f832", "#d4b97a", "#d5d9e0", "#93c4ee", "#e2b04a", "#d9a1a8", "#9dbe9a", "#b3a6e3"]) assert.equal(base(c), "lime", c);
+});
+
+test("nothing is left in green unless the person picked it", () => {
+  const found = [...html.matchAll(/#c1f832|193, ?248, ?50/gi)].map(m => html.slice(m.index - 40, m.index + 24));
+  assert.ok(found.every(x => /\["#c1f832","Lime"\]|hex:"#c1f832"|rgb:"193,248,50"|join\(\):"193,248,50"/.test(x)), found.join("\n"));
 });

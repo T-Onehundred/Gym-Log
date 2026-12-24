@@ -8,7 +8,7 @@ It is a layer. The logic, the saved data and the backup codes are the same as be
 | --- | --- |
 | Styles | `<style id="night">` in `index.html`, just before `</head>` |
 | Behaviour | the `NIGHT GYM` block in `index.html`, just before the app starts |
-| Pictures | `night/` |
+| Pictures | `night-blue/` (the default) and `night/` (lit in lime) |
 | Extra lettering | `fonts/barlow-500.woff2`, `barlow-600.woff2`, `barlow-700.woff2` |
 
 **To go back to the earlier look**, delete those two blocks. The log is not touched.
@@ -17,9 +17,11 @@ It is a layer. The logic, the saved data and the backup codes are the same as be
 
 - The block swaps drawing functions such as `renderHome`, `renderSets` and `renderPlan` for its own. Each one calls the original first or fills the same boxes, so `tick`, `commitDraft` and the rest still do the saving.
 - Each room has a lights-on picture, a `-off` picture and a `-depth` picture. A small WebGL shader mixes them, so the lights can flicker, run down with the rest timer and shift as you drag. Without WebGL it falls back to the plain pictures.
-- Every picture is drawn in lime. The `--nf` filter turns it to the colour a person picked in **Colours**.
+- Every picture comes in two sets: `night-blue/` is lit in electric blue (`#2e9bff`, the default) and `night/` in lime. `GLA.base()` picks the set: deep colours (Blaze, Cobalt, Ember) use the blue one, pale colours the lime one. The `--nf` filter then turns it to the exact colour a person picked in **Colours**; for electric blue and lime it is `none`. A filter alone can't do it, because it keeps the brightness: lime turned to blue comes out pale, and blue turned to lime comes out olive.
+- The exercise pictures work the same way: `guides-blue/b` and `guides/b`.
+- Made or changed a picture? Render it in lime into `night/` or `guides/b`, then run `python3 tools/relight.py NAME` to make its blue twin. It swaps only the lime light and leaves steel, skin and gold alone. The tests fail if the two folders don't match.
 - **Reduce motion** stops all of it. Everything still works by tapping.
-- `sw.js` keeps the pictures in `gym-log-night-v1`. If you change a picture but keep its name, raise that number.
+- `sw.js` keeps the pictures in `gym-log-night-v1`. The page tells it which set is in use (`nKeepPics`) and only that one stays on the phone. If you change a picture but keep its name, raise that number.
 
 ## What counts as logged
 
@@ -33,7 +35,7 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 - **Cardio** also keeps its own code. The page reads it through `CV.n`. The figure's speed is the belt speed, the GPS pace, or a typical pace for the machine.
 - The road distances are by car and rounded. They show for people in the Perth time zone; everyone else sees race distances.
 - Moving figures come in two builds. The profile's sex picks which: `run-00` for men, `runF-00` for women, and so on.
-- **Colours.** Pictures are rendered in lime and tinted with `--nf`. Anything drawn inside a tinted box must also be lime (`#c1f832`), or it is tinted twice. Where the tint sits in a list with other filters use `--nfx`, because `none` is not allowed in a list.
+- **Colours.** Anything drawn by hand inside a tinted box must be in the colour of the set in use, or it is tinted twice: `rgb(var(--nb))` in styles, `nB.hex`, `nB.rgb` and `nPale()` in script. The cardio start lights always use the lime lamps, because red then green means the same in every colour. Where the tint sits in a list with other filters use `--nfx`, because `none` is not allowed in a list.
 - In the light theme the Hub's rooms (medals, scans, photos, bests, history, cardio) stay dark, like Today and Plan. Settings and Progress are light.
 
 ## Which phone it is on

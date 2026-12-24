@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const sharp = require('sharp');
 const brand = require('../brand/identity.json');
 const {nameParts, accent, background, ink, symbol, wordmark} = brand;
+// The app's own colour can differ from the logo's.
+const app = brand.app || accent;
 const name = nameParts.join('');
 const read = path => fs.readFileSync(path, 'utf8');
 const write = fs.writeFileSync;
@@ -46,7 +48,7 @@ async function build(){
     .replace(/<div class="gl-word">.*?<\/div>/,`<div class="gl-word"><span>${nameParts[0]}</span><span>${nameParts[1]}</span></div>`)
     .replace(/i<\d+\?'#e3e6e7':ink/,`i<${nameParts[0].length}?'#e3e6e7':ink`)
     .replace(/<h1 id="ttl" class="logo">.*?<\/h1>/,`<h1 id="ttl" class="logo">${header}</h1>`)
-    .replace(/sport:\["Sport","dark","#[\da-f]+"/i,`sport:["Sport","dark","${accent}"`);
+    .replace(/sport:\["Sport","dark","#[\da-f]+"/i,`sport:["Sport","dark","${app}"`);
   const version = str=>str.replace(/((?:icon-(?:\d+|maskable)\.png|manifest\.webmanifest)\?v=)[\w-]+/g,(_,prefix)=>prefix+rev);
   write('index.html',version(html));
   const sw=read('sw.js').replaceAll(prev,name);
