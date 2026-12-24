@@ -41,6 +41,13 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 - Moving figures come in two builds. The profile's sex picks which: `run-00` for men, `runF-00` for women, and so on.
 - **Colours.** Anything drawn by hand uses `rgb(var(--nb))` in styles, or `nB.hex`, `nB.rgb` and `nPale()` in script. The cardio start lights stay red then green, because everyone knows what that means.
 
+## The bar along the bottom
+
+- Five steel keys under a strip of light, with the Hub button in the middle. It goes right to the bottom edge. `--dock-h` is how tall it is without the arch over the Hub, and `--dock-space` is how much room a page leaves for all of it.
+- The Hub code still draws the buttons and looks after shortcuts, editing and the rest time. `nNav` dresses them: it swaps in the solid icons, moves the light to the lit tab and runs the ring round the Hub down while you rest.
+- A new shortcut needs a solid icon in `nNav` as well as its entry in `destinations`. A test checks this.
+- The metal is made by `tools/nav/scene.py`. The path of the light in `nNav` is the same line as `arch()` in there, so change both together.
+
 ## Which phone it is on
 
 - `nDevice` is the first script in the page. It works out the phone before anything is drawn: the size that can really be seen, iPhone or Android, Home Screen or browser, and whether it is short of power. It measures instead of looking phones up, so new ones fit too. The iPhone names are only for the line at the bottom of Settings.

@@ -2156,16 +2156,42 @@ body::before{display:none}
 .dots i{height:5px;border-radius:2px;background:rgba(255,255,255,.16)}.dots i.on{background:color-mix(in srgb,var(--acc) 55%,#222)}
 .view{scrollbar-width:none}.view::-webkit-scrollbar{display:none}
 #app:not([data-view=home]):not([data-view=work]):not([data-view=clive]) .view{-webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}
-#dock .tabs{border-radius:36px;background:rgba(18,20,20,.66);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07),0 14px 30px -14px #000;border:0}
-#dock .tabs::before,#dock::before{display:none}
-#dock .tabs>button{font:600 .875rem/1.14 var(--f);letter-spacing:0;color:#fff;text-shadow:none;padding:0 0 2px}
-#dock .tabs>button .ic{transition:transform 320ms cubic-bezier(.2,1.8,.4,1)}
-#dock .tabs>button:active .ic{transform:scale(.8);transition-duration:60ms}
-#dock .tabs .on{color:var(--acc)}
-#dock .tabs .on .ic{filter:none}
-#dock .tabs .ind{top:0!important;bottom:auto!important;height:3px!important;background:none!important;box-shadow:none!important;border:0!important}
-#dock .tabs .ind::before{content:none}
-#dock .tabs .ind::after{content:"";position:absolute;left:50%;top:0;bottom:auto;width:38px;height:3px;margin-left:-19px;border-radius:2px;background:var(--acc);box-shadow:0 2px 14px 2px color-mix(in srgb,var(--acc) 75%,transparent);transform:none}
+/* The bar along the bottom: five steel keys under a strip of light, with the Hub button in the middle. It goes right to the bottom of the screen.
+   Everything is measured in --u, a point on a phone 440 wide. The light itself is drawn by nNav, further down */
+#app{--dock-b:0px;--dock-h:calc(58px*var(--k) + max(14px,env(safe-area-inset-bottom,0px) - 4px));--dock-space:calc(var(--dock-h) + 20px*var(--k))}
+#app:has(> #dock:not(.hide)) > .view:not(.hide):not(:has(.fp-continue)){margin-bottom:calc(0px - var(--dock-h))}
+#app:has(> .view:not(.hide) .fp-continue) > #dock{margin-top:calc(16px*var(--k))}
+#dock{--u:calc(1px*var(--k));width:100%;max-width:none;margin:0}
+#dock::before,#dock .tabs::after,#dock .tabs .ind{display:none}
+#dock .tabs{overflow:visible;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#dock .tabs::before{content:"";position:absolute;z-index:-1;inset:calc(-20*var(--u)) 0 0;background:url(night-ice/nav-base.webp) 50% 0/100% auto no-repeat,linear-gradient(transparent calc(23*var(--u)),#0d131b calc(23*var(--u)));filter:drop-shadow(0 calc(-5*var(--u)) calc(12*var(--u)) rgba(0,0,0,.7))}
+#dock .tabs>button{display:block;padding:0;border-radius:calc(4*var(--u));color:#c9d4de;isolation:isolate;transition:transform .16s cubic-bezier(.2,1.6,.4,1),filter .16s}
+#dock .tabs>button::before,#dock .tabs>button::after{content:"";position:absolute;z-index:-1;inset:0;background:url(night-ice/nav-key.webp) 50% 0/100% auto no-repeat}
+#dock .tabs>button::after{background-image:url(night-ice/nav-key-lit.webp);opacity:0;transition:opacity .3s .06s}
+#dock .tabs>.on::after{opacity:1}
+#dock .tabs>[data-tab=hub]::before,#dock .tabs>[data-tab=hub]::after{display:none}
+#dock .tabs>button:not([data-tab=hub]):active{transform:translateY(calc(1.6*var(--u)));filter:brightness(.82);transition-duration:.05s}
+/* the icons are lit from behind: a dark edge above and a bright one below make them look cut into the key */
+#dock .tabs .nic{position:absolute;left:50%;top:calc(18.5*var(--u));width:calc(27*var(--u));height:calc(27*var(--u));margin-left:calc(-13.5*var(--u));fill:currentColor;filter:drop-shadow(0 calc(-.8*var(--u)) 0 rgba(0,0,0,.95)) drop-shadow(0 calc(.8*var(--u)) 0 rgba(255,255,255,.17));transition:color .3s}
+#dock .tabs>.on .nic{color:#7edcff;filter:drop-shadow(0 calc(-.8*var(--u)) 0 rgba(0,0,0,.8)) drop-shadow(0 0 calc(3*var(--u)) rgba(80,180,255,.95)) drop-shadow(0 0 calc(9*var(--u)) rgba(59,150,255,.7))}
+#dock .tabs>button>span{position:absolute;left:0;right:0;top:calc(53*var(--u));text-align:center;font:600 max(11px,calc(13*var(--u)))/1 var(--f);letter-spacing:0;text-shadow:0 1px 1px rgba(0,0,0,.9);white-space:nowrap}
+#dock .tabs>.on>span{color:#fff}#dock .tabs>button>.counting{color:#7edcff}
+#dock .tabs .nhk{position:absolute;left:50%;top:calc(21.5*var(--u));width:calc(71*var(--u));height:calc(71*var(--u));margin:calc(-35.5*var(--u)) 0 0 calc(-35.5*var(--u));background:url(night-ice/nav-hub.webp) 0 0/100% 100%;transition:transform .22s cubic-bezier(.2,1.8,.4,1)}
+#dock .tabs .nhk::after{content:"";position:absolute;inset:0;background:url(night-ice/nav-hub-on.webp) 0 0/100% 100%;opacity:0;transition:opacity .3s}
+#dock .tabs>.on .nhk{filter:drop-shadow(0 0 calc(9*var(--u)) rgba(59,150,255,.75))}#dock .tabs>.on .nhk::after{opacity:1}
+#dock .tabs>[data-tab=hub]:active .nhk{transform:scale(.94);transition-duration:.06s}
+/* the light: many soft strokes on one path, so the glow has no edge to it */
+#dock .nled{position:absolute;left:0;top:calc(-20*var(--u));width:100%;height:auto;overflow:visible;pointer-events:none;z-index:1;fill:none;stroke-linecap:round}
+#dock .nled .l{stroke-dasharray:var(--l) 2000;stroke-dashoffset:calc(var(--l)/2 - var(--s));transition:stroke-dashoffset .52s cubic-bezier(.45,.05,.2,1),stroke-dasharray .4s,opacity .3s}
+#dock.editing .nled .l{opacity:0}
+/* while you rest, the ring round the Hub runs down */
+#dock .nled .r{opacity:0;transition:opacity .3s}#dock .nled .r circle{stroke-dasharray:var(--r,0) 200;transition:stroke-dasharray .25s linear}
+#dock .tabs.nrest .r{opacity:1}#dock .tabs.nrest .nhk{filter:none}#dock .tabs.nrest .nhk::after{opacity:0}
+#dock .tabs>.picked{background:none;box-shadow:none;outline:2px solid var(--acc);outline-offset:calc(-4*var(--u));color:#fff}#dock .tabs>.picked::after{opacity:1}
+#dock .tabs>button:focus-visible{outline:2px solid #7edcff;outline-offset:calc(-4*var(--u))}
+/* the keyboard highlight, only for someone using a keyboard: Safari can show it after a tap as well */
+html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
+@media(prefers-reduced-motion:reduce){#dock .tabs *,#dock .tabs>button,#dock .tabs>button::after{transition:none!important}}
 
 /* ---------- Today ---------- */
 #v-home .wrap{padding-top:0}
@@ -2361,12 +2387,12 @@ body::before{display:none}
 .hub-layer[hidden]{display:none!important}
 .hub-layer::before{display:none}
 #dock .hub-panel{position:absolute!important;left:50%!important;right:auto!important;top:0!important;bottom:0!important;width:var(--col)!important;max-width:none!important;max-height:none!important;height:100%!important;margin:0!important;transform:translateX(-50%)!important;border-radius:0!important;border:0!important;background:#0d0e10!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;display:flex;flex-direction:column;overflow:hidden;color:#fff}
-#dock .hub-panel::before{border:0!important;padding:0!important;-webkit-mask:none!important;mask:none!important;border-radius:0!important;box-shadow:none!important;content:"";display:block!important;position:absolute;inset:0;z-index:0;background:url(night-ice/rail-top.webp) 0 0/100% calc(74px + env(safe-area-inset-top,0px)) no-repeat,url(night-ice/rail-up.webp) 0 calc(73px + env(safe-area-inset-top,0px))/100% 130px no-repeat,#0d0e10;filter:none;opacity:1}
+#dock .hub-panel::before{border:0!important;padding:0!important;-webkit-mask:none!important;mask:none!important;border-radius:0!important;box-shadow:none!important;content:"";display:block!important;position:absolute;inset:0;z-index:0;background:url(night-ice/rail-top.webp) 0 0/100% calc(58px + env(safe-area-inset-top,0px)) no-repeat,url(night-ice/rail-up.webp) 0 calc(57px + env(safe-area-inset-top,0px))/100% 130px no-repeat,#0d0e10;filter:none;opacity:1}
 #dock .hub-panel::after{display:none!important}
 #dock .hub-panel:not(.enter){animation:none}
 #dock .hub-panel.enter{animation:nhub .32s cubic-bezier(.2,.9,.3,1)}
 @keyframes nhub{from{opacity:0;transform:translateX(-50%) translateY(18px)}}
-.hub-top{z-index:2;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0 20px!important;box-sizing:border-box;height:calc(74px + env(safe-area-inset-top,0px));min-height:0}
+.hub-top{z-index:2;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0 20px!important;box-sizing:border-box;height:calc(58px + env(safe-area-inset-top,0px));min-height:0}
 .hub-top::before{display:none!important}
 #hubTitle{font:italic 800 3.125rem/1 var(--fh);letter-spacing:0;text-transform:uppercase}
 #dock.editing #hubTitle{white-space:nowrap;font-size:clamp(34px,calc(46px*var(--k)),50px)}
@@ -7584,7 +7610,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=63,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=64,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -10683,6 +10709,35 @@ const nBaseLaunch=startLaunch;startLaunch=()=>{
 /* shared by the pages below */
 const nIm=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
 const nMark="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z";
+
+/* ---------- the bar along the bottom: solid icons, the light that travels, and the ring that counts your rest ----------
+   The Hub code draws the buttons as it always did. This dresses them, and moves the light to whichever one is lit. */
+const nNav=(()=>{
+ const bar=$("#tabs"),AT=[64, 152, 244.8, 337.7, 425.7],GLOW=[[47.5,"rgba(40,118,255,0.012)"],[44.1,"rgba(42,122,255,0.012)"],[40.8,"rgba(44,126,255,0.013)"],[37.5,"rgba(46,130,255,0.015)"],[34.3,"rgba(48,134,255,0.016)"],[31.1,"rgba(50,138,255,0.018)"],[28.0,"rgba(52,142,255,0.020)"],[24.9,"rgba(54,146,255,0.022)"],[21.8,"rgba(56,150,255,0.024)"],[18.8,"rgba(58,154,255,0.027)"],[15.9,"rgba(60,158,255,0.030)"],[13.1,"rgba(62,162,255,0.033)"],[10.4,"rgba(64,166,255,0.036)"],[7.8,"rgba(66,170,255,0.039)"],[5.5,"rgba(68,174,255,0.042)"],[4.2,"rgba(110,200,255,.55)"],[2.9,"rgba(170,230,255,.85)"],[1.6,"#f6fdff"]],IC={
+  home:"<path fill-rule='evenodd' d='M12 2.6 1.9 11.3l1.7 1.9.9-.8V20a1.6 1.6 0 0 0 1.6 1.6h11.8a1.6 1.6 0 0 0 1.6-1.6v-7.6l.9.8 1.7-1.9zM9.8 21.6v-6.2h4.4v6.2z'/>",
+  prog:"<path d='M3.2 14.6h4.2v7H3.2zM9.9 10.6h4.2v11H9.9zM16.6 6.2h4.2v15.4h-4.2z'/><path fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M2.7 10.9 9 5.3l2.7 2.4 4.5-4.5'/>",
+  plan:"<path fill-rule='evenodd' d='M7 2.2h2.4v2h5.2v-2H17v2h1.8a2.4 2.4 0 0 1 2.4 2.4v12.6a2.4 2.4 0 0 1-2.4 2.4H5.2a2.4 2.4 0 0 1-2.4-2.4V6.6a2.4 2.4 0 0 1 2.4-2.4H7zM7 13.5l3.9 3.9 6.5-6.7-1.7-1.6-4.8 5-2.2-2.2z'/>",
+  meals:"<path fill-rule='evenodd' d='M10.2 1.8h5.2a1 1 0 0 1 1 1v2.3h1.5a1.3 1.3 0 0 1 1.3 1.3v1.9a.9.9 0 0 1-.9.9H5.7a.9.9 0 0 1-.9-.9V6.4a1.3 1.3 0 0 1 1.3-1.3h3.1V2.8a1 1 0 0 1 1-1zM6 10.5h12l-1.1 10a1.5 1.5 0 0 1-1.5 1.3H8.6a1.5 1.5 0 0 1-1.5-1.3zM8.7 13.2h3.3v1.3H8.9zM9 16.2h3v1.3H9.2z'/>",
+  cardio:"<path d='M12 21.3C5.2 16.5 2 12.7 2 8.7a5.3 5.3 0 0 1 10-2.4A5.3 5.3 0 0 1 22 8.7c0 4-3.2 7.8-10 12.6z'/><path fill='none' stroke='#0e1620' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7' d='M3.6 11.7h4.1l1.7-3.2 2.9 6 1.9-4 .9 1.2h5.3'/>",
+  photos:"<path fill-rule='evenodd' d='M9.3 3.6h5.4l1.7 2.7h3A2.3 2.3 0 0 1 21.7 8.6v9.3a2.3 2.3 0 0 1-2.3 2.3H4.6a2.3 2.3 0 0 1-2.3-2.3V8.6a2.3 2.3 0 0 1 2.3-2.3h3zM12 8.3a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8z'/><circle cx='12' cy='13.2' r='3'/>",
+  scans:"<circle cx='12' cy='4' r='2.5'/><path d='M8.9 7.5h6.2a1 1 0 0 1 1 1v4.2a1 1 0 0 1-1 1h-.5l-.5 3.5h-4.2l-.5-3.5h-.5a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z'/><path fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6.3 14.9c-2.4.6-3.9 1.5-3.9 2.6 0 1.9 4.3 3.3 9.6 3.3s9.6-1.4 9.6-3.3c0-1.1-1.5-2-3.9-2.6'/>",
+  hist:"<path d='M12 2.3a9.7 9.7 0 1 1-9.3 12.5l2.7-.8A6.9 6.9 0 1 0 6.4 8l2 2H2.3V3.9l2.1 2.1A9.7 9.7 0 0 1 12 2.3z'/><path fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' d='M12 7.9v4.5l3.2 1.9'/>",
+  settings:"<path fill-rule='evenodd' d='M10.13 4.22L10.62 1.69L13.38 1.69L13.87 4.22L16.18 5.18L18.31 3.73L20.27 5.69L18.82 7.82L19.78 10.13L22.31 10.62L22.31 13.38L19.78 13.87L18.82 16.18L20.27 18.31L18.31 20.27L16.18 18.82L13.87 19.78L13.38 22.31L10.62 22.31L10.13 19.78L7.82 18.82L5.69 20.27L3.73 18.31L5.18 16.18L4.22 13.87L1.69 13.38L1.69 10.62L4.22 10.13L5.18 7.82L3.73 5.69L5.69 3.73L7.82 5.18zM12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z'/>",
+  plates:"<path fill-rule='evenodd' d='M12 1.9a10.1 10.1 0 1 0 0 20.2 10.1 10.1 0 0 0 0-20.2zM12 9.7a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z'/><circle cx='12' cy='12' r='4.7' fill='none' stroke='#0e1620' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.1'/><path fill='none' stroke='#0e1620' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7' d='M6.4 6.9a7.6 7.6 0 0 1 3-2M17.6 17.1a7.6 7.6 0 0 1-3 2'/>",
+  coach:"<path fill-rule='evenodd' d='M2.3 6.1h13.4l5.6-2.3a.8.8 0 0 1 1 1v3.3a1 1 0 0 1-1 1h-3.6a6.9 6.9 0 1 1-12.3 3.6H2.3a.8.8 0 0 1-.8-.8V6.9a.8.8 0 0 1 .8-.8zM12 10.5a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8z'/>",
+  timer:"<path fill-rule='evenodd' d='M9.2 1.5h5.6v2.6h-1.5v1.1a8.6 8.6 0 1 1-2.6 0V4.1H9.2z'/><path fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='m18.9 5.3 1.5 1.5'/><path fill='none' stroke='#0e1620' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 9.3v4.5l2.8 1.9'/>",
+  bests:"<path fill-rule='evenodd' d='M6.3 2.5h11.4v1.7h3.9v3.1a4.9 4.9 0 0 1-4.5 4.9 6 6 0 0 1-3.7 2.8v2.7h2.5a1.6 1.6 0 0 1 1.6 1.6v2.2h-11v-2.2a1.6 1.6 0 0 1 1.6-1.6h2.5V15a6 6 0 0 1-3.7-2.8 4.9 4.9 0 0 1-4.5-4.9V4.2h3.9zM6.3 6.3H4.5v1a2.8 2.8 0 0 0 1.9 2.6zM17.7 6.3h1.8v1a2.8 2.8 0 0 1-1.9 2.6z'/>",
+  awards:"<path d='M3.6 1.9h5.7l2.7 4.5 2.7-4.5h5.7l-4.9 7.7H8.5z'/><path fill-rule='evenodd' d='M12 8.6a6.7 6.7 0 1 1 0 13.4 6.7 6.7 0 0 1 0-13.4zM12 11.2l-1.3 2.6-2.9.4 2.1 2-.5 2.9 2.6-1.4 2.6 1.4-.5-2.9 2.1-2-2.9-.4z'/>"};
+ for(const f of ["base","key","key-lit","hub","hub-on"])nIm(NI+`nav-${f}.webp`);
+ bar.insertAdjacentHTML("beforeend",`<svg class="nled" viewBox="0 0 440 132" aria-hidden="true">${GLOW.map(([w,c])=>`<path class="l" d="M-20 27L178.20 27.00A26 26 0 0 0 196.88 19.09A32.2 32.2 0 0 1 243.12 19.09A26 26 0 0 0 261.80 27.00L460 27" stroke-width="${w}" stroke="${c}" data-w="${w}"/>`).join("")}<g class="r" transform="rotate(-90 220 41.5)"><circle cx="220" cy="41.5" r="22.7" style="--r:200" stroke="#0a1420" stroke-width="3.4" pathLength="100"/><circle class="a" cx="220" cy="41.5" r="22.7" stroke="rgba(70,170,255,.35)" stroke-width="7" pathLength="100"/><circle class="a" cx="220" cy="41.5" r="22.7" stroke="#d9f6ff" stroke-width="2.6" pathLength="100"/></g></svg>`);
+ const rays=[...bar.querySelectorAll(".l")],ring=[...bar.querySelectorAll(".a")];let was=-1;
+ function dress(){
+  const b=[...bar.querySelectorAll("button")];for(const x of b){const o=x.querySelector(".ic");if(!o)continue;const id=x.dataset.tab;o.outerHTML=id==="hub"?'<i class="nhk" aria-hidden="true"></i>':`<svg class="nic" viewBox="0 0 24 24" aria-hidden="true">${IC[id]||IC.home}</svg>`}
+  const i=b.findIndex(x=>x.classList.contains("on"));if(i<0||i===was)return;was=i;rays.forEach(p=>{p.style.setProperty("--l",Math.max(1,(i===2?98:48)-p.dataset.w*.43));p.style.setProperty("--s",AT[i])})}
+ function rest(){bar.classList.toggle("nrest",!!T);if(T)for(const c of ring)c.style.setProperty("--r",Math.max(.01,Math.min(100,(T.end-Date.now())/T.total/10)).toFixed(2))}
+ const base=hub.timerLabel;hub.timerLabel=left=>{base(left);rest()};
+ addEventListener("keydown",e=>{if(e.key==="Tab"||/^Arrow/.test(e.key))document.documentElement.classList.add("nkey")},true);addEventListener("pointerdown",()=>document.documentElement.classList.remove("nkey"),true);
+ new MutationObserver(dress).observe(bar,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});dress();return {dress,rest}})();
 
 /* =====================================================================================================
    START SCREEN: BOTH PLATES

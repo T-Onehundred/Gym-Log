@@ -53,6 +53,18 @@ test("a medal cannot bend", () => {
   assert.ok(!/texture\(|dFdx\(uv/.test(mint), "sharpness is chosen by hand in the shader");
 });
 
+test("the bottom bar has a solid icon for every shortcut, and all its metal", () => {
+  const ids = [...html.slice(html.indexOf("const destinations={"), html.indexOf("const shortcutIDs=")).matchAll(/^ (\w+):\{label:/gm)].map(m => m[1]);
+  const nav = html.slice(html.indexOf("const nNav=("), html.indexOf("   START SCREEN: BOTH PLATES")), icons = [...nav.matchAll(/^  (\w+):"</gm)].map(m => m[1]);
+  assert.equal(ids.length, 14);
+  assert.deepEqual(icons.sort(), ids.sort());
+  for (const f of ["base", "key", "key-lit", "hub", "hub-on"]) assert.ok(files.has(`nav-${f}.webp`), f + " is missing");
+  const at = JSON.parse(nav.match(/AT=(\[[^\]]+\])/)[1]);
+  assert.equal(at.length, 5);
+  at.forEach((v, i) => assert.ok(!i || v > at[i - 1], "the light goes left to right"));
+  assert.ok(Math.abs(at[0] + at[4] - 2 * at[2]) < .2 && Math.abs(at[1] + at[3] - 2 * at[2]) < .2, "and is even on both sides of the Hub");
+});
+
 test("the road only ever gets longer", () => {
   const road = block.slice(block.indexOf("const nRoad="), block.indexOf("function nRoadHTML"));
   const lists = [...road.matchAll(/p:(\[\[.*?\]\])/g)].map(m => JSON.parse(m[1]));
