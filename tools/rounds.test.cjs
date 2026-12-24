@@ -11,8 +11,11 @@ const cut = (a, b) => { const i = js.indexOf(a); assert.ok(i >= 0, a); return js
 /* the review written after a workout */
 const DAY = {id: "push", n: "Push", b: [[["bench", "Bench", 3, 6, 10], ["fly", "Fly", 3, 10, 12]], [["dip", "Dip", 3, 8, 12]]]};
 const set = (ex, n, w, r) => ({ex, n, w, r}), three = (ex, n, w, r) => [0, 1, 2].map(() => set(ex, n, w, r));
-const review = S => { const box = {S, P: [DAY], prefs: {step: 2.5}, fw: v => String(+v), esc: v => String(v), e1: (w, r) => w * (1 + r / 30)};
-  return vm.runInNewContext(cut("const xK=", "{const b=document.createElement(\"div\");b.id=\"dRev\"") + ";({r:xReview(S[0]),h:xRevHTML(xReview(S[0]))})", box); };
+/* the lifting screen's own rule, which the review has to share */
+const rule = html.slice(html.indexOf("function pick(e,last)"), html.indexOf("function saveState(){"));
+const review = S => { const E = Object.fromEntries(DAY.b.flat().map(([id, n, s, lo, hi]) => [id, {id, n, s, lo, hi}])), box = {S, P: [DAY], prefs: {step: 2.5}, fw: v => String(+v), esc: v => String(v), e1: (w, r) => w * (1 + r / 30),
+    getE: k => E[k], eid: k => k, baseId: k => k, r25: w => Math.round(w / 2.5) * 2.5, trainingDays: () => new Set(["push"])};
+  return vm.runInNewContext(rule + cut("const xK=", "{const b=document.createElement(\"div\");b.id=\"dRev\"") + ";({r:xReview(S[0]),h:xRevHTML(xReview(S[0]))})", box); };
 const at = (ts, week, log, more = {}) => ({id: "s" + ts, ts, day: "push", dayN: "Push", week, log, ...more});
 
 test("a review says what went up, what slipped and what to load next", () => {

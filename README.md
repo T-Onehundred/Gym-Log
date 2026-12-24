@@ -66,7 +66,7 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 
 ## Your log
 
-Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Create backup code**. On a new device, choose **I have a backup code** when BothPlates asks for your name: it sets up your profile, plan and history. If you already have a profile there, use **Settings → Your data → Restore from a code**. The code includes your setup answers, such as age and weight, so keep it private. Photos, 360 scans and your PIN stay on the original device.
+Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Back up**. On a new device, choose **I have a backup code** when BothPlates asks for your name: it sets up your profile, plan and history. If you already have a profile there, use **Settings → Your data → Restore a backup**. The code includes your setup answers, such as age and weight, so keep it private. Your medals come across too. Photos, 360 scans, route maps, any open workout and your PIN stay on the original device.
 
 If BothPlates is open in two tabs, each one picks up what the other saves.
 
