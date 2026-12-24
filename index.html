@@ -4000,6 +4000,8 @@ const fw=w=>(+w)?String(+(+w).toFixed(2)):"BW";
 const nSets=(e,wk)=>wk===6?Math.ceil(e.s/2):e.s;
 const daySets=(d,wk)=>d.b.flat().reduce((a,e)=>a+nSets(E[e[0]],wk),0);
 const inClaude=!!(window.claude&&window.claude.use);
+/* Set when the page is running inside the BothPlates iPhone app (ios/). The app puts BPApp there before anything here runs. */
+const APP=!!window.BPApp;
 let PROFILES=inClaude?[]:peopleOf(ls.get("gym.profiles",[])),PID=inClaude?null:ls.get("gym.active",null);
 const ME=()=>PROFILES.find(q=>q.id===PID)||null;
 if(!ME())PID=null;
@@ -5990,7 +5992,7 @@ const progressPhotos=(()=>{
  const root=$("#photoBody"),camera=$("#photoCamera"),library=$("#photoLibrary");
  const name="gym-log.photos:"+location.pathname.replace(/[^/]*$/,"")+":"+pk("gallery");
  const cameraIcon=ic("camera");
- const localNote='<p class="photo-info">'+ic("phone")+'<span>Photos stay in this browser on this device. Clearing site data removes them. Keep your originals, as backup codes exclude photos.</span></p>';
+ const localNote='<p class="photo-info">'+ic("phone")+'<span>'+(APP?"Photos stay on this iPhone. Deleting BothPlates removes them. ":"Photos stay in this browser on this device. Clearing site data removes them. ")+'Keep your originals, as backup codes exclude photos.</span></p>';
  const pairArt=`<svg class="gym-pair" viewBox="-165 -48 1866 1120" fill="none" role="img" aria-label="A man and a woman standing side by side, both flexing their arms">
  <g stroke="currentColor" opacity=".12" stroke-width="5">
   <path d="M-108 366H1644M-108 700H1644M467-6V1030M1069-6V1030" stroke-dasharray="13 28"/>
@@ -6280,7 +6282,7 @@ const progressPhotos=(()=>{
    await video.play();if(active===cycle)$('[data-photo="capture"]').disabled=false;
   }catch{
    if(active!==cycle)return;
-   release();draw(phBack("Match pose")+'<p class="phNote">Live preview needs camera access. Allow it in your browser or use the regular camera without the overlay.</p>'+actions(false));
+   release();draw(phBack("Match pose")+'<p class="phNote">Live preview needs camera access. Allow it in '+(APP?"your iPhone’s Settings":"your browser")+' or use the regular camera without the overlay.</p>'+actions(false));
   }
  }
  async function capturePhoto(){
@@ -6303,7 +6305,7 @@ const progressPhotos=(()=>{
     A section of its own in the Hub that shares this gallery's rules: saved on this device, behind the photo PIN, covered when photos are hidden, never in backup codes.
     They have their own database, so an older version of the app can still open the photos. */
  const film=$("#photoFilm"),spinName=name.replace("photos","spins"),spins=(mode,run)=>store(mode,run,spinName);
- const spinNote='<p class="photo-info">'+ic("phone")+'<span>360 scans stay in this browser on this device, and only the pictures are kept, 6 to 8 MB a scan. Backup codes exclude them.</span></p>';
+ const spinNote='<p class="photo-info">'+ic("phone")+'<span>360 scans stay '+(APP?"on this iPhone":"in this browser on this device")+', and only the pictures are kept, 6 to 8 MB a scan. Backup codes exclude them.</span></p>';
  const spinArt=`<svg viewBox="-210 -30 1260 1130" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="15" stroke-linecap="round"><path opacity=".3" d="M96 905C-60 935-122 975-88 1010 -20 1078 214 1088 420 1088s440-10 508-78c34-35-28-75-184-105"/><path d="M96 905C-60 935-122 975-88 1010-52 1046 22 1066 120 1077M62 1022l62 55-70 45" transform="translate(0 -34)"/></g>${pairArt.match(/<path fill="currentColor"[^>]*>/)[0]}</svg>`;
  const spinBack=(title,to="spins",label="All scans")=>`<div class="photo-heading"><button class="photo-link" data-photo="${to}">${ic("left")}${label}</button><h2>${title}</h2></div>`;
  // Kept as plain bytes: Safari can refuse or lose Blobs kept in a database.
@@ -6457,7 +6459,7 @@ const progressPhotos=(()=>{
    await video.play();shape();if(active===cycle)$('[data-photo="spinGo"]').disabled=false;
   }catch{
    if(active!==cycle)return;
-   release();draw(spinBack("Film a turn")+`<p class="phNote">Filming here needs camera access. Allow it in your browser, or film yourself with your camera app and choose the video.</p>${phButton("spinPick","Use a video","img")}`);
+   release();draw(spinBack("Film a turn")+`<p class="phNote">Filming here needs camera access. Allow it in ${APP?"your iPhone’s Settings":"your browser"}, or film yourself with your camera app and choose the video.</p>${phButton("spinPick","Use a video","img")}`);
   }
  }
  function spinGo(button){
@@ -7292,6 +7294,7 @@ function openShareCard(session){
   const b=event.target.closest("[data-look]");if(!b)return;
   look=b.dataset.look;ls.set("gl-share",{...(ls.get("gl-share",{})||{}),[kind]:look});update();
  });
+ storyTo(copy,()=>file);
  select.onchange=()=>update();
  spot.oninput=()=>{typed=true;scPlaces.set(session.id,spot.value);clearTimeout(typing);typing=setTimeout(()=>{if(root.isConnected)update(true)},200)};
  spot.onkeydown=e=>{if(e.key==="Enter")spot.blur()};
@@ -7805,7 +7808,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=68,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=69,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -8804,6 +8807,8 @@ const APPQ=[
  ["How do I keep the screen on?",/\bscreen\b.*\b(on|awake|off)\b/,"In Settings, under Workouts, turn on Keep screen on. It works while a workout or cardio session is open, on phones that support it."],
  ["Where are my personal bests?",/\b(see|find|view|where|show)\b.*\b(personal bests?|pbs?|prs?)\b/,"Open Progress and look for Personal bests."]];
 const STARTER=["2,000 calories, two meals and a snack","Make me a vegan week","Give me 3 meals and 2 snacks","How much protein is in 150 g chicken?","Show today’s macros","What can I swap for chicken?","What’s for dinner?","Build my shopping list","I can train three days this week","How do I do a front squat?","What can I eat before training?","How long should I rest between sets?"];
+/* the iPhone app is already on the Home Screen */
+if(APP)APPQ.splice(APPQ.findIndex(f=>/Home Screen/.test(f[0])),1);
 const QLIB=[...new Set([...STARTER,...APPQ.map(f=>f[0]),...FAQ.map(f=>f[0]),...PG.map(g=>"How do I do "+(/^[aeiou]/i.test(g[0])?"an ":"a ")+g[0].toLowerCase()+"?")])];
 const AL={sirloin:"sirloin( steak)?",rump:"rump( steak)?",fillet:"fillet steak",thigh:"chicken thighs?",turkeymince:"turkey mince",eggwhite:"egg whites?",smokedsalmon:"smoked salmon",porkchop:"pork (loin )?chop",lamb:"lamb( leg steak)?",bakedbeans:"baked beans",greenbean:"green beans?",soyabean:"soya beans?",weet:"weetabix|wheat biscuits?",newpot:"new potatoes",fusilli:"fusilli( pasta)?",white:"long grain rice",whitebread:"white bread",darkchoc:"dark chocolate",skimmilk:"skimmed milk",wholemilk:"whole milk",stem:"tenderstem broccoli|tender stem broccoli|broccolini",pepper:"mixed peppers?|bell peppers?|peppers?",chicken:"chicken breast|chicken",rice:"basmati|white rice|rice",brown:"brown rice",sweet:"sweet potatoes|sweet potato",potato:"potatoes|potato",egg:"eggs?|boiled eggs?",bean:"kidney beans?",lentil:"lentils?",chickpea:"chickpeas?",whitebean:"white beans?|cannellini beans?",pasta:"pasta|spaghetti",greek:"greek (style )?yoghu?rt",yoghurt:"yoghu?rt|yogurt",beef:"beef|mince",peanut:"peanut butter",berry:"strawberr(y|ies)",blue:"blueberr(y|ies)",rasp:"raspberr(y|ies)",bread:"toast|bread",broc:"broccoli",avo:"avocado",soy:"soy(a)? milk",oil:"olive oil",cottage:"cottage cheese",pine:"pineapple",tom:"tinned tomatoes",tomato:"tomato(es)?",almonds:"almonds?",prawns:"shrimp|prawns?",mushroom:"mushrooms?",oats:"oats|porridge",onion:"onions?",carrot:"carrots?",banana:"bananas?",apple:"apples?",orange:"oranges?",peas:"peas",corn:"sweetcorn|corn"};
 const FD=MP.FD;
@@ -9213,7 +9218,7 @@ function setupDraw(){
  if(F.mode==="iv")h+=chips("fiv",IVS.map((p,i)=>[i,p[0]]))+`<div class="cv-g2">${st("work","Work",{unit:"sec",whole:1})}${st("rest","Recover",{unit:"sec",whole:1})}${st("rounds","Rounds",{whole:1})}${st("warm","Warm-up",{unit:"min",whole:1})}</div><p class="cap" id="cvTot"></p>`;
  const q=machine(F,F.act);
  if(q.length)h+=`<p class="lbl">Machine settings, if you know them</p><div class="cv-g2">${q.join("")}</div>${belt(F.act)?`<p class="cap">Set the belt speed and your distance is worked out from it.</p>`:""}`;
- if(K.outdoor(F.act)&&navigator.geolocation)h+=`<button type="button" class="pref-row cv-tog" role="switch" aria-checked="${CS.gps}" data-c="gps">${ic("pin")}<span class="pref-name">Track distance with GPS<small>Keep the screen on. iPhone stops GPS when it locks.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>${CS.gps?`<button type="button" class="pref-row cv-tog" role="switch" aria-checked="${mapping()}" data-c="map">${ic("route")}<span class="pref-name">Save a route map<small>Kept on this phone only. The streets come from OpenStreetMap.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}`;
+ if(K.outdoor(F.act)&&navigator.geolocation)h+=`<button type="button" class="pref-row cv-tog" role="switch" aria-checked="${CS.gps}" data-c="gps">${ic("pin")}<span class="pref-name">Track distance with GPS<small>${APP?"Keeps going with your phone locked.":"Keep the screen on. iPhone stops GPS when it locks."}</small></span><span class="pref-toggle" aria-hidden="true"></span></button>${CS.gps?`<button type="button" class="pref-row cv-tog" role="switch" aria-checked="${mapping()}" data-c="map">${ic("route")}<span class="pref-name">Save a route map<small>Kept on this phone only. The streets come from OpenStreetMap.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}`;
  $("#cvF").innerHTML=h;setupSync();
 }
 /* Changing a value updates the form in place, so a held stepper or a focused field stays put. */
@@ -9291,14 +9296,14 @@ function startClock(){
  clearTimeout(tick);counting=0;if(!L)return;flip=now();
  L.segs=[[now(),0]];if(L.gps)L.gps=K.gpsNew();wasPhase="";beatAt=-1;
  if(!saveLive())toast("Storage is full. Keep the app open until you finish");
- cue("work");say("Session started");renderLive();beat(true);keepAwake();
+ cue("work");say("Session started");renderLive();beat(true);keepAwake();board();
 }
 DO.startNow=()=>startClock();
 const goBack=v=>{if(v==="work"&&D)openWork();else show(v==="work"?"home":v)};
 DO.cancelStart=()=>{endLive();goBack(liveFrom)};
-function endLive(){clearTimeout(tick);counting=0;gpsOff();strapOff();L=null;ls.set(LK,null);keepAwake()}
-DO.pause=b=>{if(bounced(b)||!fresh()||!run())return;const t=secsNow();flip=now();L.segs.at(-1)[1]=flip;if(L.gps)L.gps={...K.gpsQuiet(L.gps,t),last:null,recent:[]};jot(t);gpsOff();saveLive();say("Paused");renderLive();beat(true);keepAwake()};
-DO.resume=b=>{if(bounced(b)||!fresh()||run())return;flip=now();L.segs.push([flip,0]);beatTime=0;saveLive();gpsOn();cue("tick");say("Resumed");renderLive();beat(true);keepAwake()};
+function endLive(){clearTimeout(tick);counting=0;gpsOff();strapOff();L=null;ls.set(LK,null);keepAwake();board()}
+DO.pause=b=>{if(bounced(b)||!fresh()||!run())return;const t=secsNow();flip=now();L.segs.at(-1)[1]=flip;if(L.gps)L.gps={...K.gpsQuiet(L.gps,t),last:null,recent:[]};jot(t);gpsOff();saveLive();say("Paused");renderLive();beat(true);keepAwake();board()};
+DO.resume=b=>{if(bounced(b)||!fresh()||run())return;flip=now();L.segs.push([flip,0]);beatTime=0;saveLive();gpsOn();cue("tick");say("Resumed");renderLive();beat(true);keepAwake();board()};
 DO.live=()=>{closeSheet();if(!L)return;if(view!=="clive")liveFrom=["work","home","cardio","plan"].includes(view)?view:"cardio";show("clive")};
 /* Skipping moves the plan on, not the clock. Skipped seconds never count as work, and a round cut before halfway isn’t a round done. */
 DO.skipPhase=()=>{if(!fresh()||!L.iv)return;const p=K.phaseAt(L.iv,secsNow()+L.skip);if(p.k==="done")return;if(L.sk[p.k]!==undefined)L.sk[p.k]+=p.left;if(p.k==="work"&&p.into<p.len/2)L.cut++;L.skip+=p.left;saveLive();beat(true);const q=K.phaseAt(L.iv,secsNow()+L.skip);if(run())cue(q.k==="work"?"work":q.k==="done"?"end":"rest")};
@@ -9325,23 +9330,24 @@ function gpsOn(){
  if(!L?.gps||watch!==null||!navigator.geolocation)return;
  watch=navigator.geolocation.watchPosition(p=>{
   if(!L?.gps||!run())return;
-  const c=p.coords,at=secsNow(),was=L.gps.d,t0=L.gps.recent.at(-1)?.[0]??at,cross=(step,f)=>{for(let k=Math.floor(was/step)+1;k*step<=L.gps.d;k++)f(k,K.round(t0+(at-t0)*(k*step-was)/Math.max(1,L.gps.d-was),1))},step=U()==="mi"?K.MI:1000;
+  const c=p.coords,at=p.late?K.elapsed(L,p.timestamp):secsNow(),was=L.gps.d,t0=L.gps.recent.at(-1)?.[0]??at,cross=(step,f)=>{for(let k=Math.floor(was/step)+1;k*step<=L.gps.d;k++)f(k,K.round(t0+(at-t0)*(k*step-was)/Math.max(1,L.gps.d-was),1))},step=U()==="mi"?K.MI:1000;
   const old=L.gps;L.gps=K.gpsStep(L.gps,{t:p.timestamp||now(),at,lat:c.latitude,lon:c.longitude,acc:c.accuracy,alt:c.altitude,altAcc:c.altitudeAccuracy??99},K.CAP[A(L.act).fam]);
   L.gps.lost=false;
   // The route is only the positions the distance was made from. A pause starts a new stretch, and so does a silence.
   if(mapping()&&L.gps.last&&L.gps.last!==old.last)L.trk=K.trackAdd(L.trk,L.gps.last,!old.last?" ":L.gps.gaps.length>old.gaps.length?L.gps.d>old.d?",":" ":"");
-  cross(step,(k,s)=>{const prev=L.laps.at(-1);if(!prev||(k*step>prev[0]&&s>prev[1])){L.laps.push([Math.round(k*step),s]);cue("tick");say(`${k} ${U()}, ${K.clock(s)}`)}});
+  cross(step,(k,s)=>{const prev=L.laps.at(-1);if(!prev||(k*step>prev[0]&&s>prev[1])){L.laps.push([Math.round(k*step),s]);if(!p.late)cue("tick");say(`${k} ${U()}, ${K.clock(s)}`)}});
   // The 1, 5 and 10 km bests need times at whole kilometres, whatever the splits are in.
   if(step!==1000)cross(1000,(k,s)=>{if(L.km.length===k-1&&s>(L.km.at(-1)||0))L.km.push(s)});
+  if(p.late&&at-(L.log.at(-1)?.[0]||0)>=60)jot(at);
  },e=>{
   if(e.code!==1)return;gpsOff();if(!L?.gps)return;
   // Some phones withdraw permission while they are locked. What was measured is kept, and the app asks again when it is back in view.
   if(L.gps.seen){if(!L.gps.lost)toast("Location stopped. Your distance so far is kept");L.gps.lost=true}else{L.gps=null;toast("Location is off. Add your distance when you finish")}
   saveLive();if(view==="clive"&&L?.segs.length)renderLive();
- },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+ },{enableHighAccuracy:true,maximumAge:0,timeout:30000,since:L.gps.seen||0,cap:K.CAP[A(L.act).fam]||8});
 }
 /* Back in view: a watch that went quiet behind a locked screen does not always wake up by itself, so start it again. */
-function gpsWake(){if(run()&&L.gps&&(watch===null||now()-L.gps.seen>5e3)){gpsOff();gpsOn()}}
+function gpsWake(){if(run()&&L.gps&&!(APP&&watch!==null)&&(watch===null||now()-L.gps.seen>5e3)){gpsOff();gpsOn()}}
 function gpsOff(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}}
 /* One way in for any live heart rate: a Bluetooth strap here, or a native app later. Readings more than 5 seconds apart leave a gap. */
 let beatTime=0;
@@ -9449,6 +9455,8 @@ function paint(t){
 const worked=t=>{const s=K.ivSplit(L.iv,t+L.skip);return {work:Math.max(0,s.work-L.sk.work),rest:Math.max(0,s.rest-L.sk.rest),done:Math.max(0,K.phaseAt(L.iv,t+L.skip).done-L.cut)}};
 const kindLine=()=>"Started "+new Date(L.segs[0][0]).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
 /* Runs once a second while moving, timed to the clock's own second. After a lock or a reload it redraws from wall time and skips missed cues. */
+/* The clock and distance on the Lock Screen, in the iPhone app. While the page is asleep the app goes on counting by the same rules. */
+function board(){if(!APP)return;const on=!!L?.segs.length,t=on?secsNow():0,d=on&&L.gps?liveDist(t):null;BPApp.tell("live",on?{on,title:L.n,elapsed:t,running:run(),target:planOf(),miles:U()==="mi",...(d?.src==="gps"?{metres:d.m}:{})}:{on:false})}
 function beat(snap=false){
  clearTimeout(tick);if(!L||!L.segs.length)return;
  const t=secsNow(),on=run();if(on)tick=setTimeout(beat,1000-(t*1000)%1000+15);
@@ -9457,14 +9465,14 @@ function beat(snap=false){
   if(key!==wasPhase){if(wasPhase!==""&&!snap&&p.into<3)cue(p.k==="work"?"work":p.k==="done"?"end":"rest");if(!snap||wasPhase==="")say(p.k==="done"?"All rounds done":PH[p.k]+(p.k==="work"?`, round ${p.round} of ${L.iv.rounds}`:""));wasPhase=key}
   else if(!snap&&p.k!=="done"&&p.left<=3.1&&p.left>.2){cue("tick");if(view==="clive"&&!reduced)$("#lvT")?.animate([{transform:"scale(1.09)"},{transform:"none"}],{duration:300,easing:"ease-out"})}
  }
- if(on&&(L.gps||L.hr)){const was=L.log.at(-1)?.[0]||0,end=planOf();if(t-was>=60||(end&&was<end&&t>=end))jot(t)}
+ if(on&&(L.gps||L.hr)&&!window.BPApp?.late){const was=L.log.at(-1)?.[0]||0,end=planOf();if(t-was>=60||(end&&was<end&&t>=end))jot(t)}
  const d=L.mode==="dist"?liveDist(t):null;
  if(on&&!L.hit&&((L.mode==="time"&&t>=L.secs)||(d&&d.m>=L.dist))){L.hit=true;saveLive();if(!snap&&(d||t-L.secs<4)){cue("end");say("Target reached");if(view!=="clive")toast(L.n+": target reached")}}
  if(view==="clive"&&!counting)paint(t);
  bar(t);
  // Saved every ten seconds, by one tab: the one with the GPS or the strap, or the one that saved last. A second open tab only takes over
  // when the first goes quiet. Its copy of the heart rate is always a little behind.
- if(on&&Math.floor(t/10)!==beatAt){beatAt=Math.floor(t/10);if(watch!==null||strap||wrote||now()-beatTime<15e3||now()-L.seen>15e3)saveLive()}
+ if(on&&Math.floor(t/10)!==beatAt){beatAt=Math.floor(t/10);if(watch!==null||strap||wrote||now()-beatTime<15e3||now()-L.seen>15e3)saveLive();if(!document.hidden)board()}
 }
 /* The strip under the header while a session is open and another screen is showing. */
 function bar(t){
@@ -9477,7 +9485,7 @@ function bar(t){
    not the line on top. Without a connection the line is still drawn, on a plain grid.
    Terms: https://operations.osmfoundation.org/policies/tiles/ (visible credit, nothing fetched ahead of time). To use another map
    company, change TILES. ---- */
-const TILES={url:t=>`https://tile.openstreetmap.org/${t.z}/${t.x}/${t.y}.png`,by:"© OpenStreetMap",terms:"https://www.openstreetmap.org/copyright"};
+const TILES={url:t=>`${APP?"tiles":"https://tile.openstreetmap.org"}/${t.z}/${t.x}/${t.y}.png`,by:"© OpenStreetMap",terms:"https://www.openstreetmap.org/copyright"};
 const MK="gl-map-",mapKey=id=>pk(MK+id),mapping=()=>CS.map===true;
 const mapIDs=()=>{const a=pk(MK),out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(a))out.push(k.slice(a.length))}}catch{}return out};
 const mapDrop=ids=>{for(const id of ids)try{localStorage.removeItem(mapKey(id))}catch{}};
@@ -10160,14 +10168,13 @@ function settings(choose,toggle){
 DO.todaySwitch=b=>{const on=!onToday();setAP({hide:on?AP.hide.filter(x=>x!=="cardio"):[...AP.hide,"cardio"]});if(on&&!used())set({seen:false});b.setAttribute("aria-checked",String(onToday()))};
 DO.csv=()=>{try{const u=URL.createObjectURL(new Blob(["\ufeff"+K.csv(C)],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="BothPlates-cardio.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch{toast("Couldn’t save")}};
 DO.health=()=>{
- const row=(i,n,s,t)=>`<div class="cv-row">${`<span class="cv-i">${ic(i)}</span>`}<span class="cv-tx"><b>${n}</b><small>${t}</small></span><em class="cv-st2${s?" on":""}">${s?"Ready":"Not yet"}</em></div>`,app=!!bridge();
- sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,"For outdoor sessions, while the screen is on.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Garmin and other watches</b><small>Bring in activity files, with splits and heart rate zones.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${row("strap","Live heart rate",canStrap(),(canStrap()?"Connect it from a live session: ":"This browser can’t use Bluetooth. Chrome on Android and computers can, with ")+"a chest strap, or a Garmin watch set to Broadcast Heart Rate.")}${row("cardio","Apple Health and Apple Watch",app,app?"Connected through the BothPlates app.":"A web app can’t read Apple Health or an Apple Watch. It needs a BothPlates iPhone app, and the import for it is built and waiting. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+ const row=(i,n,s,t)=>`<div class="cv-row">${`<span class="cv-i">${ic(i)}</span>`}<span class="cv-tx"><b>${n}</b><small>${t}</small></span><em class="cv-st2${s?" on":""}">${s?"Ready":"Not yet"}</em></div>`;
+ sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,APP?"For outdoor sessions, even with your phone locked.":"For outdoor sessions, while the screen is on.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Garmin and other watches</b><small>Bring in activity files, with splits and heart rate zones.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${row("strap","Live heart rate",canStrap(),APP?"Chest straps don’t connect to the iPhone app yet. Type it in, or let Apple Health bring it across afterwards.":(canStrap()?"Connect it from a live session: ":"This browser can’t use Bluetooth. Chrome on Android and computers can, with ")+"a chest strap, or a Garmin watch set to Broadcast Heart Rate.")}${APP?HK.rows():row("cardio","Apple Health and Apple Watch",false,"A web app can’t read Apple Health or an Apple Watch. The BothPlates iPhone app will. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
 };
 
-/* ---- the door for a future native app. Nothing on the web can open Apple Health, so this stays shut until an app hands over
-   workouts or heart rate (docs/cardio.md). Imports are checked like a backup, and duplicates are skipped. ---- */
-const bridge=()=>window.webkit?.messageHandlers?.bothplates;
-function native(type,data){try{bridge()?.postMessage({type,data})}catch{}}
+/* ---- Apple Health. Nothing on the web can open it, so this stays shut until the iPhone app hands over workouts or heart rate (docs/cardio.md).
+   Imports are checked like a backup, and duplicates are skipped. ---- */
+function native(type,data){if(APP)HK.out(type,data)}
 window.BothPlatesHealth={version:1,
  importWorkouts(list){const got=(Array.isArray(list)?list:[]).map(K.fromHealth).filter(Boolean);let n=0;if(!change(have=>{const m=K.merge(have,got);n=m.added.length;return m.list}))return {added:0,skipped:got.length-n,full:true};if(n)refresh();return {added:n,skipped:got.length-n}},
  heartRate:bpm=>heartRate(bpm,"device"),status:()=>({live:!!L,running:run(),sessions:C.length})};
@@ -11325,6 +11332,7 @@ async function nMedalShare(b){
   const f=nMedalFacts(b),mark=brandHeader.cloneNode(true);for(const p of mark.querySelectorAll("[fill]"))p.setAttribute("fill",p.getAttribute("fill").includes("--acc")?"#7eedff":"#ffffff");const logo=await nIm("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(mark)));if(!logo)throw Error();
   const c=CARDS.draw("medal",{medal:m,title:medalTitle(b),line:MEDALS[b.name].c,when:f.ts?new Date(f.ts).toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"}):""},logo),bl=await new Promise(r=>c.toBlob(r,"image/png"));if(!bl)throw Error();if(!root.isConnected)return;
   file=new File([bl],`BothPlates-${MEDALS[b.name].n}.png`,{type:"image/png"});url=URL.createObjectURL(file);art.src=url;art.hidden=false;$("#scStatus").textContent="";try{share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}))}catch(e){}save.hidden=!share.hidden;save.disabled=share.disabled=copy.disabled=false}catch(e){if(root.isConnected)$("#scStatus").textContent="Couldn’t make this card. Try again"}
+ storyTo(copy,()=>file);
  copy.onclick=async()=>{if(!file)return;try{await navigator.clipboard.write([new ClipboardItem({"image/png":file})]);toast("Copied. Paste it on your story")}catch(e){toast("Couldn’t copy. Use "+(share.hidden?"Save":"Share")+" instead")}};
  save.onclick=()=>{if(!file)return;const a=document.createElement("a");a.href=url;a.download=file.name;root.appendChild(a);a.click();a.remove()};
  share.onclick=async()=>{if(!file)return;try{await navigator.share({files:[file]})}catch(e){if(e.name!=="AbortError")toast("Couldn’t share. Use Copy instead")}}}
@@ -11678,10 +11686,62 @@ const REPORT=(()=>{
 const r0=renderSettings;renderSettings=(...a)=>{const r=r0(...a),B=$("#settingsBody"),row=(id,i,n,s)=>`<button type="button" class="pref-row" data-help="${id}">${ic(i)}<span class="pref-name">${n}<small>${s}</small></span>${ic("right")}</button>`;
  const up=B.querySelector("[data-pref=update]"),w=HOMEWARD.way(),end=up?up.closest(".pref-group"):B.querySelector("[data-pref=csvCopy]").closest(".pref-group");
  if(w&&up)up.insertAdjacentHTML("beforebegin",row("home","addHome",S.length+CV.count()&&w!=="android"?"Move to your Home Screen":"Add to Home Screen",w==="android"?"Opens full screen, like any other app":"So your browser can’t clear your log"));
- end.insertAdjacentHTML("afterend",`<p class="lbl">Help</p><div class="pref-group card">${row("report","flagIt","Report an issue","Something broken, confusing or missing")}</div>`);return r};
-$("#v-settings").addEventListener("click",e=>{const b=e.target.closest("[data-help]");if(!b)return;if(b.dataset.help==="home")HOMEWARD.open();else if(b.dataset.help==="report")REPORT.open()});
+ end.insertAdjacentHTML("afterend",`<p class="lbl">Help</p><div class="pref-group card">${row("report","flagIt","Report an issue","Something broken, confusing or missing")}${row("privacy","file","Privacy","What stays on your phone")}</div>`);return r};
+$("#v-settings").addEventListener("click",e=>{const b=e.target.closest("[data-help]");if(!b)return;if(b.dataset.help==="home")HOMEWARD.open();else if(b.dataset.help==="report")REPORT.open();else if(b.dataset.help==="privacy"){const u="https://t-onehundred.github.io/Gym-Log/privacy.html";if(APP)BPApp.tell("open",{url:u});else window.open(u,"_blank","noopener")}});
 }
 
+
+/* ==========================================================================
+   VERSION 69: INSIDE THE IPHONE APP
+   Everything here is quiet on the web. In the app it joins BothPlates to Apple Health, the Lock Screen and Instagram. ios/README.md has the other side.
+   ========================================================================== */
+/* Apple Health belongs to whoever owns the phone, so it is switched on for one profile at a time. */
+const HK=(()=>{
+ const TYPE={run:"running","tread-run":"running",trail:"running",sprint:"highIntensityIntervalTraining",walk:"walking","tread-walk":"walking","incline-walk":"walking",hike:"hiking",cycle:"cycling",bike:"cycling",spin:"cycling",assault:"cycling",row:"rowing",swim:"swimming",ellip:"elliptical",stair:"stairClimbing",hiit:"highIntensityIntervalTraining",skip:"jumpRope",skierg:"crossCountrySkiing"};
+ const st=()=>({in:false,out:false,at:0,gone:[],...(ls.get(pk("gl-health"),{})||{})}),put=x=>ls.set(pk("gl-health"),{...st(),...x});
+ let busy=false;
+ /* New workouts since last time, with three days' overlap because a watch can be late. Ones deleted here stay deleted. */
+ async function pull(loud){
+  const s=st();if(!APP||!s.in||busy||!ME())return 0;busy=true;const me=ME().id;
+  try{const r=await BPApp.call("health.workouts",{since:s.at?s.at-3*864e5:0});if(ME()?.id!==me)return 0;
+   const gone=new Set(s.gone),got=window.BothPlatesHealth.importWorkouts((r?.list||[]).filter(w=>!gone.has(w.uuid)));if(!got.full)put({at:Date.now()});
+   if(got.added)toast(`${got.added} workout${got.added===1?"":"s"} from Apple Health`);else if(loud)toast(r?.list?.length?"Apple Health is up to date":"Nothing new in Apple Health");return got.added}
+  catch(e){return 0}finally{busy=false}}
+ function out(type,x){
+  if(type==="deleted"){const id=String(x?.id||"");if(id.startsWith("h-")){put({gone:[...st().gone,id.slice(2)].slice(-400)});return}if(st().out)BPApp.tell("health.delete",{id});return}
+  /* what came from Health or a watch file is there already, or will be */
+  if(type!=="saved"||!st().out||!x||!["live","log"].includes(x.src))return;
+  BPApp.tell("health.save",{id:x.id,type:TYPE[x.act]||"mixedCardio",start:x.start,end:x.ts,distance:x.dist||0,energy:x.kcal||0,indoor:!["run","walk","hike","cycle","trail"].includes(x.act)})}
+ const lifted=(id,start,end)=>{if(APP&&st().out&&end>start)BPApp.tell("health.save",{id,type:"traditionalStrengthTraining",start,end})};
+ const sw=(k,t,s)=>`<button type="button" class="pref-row" role="switch" aria-checked="${st()[k]}" data-c="hk${k}">${ic("cardio")}<span class="pref-name">${t}<small>${s}</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`;
+ const rows=()=>{const s=st();return s.in||s.out?`<div class="pref-group card" id="hkBox" style="margin:6px 0">${sw("in","Bring in cardio","From Apple Watch and other apps, up to 90 days back.")}${sw("out","Save to Apple Health","Your lifting and cardio, when you finish.")}</div>`:
+  `<div class="cv-row" id="hkBox"><span class="cv-i">${ic("cardio")}</span><span class="cv-tx"><b>Apple Health and Apple Watch</b><small>Brings in your cardio and saves your sessions. You choose what’s shared.</small></span><button type="button" class="cv-go ghost" data-c="hkGo">Connect</button></div>`};
+ const redraw=()=>{const b=$("#hkBox");if(b)b.outerHTML=rows()};
+ if(APP){
+  const DO=CV.n.DO,flip=async k=>{const on=!st()[k];if(on&&!(await BPApp.call("health.connect"))?.ok){toast("Couldn’t reach Apple Health");return}put({[k]:on,...(k==="in"&&on?{at:0}:{})});redraw();if(k==="in"&&on)pull(true)};
+  DO.hkGo=async b=>{b.disabled=true;const r=await BPApp.call("health.connect").catch(()=>null);if(!r?.ok){b.disabled=false;toast("Couldn’t reach Apple Health");return}put({in:true,out:true,at:0});redraw();pull(true)};
+  DO.hkin=()=>flip("in");DO.hkout=()=>flip("out");
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(pull,1200)});setTimeout(pull,3500);
+  const c0=commitDraft;commitDraft=end=>{const from=+D?.start,r=c0(end);if(r&&from)lifted(r.id,from,Math.max(from+6e4,from+r.sess.mins*6e4));return r};
+  const d0=delSess;delSess=async id=>{const was=S.some(s=>String(s.id)===id),r=await d0(id);if(was&&st().out)BPApp.tell("health.delete",{id});return r};
+ }
+ return {rows,out,pull,st,TYPE};
+})();
+/* The rest timer, on the Lock Screen and as an alert when the phone is away. */
+if(APP){
+ const next=()=>{try{if(!D||!SL[cur])return"";const now=eid(SL[cur].id),left=k=>{const x=D.ex[k];if(!x)return 1;for(let i=0;i<x.n;i++)if(!x.s[i]?.done)return i+1;return 0};let i=cur,k=now,n=left(k);while(!n&&++i<SL.length){if(SL[i].cx)continue;k=eid(SL[i].id);n=left(k)}
+  if(!n)return"That was the last one.";const x=D.ex[k],p=x?.s?.[n-1]||{};return`${getE(k).n}, set ${n}${x?.n?` of ${x.n}`:""}${+numW(p.w)>0&&+p.r>0?`. ${fw(numW(p.w))} kg × ${p.r}`:""}`}catch(e){return""}};
+ /* told: the end the app was last given. The plus and minus buttons move it without starting a new timer. */
+ let told=0;const same=()=>{if(T){if(Math.abs(T.end-told)>900){told=T.end;BPApp.tell("rest",{end:T.end,total:T.total,next:next(),sound:prefs.sound!==false})}}else if(told){told=0;BPApp.tell("rest",{end:0})}};
+ const a0=startTimer,z0=stopTimer;startTimer=sec=>{a0(sec);setTimeout(same,60)};stopTimer=()=>{z0();same()};setInterval(same,1000);
+}
+/* One tap to a story, as a sticker on a photo they pick. Only where the app can open Instagram. */
+function storyTo(copy,get){
+ if(!APP||!BPApp.instagram)return;const b=document.createElement("button");b.type="button";b.id="scStory";b.className="red";b.textContent="Instagram";copy.className="";copy.after(b);
+ const same=()=>{b.disabled=copy.disabled};same();new MutationObserver(same).observe(copy,{attributes:true,attributeFilter:["disabled"]});
+ b.onclick=async()=>{const f=get();if(!f)return;const r=await BPApp.story(f).catch(()=>"failed");if(r==="failed"||r==="none")toast("Couldn’t open Instagram. Use Copy instead")}}
+if(APP){const r0=renderSettings;renderSettings=(...a)=>{const r=r0(...a),n=$("#settingsBody .ndev span");if(n)n.lastChild.textContent=n.lastChild.textContent.replace(", from the Home Screen","");
+ const p=document.createElement("p");p.className="photo-info";p.innerHTML=`${ic("check")}<span><b>BothPlates ${esc(BPApp.version)}</b><br>Build ${esc(BPApp.build)}, page ${BUILD}</span>`;$("#settingsBody").append(p);return r}}
 
 /* ==========================================================================
    VERSION 66: THE ONE AGAINST ONE ROUND

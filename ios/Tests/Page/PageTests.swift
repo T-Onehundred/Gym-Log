@@ -1,0 +1,99 @@
+import CoreLocation
+import UIKit
+import WebKit
+import XCTest
+@testable import BothPlates
+
+/// Runs inside the app, against the real page in a real iPhone web view.
+@MainActor
+final class PageTests: XCTestCase {
+    private var web: WKWebView!
+
+    override func setUp() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        web = try XCTUnwrap((scene.windows.first?.rootViewController as? WebViewController)?.web)
+        try await until("the page is ready") { try await self.yes("return !!document.querySelector('#app')&&typeof renderHome==='function'&&!!localStorage.getItem('gym.profiles')") }
+    }
+
+    private func js(_ code: String) async throws -> Any? { try await web.callAsyncJavaScript(code, arguments: [:], in: nil, contentWorld: .page) }
+    private func yes(_ code: String) async throws -> Bool { (try await js(code) as? Bool) == true }
+    private func until(_ what: String, _ seconds: Double = 25, _ check: () async throws -> Bool) async throws {
+        let end = Date().addingTimeInterval(seconds)
+        while Date() < end { if (try? await check()) == true { return }; try await Task.sleep(for: .milliseconds(200)) }
+        XCTFail("waited too long until \(what)")
+    }
+
+    func testThePageStartsCleanly() async throws {
+        try await Task.sleep(for: .seconds(4))
+        let errors = try await js("return JSON.stringify(window.nErr)") as? String
+        XCTAssertEqual(errors, "[]")
+        let home = try await js("return document.querySelector('#app').dataset.view") as? String
+        XCTAssertEqual(home, "home")
+        let runs = try await yes("return !!window.BPApp&&nDevice.home&&location.protocol==='bothplates:'")
+        XCTAssertTrue(runs)
+    }
+
+    func testEverythingAnIPhoneWebViewCanLeaveOutIsThere() async throws {
+        let have = try await js("""
+        const gl=document.createElement('canvas').getContext('webgl');
+        const db=await new Promise((ok,no)=>{const r=indexedDB.open('probe',1);r.onsuccess=()=>{r.result.close();ok(true)};r.onerror=()=>ok(false)});
+        await document.fonts.load('italic 800 20px "Barlow Condensed"');
+        const pic=await new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='night-ice/bench.webp'});
+        const places=await fetch('cards/places.txt').then(r=>r.ok&&r.text()).then(t=>t.length>1000).catch(()=>false);
+        const worker=await new Promise(ok=>{try{const w=new Worker(URL.createObjectURL(new Blob(['postMessage(1)'])));w.onmessage=()=>ok(true);w.onerror=()=>ok(false)}catch(e){ok(false)}setTimeout(()=>ok(false),4000)});
+        return {secure:isSecureContext,crypto:!!crypto.subtle,camera:!!navigator.mediaDevices?.getUserMedia,gl:!!gl,db,font:document.fonts.check('italic 800 20px "Barlow Condensed"'),pic,places,worker};
+        """) as? [String: Any]
+        for (name, value) in try XCTUnwrap(have) { XCTAssertEqual(value as? Bool, true, name) }
+    }
+
+    func testNothingOutsideTheAppCanBeLoaded() async throws {
+        let blocked = try await yes("return await fetch('https://example.com/').then(()=>false,()=>true)")
+        XCTAssertTrue(blocked)
+        let outside = try await yes("return await fetch('../Info.plist').then(r=>!r.ok,()=>true)")
+        XCTAssertTrue(outside)
+    }
+
+    func testTheSafeAreaReachesThePage() async throws {
+        let top = try await js("const d=document.createElement('div');d.style.cssText='position:fixed;height:env(safe-area-inset-top)';document.body.append(d);const h=d.getBoundingClientRect().height;d.remove();return h") as? Double
+        XCTAssertGreaterThan(top ?? 0, 15)
+        let full = try await js("return innerHeight") as? Double
+        XCTAssertEqual(full ?? 0, Double(web.window?.bounds.height ?? 0), accuracy: 1)
+    }
+
+    func testCopyReachesTheRealClipboard() async throws {
+        _ = try await js("await navigator.clipboard.writeText('from the page')")
+        XCTAssertEqual(UIPasteboard.general.string, "from the page")
+        _ = try await js("const c=document.createElement('canvas');c.width=c.height=8;const b=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})])")
+        XCTAssertNotNil(UIPasteboard.general.data(forPasteboardType: "public.png"))
+    }
+
+    func testALostLogComesBack() async throws {
+        _ = try await js("localStorage.setItem('probe',String(Date.now()))")
+        try await until("the second copy is written") { Vault().get()?.contains("\"probe\"") == true }
+        let before = try await js("return JSON.parse(localStorage['p.preview.gl-sessions']).length") as? Int
+        _ = try? await js("sessionStorage.removeItem('bp.vault');for(const k of Object.keys(localStorage))delete localStorage[k];location.reload()")
+        try await until("the log is back") { (try await self.js("return JSON.parse(localStorage['p.preview.gl-sessions']||'[]').length") as? Int) == before }
+        XCTAssertGreaterThan(before ?? 0, 40)
+    }
+
+    func testTheLockScreenDistanceFollowsThePagesRules() {
+        var ruler = Ruler(), far = Ruler()
+        ruler.cap = 7
+        let start = Date()
+        func at(_ metres: Double, _ seconds: Double, accuracy: Double = 6) -> CLLocation { CLLocation(coordinate: .init(latitude: -31.95 + metres / 111_195, longitude: 115.86), altitude: 0, horizontalAccuracy: accuracy, verticalAccuracy: 5, timestamp: start.addingTimeInterval(seconds)) }
+        for i in 0...300 { ruler.add(at(Double(i) * 3, Double(i))) }
+        XCTAssertEqual(ruler.metres, 900, accuracy: 9)
+        ruler.add(at(5000, 301))
+        XCTAssertEqual(ruler.metres, 900, accuracy: 9, "a jump is not a run")
+        for i in 0...60 { far.add(at(Double(i % 2), Double(i))) }
+        XCTAssertEqual(far.metres, 0, "standing still goes nowhere")
+        far.add(at(400, 90, accuracy: 80))
+        XCTAssertEqual(far.metres, 0, "a poor fix is left out")
+    }
+
+    func testAStoryPhotoFillsTheScreen() throws {
+        let photo = UIGraphicsImageRenderer(size: CGSize(width: 800, height: 600)).image { UIColor.red.setFill(); $0.fill(CGRect(x: 0, y: 0, width: 800, height: 600)) }
+        let made = try XCTUnwrap(UIImage(data: try XCTUnwrap(Sharing.fill(photo))))
+        XCTAssertEqual(made.size, CGSize(width: 1080, height: 1920))
+    }
+}

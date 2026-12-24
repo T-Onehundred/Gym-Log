@@ -1,0 +1,75 @@
+name: iPhone app
+# Builds the iPhone app on a Mac at GitHub and uses it on a simulated iPhone. Nothing here needs an Apple account.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, iphone-app]
+    paths: ["ios/**", "index.html", ".github/workflows/iphone.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 50
+    defaults: {run: {working-directory: ios}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          xcodebuild -version
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          xcodegen
+      - name: Pick a phone
+        run: |
+          xcrun simctl list devices available | grep -E "^--|iPhone" | tail -30
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys,re
+          d=json.load(sys.stdin)['devices'];best=[]
+          for r,l in d.items():
+              v=re.search(r'iOS-(\d+)-(\d+)',r)
+              if v:
+                  for x in l:
+                      if 'Pro Max' in x['name']: best.append((int(v[1]),int(v[2]),x['name'],x['udid']))
+          best.sort();print(best[-1][3])")
+          echo "PHONE=$ID" >> $GITHUB_ENV
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build CODE_SIGN_IDENTITY=- 2>&1 | tee build.log | grep -E "error:|warning: .*ios/|BUILD|\*\*" | head -80
+      - name: The page inside the app
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:PageTests -resultBundlePath build/page.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -80
+      - name: Using it like a person
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
+      - name: A release build, the way the App Store gets it
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          xcodebuild build -project BothPlates.xcodeproj -scheme BothPlates -configuration Release -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*ios/|BUILD|\*\*" | head -40
+          A=build/Build/Products/Release-iphoneos/BothPlates.app
+          du -sh $A; ls $A $A/web $A/PlugIns; test ! -e $A/sample.js; plutil -p $A/Info.plist | head -80
+      - name: Pictures
+        if: always()
+        run: |
+          mkdir -p shots && xcrun xcresulttool export attachments --path build/flow.xcresult --output-path shots || true
+          python3 - <<'P'
+          import json,os
+          p='shots/manifest.json'
+          if os.path.exists(p):
+              for t in json.load(open(p)):
+                  for a in t.get('attachments',[]):
+                      n=a['suggestedHumanReadableName'].rsplit('_',2)[0].replace(' ','-');e=os.path.splitext(a['exportedFileName'])[1]
+                      os.rename('shots/'+a['exportedFileName'],f'shots/{n}{e}')
+          P
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: pictures, path: ios/shots, if-no-files-found: ignore, retention-days: 14}
