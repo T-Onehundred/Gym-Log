@@ -28,7 +28,9 @@ After a workout, tap **Share workout**, or open any session in History. Small se
 - **Gym:** Plate (everything you lifted, a light for each set), Bar (your best lift, loaded with the plates it takes), Session and Week.
 - **Cardio:** Map (the outline of your route, for GPS sessions with route maps on), Track (a line of light for each lap), Speed, Strip and Time.
 
-Cards are drawn on the phone. They never show notes, heart rate, body weight or where you were: the Map card has no streets or place names.
+Cards are drawn on the phone. They never show notes, heart rate or body weight. The Map card has no streets. It names the town in the corner, which you can change or clear under **Place**.
+
+Town names come from [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), towns of 10,000 people or more.
 
 ## Customise navigation
 

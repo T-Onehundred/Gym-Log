@@ -36,12 +36,17 @@ test("Every card on the list can be drawn, and nothing else is left over",()=>{
  const cards=between("const CARDS=(()=>{","\nfunction shareWeek("),list=require("node:vm").runInNewContext("("+/const LIST=(\{.*\});/.exec(cards)[1]+")"),names=[...cards.matchAll(/^  (\w+)\(d(?:,logo)?\)\{$/gm)].map(m=>m[1]);
  assert.deepEqual([...list.gym,...list.cardio].map(([k])=>k).sort(),names.sort());assert.equal(list.gym.length,4);assert.equal(list.cardio.length,5);
 });
-test("The Map card gets a shape, never a place",()=>{
+test("The Map card gets a shape, never a position",()=>{
  const start=[-31.95432,115.85791],R=[{joined:false,p:Array.from({length:60},(_,i)=>[start[0]+.004*Math.sin(i/59*6.283),start[1]+.009*(1-Math.cos(i/59*6.283))])}];
  const {shape,at}=require("node:vm").runInNewContext("const K={routeLen:()=>3000};"+between("function routeShape(","const SHARE_TOP=")+"({shape:routeShape,at:routeShape("+JSON.stringify(R)+",3)})");
  const far=JSON.parse(JSON.stringify(R).replace(/-31\./g,"-31.").replace(/115\./g,"12."));
  assert(at.lines.flat().every(([x,y])=>x>=0&&x<=1&&y>=0&&y<=1));assert(!/115\.|31\.9/.test(JSON.stringify(at)));assert.deepEqual(Object.keys(at).sort(),["h","lines","units","w"]);
  assert.equal(JSON.stringify(shape(far,3).lines[0].map(p=>p.map(v=>v.toFixed(6)))),JSON.stringify(at.lines[0].map(p=>p.map(v=>v.toFixed(6)))),"the same run anywhere on that line gives the same card");
+});
+test("The town in the corner is found on the phone, and nothing is made up",()=>{
+ const list=require("node:fs").readFileSync(require("node:path").join(__dirname,"../cards/places.txt"),"utf8"),at=require("node:vm").runInNewContext("("+between("function townAt(","let towns=null;")+")");
+ for(const [name,...p] of [["Perth",-31.96,115.84],["Perth",-31.745,115.766],["Mandurah",-32.53,115.72],["London",51.507,-.165],["Watford",51.656,-.39],["Suva",-18.14,178.44],["",-25,125],["",0,-140]])assert.equal(at(list,p),name,p.join());
+ assert.equal(at("",[-31.96,115.84]),"");const find=between("async function placeOf(","const SHARE_TOP=");assert.deepEqual([...find.matchAll(/fetch\(([^)]*)\)/g)].map(m=>m[1]),['"cards/places.txt"'],"the only thing asked for is the list");
 });
 test("A cardio card keeps heart rate, weight, notes and positions out",()=>{
  const card=between("function card(s){","\n}\n");for(const k of ["s.hr","s.kcal","s.note","s.wt","s.ts","lat","lon"])assert(!card.includes(k),k);

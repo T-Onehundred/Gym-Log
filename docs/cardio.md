@@ -79,7 +79,7 @@ After an outdoor GPS session, the summary shows the route on a street map with t
 
 **Off until chosen.** Turning GPS on shows a second switch, **Save a route map**, already on. Anyone who had GPS on before maps existed keeps it off until they turn it on. With it off, no positions are recorded and no map server is contacted. **Settings → Cardio → Route maps** turns it off again and offers to delete the saved maps.
 
-**Where it is kept.** Each route has its own key on the phone, a few hundred bytes to a few kilobytes. It is left out of the session record, backup codes and the CSV, because a route shows where someone lives. The **Map** share card draws only its shape, scaled to fit, with no streets, names or position. Deleting a session or a profile deletes its maps. Moving to a new phone with a backup code brings the sessions but not their maps.
+**Where it is kept.** Each route has its own key on the phone, a few hundred bytes to a few kilobytes. It is left out of the session record, backup codes and the CSV, because a route shows where someone lives. The **Map** share card draws only its shape, scaled to fit, with no streets. The town in its corner is worked out on the phone from a list (`cards/places.txt`, from GeoNames), so the position is never sent anywhere, and it can be changed or cleared. Deleting a session or a profile deletes its maps. Moving to a new phone with a backup code brings the sessions but not their maps.
 
 **What the line shows.** Only positions that counted towards the distance. A dashed line joins the ends of a pause or a stretch with no GPS signal. If a session is cut short before saving, the map is cut at the same point. Sessions from before this feature have no map, because their routes were never kept.
 

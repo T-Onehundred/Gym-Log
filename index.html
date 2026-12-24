@@ -772,8 +772,9 @@ button.wp:active{transform:scale(.94)}
 .scOpts button{flex:1 1 0;min-width:0;min-height:44px;padding:0;border-radius:12px;color:var(--mute);font-weight:700;font-size:clamp(14px,3.9vw,16px)}
 .scOpts [aria-pressed=true]{background:var(--s3);color:var(--ink);box-shadow:var(--sh-btn)}
 #shareStudio .scHint{margin:14px 2px 16px;color:var(--mute);font-size:14px;text-align:center}
-#scChoice{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;margin-top:6px;color:var(--mute);font-size:14px}
-#scChoice select{max-width:66%;font-size:16px;background:var(--s2);color:var(--ink);border:0;border-radius:9px;padding:8px}
+#scChoice,#scPlace{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;margin-top:6px;color:var(--mute);font-size:14px}
+#scChoice select,#scPlace input{width:66%;min-width:0;font:inherit;font-size:16px;background:var(--s2);color:var(--ink);border:0;border-radius:9px;padding:8px 10px;min-height:44px}
+#scPlace input::placeholder{color:var(--mute)}
 #shareStudio .sb{margin:0}
 #shareStudio .sb button:disabled{opacity:.45}
 
@@ -6834,7 +6835,7 @@ const CARDS=(()=>{
  const width=(g,s,size,face)=>{g.font=font(size,face);return g.measureText(s).width};
  function type(g,s,x,y,size,color,{face="big",max=2e3,align="left",min=.55}={}){
   s=String(s);g.font=font(size,face);let w=g.measureText(s).width;
-  if(w>max){size=Math.max(size*min,size*max/w);g.font=font(size,face);const c=Array.from(s);while(c.length>2&&(w=g.measureText(s).width)>max){c.pop();s=c.join("").trimEnd()+"…"}}
+  if(w>max){size=Math.max(size*min,size*max/w);g.font=font(size,face);w=g.measureText(s).width;const c=Array.from(s);while(c.length>2&&w>max+1){c.pop();s=c.join("").trimEnd()+"…";w=g.measureText(s).width}}
   g.textAlign=align;g.fillStyle=color;g.fillText(s,x,y);return w;
  }
  /* a figure and its unit on one line: 5:12 /km */
@@ -6906,8 +6907,8 @@ const CARDS=(()=>{
    W.days.forEach((on,i)=>{const r=54,x=138+i*134,y=346,t=i===W.at,p=round(x,y,r);if(on){lit(g,()=>{g.fillStyle=t?ICE:"rgba(59,161,255,.92)";g.fill(p)},t?40:18);g.strokeStyle=t?"#fff":"rgba(190,235,255,.9)"}else{g.fillStyle="rgba(4,14,36,.35)";g.fill(p);g.strokeStyle="rgba(190,225,250,.50)"}g.lineWidth=3;g.stroke(p);type(g,"MTWTFSS"[i],x-2,y+21,60,on?t?"#04142e":"#fff":"rgba(225,240,250,.72)",{align:"center"})});return g;
   },
   /* ---- cardio ---- */
-  /* the way you went, as one line of light: a ring where you started, a lamp where you finished and a dot at each km or mile. Only the shape is drawn, with
-     no streets, names or place, because a real map would show people where you live */
+  /* the way you went, as one line of light: a ring where you started, a lamp where you finished and a dot at each km or mile. Only the shape is drawn,
+     with no streets, because a real map would show people where you live. The town goes in the corner unless you clear it */
   map(d,logo){
    const R=d.route,k=Math.min(690/R.w,540/R.h),rw=R.w*k,rh=R.h*k,h=Math.max(230,rh),top=148,H=top+h+252,g=canvas(900,H),p=rounded(34,30,832,H-60,64),ox=450-rw/2,oy=top+(h-rh)/2,L=R.lines.map(l=>l.map(([x,y])=>[ox+x*k,oy+y*k]));pane(g,p,[34,30,832,H-60]);
    g.save();g.clip(p);g.strokeStyle="rgba(150,215,255,.10)";g.lineWidth=2;g.beginPath();for(let x=138;x<866;x+=104){g.moveTo(x,30);g.lineTo(x,H-30)}for(let y=134;y<H-30;y+=104){g.moveTo(34,y);g.lineTo(866,y)}g.stroke();g.restore();
@@ -6918,7 +6919,9 @@ const CARDS=(()=>{
    const spot=m=>{const s=S.find(s=>s[2]+s[3]>=m)||S.at(-1),t=clamp((m-s[2])/s[3],0,1);return [mix(s[0][0],s[1][0],t),mix(s[0][1],s[1][1],t)]},dot=(x,y,r,c,w,e)=>{const o=round(x,y,r);g.fillStyle=c;g.fill(o);g.lineWidth=w;g.strokeStyle=e;g.stroke(o)},units=Math.floor(R.units-.05);
    const used=[L[0][0],L.at(-1).at(-1)];if(units<=16)for(let i=1;i<=units;i++){const q=spot(len*i/R.units);if(used.every(u=>Math.hypot(u[0]-q[0],u[1]-q[1])>34)){used.push(q);dot(...q,8,"#fff",4,"rgba(4,26,78,.95)")}}
    dot(...L[0][0],15,"rgba(4,20,60,.95)",6,"#fff");const e=L.at(-1).at(-1);lamp(g,...e,86);dot(...e,11,"#fff",0,"#fff");
-   g.drawImage(logo,342,66,216,46.3);ink(g,()=>facts(g,[d.hero2,[d.clock,""]],450,H-86,154,742,.44));return g;
+   /* the place sits small in the top right corner, with the logo across from it */
+   if(d.place){g.drawImage(logo,82,68,216,46.3);ink(g,()=>{const x=772-type(g,d.place,800,106,44,WHITE,{face:"text",align:"right",max:330,min:.72}),y=82,q=new Path2D(`M${x} ${y+25}C${x-4} ${y+17} ${x-13} ${y+9} ${x-13} ${y}a13 13 0 1 1 26 0C${x+13} ${y+9} ${x+4} ${y+17} ${x} ${y+25}Z`);q.addPath(round(x,y,4.8));g.fillStyle=ICE;g.fill(q,"evenodd")},10,.6)}
+   else g.drawImage(logo,342,66,216,46.3);ink(g,()=>facts(g,[d.hero2,[d.clock,""]],450,H-86,154,742,.44));return g;
   },
   /* a running track seen from the stand: each line of light is a lap, and the lamp is where you stopped */
   track(d,logo){
@@ -6977,6 +6980,8 @@ function shareWeek(ts){
 function shareGear(l){
  const e={...(getE(l.id)||{}),id:l.id,n:l.name},kind=nKind(e);return {...l,kind,plates:kind==="db"?[]:nLoad(Math.max(0,(l.w-(kind==="bar"?pbFor(e)||0:0))/2)).slice(0,8)};
 }
+/* places typed over the town, until the app is closed */
+const scPlaces=new Map();
 function openShareCard(session){
  if(!session)return;
  const data=session.act?CV.card(session):cardData(session),kind=data.cardio?"cardio":"gym";
@@ -6988,32 +6993,36 @@ function openShareCard(session){
  <div class="scFrame ${kind}"><img id="scArt" alt="Your card, on a photo"><span id="scStatus" role="status">Making your card…</span></div>
  <div class="scOpts scStyles" role="group" aria-label="Card">${looks.map(([k,n])=>`<button type="button" data-look="${k}">${k==="speed"?data.speed.name:n}</button>`).join("")}</div>
  <label id="scChoice" hidden>Which best<select>${best.map((l,i)=>'<option value="'+i+'">'+esc(l.name)+'</option>').join("")}</select></label>
+ <label id="scPlace" hidden>Place<input type="text" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Leave empty to hide"></label>
  <p class="scHint" id="scHint"></p>
  <div class="sb"><button type="button" id="scSave" disabled>Save</button><button type="button" id="scShare" hidden disabled>Share</button><button type="button" id="scCopy" class="red" disabled>Copy</button></div>
  </div>`);
- const root=$("#shareStudio"),art=$("#scArt"),status=$("#scStatus"),save=$("#scSave"),share=$("#scShare"),copy=$("#scCopy"),choice=$("#scChoice"),select=choice.querySelector("select"),kept=ls.get("gl-share",{})||{},canCopy=!!(navigator.clipboard?.write&&window.ClipboardItem);
+ const root=$("#shareStudio"),art=$("#scArt"),status=$("#scStatus"),save=$("#scSave"),share=$("#scShare"),copy=$("#scCopy"),choice=$("#scChoice"),select=choice.querySelector("select"),place=$("#scPlace"),spot=place.querySelector("input"),kept=ls.get("gl-share",{})||{},canCopy=!!(navigator.clipboard?.write&&window.ClipboardItem);
  copy.hidden=!canCopy;if(!canCopy)save.className=share.className="red";$("#scHint").textContent=canCopy?"See-through. Copy it, then paste it on your story.":"See-through, to go on top of your own photo.";
  // a new best opens on the bar and a route on the map; otherwise the card you used last
  let look=data.records.length?"bar":data.route&&!kept[kind]?"map":looks.some(([k])=>k===kept[kind])?kept[kind]:looks[0][0],revision=0,file=null,url="";
  const load=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src});
  const mark=brandHeader.cloneNode(true);for(const part of mark.querySelectorAll("[fill]"))part.setAttribute("fill",part.getAttribute("fill").includes("--acc")?"#7eedff":"#ffffff");
  const ready=Promise.all([load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(mark))),...['italic 800','700'].map(w=>document.fonts.load(w+' 32px "Barlow Condensed"'))]);
+ // the town fills itself in, unless you have already typed something
+ let typed=scPlaces.has(session.id),typing=0;spot.value=scPlaces.get(session.id)||"";
+ const placed=!data.route||typed?Promise.resolve():Promise.race([CV.placeOf(session).catch(()=>""),new Promise(r=>setTimeout(r,2500))]).then(n=>{if(n&&!typed)spot.value=n});
  function release(){if(url)URL.revokeObjectURL(url);url="";file=null}
  function dispose(){revision++;release();art.removeAttribute("src");observer.disconnect()}
  const observer=new MutationObserver(()=>{if(!root.isConnected||$("#sheet").classList.contains("hide"))dispose()});
  observer.observe($("#sheet"),{attributes:true,attributeFilter:["class"]});observer.observe($("#sheetIn"),{childList:true});
- async function update(){
+ async function update(quiet){
   const id=++revision,style=look;
   root.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.look===look)));
   choice.hidden=look!=="bar"||best.length<2;
-  release();save.disabled=share.disabled=copy.disabled=true;art.hidden=true;status.textContent="Making your card…";
+  place.hidden=look!=="map";save.disabled=share.disabled=copy.disabled=true;if(quiet!==true){release();art.hidden=true;status.textContent="Making your card…"}
   try{
-   const [logo]=await ready;if(id!==revision)return;
-   const canvas=CARDS.draw(style,style==="bar"?{...data,top:shareGear(best[+select.value||0])}:data,logo),blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+   const [logo]=await ready;if(style==="map")await placed;if(id!==revision)return;
+   const canvas=CARDS.draw(style,style==="bar"?{...data,top:shareGear(best[+select.value||0])}:style==="map"?{...data,place:spot.value.trim()}:data,logo),blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
    canvas.width=canvas.height=1;
    if(id!==revision)return;
    if(!blob)throw Error();
-   file=new File([blob],"BothPlates-"+style+".png",{type:"image/png"});
+   release();file=new File([blob],"BothPlates-"+style+".png",{type:"image/png"});
    url=URL.createObjectURL(file);art.src=url;art.hidden=false;status.textContent="";
    share.hidden=true;try{share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}))}catch{}
    save.hidden=!share.hidden;save.disabled=share.disabled=copy.disabled=false;
@@ -7023,7 +7032,9 @@ function openShareCard(session){
   const b=event.target.closest("[data-look]");if(!b)return;
   look=b.dataset.look;ls.set("gl-share",{...(ls.get("gl-share",{})||{}),[kind]:look});update();
  });
- select.onchange=update;
+ select.onchange=()=>update();
+ spot.oninput=()=>{typed=true;scPlaces.set(session.id,spot.value);clearTimeout(typing);typing=setTimeout(()=>{if(root.isConnected)update(true)},200)};
+ spot.onkeydown=e=>{if(e.key==="Enter")spot.blur()};
  copy.onclick=async()=>{
   if(!file)return;
   try{await navigator.clipboard.write([new ClipboardItem({"image/png":file})]);toast("Copied. Paste it on your story")}
@@ -9807,6 +9818,22 @@ function routeShape(R,units){
  R=R.filter(r=>r.p.length>1);if(K.routeLen(R)<100)return null;const P=R.flatMap(r=>r.p),c=Math.cos(P[0][0]*Math.PI/180),X=P.map(p=>p[1]*c),Y=P.map(p=>-p[0]),x0=X.reduce((a,b)=>Math.min(a,b)),y0=Y.reduce((a,b)=>Math.min(a,b)),w=X.reduce((a,b)=>Math.max(a,b))-x0,h=Y.reduce((a,b)=>Math.max(a,b))-y0,z=Math.max(w,h);if(!z)return null;
  const at=p=>[(p[1]*c-x0)/z,(-p[0]-y0)/z],lines=[];for(const r of R){const l=r.p.map(at);if(r.joined&&lines.length)lines.at(-1).push(...l);else lines.push(l)}return {w:Math.max(w/z,.001),h:Math.max(h/z,.001),lines,units};
 }
+/* The town a route is in, found on the phone: the list of towns comes to the route, so the route never has to be sent anywhere. The list is one line for
+   each town, from south to north: name, how much further north than the last one, longitude (both in hundredths of a degree) and size. A city reaches
+   further than a town, so a run in a suburb gets the city's name. */
+function townAt(list,[lat,lon]){
+ let y=0,city=null,town=null,near=null;const wide=111.2*Math.cos(lat*Math.PI/180);
+ for(const l of list.split("\n")){
+  const [n,up,o,k]=l.split("\t");y+=+up||0;const dy=(y/100-lat)*111.2;if(dy<-35||!n)continue;if(dy>35)break;const dx=Math.abs(o/100-lon),m=Math.hypot(Math.min(dx,360-dx)*wide,dy),size=2**(k/4),reach=Math.min(32,1.1*size**.47);
+  if(m<reach&&size>=100&&(!city||m/reach<city.d))city={n,d:m/reach};if(m<reach&&(!town||size>town.d))town={n,d:size};if(m<15&&(!near||m<near.d))near={n,d:m};
+ }
+ return (city||town||near)?.n||"";
+}
+let towns=null;
+async function placeOf(s){
+ const P=mapOf(s).flatMap(r=>r.p),mid=i=>{let a=Infinity,b=-Infinity;for(const p of P){a=Math.min(a,p[i]);b=Math.max(b,p[i])}return (a+b)/2};if(!P.length)return "";
+ towns??=fetch("cards/places.txt").then(r=>r.ok?r.text():Promise.reject()).catch(()=>{towns=null;return ""});return townAt(await towns,[mid(0),mid(1)]);
+}
 const SHARE_TOP={run:20,walk:8,ride:45,row:20,swim:5};
 function card(s){
  const a=A(s.act),d=s.dist?K.dist(s.dist,U(),a.pace):null,p=s.dist&&!s.iv?K.pace(s.secs,s.dist,a.pace,U()):null,time=K.clock(s.secs),mins=s.secs/60;
@@ -9865,7 +9892,7 @@ function settings(choose,toggle){
  return `<p class="lbl">Cardio</p><div class="pref-group card">${choose("distUnit","c-run","Distance units",unitOptions)}
  <button type="button" class="pref-row" role="switch" aria-checked="${onToday()}" data-c="todaySwitch">${ic("home")}<span class="pref-name">Cardio on Today<small>Your plan, your weekly goal and a quick start.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>
  ${toggle("cardioWork","dumb","Cardio in workouts","Warm-ups and cardio inside your lifting days.")}${toggle("cardioCues","speaker","Interval tones","Counts you in and out of each round.")}${toggle("cardioEnergy","flame","Cardio in Meals","Shows active calories. Your target never changes by itself.")}
- ${navigator.geolocation?`<button type="button" class="pref-row" role="switch" aria-checked="${mapping()}" data-c="mapSwitch">${ic("route")}<span class="pref-name">Route maps<small>${mapIDs().length?plural(mapIDs().length,"map")+" on this phone, not in backup codes.":"For GPS sessions. Kept on this phone, not in backup codes."}</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
+ ${navigator.geolocation?`<button type="button" class="pref-row" role="switch" aria-checked="${mapping()}" data-c="mapSwitch">${ic("route")}<span class="pref-name">Route maps<small>${mapIDs().length?plural(mapIDs().length,"map")+" on this phone, not in backup codes.":"For GPS sessions. Kept on this phone, not in backup codes."} Town names from GeoNames.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
 }
 DO.todaySwitch=b=>{const on=!onToday();setAP({hide:on?AP.hide.filter(x=>x!=="cardio"):[...AP.hide,"cardio"]});if(on&&!used())set({seen:false});b.setAttribute("aria-checked",String(onToday()))};
 DO.csv=()=>{try{const u=URL.createObjectURL(new Blob(["\ufeff"+K.csv(C)],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="BothPlates-cardio.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch{toast("Couldn’t save")}};
@@ -9942,7 +9969,7 @@ document.addEventListener("click",ev=>{
  (own&&!inSheet("*")?back&&back():here())?.focus({preventScroll:true});
 });
 const everything=()=>{const ids=new Set(S.map(s=>s.id));return [...S,...C.filter(s=>!ids.has(s.sid))]};
-return {everything,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
+return {everything,placeOf,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
  count:()=>C.length,busy:()=>run()||counting>0,pack:()=>({CX:C,CS}),
  /* Restores a backup: sessions this phone doesn't have, and any settings it hasn't set. Returns how many sessions were added, or -1 when
     there was no room for them. */
