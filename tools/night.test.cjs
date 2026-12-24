@@ -40,9 +40,9 @@ test("all three sets of pictures are complete, exercise pictures too", () => {
 
 test("electric blue is the default, and each colour gets the set of pictures that suits it", () => {
   const src = html.slice(html.indexOf("(function(){\nvar DK="), html.indexOf("apply(ap);\n})();") + 17);
-  const base = accent => {
+  const base = (accent, v = 3) => {
     const win = {}, el = {style: {setProperty() {}}, setAttribute() {}};
-    new Function("window", "document", "localStorage", "matchMedia", src)(win, {documentElement: el, querySelector: () => null}, {getItem: k => k === "gl-appearance" ? JSON.stringify({v: 2, accent}) : null}, undefined);
+    new Function("window", "document", "localStorage", "matchMedia", src)(win, {documentElement: el, querySelector: () => null}, {getItem: k => k === "gl-appearance" ? JSON.stringify({v, accent}) : null}, undefined);
     return win.GLA.base();
   };
   assert.match(html, /sport:\["Sport","dark","#2E9BFF"/);
@@ -50,9 +50,18 @@ test("electric blue is the default, and each colour gets the set of pictures tha
   assert.equal(base("#2e9bff"), "ice");
   for (const c of ["#ff5a1f", "#4d7cff", "#ee7a41"]) assert.equal(base(c), "blue", c);
   for (const c of ["#c1f832", "#d4b97a", "#d5d9e0", "#93c4ee", "#e2b04a", "#d9a1a8", "#9dbe9a", "#b3a6e3"]) assert.equal(base(c), "lime", c);
+  // lime was the app's own colour before blue, so one saved back then moves over. Picked again since, it stays.
+  assert.equal(base("#c1f832", 2), "ice");
+  assert.equal(base("#ff5a1f", 2), "blue");
+});
+
+test("an open app can tell when a newer version is out", () => {
+  assert.equal(/const BUILD=(\d+)/.exec(html)[1], /const CACHE='gym-log-v(\d+)'/.exec(sw)[1], "raise BUILD in index.html with CACHE in sw.js");
+  assert.match(sw, /r\.mode==='navigate'\?fetch\(r\.url,\{cache:'no-cache'/);
+  assert.match(sw, /r\.cache==='no-store'/);
 });
 
 test("nothing is left in green unless the person picked it", () => {
   const found = [...html.matchAll(/#c1f832|193, ?248, ?50/gi)].map(m => html.slice(m.index - 40, m.index + 24));
-  assert.ok(found.every(x => /\["#c1f832","Lime"\]|hex:"#c1f832"|rgb:"193,248,50"|join\(\):"193,248,50"/.test(x)), found.join("\n"));
+  assert.ok(found.every(x => /\["#c1f832","Lime"\]|hex:"#c1f832"|===?"#c1f832"|rgb:"193,248,50"|join\(\):"193,248,50"/.test(x)), found.join("\n"));
 });

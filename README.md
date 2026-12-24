@@ -67,9 +67,13 @@ Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout l
 
 Every exercise has a start and a move picture in `guides/b`, made for BothPlates, with the other two colour sets in `guides-ice/b` (the default) and `guides-blue/b`. The bright colour marks the main muscle, the same one the muscle map in Progress counts. The paler one marks the muscles that help. `tools/guides.test.cjs` fails if an exercise has no picture or the two disagree. If a picture changes but keeps its file name, raise the `GUIDES` number in `sw.js` so phones fetch the new one.
 
+## Updates
+
+`BUILD` in `index.html` and the cache number in `sw.js` go up together with every release (a test checks this). Each time the app starts or comes back to the front it looks at `sw.js`. If the number there is higher, it shows **New version ready** with an **Update** button, except during a workout, a rest or the start screen. **Settings → App → Check for updates** shows the version in use.
+
 ## Brand assets
 
 The app is static. No build or runtime dependency is needed to serve it.
-For a rebrand, edit `brand/identity.json` and run `node tools/brand.cjs` from the repo root (Node 22+ with Sharp 0.35.6 installed). The two name parts also drive the split launch title and curved plate lettering. The symbol and outlined wordmark are separate artwork. Replace both paths when changing names and review the header and plate at small sizes. The app header uses the active theme, while the installation icons always use the brand colours.
+For a rebrand, edit `brand/identity.json` and run `node tools/brand.cjs` from the repo root (Node 22+ with Sharp 0.35.6 installed). The two name parts also drive the split launch title and curved plate lettering. The symbol and outlined wordmark are separate artwork. Replace both paths when changing names and review the header and plate at small sizes. The app header uses the active theme, while the installation icons always use the brand colours. The icon is the lit sign from the gym wall: `accent` letters, a `glow` round them and `backlight` on the wall behind. An iPhone keeps the icon it had when the app was added to the Home Screen.
 
 Commit the generated SVGs, PNGs, HTML, manifest and service worker together. The generator versions the icon URLs and offline cache. Keep the app path, manifest start URL, profile storage keys, photo database names and backup identifiers stable across releases. No external marketing URL is configured.

@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const sharp = require('sharp');
 const brand = require('../brand/identity.json');
-const {nameParts, accent, background, ink, symbol, wordmark} = brand;
+const {nameParts, accent, glow, background, backlight, ink, symbol, wordmark} = brand;
 // The app's own colour can differ from the logo's.
 const app = brand.app || accent;
 const name = nameParts.join('');
@@ -16,7 +16,8 @@ const full = (a,b) => svg(618,644,`<g transform="translate(63 0)">${mark(a)}</g>
 const horizontal = (a,b) => svg(840,180,`<g transform="scale(.338)">${mark(a)}</g><g transform="translate(205 54)">${type(b)}</g>`);
 // Use the same theme tokens as the plate, including in light mode.
 const header = horizontal('var(--mark,var(--acc))','var(--ink)').replace('<path fill="var(--mark,var(--acc))"','<path fill="var(--mark,var(--acc))" stroke="var(--rim,none)" stroke-width="15" stroke-linejoin="round" paint-order="stroke"').replace('<svg ',`<svg role="img" aria-label="${name}" `);
-const icon = (size,scale) => svg(size,size,`<rect width="100%" height="100%" fill="${background}"/><g transform="translate(${size/2} ${size/2}) scale(${size*scale/532}) translate(-245.5 -266)">${mark(accent)}</g>`);
+// The icon is the lit sign from the gym wall: icy letters, a deeper blue glow round them and a little of it on the wall behind.
+const icon = (size,scale) => svg(size,size,`<defs><filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34"/></filter><radialGradient id="w"><stop offset="0" stop-color="${backlight}"/><stop offset="1" stop-color="${background}"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#w)"/><g transform="translate(${size/2} ${size/2}) scale(${size*scale/532}) translate(-245.5 -266)"><g filter="url(#g)" opacity=".85">${mark(glow)}</g>${mark(accent)}</g>`);
 async function build(){
   if(nameParts.length!==2 || !nameParts.every(p=>/^[A-Za-z0-9]+$/.test(p))) throw Error('Expected two alphanumeric name parts');
   write('brand/mark.svg',svg(491,532,mark(accent)));
@@ -50,9 +51,11 @@ async function build(){
     .replace(/<h1 id="ttl" class="logo">.*?<\/h1>/,`<h1 id="ttl" class="logo">${header}</h1>`)
     .replace(/sport:\["Sport","dark","#[\da-f]+"/i,`sport:["Sport","dark","${app}"`);
   const version = str=>str.replace(/((?:icon-(?:\d+|maskable)\.png|manifest\.webmanifest)\?v=)[\w-]+/g,(_,prefix)=>prefix+rev);
-  write('index.html',version(html));
   const sw=read('sw.js').replaceAll(prev,name);
   const next=version(sw);
-  if(sw!==next) write('sw.js',next.replace(/gym-log-v(\d+)/,(_,v)=>'gym-log-v'+(+v+1)));
+  let page=version(html);
+  // the page and the service worker carry the same number, so an open app can tell when it is behind
+  if(sw!==next) write('sw.js',next.replace(/gym-log-v(\d+)/,(_,v)=>{page=page.replace(/const BUILD=\d+/,'const BUILD='+(+v+1));return 'gym-log-v'+(+v+1)}));
+  write('index.html',page);
 }
 build().catch(err=>{console.error(err);process.exitCode=1});
