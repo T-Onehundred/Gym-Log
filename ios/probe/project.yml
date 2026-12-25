@@ -1,0 +1,17 @@
+name: Probe
+options: {bundleIdPrefix: com.example, deploymentTarget: {iOS: "18.0"}}
+targets:
+  Probe:
+    type: application
+    platform: iOS
+    sources: [main.swift]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: com.example.gpsprobe, SWIFT_VERSION: "5.0"}}
+    info: {path: Info.plist, properties: {UILaunchScreen: {}, NSLocationWhenInUseUsageDescription: probe}}
+  Move:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Move.swift]
+    dependencies: [{target: Probe}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: "YES", PRODUCT_BUNDLE_IDENTIFIER: com.example.gpsprobe.move, SWIFT_VERSION: "5.0"}}
+schemes:
+  Probe: {build: {targets: {Probe: all}}, test: {targets: [Move]}}

@@ -1,7 +1,9 @@
 import CoreLocation
 import UIKit
+import OSLog
+let out = Logger(subsystem: "com.example.gpsprobe", category: "gps")
 
-func say(_ s: String) { print(String(format: "%.1f ", Date().timeIntervalSince1970.truncatingRemainder(dividingBy: 100000)) + s); fflush(stdout) }
+func say(_ s: String) { out.notice("\(s, privacy: .public)"); print(String(format: "%.1f ", Date().timeIntervalSince1970.truncatingRemainder(dividingBy: 100000)) + s); fflush(stdout) }
 final class L: NSObject, CLLocationManagerDelegate {
     let m = CLLocationManager()
     var n = 0
