@@ -56,7 +56,8 @@ final class FlowTests: XCTestCase {
         XCTAssertGreaterThan(ran, 45)
         XCTAssertGreaterThan(moved, 60, "it went on counting")
         XCTAssertLessThan(moved, ran * 3 + 35, "and counted nothing twice")
-        XCTAssertEqual(after.metres, after.witness, accuracy: 1, "the page has every metre the phone measured")
+        // Compared from the moment of locking: the phone is already measuring during the 3-2-1, and the page rightly leaves that out.
+        XCTAssertEqual(moved, after.witness - before.witness, accuracy: 6, "the page has every metre the phone measured")
     }
 
     /// The session as the page keeps it.

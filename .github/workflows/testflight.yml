@@ -25,13 +25,7 @@ jobs:
         run: |
           set -o pipefail
           HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen && xcodegen
-          xcodebuild archive -project BothPlates.xcodeproj -scheme BothPlates -destination "generic/platform=iOS" -archivePath build/BothPlates.xcarchive \
-            CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|ARCHIVE|\*\*"
-          # The archive isn't signed, so what the app is entitled to is written in here. Signing for the store then keeps it.
-          APP=build/BothPlates.xcarchive/Products/Applications/BothPlates.app
-          codesign -f -s - $APP/PlugIns/BothPlatesLive.appex
-          codesign -f -s - --entitlements App/BothPlates.entitlements $APP
-          codesign -d --entitlements - $APP
+          ./pack.sh $GITHUB_RUN_NUMBER
       - name: Sign and upload
         run: |
           set -o pipefail

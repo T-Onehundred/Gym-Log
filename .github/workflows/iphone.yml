@@ -19,7 +19,6 @@ jobs:
         include:
           - {name: newest iOS, slug: ios-new, mac: macos-latest, xcode: "", ios: ""}
           - {name: iOS 18, slug: ios-18, mac: macos-15, xcode: "26.3", ios: "18"}
-          - {name: spare, slug: spare, mac: macos-15-intel, xcode: "26.3", ios: ""}
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 60
@@ -72,13 +71,17 @@ jobs:
           P
           python3 move.py & MOVE=$!; trap "kill $MOVE" EXIT; sleep 3
           xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
-      - name: A release build, the way the App Store gets it
+      - name: Packed for the App Store
         if: success() || failure()
         run: |
-          set -o pipefail
-          xcodebuild build -project BothPlates.xcodeproj -scheme BothPlates -configuration Release -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*ios/|BUILD|\*\*" | head -40
-          A=build/Build/Products/Release-iphoneos/BothPlates.app
-          du -sh $A; ls $A $A/web $A/PlugIns; test ! -e $A/sample.js; plutil -p $A/Info.plist | head -80
+          ./pack.sh 1
+          A=build/BothPlates.xcarchive/Products/Applications/BothPlates.app
+          du -sh $A; ls $A $A/web $A/PlugIns
+          test ! -e $A/sample.js
+          codesign -d --entitlements - --xml $A 2>/dev/null | grep -q healthkit
+          test "$(plutil -extract CFBundleVersion raw $A/Info.plist)" = "$(plutil -extract CFBundleVersion raw $A/PlugIns/BothPlatesLive.appex/Info.plist)"
+          for k in NSLocationWhenInUseUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription NSPhotoLibraryAddUsageDescription NSHealthShareUsageDescription NSHealthUpdateUsageDescription ITSAppUsesNonExemptEncryption; do plutil -extract $k raw $A/Info.plist; done
+          if strings $A/BothPlates | grep -q "gps.witness"; then echo "test code is in the App Store build"; exit 1; fi
       - name: What the app said
         if: failure()
         run: xcrun simctl spawn $PHONE log show --last 12m --style compact --predicate 'subsystem == "com.bothplates.app"' | tail -60
