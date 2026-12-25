@@ -2,7 +2,7 @@
 <html lang="en" data-mode="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
 /* What this page may load and contact: its own files, and OpenStreetMap's pictures for route maps. If hostile code ever got in, this stops it
    loading more code or posting the log to another server. Claude's own viewer has its own rules, so it is left alone there. A new outside address has to be added here. */
@@ -21,9 +21,7 @@ if(!window.claude&&/^https?:$/.test(location.protocol)&&!/(^|\.)claude/.test(loc
  const D=window.nDevice={ios,android,home,w:0,h:0,wide:false,lite:false,px:2,model:"",on:new Set()};
  /* the iPhone sizes, by short and long side: only for the line in Settings, nothing is decided by it */
  const SIZES={"320x568":"SE (first)","375x667":"SE","414x736":"Plus","375x812":"mini","414x896":"11 and XR","390x844":"12 to 14","428x926":"12 to 14 Pro Max","393x852":"15 and 16","430x932":"15 Pro Max","402x874":"16 Pro and 17","420x912":"Air","440x956":"Pro Max"};
- let cw;D.read=()=>{
-  /* zoomed in with two fingers: some phones then give the size of the part in view, and the page itself has not changed */
-  if(D.w&&window.visualViewport?.scale>1.01&&H.clientWidth===cw)return D;cw=H.clientWidth;
+ D.read=()=>{
   const sw=screen.width||0,sh=screen.height||0,iw=window.innerWidth||sw,ih=window.innerHeight||sh,up=ih>=iw,a=Math.min(sw,sh),b=Math.max(sw,sh),was=D.w+"x"+D.h;
   /* An app opened from an iPhone's Home Screen can be told, while it starts, that the screen is taller than it is: the strip with
      the clock gets counted twice. Nothing can be taller than the glass, so the real screen has the last word. */
@@ -621,7 +619,7 @@ button.wp:active{transform:scale(.94)}
 .rpe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .rpe button{height:46px;min-height:46px;border-radius:14px;background:linear-gradient(180deg,var(--s3),var(--s2));box-shadow:var(--sh-btn);font:800 1.25rem var(--fh)}
 #rpeTxt{margin:0;font-size:.75rem;color:var(--mute)}
-.rate textarea{display:block;width:100%;margin-top:6px;border:0;border-radius:14px;background:var(--bg);box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 0 0 1px var(--line);color:var(--ink);font:500 max(16px,1rem) var(--f);padding:12px;resize:none}
+.rate textarea{display:block;width:100%;margin-top:6px;border:0;border-radius:14px;background:var(--bg);box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 0 0 1px var(--line);color:var(--ink);font:500 .9375rem var(--f);padding:12px;resize:none}
 .rate textarea:focus{box-shadow:inset 0 0 0 2px var(--acc)}
 .rate .tb{margin-top:10px}
 #dNext{margin:18px 2px 14px;font-weight:600;font-size:.9375rem}
@@ -654,7 +652,7 @@ button.wp:active{transform:scale(.94)}
 #pRead strong{font:700 1.06rem var(--fh);text-align:right;color:var(--silver)}
 #pRead strong.rise{color:var(--acc)}
 #pRead small{display:block;font:600 .85rem var(--fh);color:var(--mute)}
-#v-prog #chart{height:178px;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;cursor:crosshair;margin-top:4px}
+#v-prog #chart{height:178px;-webkit-user-select:none;user-select:none;touch-action:pan-y;cursor:crosshair;margin-top:4px}
 #v-prog #chart:empty{display:none}
 @keyframes traceLift{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .mapChoice{display:flex;align-items:center;justify-content:space-between;font:600 1rem var(--fh);color:var(--mute);margin:-4px 0 8px}
@@ -1215,7 +1213,7 @@ button.wp:active{transform:scale(.94)}
 .phFrame .phAfter{background:#090b0e;clip-path:inset(0 0 0 var(--split,50%))}
 .phDivide{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;transform:translateX(-50%);background:var(--acc);pointer-events:none;box-shadow:0 0 8px #0008}
 .phDivide:after{content:"‹  ›";white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border:2px solid var(--acc);border-radius:50%;background:#0c0f11e0;color:#fff;font:700 26px/36px var(--fh);text-align:center}
-#phWipe{touch-action:pan-y pinch-zoom;cursor:ew-resize}
+#phWipe{touch-action:pan-y;cursor:ew-resize}
 #phWipe:focus-visible{outline:2px solid var(--acc)}
 .phDates,.phDial{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 1.05rem var(--fh)}
 .phDates span:last-child{text-align:right}
@@ -1280,7 +1278,7 @@ button.wp:active{transform:scale(.94)}
 #photoBody .spTips li{margin:7px 0;padding-left:3px}
 #photoBody .spTips li::marker{color:var(--acc);font-weight:700}
 #photoBody .spStage:not(.two){width:auto;max-width:100%;aspect-ratio:var(--ar,.5625);margin-inline:auto}
-#photoBody .spStage{height:min(51dvh,calc((100vw - 2*var(--pad))/var(--ar,.5625)),700px);touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#photoBody .spStage{height:min(51dvh,calc((100vw - 2*var(--pad))/var(--ar,.5625)),700px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #photoBody .spStage:active{cursor:grabbing}
 #photoBody .spStage:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #photoBody .spStage canvas{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
@@ -1569,7 +1567,7 @@ html.gd-lock,html.gd-lock body{overflow:hidden}
 #sheetIn{will-change:transform}
 
 /* ===== No zooming on phones ===== */
-html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{touch-action:manipulation;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,select,textarea{font-size:16px}
 
 /* ===== Meals: log / planner switch ===== */
@@ -2080,7 +2078,7 @@ input,select,textarea{font-size:16px}
 .cv-prog .pSplit button{min-height:44px}.cv-rng button{padding:0 2px}
 .cv-huge{display:block;margin:4px 0 0;font:italic 800 clamp(34px,11.5vw,54px)/1.05 var(--fh);font-variant-numeric:tabular-nums}
 .cv-rd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;margin-top:14px}.cv-rd b{display:block;margin-top:4px;font:800 1.9rem/1 var(--fh);font-variant-numeric:tabular-nums}.cv-u{font:700 .9rem var(--fh);color:var(--mute)}.cv-rd strong{font:700 1.06rem var(--fh);text-align:right;color:var(--silver)}.cv-rd strong.rise{color:var(--acc)}.cv-rd small{display:block;font:600 .85rem var(--fh);color:var(--mute)}
-.cv-ch{display:block;width:100%;height:178px;margin-top:4px;overflow:visible;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;cursor:crosshair}
+.cv-ch{display:block;width:100%;height:178px;margin-top:4px;overflow:visible;-webkit-user-select:none;user-select:none;touch-action:pan-y;cursor:crosshair}
 .cv-b{fill:var(--acc);opacity:.5;transition:opacity .15s;transform-box:fill-box;transform-origin:50% 100%;animation:cvGrow .5s calc(var(--i)*10ms) var(--ease-out) both}.cv-b.two{fill:var(--steel)}.on>.cv-b{opacity:1}
 .cv-ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:traceLift .85s ease-out}.cv-pt{fill:var(--s1);stroke:var(--acc);stroke-width:1.8}
 .cv-leg{display:flex;gap:16px;font-size:.85rem;color:var(--silver)}.cv-leg span{display:flex;align-items:center;gap:6px}.cv-leg i{width:12px;height:12px;border-radius:3px;background:var(--acc)}.cv-leg .two{background:var(--steel)}
@@ -2220,7 +2218,7 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 /* ---------- Today ---------- */
 #v-home .wrap{padding-top:0}
 #v-home .hello,#v-home .next,#v-home #resume{display:none!important}
-.nhero{position:relative;height:var(--heroH,760px);margin:0 calc(-1*var(--pad)) 18px;touch-action:pan-y pinch-zoom}
+.nhero{position:relative;height:var(--heroH,760px);margin:0 calc(-1*var(--pad)) 18px;touch-action:pan-y}
 .nhero .nover,.nover{position:absolute;left:0;width:440px;height:956px;transform-origin:0 0;pointer-events:none}
 .nover>*{pointer-events:auto}
 .nhi{position:absolute;left:20px;right:20px;top:6px;display:flex;align-items:center;gap:12px;color:#fff;pointer-events:none}
@@ -2442,7 +2440,7 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nsw .nhkf{position:absolute!important;left:calc(40px*var(--u))!important;top:calc(-10px*var(--u))!important;width:calc(48px*var(--u))!important;height:calc(64px*var(--u))!important;max-width:none}
 /* the lit wall sits behind everything: any higher and it paints over the backs of the top row of hooks */
 #hubGrid::before{content:"";position:absolute;z-index:-4;left:0;top:-320px;width:100%;height:calc(78px*var(--k) + 321px);background:url(night-ice/rail-led.webp) 0 100%/100% calc(78px*var(--k) + 1px) no-repeat,url(night-ice/rail-up.webp) 0 0/100% 321px no-repeat;filter:none;pointer-events:none;will-change:transform}
-#hubGrid>button{grid-column:auto!important;position:relative;display:block!important;height:calc(222px*var(--k))!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;border-radius:16px;text-align:center;overflow:visible!important;touch-action:pan-y pinch-zoom;scale:none!important;filter:none!important;transform:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#hubGrid>button{grid-column:auto!important;position:relative;display:block!important;height:calc(222px*var(--k))!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;border-radius:16px;text-align:center;overflow:visible!important;touch-action:pan-y;scale:none!important;filter:none!important;transform:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #hubGrid>button::before,#hubGrid>button::after{display:none!important}
 #hubGrid>button>.ic{display:none}
 #hubGrid>button>span:not(.nsw):not(.nfac){position:absolute;left:0;right:0;top:calc(163px*var(--k));font:italic 800 calc(24px*var(--k))/.95 var(--fh)!important;text-transform:uppercase;letter-spacing:0;color:#fff;text-shadow:0 2px 6px #000}
@@ -2841,7 +2839,7 @@ html.nlogo #ttl svg{opacity:0}
 
 /* ---------- cardio ---------- */
 .nln{position:relative;margin:0 calc(-1*var(--pad)) 26px;color:#fff}
-.nln .nlsc,.nlv .nlsc{position:absolute;left:0;top:0;width:440px;height:620px;transform:scale(var(--k));transform-origin:0 0;filter:none;touch-action:pan-y pinch-zoom;cursor:grab}
+.nln .nlsc,.nlv .nlsc{position:absolute;left:0;top:0;width:440px;height:620px;transform:scale(var(--k));transform-origin:0 0;filter:none;touch-action:pan-y;cursor:grab}
 .nln{--ls:.735;--lo:0;padding-top:calc((620px*var(--ls) - 18px + 1px*var(--lo))*var(--k))}
 .nln .nlsc{left:50%;top:calc((var(--lo)*1px - 8px)*var(--k));margin-left:calc(-220px*var(--k)*var(--ls));transform:scale(calc(var(--k)*var(--ls)));-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .nlsc .wall{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
@@ -2924,7 +2922,7 @@ html.nlogo #ttl svg{opacity:0}
 /* Workouts you can scan */
 .sess>button.xh{grid-template-columns:52px minmax(0,1fr) auto!important;gap:14px!important;position:relative;padding-bottom:16px!important}.xh .dn{display:none!important}.xh .xdt{display:grid;place-items:center;align-content:center;width:52px;height:54px;border-radius:12px;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);font:700 .86rem/1 var(--fh);color:#c5ced6;font-style:normal;text-transform:uppercase}.xh .xdt b{font:italic 800 1.75rem/1 var(--fh);color:#fff}.xh small{white-space:normal;line-height:1.3}.xh .xbar{position:absolute;left:80px;right:14px;bottom:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.10)}.xh .xbar::after{content:"";display:block;height:100%;width:calc(var(--v)*100%);border-radius:2px;background:linear-gradient(90deg,#2e93f7,#7edcff)}
 /* Swipe through the months */
-.ncal header button{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.07);display:grid;place-items:center}.ncal header button .ic{width:24px;height:24px;color:#7edcff!important;stroke-width:2.6;opacity:1!important}.ncal header button:disabled{opacity:.28}.ncal{touch-action:pan-y pinch-zoom}
+.ncal header button{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.07);display:grid;place-items:center}.ncal header button .ic{width:24px;height:24px;color:#7edcff!important;stroke-width:2.6;opacity:1!important}.ncal header button:disabled{opacity:.28}.ncal{touch-action:pan-y}
 /* Start clears the Hub button */
 .nset button{height:170px}.nset .nfig{top:4px;height:92px;width:100px}.nset .nn1{top:98px}#planBody .nfocus{margin:0 0 9px}
 /* Session buttons in a proper row */
@@ -2986,8 +2984,6 @@ html.nlogo #ttl svg{opacity:0}
 .rerr{min-height:1.2em;margin:10px 0 0;color:#ffc9a8;font-size:.95rem}.rerr:empty{display:none}
 @media (prefers-reduced-motion:reduce){.hs.in .own img,.hs.in .own b,.hs.in::after,.rtag.in,.rtag.gone{animation:none}}
 html.calm :is(.hs.in .own img,.hs.in .own b,.hs.in::after,.rtag.in,.rtag.gone){animation:none}
-/* Zoomed in, one finger has to be able to move the page every way, also on things that are swiped sideways */
-html.zoomed :is(.nhero,#chart,.cv-ch,#hubGrid>button,.nlsc,.ncal,.spStage){touch-action:manipulation!important}
 /* Buttons a sweaty thumb can hit */
 html[data-text=large] #nStart{white-space:nowrap;font-size:min(2.15rem,7vw);padding:0 10px}
 .view .seg button,.view [role=group]>button,.ntog button,#chartRange button,#pRange button{min-height:44px}.chips .chip,button.chip{min-height:44px!important;height:auto}#sheetIn .seg button{min-height:46px}#nWg,#nPg,#nWo{position:relative}#nWg::after,#nPg::after,#nWo::after{content:"";position:absolute;left:0;right:-3px;bottom:-4px;height:calc(46px/var(--k))}#pRange button,#chartRange button{min-width:44px}#sheetIn .acts button{min-height:44px}#weekBtn{min-height:44px}#hList .del{min-height:46px;padding-left:16px;padding-right:16px}.cv-lk{min-width:44px}#hList .sharePast,#hList .tb{min-height:46px}small.ld{font-size:.8rem!important}#streak small{font-size:12px;letter-spacing:.08em}.wd small{font-size:12px!important}
@@ -4097,7 +4093,7 @@ function setTtl(t,c){
 // The planner only copies JSON-compatible meal records and preferences.
 const clonePlan=value=>typeof window.structuredClone==="function"?window.structuredClone(value):JSON.parse(JSON.stringify(value));
 if(!window.CSS||!CSS.supports("height","100dvh")){
- const fitScreen=()=>window.visualViewport?.scale>1.01||document.documentElement.style.setProperty("--gym-height",window.innerHeight+"px");
+ const fitScreen=()=>document.documentElement.style.setProperty("--gym-height",window.innerHeight+"px");
  fitScreen();window.addEventListener("resize",fitScreen);
  window.addEventListener("pageshow",fitScreen);
 }
@@ -5082,7 +5078,7 @@ $("#heatList").onclick=e=>{
 };
 const dec=c=>JSON.parse(decodeURIComponent(escape(atob(String(c).replace(/\s+/g,"")))));
 const backupCode=()=>enc({app:"gym-log",v:1,at:Date.now(),S,RV,ST,PH,PR,AP,ML,water:drinks(),MPL:ls.get(pk("gl-mealplan"),null),...CV.pack(),prefs,MD:medalsOf(ls.get(pk("gl-medals"),null)),...(ME()?{prof:{name:ME().name,plan:ME().plan,info:ME().info}}:{})});
-function backupSheet(){const code=backupCode();sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${CV.count()?CV.count()+" cardio session"+(CV.count()===1?"":"s")+", ":""}${RV.length} review${RV.length===1?"":"s"}, ${ME()?"your plan and setup answers (such as age and weight), ":""}settings, protein, water, your food log and meal plans. Photos and your PIN are excluded. On a new phone, choose “I have a backup code” when BothPlates asks for your name.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:16px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><p class="mut sm" id="bkSay" role="status"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
+function backupSheet(){const code=backupCode();sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${CV.count()?CV.count()+" cardio session"+(CV.count()===1?"":"s")+", ":""}${RV.length} review${RV.length===1?"":"s"}, ${ME()?"your plan and setup answers (such as age and weight), ":""}settings, protein, water, your food log and meal plans. Photos and your PIN are excluded. On a new phone, choose “I have a backup code” when BothPlates asks for your name.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><p class="mut sm" id="bkSay" role="status"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
 // Backup codes are pasted in by hand, so check every field of a plan before it can replace a working one.
 function cleanPlan(plan){
  if(plan==="builtin")return plan;
@@ -5101,7 +5097,7 @@ function cleanProfile(o){
   days:one(i.days,[2,3,4,5,6],3),len:one(i.len,[30,45,60],45),equip:one(i.equip,["gym","db"],"gym"),focus:some(i.focus,FOC),avoid:some(i.avoid,AVD)}};
 }
 // fresh: set up a new profile from the code. Otherwise the code is added to the open profile.
-function restoreSheet(fresh=!ME()&&!inClaude){sheet(`<h3>Restore a backup</h3><p class="mut">${fresh?"Choose the backup file from your other phone, or paste its code. It sets up your profile, plan and history here. Photos and your PIN aren't in a backup.":"Choose a backup file or paste a code. Workouts, reviews, food log entries and meal-plan weeks you don't already have are added. Your existing entries stay in place. Your plan changes only if the backup has newer workouts than this phone."}</p><textarea id="bkPaste" class="inp" style="height:120px;font:16px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="${fresh?"bknew":"bkgo"}">Restore</button></div>`)}
+function restoreSheet(fresh=!ME()&&!inClaude){sheet(`<h3>Restore a backup</h3><p class="mut">${fresh?"Choose the backup file from your other phone, or paste its code. It sets up your profile, plan and history here. Photos and your PIN aren't in a backup.":"Choose a backup file or paste a code. Workouts, reviews, food log entries and meal-plan weeks you don't already have are added. Your existing entries stay in place. Your plan changes only if the backup has newer workouts than this phone."}</p><textarea id="bkPaste" class="inp" style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="${fresh?"bknew":"bkgo"}">Restore</button></div>`)}
 function readCode(code){
  let o;try{const t=String(code).trim();o=t[0]==="{"?JSON.parse(t):dec(t)}catch(e){return "That backup didn't work. Choose the file again, or copy the whole code."}
  return o&&o.app==="gym-log"?o:"That isn't a BothPlates backup.";
@@ -5671,7 +5667,7 @@ const hub=(()=>{
  for(const event of ["pointerup","pointercancel","blur"])window.addEventListener(event,clearPress);
  let swipe=null;
  panel.addEventListener("touchstart",e=>{
-  swipe=e.touches.length===1&&!zoomed()&&!$(".hub-scroll").scrollTop?e.touches[0]:null
+  swipe=e.touches.length===1&&!$(".hub-scroll").scrollTop?e.touches[0]:null
  },{passive:true});
  panel.addEventListener("touchend",e=>{
   if(!swipe)return;
@@ -7896,7 +7892,7 @@ $("#track").addEventListener("click",ev=>{const t=ev.target.closest("[data-gdt],
 /* ===== Sheets: close button at the top and drag down to close ===== */
 {const si=$("#sheetIn");let sy=0,dy=0,st=false,dr=false,t0=0;
  const reset=()=>{si.style.transition="";si.style.transform="";$("#sheet").style.background=""};
- si.addEventListener("touchstart",e=>{st=false;dr=false;if(e.touches.length!==1||si.scrollTop>0||zoomed())return;if(e.target.closest("input,select,textarea,.chips,a,#portraitCanvas"))return;sy=e.touches[0].clientY;dy=0;st=true;t0=Date.now()},{passive:true});
+ si.addEventListener("touchstart",e=>{st=false;dr=false;if(e.touches.length!==1||si.scrollTop>0)return;if(e.target.closest("input,select,textarea,.chips,a,#portraitCanvas"))return;sy=e.touches[0].clientY;dy=0;st=true;t0=Date.now()},{passive:true});
  si.addEventListener("touchmove",e=>{if(!st)return;dy=e.touches[0].clientY-sy;
   if(!dr){if(dy>10&&si.scrollTop<=0){dr=true;si.style.transition="none"}else if(dy<-4||si.scrollTop>0){st=false;return}else return}
   if(e.cancelable)e.preventDefault();const y=Math.max(0,dy);si.style.transform=`translateY(${y}px)`;$("#sheet").style.background=`rgba(5,6,8,${Math.max(0,.55-y/900)})`},{passive:false});
@@ -7905,10 +7901,9 @@ $("#track").addEventListener("click",ev=>{const t=ev.target.closest("[data-gdt],
   else{si.style.transition=reduced?"none":"transform .28s cubic-bezier(.2,.9,.3,1.2)";si.style.transform="translateY(0)";setTimeout(reset,300)}};
  si.addEventListener("touchend",end);si.addEventListener("touchcancel",end);}
 
-/* ===== Two fingers zoom in on anything. Double-tap zoom stays off (touch-action), and so does the jump when typing starts, as every field is at least 16px.
-   While it is zoomed, one finger moves the page about, so swipes that close or turn things wait. ===== */
-const zoomed=()=>(window.visualViewport?.scale||1)>1.01;
-window.visualViewport?.addEventListener("resize",()=>document.documentElement.classList.toggle("zoomed",zoomed()));
+/* ===== No zooming on phones: pinch, double-tap and focus zoom are blocked; the app's own Text size setting still works ===== */
+["gesturestart","gesturechange","gestureend"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 
 
 /* ===================================================================================================
@@ -11757,7 +11752,7 @@ new MutationObserver(()=>requestAnimationFrame(xMissed)).observe(document.getEle
 }
 /* Swipe through the months */
 {
-{let x=0,y=0;const f=e=>e.target.closest?.("#nCal");document.addEventListener("touchstart",e=>{x=f(e)&&e.touches.length===1&&!zoomed()?e.touches[0].clientX:0;y=e.touches[0].clientY},{passive:true});document.addEventListener("touchend",e=>{if(!x)return;const t=e.changedTouches[0],dx=t.clientX-x;x=0;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(t.clientY-y)*1.6){const b=document.querySelector(`#nCal [data-mv="${dx>0?-1:1}"]`);if(b&&!b.disabled)b.click()}},{passive:true})}
+{let x=0,y=0;const f=e=>e.target.closest?.("#nCal");document.addEventListener("touchstart",e=>{x=f(e)?e.touches[0].clientX:0;y=e.touches[0].clientY},{passive:true});document.addEventListener("touchend",e=>{if(!x)return;const t=e.changedTouches[0],dx=t.clientX-x;x=0;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(t.clientY-y)*1.6){const b=document.querySelector(`#nCal [data-mv="${dx>0?-1:1}"]`);if(b&&!b.disabled)b.click()}},{passive:true})}
 }
 /* A review after every workout */
 {

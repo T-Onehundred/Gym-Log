@@ -102,8 +102,7 @@ night styles. Each is its own block, so any one can be removed on its own.
 ## Version 70: the faults left from the audit of 66
 
 - **Lift picture** (`xMove`) waits for **Play the lift** when motion is reduced. The button is a real one, so the pictures keep their descriptions.
-- **Pinch zoom** is on. Double-tap zoom stays off through `touch-action`, and a field must be at least 16px or an iPhone zooms in when typing
-  starts. While `zoomed()`, swipes that close or turn things wait, and `nDevice.read` keeps the size it had.
+- **Pinch zoom** stays blocked. The owner decided that on 26 December 2026: an app should not zoom.
 - **Medal dates** for the nine newer medals come from the log (`nExtraWhen`). A later date saved before is corrected once; an earlier one is kept.
 - **Restoring to a new phone** carries the backup over the reload as plain JSON, not as the code, which is a third longer.
 - 69 is the `iphone-app` branch. If this goes out first, that branch needs 71 or higher, because phones are only offered a higher number.

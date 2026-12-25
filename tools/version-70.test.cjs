@@ -1,5 +1,5 @@
 /* Version 70: the faults left over from the audit of 66. The lift picture and Reduce Motion, water by the glass, the muscle note, honest dates,
-   Large text in History, big logs on a new phone, pinch zoom, buttons big enough to hit, and the words around backups. */
+   Large text in History, big logs on a new phone, buttons big enough to hit, and the words around backups. */
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const vm = require("node:vm");
@@ -89,18 +89,9 @@ test("a log that fits on the phone also fits through the restore", () => {
   assert.equal(typeof ctx.readCode("{broken"), "string"); assert.equal(typeof ctx.readCode('{"app":"other"}'), "string");
 });
 
-/* ---------- zoom and buttons ---------- */
-test("two fingers can zoom, and typing never does", () => {
-  const view = /<meta name="viewport" content="([^"]+)"/.exec(html)[1]; assert.doesNotMatch(view, /user-scalable|maximum-scale/);
-  assert.doesNotMatch(html, /gesturestart|touches\.length>1&&e\.cancelable/); assert.match(html, /html\{touch-action:manipulation;/); assert.doesNotMatch(html, /touch-action:pan-y[;}]/);
-  assert.doesNotMatch(html, /<textarea[^>]*font:1[0-5]px/); assert.match(html, /\.rate textarea\{[^}]*font:500 max\(16px,1rem\)/);
-});
-test("zooming in does not change the size the app thinks the phone is", () => {
-  const src = html.slice(html.indexOf("/* Works out what it is running on"), html.indexOf("</script>", html.indexOf("/* Works out what it is running on")));
-  const root = {clientWidth: 390, classList: {toggle() {}, add() {}}, style: {setProperty() {}}}, window = {innerWidth: 390, innerHeight: 844, visualViewport: {scale: 1, addEventListener() {}}};
-  new Function("window", "screen", "document", "navigator", "matchMedia", "addEventListener", "setInterval", "clearInterval", src)(window, {width: 390, height: 844}, {documentElement: root, activeElement: null}, {userAgent: "iPhone"}, () => ({matches: false}), () => {}, () => 0, () => {});
-  const D = window.nDevice; window.visualViewport.scale = 2; window.innerWidth = 195; window.innerHeight = 422; D.read(); assert.deepEqual([D.w, D.h], [390, 844]);
-  root.clientWidth = 844; window.innerWidth = 844; window.innerHeight = 390; D.read(); assert.deepEqual([D.w, D.h], [844, 390], "turned on its side while zoomed");
+/* ---------- buttons ---------- */
+test("zooming stays blocked, as the owner wants it", () => {
+  assert.match(/<meta name="viewport" content="([^"]+)"/.exec(html)[1], /maximum-scale=1,user-scalable=no/); assert.match(html, /html\{[^}]*touch-action:pan-x pan-y;/); assert.match(html, /\["gesturestart","gesturechange","gestureend"\]/);
 });
 test("the protein, goal and day buttons are at least 44 high", () => {
   assert.match(html, /\.padd button\{padding:0 6px;height:44px;min-height:44px\}/);
