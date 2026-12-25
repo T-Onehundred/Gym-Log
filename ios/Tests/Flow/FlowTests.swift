@@ -38,7 +38,9 @@ final class FlowTests: XCTestCase {
             sleep(9)
             shot(name)
         }
-        tap("Hub"); sleep(3); shot("hub")
+        open(["-fresh", "-sample", "-skipstart"])
+        sleep(6)
+        app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'hub'")).firstMatch.tap(); sleep(3); shot("hub")
     }
 
     /// Starts a run, locks the phone for most of a minute while it moves at 3 metres a second (see iphone.yml), unlocks it, and expects the distance to be there.
@@ -47,7 +49,9 @@ final class FlowTests: XCTestCase {
         XCTAssertTrue(button("Start").waitForExistence(timeout: 20))
         tap("Start")
         allow(["Allow While Using App"])
-        sleep(16)
+        // the simulated phone can take a while to set off
+        let end = Date().addingTimeInterval(70)
+        repeat { sleep(2) } while Date() < end && (try reading()).metres < 15
         shot("run")
         let before = try reading()
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))

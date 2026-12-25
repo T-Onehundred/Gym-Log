@@ -49,6 +49,9 @@ final class Track: NSObject, CLLocationManagerDelegate {
             manager.allowsBackgroundLocationUpdates = true
             manager.showsBackgroundLocationIndicator = true
             manager.startUpdatingLocation()
+            #if DEBUG
+            Control.start()
+            #endif
         }
         return ["points": waiting]
     }
