@@ -92,8 +92,8 @@ Garmin doesn't need a native app to be useful. There are four ways in, and the f
 | Route | What people get | What it needs | Status |
 | --- | --- | --- | --- |
 | Activity file | Time, distance, splits, heart rate, zones, climb, calories | Exporting each activity from Garmin Connect's website | Built |
-| Broadcast Heart Rate | Live heart rate and zones | Chrome on Android or a computer. On iPhone, a native app | Built, tested with a simulated sensor |
-| Apple Health or Health Connect | Workouts arrive by themselves | A native BothPlates app | Import side built |
+| Broadcast Heart Rate | Live heart rate and zones | Chrome on Android or a computer. Not on iPhone yet | Built, tested with a simulated sensor |
+| Apple Health or Health Connect | Workouts arrive by themselves | The iPhone app | Built for Apple Health |
 | Garmin Connect Developer Program | Workouts arrive by themselves, on any phone | Garmin's approval and a server | Planned |
 
 ### 1. Activity files
@@ -113,7 +113,7 @@ Many Garmin watches can act as a standard Bluetooth heart rate sensor. The **Con
 
 ### 3. Through Apple Health and Health Connect
 
-Garmin Connect can write workouts to Apple Health on iPhone and to Health Connect on Android. The native app planned below for Apple Watch would therefore pick up Garmin workouts with no extra work. [The copy in Apple Health is thinner than the file](https://askvora.com/blog/does-garmin-sync-with-health-connect): no route, and only the highest and lowest heart rate for an activity. Distance bests that need splits will still need the file.
+Garmin Connect can write workouts to Apple Health on iPhone and to Health Connect on Android. The iPhone app therefore picks up Garmin workouts with no extra work. [The copy in Apple Health is thinner than the file](https://askvora.com/blog/does-garmin-sync-with-health-connect): no route, and only the highest and lowest heart rate for an activity. Distance bests that need splits will still need the file.
 
 ### 4. Garmin Connect Developer Program
 
@@ -131,18 +131,18 @@ This is the only fully automatic route that works on every phone without a nativ
 - The Activity API includes FIT files, so `WATCH` can read them as it is.
 - The Training API works the other way: BothPlates could send planned cardio to the watch.
 
-**Suggested order:** files now, Health import with the first native app, then Garmin's Starter tier once BothPlates has a server and enough Garmin users to justify it.
+**Suggested order:** files now, Health import with the iPhone app, then Garmin's Starter tier once BothPlates has a server and enough Garmin users to justify it.
 
 ## What a web app can't do
 
 | | iPhone Home Screen app | Chrome on Android or a computer | iPhone app |
 | --- | --- | --- | --- |
 | Timer correct after a lock | Yes | Yes | Yes |
-| Interval tones while locked | No | Not reliable | Yes |
+| Interval cues while locked | No | Not reliable | Yes, as alerts |
 | Screen stays on during a session | Yes, from iOS 18.4 | Yes | Yes |
 | GPS distance | While the screen is on | While the screen is on | Yes |
 | Vibration | No | Android only | Yes |
-| Bluetooth heart rate strap, or a Garmin broadcasting | No | Yes | Yes |
+| Bluetooth heart rate strap, or a Garmin broadcasting | No | Yes | Not yet |
 | Import a watch's activity file | Yes | Yes | Yes |
 | Workouts arriving by themselves | No | No | Yes |
 | Apple Health, Apple Watch | No | No | Yes |

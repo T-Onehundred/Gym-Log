@@ -9296,7 +9296,7 @@ function startClock(){
  clearTimeout(tick);counting=0;if(!L)return;flip=now();
  L.segs=[[now(),0]];if(L.gps)L.gps=K.gpsNew();wasPhase="";beatAt=-1;
  if(!saveLive())toast("Storage is full. Keep the app open until you finish");
- cue("work");say("Session started");renderLive();beat(true);keepAwake();board();
+ cue("work");say("Session started");renderLive();beat(true);keepAwake();board();if(APP&&(L.iv||L.mode==="time"))BPApp.tell("alerts");
 }
 DO.startNow=()=>startClock();
 const goBack=v=>{if(v==="work"&&D)openWork();else show(v==="work"?"home":v)};
@@ -9457,6 +9457,13 @@ const kindLine=()=>"Started "+new Date(L.segs[0][0]).toLocaleTimeString("en-GB",
 /* Runs once a second while moving, timed to the clock's own second. After a lock or a reload it redraws from wall time and skips missed cues. */
 /* The clock and distance on the Lock Screen, in the iPhone app. While the page is asleep the app goes on counting by the same rules. */
 function board(){if(!APP)return;const on=!!L?.segs.length,t=on?secsNow():0,d=on&&L.gps?liveDist(t):null;BPApp.tell("live",on?{on,title:L.n,elapsed:t,running:run(),target:planOf(),miles:U()==="mi",...(d?.src==="gps"?{metres:d.m}:{})}:{on:false})}
+/* Rounds and targets still to come, as alerts, for when the phone is locked and the page can't make a sound. Taken back the moment it is in view. */
+function cuesAhead(){
+ if(!L||!run()||!prefs.cardioCues&&!prefs.sound)return [];const t=secsNow(),out=[],add=(after,title,body="")=>{if(after>1)out.push({at:Math.round(now()+after*1000),title,body})};
+ if(L.mode==="time"&&L.secs>t)add(L.secs-t,"Target reached",`${L.n}, ${K.clock(L.secs)}`);
+ if(L.iv){const s=t+L.skip;let at=s;for(let i=0;i<60;i++){const p=K.phaseAt(L.iv,at+.01);if(p.k==="done")break;at+=.01+p.left;const q=K.phaseAt(L.iv,at+.01);add(at-s,q.k==="done"?"All rounds done":PH[q.k],q.k==="work"?`Round ${q.round} of ${L.iv.rounds}`:"");if(q.k==="done")break}}
+ return out}
+if(APP)document.addEventListener("visibilitychange",()=>BPApp.tell("cues",{list:document.hidden?cuesAhead():[]}));
 function beat(snap=false){
  clearTimeout(tick);if(!L||!L.segs.length)return;
  const t=secsNow(),on=run();if(on)tick=setTimeout(beat,1000-(t*1000)%1000+15);

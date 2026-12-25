@@ -80,3 +80,13 @@ test("the app takes every folder the page asks for", () => {
   for (const d of ["fonts", "cards", "guides-ice", "medals", "night-ice", "night"]) { assert.ok(html.includes(d + "/"), d); assert.ok(copied.includes(d), d + " is missing from ios/project.yml"); }
 });
 test("the privacy and support pages exist, and the app links to the first", () => { for (const p of ["privacy.html", "support.html"]) assert.match(read(p), /data-contact/); assert.match(html, /Gym-Log\/privacy\.html/); });
+
+/* ---------- alerts for a locked phone ---------- */
+test("rounds still to come are handed over with the right times, and only while the session runs", () => {
+  const a = html.indexOf("const CARDIO=(()=>{"), K = vm.runInNewContext(html.slice(a, html.indexOf("\n})();", a) + 6) + ";CARDIO"), T0 = 1e12;
+  const iv = K.cleanIv({work: 30, rest: 15, rounds: 3, warm: 60, cool: 60}), run = (L, t) => { const c = {K, L, run: () => L.on !== false, secsNow: () => t, now: () => T0, prefs: {cardioCues: true}, PH: {warm: "Warm-up", work: "Work", rest: "Recover", cool: "Cool-down"}};
+    vm.createContext(c); return plain(vm.runInContext(cut("function cuesAhead(){", "\nif(APP)document") + ";cuesAhead()", c)); };
+  const got = run({n: "Run", iv, skip: 0}, 50).map(x => [Math.round((x.at - T0) / 1000), x.title, x.body]);
+  assert.deepEqual(got.slice(0, 3), [[10, "Work", "Round 1 of 3"], [40, "Recover", ""], [55, "Work", "Round 2 of 3"]]); assert.equal(got.at(-1)[1], "All rounds done");
+  assert.deepEqual(run({n: "Run", mode: "time", secs: 600}, 540), [{at: T0 + 6e4, title: "Target reached", body: "Run, 10:00"}]); assert.deepEqual(run({n: "Run", iv, skip: 0, on: false}, 50), []); assert.deepEqual(run({n: "Run", mode: "open"}, 50), []);
+});

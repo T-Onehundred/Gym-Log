@@ -34,6 +34,8 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "haptic": Taps.shared.play((data["p"] as? [NSNumber] ?? []).map(\.doubleValue))
         case "awake": UIApplication.shared.isIdleTimerDisabled = data["on"] as? Bool ?? false
         case "rest": await RestAlert.shared.set(end: data.number("end"), total: data.number("total"), next: data["next"] as? String ?? "", sound: data["sound"] as? Bool ?? true)
+        case "alerts": await RestAlert.shared.ask()
+        case "cues": await RestAlert.shared.cues(data["list"] as? [[String: Any]] ?? [])
         case "live":
             if data["metres"] is NSNumber { track.align(data.number("metres")) }
             await LiveBoard.shared.cardio(data)
