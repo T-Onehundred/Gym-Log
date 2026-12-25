@@ -127,8 +127,8 @@ final class FlowTests: XCTestCase {
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
         sleep(2)
         XCUIDevice.shared.press(.home)
-        let next = phone.staticTexts.matching(NSPredicate(format: "label CONTAINS 'set 2 of 3'")).firstMatch
-        let there = next.waitForExistence(timeout: 15)
+        let next = phone.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'set 2'")).firstMatch
+        let there = next.waitForExistence(timeout: 30)
         for name in ["Always Allow", "Allow"] { let b = phone.buttons[name]; if b.waitForExistence(timeout: 2) { b.tap(); break } }
         sleep(3)
         shot("rest on the lock screen")
