@@ -29,6 +29,16 @@ final class FlowTests: XCTestCase {
         for name in ["Progress", "Plan", "Meals"] { tap(name); sleep(3); shot(name.lowercased()) }
         tap("Today"); sleep(1)
         tap("Start Push"); sleep(4); shot("workout")
+        tap("Log set 1"); allow(["Allow"]); sleep(3); shot("resting")
+    }
+
+    func test6MorePictures() {
+        for (name, screen) in [("medals", "awards"), ("cardio", "cardio"), ("bests", "bests")] {
+            open(["-fresh", "-sample", "-skipstart", "-show", screen])
+            sleep(9)
+            shot(name)
+        }
+        tap("Hub"); sleep(3); shot("hub")
     }
 
     /// Starts a run, locks the phone for most of a minute while it moves at 3 metres a second (see iphone.yml), unlocks it, and expects the distance to be there.

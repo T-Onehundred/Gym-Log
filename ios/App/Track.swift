@@ -92,6 +92,9 @@ final class Track: NSObject, CLLocationManagerDelegate {
 
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         MainActor.assumeIsolated {
+            #if DEBUG
+            log.notice("heard \(locations.count), \(-(locations.last?.timestamp.timeIntervalSinceNow ?? 0)) s old, at \(locations.last?.coordinate.latitude ?? 0)")
+            #endif
             let points = locations.filter { $0.horizontalAccuracy >= 0 && abs($0.timestamp.timeIntervalSinceNow) < 60 }.map {
                 [($0.timestamp.timeIntervalSince1970 * 1000).rounded(), $0.coordinate.latitude, $0.coordinate.longitude, $0.horizontalAccuracy, $0.altitude, $0.verticalAccuracy > 0 ? $0.verticalAccuracy : 99]
             }
@@ -111,7 +114,7 @@ final class Track: NSObject, CLLocationManagerDelegate {
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        MainActor.assumeIsolated { if let single { self.single = nil; single.resume(returning: ["error": 2]) } }
+        MainActor.assumeIsolated { log.notice("location error \((error as NSError).code)"); if let single { self.single = nil; single.resume(returning: ["error": 2]) } }
     }
 }
 

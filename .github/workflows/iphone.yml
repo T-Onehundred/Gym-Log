@@ -44,7 +44,9 @@ jobs:
                       if 'Pro Max' in x['name'] and v[1].startswith('${{ matrix.ios }}'): best.append((int(v[1]),int(v[2]),x['name'],x['udid']))
           best.sort();print(best[-1][3])")
           echo "PHONE=$ID" >> $GITHUB_ENV
+          sudo systemsetup -settimezone Australia/Perth >/dev/null 2>&1 || true
           xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
+          xcrun simctl status_bar $ID override --cellularMode active --cellularBars 4 --wifiBars 3 --batteryState charged --batteryLevel 100
       - name: Build
         run: |
           set -o pipefail
@@ -61,11 +63,13 @@ jobs:
           cat > move.py <<'P'
           import os,subprocess,time
           phone=os.environ['PHONE']
-          put=lambda m:subprocess.run(['xcrun','simctl','location',phone,'set',f'{31.9+m/111195:.7f},115.8605'])
+          def put(m):
+              r=subprocess.run(['xcrun','simctl','location',phone,'set',f'{31.9+m/111195:.7f},115.8605'],capture_output=True,text=True);print('MOVE',time.strftime('%H:%M:%S'),round(m),r.returncode,r.stderr.strip(),flush=True)
           put(0)
           log=subprocess.Popen(['xcrun','simctl','spawn',phone,'log','stream','--style','compact','--predicate','subsystem == "com.bothplates.app"'],stdout=subprocess.PIPE,text=True)
           for line in log.stdout:
               if 'started, access' in line:
+                  print('MOVE begins',flush=True)
                   start=time.time()
                   while time.time()-start<150: put(3*(time.time()-start)); time.sleep(.6)
           P
