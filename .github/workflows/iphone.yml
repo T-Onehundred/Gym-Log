@@ -18,7 +18,7 @@ jobs:
       matrix:
         include:
           - {name: newest iOS, slug: ios-new, mac: macos-latest, xcode: "", ios: ""}
-          - {name: iOS 18, slug: ios-18, mac: macos-15-intel, xcode: "26.3", ios: "18"}
+          - {name: iOS 18, slug: ios-18, mac: macos-15, xcode: "26.3", ios: "18"}
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 90
@@ -89,7 +89,7 @@ jobs:
           if strings $A/BothPlates | grep -q "gps.witness"; then echo "test code is in the App Store build"; exit 1; fi
       - name: What the app said
         if: failure()
-        run: xcrun simctl spawn $PHONE log show --last 12m --style compact --predicate 'subsystem == "com.bothplates.app"' | tail -60
+        run: xcrun simctl spawn $PHONE log show --last 60m --style compact --predicate 'subsystem == "com.bothplates.app"' | grep -v "waiting," | tail -90
       - name: Pictures
         if: always()
         run: |
