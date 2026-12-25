@@ -49,7 +49,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "health.save": return ["ok": await Health.shared.save(data)]
         case "health.delete": await Health.shared.delete(data["id"] as? String ?? "")
         case "vault.put": vault.put(data["log"] as? String ?? "")
-        case "vault.get": return ["log": vault.get() as Any? ?? NSNull()]
+        case "vault.get": return ["log": (vault.get() as Any?) ?? NSNull()]
         case "open": if let url = URL(string: data["url"] as? String ?? ""), url.scheme == "https" { await UIApplication.shared.open(url) }
         case "settings": if let url = URL(string: UIApplication.openSettingsURLString) { await UIApplication.shared.open(url) }
         default: break // "saved" and "deleted" are for this app's own page code, which turns them into health messages

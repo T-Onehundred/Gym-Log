@@ -2,6 +2,7 @@ name: iPhone app
 # Builds the iPhone app on a Mac at GitHub and uses it on a simulated iPhone. Nothing here needs an Apple account.
 on:
   workflow_dispatch:
+    inputs: {mac: {description: Which Mac, default: macos-26}}
   push:
     branches: [main, iphone-app]
     paths: ["ios/**", "index.html", ".github/workflows/iphone.yml"]
@@ -12,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac || 'macos-26' }}
     timeout-minutes: 50
     defaults: {run: {working-directory: ios}}
     steps:

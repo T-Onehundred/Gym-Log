@@ -1,0 +1,103 @@
+# Getting BothPlates into the App Store
+
+## The order
+
+1. **Join the Apple Developer Program** at developer.apple.com/programs, US$99 a year. An individual account shows your legal name as the seller. To show a business name instead, join as an organisation, which needs a registered business and a D-U-N-S number.
+2. **Make a support address** and run `node tools/contact.cjs name@example.com`. Apple needs a support page with a way to reach you, and a privacy page. Both are written: `support.html` and `privacy.html`.
+3. **App Store Connect → Apps → New App.** Platform iOS, name **BothPlates**, language English (Australia), bundle ID `com.bothplates.app`, SKU `bothplates`. If the bundle ID isn't in the list, add it first under developer.apple.com → Identifiers, with HealthKit ticked. This is also where you find out whether the name is free.
+4. **Add the four secrets** in `ios/README.md`, then **Actions → Send to TestFlight → Run workflow**.
+5. **TestFlight** on your own phone. Go through the list at the bottom of this page.
+6. **Friends on TestFlight**, for at least a week of real training.
+7. Fill in the listing below, choose the build, and **Submit for Review**.
+
+## The listing
+
+**Name** (30 at most)
+
+    BothPlates
+
+**Subtitle** (30 at most)
+
+    Lift, run, eat. One log.
+
+**Promotional text** (170 at most)
+
+    One for the bar. One for the table. Your lifting, cardio and meals in one place, in a gym that comes alive as you train. No account, no ads, nothing collected.
+
+**Keywords** (100 at most, commas, no spaces)
+
+    gym,workout,tracker,strength,lifting,protein,macros,meal,planner,running,cardio,rest,timer,weights
+
+**Description**
+
+    One for the bar. One for the table.
+
+    BothPlates keeps your training and your food in one log, in a gym that feels like one. Load the bar and the plates slide on. Rest and the lights run down. Hit a best and you get a medal struck with your name on the back.
+
+    LIFT
+    • A plan built around your days, your time and your kit, or a ready-made five-day split
+    • One lift on screen at a time, with last session's numbers waiting
+    • Suggested weights, supersets, swaps and warm-up sets
+    • A rest timer that carries on to your Lock Screen
+    • Bests, charts and a map of what you've trained
+
+    RUN, RIDE, ROW
+    • GPS distance, pace and routes that keep going with your phone locked
+    • Intervals, targets and training plans
+    • Cardio from Apple Watch through Apple Health
+    • Garmin and other watch files
+
+    EAT
+    • Plan a week of meals around foods you like
+    • Protein, calories and water, a tap at a time
+    • A shopping list that writes itself
+
+    SEE IT
+    • Progress photos behind a PIN
+    • 360 scans you can spin and compare
+    • Small see-through cards for your story
+
+    YOURS
+    Everything stays on your phone. No account, no ads, nothing collected.
+
+    BothPlates gives general training and food information, not medical advice.
+
+**Category** Health & Fitness. Second: Food & Drink.
+**Support URL** https://t-onehundred.github.io/Gym-Log/support.html
+**Privacy policy URL** https://t-onehundred.github.io/Gym-Log/privacy.html
+**Copyright** 2026 and the name on your developer account
+
+**Screenshots.** One set at 1320 × 2868 covers every iPhone. The test build takes them at that size with a made-up log.
+
+## Apple's questions
+
+| Question | Answer |
+|---|---|
+| App privacy: do you collect data? | No. Nothing reaches a server of yours. A report is an email the person writes and sends. |
+| Tracking | No |
+| Encryption | Already answered in the app: none beyond what iOS provides |
+| Age rating | None for violence, mature themes, gambling, web access and chat. Say yes to health or wellness topics. BothPlates itself asks for 14 or over. |
+| Regulated medical device | No |
+| Content rights | Map pictures are © OpenStreetMap and town names are from GeoNames (CC BY 4.0). Both are credited in the app. |
+| Trader status (European Union) | Yours to answer. A trader's address, phone and email are shown on the listing there. You can also leave the EU out. |
+
+## Notes for the reviewer
+
+    BothPlates needs no account. On first launch, type any name and tap "Skip the questions and use the 5-day muscle program instead", or answer the questions.
+
+    Everything runs from inside the app and works offline. Native features to try:
+    • Background location: Hub > Cardio > Running > Start. Allow location, then lock the phone and walk. Distance continues on the Lock Screen and in the app. Location stops when the session is finished.
+    • Live Activity and rest alert: Today > Start, log a set, then lock the phone during the rest.
+    • Apple Health: Settings > Cardio > Health and devices > Connect. Cardio workouts are read into the log, and workouts finished in BothPlates are saved to Health. Health data never leaves the phone.
+    • Haptics on every control, 360 scans with the camera, and share cards.
+
+## Check on a real iPhone
+
+- [ ] A run of 2 km or more with the phone locked in a pocket. Compare the distance with a watch or a known route.
+- [ ] The rest alert with the phone locked, with sound and on silent.
+- [ ] Taps: logging a set, the weight steppers, the start screen.
+- [ ] Apple Health: a watch workout comes in once, and a finished session goes out once.
+- [ ] Progress photo, 360 scan, share card to Instagram, backup saved to Files.
+- [ ] Restore a backup from the website version.
+- [ ] Report an issue arrives with its screenshot.
+- [ ] Low Power Mode, large text, reduced motion.
