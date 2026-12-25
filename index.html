@@ -2253,7 +2253,12 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 /* ---------- Lifting ---------- */
 #v-work{position:relative;overflow:hidden}
 #v-work .slide{padding:2px var(--pad) 26px;color:#fff;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
-#v-work .slide .note{background:none;border:0;box-shadow:none;padding:0;margin:0 0 8px;color:#dfe3dc}
+#v-work .slide .note{background:none;border:0;box-shadow:none;padding:0;margin:7px auto 0;max-width:calc(100% - 56px);text-align:center;text-wrap:balance;color:#dfe3dc;text-shadow:0 1px 5px #000}
+/* the week note takes a line, so the rest of the first slide gives one back */
+.slide:has(.nwarm+.note) .nwarm{height:42px}.slide:has(.nwarm+.note) .nex .nx-h{min-height:62px;padding-top:3px}
+@media (min-height:701px) and (max-height:870px){.slide:has(.nwarm+.note) .note{margin-top:5px}.slide:has(.nwarm+.note) .nex .nx-h{min-height:0;padding-top:2px}.slide:has(.nwarm+.note) .nex .nx-t{margin-top:4px}.slide:has(.nwarm+.note) .nex .rigw{zoom:.93}.slide:has(.nwarm+.note) .rigw .rig{left:calc((100% - 440px*var(--k))/2)!important}}
+@media (min-height:651px) and (max-height:700px){.slide:has(.nwarm+.note) .note{margin-top:3px}.slide:has(.nwarm+.note) .nex .rigw{zoom:.65}}
+@media (min-height:701px) and (max-height:830px){.slide:has(.nwarm+.note) .nex .rigw{zoom:.82}.slide:has(.nwarm+.note) .nex .rigw .rigt{font-size:1.2rem}}
 .nwarm{display:flex;align-items:center;gap:2px;height:46px;border-radius:23px;padding:0 6px 0 14px;overflow:auto hidden;scrollbar-width:none;font:600 .94rem/1.05 var(--f)}
 .nwarm::-webkit-scrollbar{display:none}
 .nwarm>span{flex:none;white-space:nowrap;margin-right:4px}
@@ -2293,7 +2298,7 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nex .row.cur .fld.fw input:focus+.nodo{opacity:0}
 .nex .row.cur .fld.err,.nex .row.cur input.err{box-shadow:inset 0 0 0 2px var(--danger)!important}
 .nodo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#fff;font:italic 800 calc(var(--big,104px)*var(--k))/1 var(--fh);letter-spacing:-.02em;text-shadow:0 5px 24px rgba(0,0,0,.85)}
-.rigt{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:600;font-size:1.0625rem;color:#fff;text-shadow:0 1px 6px #000}
+.rigt{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:600;font-size:1.0625rem;line-height:1.18;white-space:pre-line;color:#fff;text-shadow:0 1px 6px #000}
 .nline{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;align-items:center;gap:8px;margin-top:10px;text-align:center;color:#fff;font-size:1.0625rem;line-height:1.25}
 .nline b{font-weight:700}
 .nex .row.cur .stp{width:62px;height:62px;min-height:62px;border-radius:31px;background:rgba(18,20,20,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;transition:transform 220ms cubic-bezier(.2,1.6,.4,1),box-shadow 160ms}
@@ -10647,7 +10652,7 @@ function nRig(box,kind,kg,bar,quick){
   want.slice(same).forEach((k,i)=>{const wd=nSW[k],e=document.createElement("img");e.src=`${NI}side${k}.webp`;e.alt="";const x=s==="L"?160-w-wd:280+w;w+=wd*sp-1;const still=quick||nCalm(),dl=still?0:off.length*36+i*75;e.style.cssText=`left:0;top:14px;width:${wd}px;height:230px;transform:translateX(${x+(still?0:sg*180)}px);opacity:${still?1:0}`;pl.append(e);if(!still){e.offsetWidth;e.style.transition=`transform 320ms ${dl}ms cubic-bezier(.3,.9,.35,1.12),opacity 60ms ${dl}ms`;e.style.transform=`translateX(${x}px)`;e.style.opacity=1}have.push({k,e,x,sp});if(s==="L"&&!still){hit++;setTimeout(()=>{if(box.isConnected&&view==="work"){nS.clank(k,.3+k/42);nBuzz(6+k/3)}},dl+190)}});if(s==="L")edge=w}
  const cl=box.querySelector(".ncl"),cr=box.querySelector(".ncr"),hide=(e,x)=>{e.style.transition="transform 150ms ease-in,opacity 110ms";e.style.transform=x;e.style.opacity=0};hide(cl,"translateX(-60px)");hide(cr,"translateX(470px) scaleX(-1)");clearTimeout(st.t);
  if(want.length)st.t=setTimeout(()=>{if(!box.isConnected)return;for(const [e,x] of [[cl,`translateX(${Math.max(0,160-edge-30)}px)`],[cr,`translateX(${Math.min(410,280+edge)}px) scaleX(-1)`]]){e.style.transition=quick?"none":"transform 240ms cubic-bezier(.3,.9,.3,1.2),opacity 60ms";e.style.transform=x;e.style.opacity=1}if(!quick&&view==="work")setTimeout(()=>{nS.clip();nBuzz(6)},170)},quick?0:480+hit*60)}
-const nRigText=(kind,kg,bar)=>kind==="bar"?kg<=bar?(bar?"Just the bar":"No plates yet"):bar?`${fw((kg-bar)/2)} a side, ${bar} kg bar`:`${fw((kg-bar)/2)} kg each side`:kind==="db"?"In each hand":kind==="stack"?nStackText(kg):"Bodyweight";
+const nRigText=(kind,kg,bar)=>kind==="bar"?kg<=bar?(bar?"Just the bar":"No plates yet"):bar?`${fw((kg-bar)/2)} a side\n${bar} kg bar`:`${fw((kg-bar)/2)} kg\neach side`:kind==="db"?"In each hand":kind==="stack"?nStackText(kg):"Bodyweight";
 const nStackText=kg=>{const b=Math.floor(kg/5+1e-6)*5,o=Math.round((kg-b)*100)/100;return !kg?"Set the pin":!b?"Just the small add-on":o?`Pin at ${b}, plus ${fw(o)}`:`Pin at ${b}`};
 function nTally(el,n,from){
  n=nClamp(n||0,0,40);const g=Math.ceil(n/5),w=Math.min(56,246/Math.max(1,g)),x0=124-(g*w-12)/2,s=(w-14)/3.4;el.innerHTML="";
@@ -10692,13 +10697,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-nbig]");if
 let nTrial=null,nWarmed=[];
 const nLead=()=>SL.findIndex(s=>!s.cx);
 function nWarmHTML(){
- const lead=nLead(),sl=SL[lead];if(!sl)return "";const e=getE(eid(sl.id)),last=lastFor(e.id),p=pick(e,last),w=p?+p.w:+e.st||0,wk=D.week,note=wk===6?"Deload week: half the sets, about 10% lighter, easy effort.":wk===4||wk===5?`Week ${wk}: add a set to 2 priority exercises with + Set.`:"";
+ const lead=nLead(),sl=SL[lead];if(!sl)return "";const e=getE(eid(sl.id)),last=lastFor(e.id),p=pick(e,last),w=p?+p.w:+e.st||0,wk=D.week,note=wk===6?"Deload week: half the sets, about 10% lighter, easy effort.":wk===4||wk===5?`Week ${wk}: one more set on 2 priority lifts`:"";
  const cx=lead?"":CV.warmLink("3 min bike").replace("3 min bike</button>","3 min bike</button>"),bar=pbFor(e)||0,ok=w>=20&&nKind(e)!=="body",steps=ok?[[.5,"8"],[.7,"5"],[.85,"2–3"]].map(([f,r])=>[Math.max(bar,Math.round(w*f/2.5)*2.5),r]):[];
- return `<div class="nwarm nglass" role="group" aria-label="Warm-up"><span>Warm up</span>${/<button/.test(cx)?cx:""}${steps.map(([k,r],i)=>`<button type="button" data-nwarm="${i}" data-kg="${k}" aria-pressed="false">${fw(k)} × ${r}</button>`).join("")}${steps.length?"":`<em style="font-style:normal;padding:0 10px 0 4px;white-space:nowrap">two easy sets first</em>`}</div>${note?`<p class="note" style="margin-top:9px">${note}</p>`:""}`}
+ return `<div class="nwarm nglass" role="group" aria-label="Warm-up"><span>Warm up</span>${/<button/.test(cx)?cx:""}${steps.map(([k,r],i)=>`<button type="button" data-nwarm="${i}" data-kg="${k}" aria-pressed="false">${fw(k)} × ${r}</button>`).join("")}${steps.length?"":`<em style="font-style:normal;padding:0 10px 0 4px;white-space:nowrap">two easy sets first</em>`}</div>${note?`<p class="note">${note}</p>`:""}`}
 function nWarmMark(){document.querySelectorAll("[data-nwarm]").forEach((b,i)=>{b.setAttribute("aria-pressed",nTrial===i);const on=nWarmed.includes(i),k=b.querySelector(".ic");if(on&&!k)b.insertAdjacentHTML("afterbegin",ic("check"));if(!on&&k)k.remove()})}
 $("#track").addEventListener("click",e=>{const b=e.target.closest("[data-nwarm]");if(!b)return;const i=+b.dataset.nwarm,row=b.closest(".slide").querySelector(".row.cur");
  if(nTrial===i){nWarmed=[...new Set([...nWarmed,i])];nTrial=null}else{nTrial=i;nWarmed=nWarmed.filter(k=>k!==i)}
- if(row){if(nTrial!=null){const kg=+b.dataset.kg,bar=+row.dataset.bar||0;nRig(row.querySelector(".rig"),row.dataset.kind,kg,bar);nOdo(row.querySelector(".nodo span"),fw(kg));row.querySelector(".fld.fw").style.setProperty("--big",(fw(kg).length>4?52:fw(kg).length>3?63:fw(kg).length>2?80:104)+"px");row.querySelector(".rigt").textContent="Tap again when done"}else nSync(row)}
+ if(row){if(nTrial!=null){const kg=+b.dataset.kg,bar=+row.dataset.bar||0;nRig(row.querySelector(".rig"),row.dataset.kind,kg,bar);nOdo(row.querySelector(".nodo span"),fw(kg));row.querySelector(".fld.fw").style.setProperty("--big",(fw(kg).length>4?52:fw(kg).length>3?63:fw(kg).length>2?80:104)+"px");row.querySelector(".rigt").textContent="Tap again\nwhen done"}else nSync(row)}
  nWarmMark()});
 const nBaseOpen=openWork;openWork=()=>{nBaseOpen();nTrial=null;nWarmed=[];const l=nLead();if(l>=0){WN=nWarmHTML();renderSlide(l)}nLift()};
 const nBaseSlide=renderSlide;renderSlide=k=>{nBaseSlide(k);nWarmMark()};
@@ -10731,7 +10736,8 @@ function nRule(id){const e=getE(id),x=getEx(id),s=x.s.slice(0,x.n);if(!exDone(id
 function nRestShow(){
  if(!T||view!=="work"||nMini||!nLift.last){nRestHide();return}
  const {id,i}=nLift.last,s=D?.ex[id]?.s[i],e=getE(id);if(!s?.done)return nRestHide();const nx=nNext(),kind=nKind(e),dr=drinks(),goal=dr.goal||2000,got=drinkTotal(dr,today()),rule=nRule(id);
- nRestEl.innerHTML=`<button type="button" class="nmini nglass" aria-label="Show the lift while you rest">${ic("dn")}</button><h2 class="nh">Rest</h2><div class="rigw"><div class="rig" aria-hidden="true"></div><div class="nt"><span></span></div><p class="rigt">Go when it’s dark</p></div>
+ nRestEl.innerHTML=`<button type="button" class="nmini nglass" aria-label="Show the lift while you rest">${ic("dn")}</button><h2 class="nh">Rest</h2><div class="rigw"><div class="rig" aria-hidden="true"></div><div class="nt"><span></span></div><p class="rigt">Go when
+it’s dark</p></div>
  <p class="ns1">Set ${i+1} done: ${esc(+numW(s.w)?fw(s.w)+" kg":"bodyweight")} for ${esc(s.r)}</p><p class="ns2">${rule?rule+"<br>":""}${nx?`Next: ${nx.e.id===id?"":esc(nx.e.n)+", "}set ${nx.n}`:"That’s every set. Finish when you’re ready."}</p>
  <div class="n3"><button type="button" class="nglass" data-nr="undo">${ic("undo")}Undo</button><button type="button" class="nglass nfill" data-nr="drink" style="--lv:${Math.min(100,got/goal*100)}%" aria-label="Log a 250 ml drink"><i></i><span>${ic("drop")}+250 ml</span></button><button type="button" class="nglass" data-nr="more">+30 sec</button></div>
  <button type="button" class="go nslab" data-nr="go"></button>`;

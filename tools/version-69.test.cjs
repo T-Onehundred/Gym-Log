@@ -90,3 +90,10 @@ test("rounds still to come are handed over with the right times, and only while 
   assert.deepEqual(got.slice(0, 3), [[10, "Work", "Round 1 of 3"], [40, "Recover", ""], [55, "Work", "Round 2 of 3"]]); assert.equal(got.at(-1)[1], "All rounds done");
   assert.deepEqual(run({n: "Run", mode: "time", secs: 600}, 540), [{at: T0 + 6e4, title: "Target reached", body: "Run, 10:00"}]); assert.deepEqual(run({n: "Run", iv, skip: 0, on: false}, 50), []); assert.deepEqual(run({n: "Run", mode: "open"}, 50), []);
 });
+
+/* ---------- words that have to fit between the plates ---------- */
+test("the line under the bar is short enough to sit between the biggest plates", () => {
+  const f = vm.runInNewContext("const fw=x=>String(Math.round(x*100)/100),nStackText=k=>k+' kg';" + cut("const nRigText=", ";\n") + ";nRigText");
+  for (const [kind, kg, bar] of [["bar", 90, 20], ["bar", 302.5, 20], ["bar", 182.5, 0], ["bar", 20, 20], ["db", 30, 0]]) for (const line of f(kind, kg, bar).split("\n")) assert.ok(line.length <= 14, line);
+  assert.equal(f("bar", 90, 20), "35 a side\n20 kg bar"); assert.match(html, /\.rigt\{[^}]*white-space:pre-line/); assert.match(html, /Go when\nit’s dark/);
+});
