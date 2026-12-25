@@ -80,6 +80,10 @@ test("the app takes every folder the page asks for", () => {
   for (const d of ["fonts", "cards", "guides-ice", "medals", "night-ice", "night"]) { assert.ok(html.includes(d + "/"), d); assert.ok(copied.includes(d), d + " is missing from ios/project.yml"); }
 });
 test("the privacy and support pages exist, and the app links to the first", () => { for (const p of ["privacy.html", "support.html"]) assert.match(read(p), /data-contact/); assert.match(html, /Gym-Log\/privacy\.html/); });
+test("the support address is in all three places, and it is the same one", () => {
+  const to = /const SUPPORT="([^"]+)"/.exec(html)?.[1]; assert.match(to || "", /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i);
+  for (const p of ["privacy.html", "support.html"]) { assert.ok(read(p).includes(`<a data-contact href="mailto:${to}">${to}</a>`), p); assert.doesNotMatch(read(p), /CONTACT/); }
+});
 
 /* ---------- alerts for a locked phone ---------- */
 test("rounds still to come are handed over with the right times, and only while the session runs", () => {

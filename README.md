@@ -74,7 +74,7 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 
 **Settings → Help → Report an issue** takes a few words and an optional screenshot, shows what goes with them (version, phone, system, last screens and any error) and sends it from the person's own phone. Nothing from the log is included, and there is no server.
 
-`SUPPORT` in `index.html` is the address reports go to. While it is empty, the phone's share sheet opens and the person picks who gets it. The address will be public, so use one made for this.
+`SUPPORT` in `index.html` is the address reports go to. It is public, and the privacy and support pages show it too. Change all three with `node tools/contact.cjs <address>`. While it is empty, the phone's share sheet opens and the person picks who gets it.
 
 ## The picture in a shared link
 
