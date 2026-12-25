@@ -58,8 +58,19 @@ jobs:
         if: success() || failure()
         run: |
           set -o pipefail
-          # a steady run north at 3 metres a second, for as long as the tests last. The tool takes a leading minus for an option, so not from Perth.
-          xcrun simctl location $PHONE start --speed=3 --interval=1 31.9000,115.8605 31.9900,115.8605
+          # Once the app starts measuring, move the phone at 3 metres a second for two and a half minutes. North of the equator: the tool takes a leading minus for an option.
+          cat > move.py <<'P'
+          import os,subprocess,time
+          phone=os.environ['PHONE']
+          put=lambda m:subprocess.run(['xcrun','simctl','location',phone,'set',f'{31.9+m/111195:.7f},115.8605'])
+          put(0)
+          log=subprocess.Popen(['xcrun','simctl','spawn',phone,'log','stream','--style','compact','--predicate','subsystem == "com.bothplates.app"'],stdout=subprocess.PIPE,text=True)
+          for line in log.stdout:
+              if 'started, access' in line:
+                  start=time.time()
+                  while time.time()-start<150: put(3*(time.time()-start)); time.sleep(.6)
+          P
+          python3 move.py & MOVE=$!; trap "kill $MOVE" EXIT; sleep 3
           xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
       - name: A release build, the way the App Store gets it
         if: success() || failure()

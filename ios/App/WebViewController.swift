@@ -51,7 +51,12 @@ final class WebViewController: UIViewController {
             cover.centerXAnchor.constraint(equalTo: view.centerXAnchor), cover.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
         bridge.web = web
-        web.load(URLRequest(url: BundleFiles.home))
+    }
+
+    /// The page is laid out once, so it waits until the size of the notch and the home bar are known.
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+        if web.url == nil { web.load(URLRequest(url: BundleFiles.home)) }
     }
 
     private static func shim() -> String {

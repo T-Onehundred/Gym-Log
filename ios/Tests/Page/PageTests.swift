@@ -60,6 +60,13 @@ final class PageTests: XCTestCase {
         XCTAssertEqual(full ?? 0, Double(web.window?.bounds.height ?? 0), accuracy: 1)
     }
 
+    func testTheStartButtonIsClearOfTheBottomBar() async throws {
+        _ = try await js("show('home')")
+        try await Task.sleep(for: .seconds(1))
+        let gap = try await js("return document.querySelector('#dock').getBoundingClientRect().top-document.querySelector('#nStart').getBoundingClientRect().bottom") as? Double
+        XCTAssertGreaterThan(gap ?? -999, 0)
+    }
+
     func testCopyReachesTheRealClipboard() async throws {
         _ = try await js("await navigator.clipboard.writeText('from the page')")
         XCTAssertEqual(UIPasteboard.general.string, "from the page")
