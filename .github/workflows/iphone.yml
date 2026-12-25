@@ -58,8 +58,8 @@ jobs:
         if: success() || failure()
         run: |
           set -o pipefail
-          # a steady run south at 3 metres a second, for as long as the tests last
-          xcrun simctl location $PHONE start --speed=3 --interval=1 -31.9000,115.8605 -31.9900,115.8605
+          # a steady run north at 3 metres a second, for as long as the tests last. The tool takes a leading minus for an option, so not from Perth.
+          xcrun simctl location $PHONE start --speed=3 --interval=1 31.9000,115.8605 31.9900,115.8605
           xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
       - name: A release build, the way the App Store gets it
         if: success() || failure()
