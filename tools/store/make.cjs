@@ -5,7 +5,8 @@ const {execFileSync} = require("node:child_process"), fs = require("node:fs"), p
 const root = path.join(__dirname, "../.."), [from, to] = process.argv.slice(2).map(p => path.resolve(p));
 if (!from || !to) { console.error("node tools/store/make.cjs <test pictures> <output folder>"); process.exit(1); }
 const chrome = process.env.CHROME || ["/usr/bin/google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find(p => fs.existsSync(p));
-/* The first three are what people see before they tap, so they say what it is, what it feels like, and the thing others don't do. */
+/* Joe's ten, picked photo against photo on 25 December 2026. Apple takes ten at most, so a new one has to replace one of these.
+   The first three are what people see before they tap, so they say what it is, what it feels like, and the thing others don't do. */
 const SHOTS = [
   ["today", "One for the bar.<br>One for the table.", "Lifting, cardio and meals in one log."],
   ["workout", "Load it.<br>Lift it. Log it.", "Last session’s numbers are waiting on the bar."],
@@ -14,7 +15,9 @@ const SHOTS = [
   ["meals", "Hit your protein<br>before bed.", "Log food, water and shakes with a tap."],
   ["plan", "A week that<br>fits your week.", "Built from your days, your time and your kit."],
   ["progress", "Every best,<br>up on the board.", "Your strongest lifts, and the day you did them."],
-  ["medals", "Earn it.<br>Keep it.", "Medals struck with your name on the back."]
+  ["medals", "Earn it.<br>Keep it.", "Medals struck with your name on the back."],
+  ["hub", "Grab it<br>off the hook.", "Cardio, photos, history and bests, one tap away."],
+  ["run-after-the-lock", "Chase your<br>last run.", "See how far ahead or behind you are, live."]
 ];
 fs.mkdirSync(to, {recursive: true}); const W = 1320, n = SHOTS.length, url = p => "file://" + p;
 const page = (i, [shot, head, line]) => `<!DOCTYPE html><meta charset="utf-8"><style>

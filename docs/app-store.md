@@ -68,6 +68,18 @@
 **Copyright** 2026 and the name on your developer account
 
 **Screenshots.** One set at 1320 × 2868 covers every iPhone. The test build takes them at that size with a made-up log.
+Joe picked these ten, in this order. Apple takes ten at most. `node tools/store/make.cjs <test pictures> <output folder>` makes them.
+
+1. Today
+2. Workout
+3. Rest on the Lock Screen
+4. A run with the phone locked
+5. Meals
+6. Plan
+7. Records board
+8. Medals
+9. Hub
+10. The run after unlocking
 
 ## Apple's questions
 

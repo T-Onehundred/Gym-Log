@@ -101,3 +101,10 @@ test("medal progress fits one line on the shelf", () => {
   const f = vm.runInNewContext(/const nShort=[^\n]+/.exec(html)[0] + ";nShort");
   assert.equal(f("483,356.75 / 1,000,000 kg"), "483k / 1M kg"); assert.equal(f("48 / 100"), "48 / 100"); assert.equal(f("9,412.5 / 10,000 kg"), "9,412.5 / 10k kg"); assert.equal(f("999,999 / 1,000,000 kg"), "999k / 1M kg", "never rounds up to done");
 });
+
+/* ---------- the App Store pictures ---------- */
+test("Apple takes ten pictures at most, and every one has a two-line headline and one short line under it", () => {
+  const shots = plain(vm.runInNewContext(/const SHOTS = (\[[\s\S]*?\n\]);/.exec(read("tools/store/make.cjs"))[1]));
+  assert.equal(shots.length, 10); assert.equal(new Set(shots.map(s => s[0])).size, 10);
+  for (const [name, head, line] of shots) { assert.equal(head.split("<br>").length, 2, name); assert.ok(line.length <= 50, line); }
+});
