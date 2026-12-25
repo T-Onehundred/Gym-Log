@@ -1,0 +1,27 @@
+name: GPS probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-8li8uk]
+    paths: ["ios/probe/**", ".github/workflows/gps-probe.yml"]
+permissions: {contents: read}
+jobs:
+  probe:
+    strategy: {fail-fast: false, matrix: {ios: ["18", "26-2"]}}
+    name: iOS ${{ matrix.ios }}
+    runs-on: macos-15
+    timeout-minutes: 25
+    defaults: {run: {working-directory: ios/probe}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app; xcodebuild -version; sw_vers
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys,re
+          best=[]
+          for r,l in json.load(sys.stdin)['devices'].items():
+              v=re.search(r'iOS-(\d+-\d+)',r)
+              if v and v[1].startswith('${{ matrix.ios }}'): best+=[(v[1],x['name'],x['udid']) for x in l if 'Pro Max' in x['name']]
+          best.sort();print(best[-1][2]);print(best[-1],file=sys.stderr)")
+          echo "PHONE=$ID" >> $GITHUB_ENV
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b | tail -2; sleep 20
+      - run: ./probe.sh
