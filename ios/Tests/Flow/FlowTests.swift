@@ -55,6 +55,10 @@ final class FlowTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         sleep(2)
         shot("lock screen")
+        // iOS asks once, on the Lock Screen itself, whether BothPlates may show things there
+        let live = phone.buttons["Allow"]
+        if live.waitForExistence(timeout: 3) { live.tap(); sleep(3) }
+        shot("lock screen run")
         XCUIDevice.shared.press(.home)
         sleep(1)
         app.activate()
