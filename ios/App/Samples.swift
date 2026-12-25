@@ -13,7 +13,7 @@ enum Samples {
         if args.contains("-cardio") {
             out.append(later("show('cardio')"))
             // reads the open session out loud, for the test that locks the phone in the middle of one
-            out.append("addEventListener('load',()=>{const d=document.createElement('p');d.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;font-size:1px;z-index:99;pointer-events:none';document.body.append(d);setInterval(()=>{try{const s=window.BothPlatesHealth.status();d.textContent=s.seconds?`probe ${s.seconds.toFixed(1)} ${s.metres.toFixed(1)}`:''}catch(e){}},500)})")
+            out.append("addEventListener('load',()=>{const d=document.createElement('p');d.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;font-size:1px;z-index:99;pointer-events:none';document.body.append(d);setInterval(async()=>{try{const w=await BPApp.call('gps.witness'),s=window.BothPlatesHealth.status();d.textContent=s.seconds?`probe ${s.seconds.toFixed(1)} ${s.metres.toFixed(1)} ${w.metres.toFixed(1)}`:''}catch(e){}},500)})")
         }
         if args.contains("-health") { out.append(later("show('settings');setTimeout(()=>document.querySelector('#settingsBody [data-c=health]').click(),700)")) }
         return out.map { WKUserScript(source: $0, injectionTime: .atDocumentStart, forMainFrameOnly: true) }

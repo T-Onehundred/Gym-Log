@@ -13,6 +13,10 @@ final class Track: NSObject, CLLocationManagerDelegate {
     private var asked: [CheckedContinuation<Bool, Never>] = []
     private var single: CheckedContinuation<[String: Any], Never>?
     private var ruler = Ruler()
+    #if DEBUG
+    /// Counts every position on its own and is never put right by the page, so a test can compare the two.
+    private(set) var witness = Ruler()
+    #endif
     private var unsaved = 0
     private let log = Logger(subsystem: "com.bothplates.app", category: "track")
     private let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("track.json")
@@ -36,6 +40,10 @@ final class Track: NSObject, CLLocationManagerDelegate {
         if !on {
             if since == 0 { ruler = Ruler() }
             ruler.cap = cap
+            #if DEBUG
+            witness = Ruler()
+            witness.cap = cap
+            #endif
             on = true
             log.notice("started, access \(self.manager.authorizationStatus.rawValue)")
             manager.allowsBackgroundLocationUpdates = true
@@ -94,6 +102,7 @@ final class Track: NSObject, CLLocationManagerDelegate {
             LiveBoard.shared.distance(ruler.metres)
             onPoints?(points)
             #if DEBUG
+            locations.forEach { witness.add($0) }
             log.notice("\(points.count) in, \(self.waiting.count) waiting, \(self.ruler.metres) m, accuracy \(points.last?[3] ?? -1), app \(UIApplication.shared.applicationState.rawValue)")
             #endif
             unsaved += points.count

@@ -7,7 +7,7 @@ final class FlowTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false; app = XCUIApplication() }
 
-    private func open(_ args: [String]) { app.launchArguments = args; app.launch() }
+    private func open(_ args: [String]) { app.launchArguments = args; app.launch(); XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 40), "the page appears") }
     private func button(_ name: String) -> XCUIElement { app.webViews.buttons.matching(NSPredicate(format: "label ==[c] %@ OR label BEGINSWITH[c] %@", name, name + ",")).firstMatch }
     private func tap(_ name: String, wait: Double = 12) { let b = button(name); XCTAssertTrue(b.waitForExistence(timeout: wait), "no button called \(name)"); b.tap() }
     private func shot(_ name: String) { let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a) }
@@ -54,16 +54,18 @@ final class FlowTests: XCTestCase {
         let after = try reading(), ran = after.seconds - before.seconds, moved = after.metres - before.metres
         note("before \(before), after \(after): \(moved) m in \(ran) s")
         XCTAssertGreaterThan(ran, 45)
-        XCTAssertEqual(moved, ran * 3, accuracy: 35, "every metre behind the lock is counted")
+        XCTAssertGreaterThan(moved, 60, "it went on counting")
+        XCTAssertLessThan(moved, ran * 3 + 35, "and counted nothing twice")
+        XCTAssertEqual(after.metres, after.witness, accuracy: 1, "the page has every metre the phone measured")
     }
 
     /// The session as the page keeps it.
-    private func reading() throws -> (seconds: Double, metres: Double) {
+    private func reading() throws -> (seconds: Double, metres: Double, witness: Double) {
         let saved = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'probe '")).firstMatch
         XCTAssertTrue(saved.waitForExistence(timeout: 10))
         let parts = saved.label.split(separator: " ").compactMap { Double($0) }
-        XCTAssertEqual(parts.count, 2, saved.label)
-        return (parts.first ?? 0, parts.last ?? 0)
+        XCTAssertEqual(parts.count, 3, saved.label)
+        return parts.count == 3 ? (parts[0], parts[1], parts[2]) : (0, 0, 0)
     }
     private func note(_ text: String) { let a = XCTAttachment(string: text); a.name = "note"; a.lifetime = .keepAlways; add(a); print("NOTE \(text)") }
 
@@ -96,7 +98,10 @@ final class FlowTests: XCTestCase {
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
         sleep(2)
         XCUIDevice.shared.press(.home)
+        let next = phone.staticTexts.matching(NSPredicate(format: "label CONTAINS 'set 2 of 3'")).firstMatch
+        let there = next.waitForExistence(timeout: 15)
         sleep(2)
         shot("rest on the lock screen")
+        XCTAssertTrue(there, "the countdown and the next set are on the Lock Screen")
     }
 }

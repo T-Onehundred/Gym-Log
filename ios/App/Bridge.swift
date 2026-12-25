@@ -31,6 +31,9 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "gps.off": track.stop()
         case "gps.take": return ["points": track.take()]
         case "gps.once": return await track.once()
+        #if DEBUG
+        case "gps.witness": return ["metres": track.witness.metres]
+        #endif
         case "haptic": Taps.shared.play((data["p"] as? [NSNumber] ?? []).map(\.doubleValue))
         case "awake": UIApplication.shared.isIdleTimerDisabled = data["on"] as? Bool ?? false
         case "rest": await RestAlert.shared.set(end: data.number("end"), total: data.number("total"), next: data["next"] as? String ?? "", sound: data["sound"] as? Bool ?? true)

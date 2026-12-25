@@ -10544,7 +10544,7 @@ function nPlace(){const v=[...document.querySelectorAll(".view")].find(x=>!x.cla
  const h=document.getElementById("nHero");if(h)h.style.setProperty("--heroH",v.clientHeight-(parseFloat(getComputedStyle(v).paddingBottom)>40?0:0)+"px")}
 addEventListener("resize",()=>{nFit();nNameFit()});nDevice.on.add(()=>{nFit();nNameFit()});document.fonts?.ready.then(()=>nNameFit());
 /* The strip with the clock can arrive after the page has been laid out, without the window changing size. This grows with it, and says so. */
-if(window.ResizeObserver){const e=document.createElement("i");e.setAttribute("aria-hidden","true");e.style.cssText="position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px))";document.body.append(e);let was=null;new ResizeObserver(()=>{const h=e.offsetHeight;if(was!==null&&h!==was){nFit();nNameFit()}was=h}).observe(e)}
+if(window.ResizeObserver){const e=document.createElement("i");e.setAttribute("aria-hidden","true");e.style.cssText="position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px))";document.body.append(e);/* the first report counts too: by then the strip may already be there, and the page was drawn without it */new ResizeObserver(()=>{nFit();nNameFit()}).observe(e)}
 /* tubes catching: a few stutters, then steady */
 const nFL=[[0,0],[60,.9],[110,.12],[230,.12],[260,1.05],[330,.3],[440,.34],[470,1.06],[560,.82],[640,1]];
 const nFlick=ms=>{if(nCalm())return 1;for(let i=1;i<nFL.length;i++)if(ms<nFL[i][0])return nMix(nFL[i-1][1],nFL[i][1],(ms-nFL[i-1][0])/(nFL[i][0]-nFL[i-1][0]));return 1};

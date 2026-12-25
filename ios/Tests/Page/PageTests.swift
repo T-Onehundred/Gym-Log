@@ -61,8 +61,10 @@ final class PageTests: XCTestCase {
     }
 
     func testTheStartButtonIsClearOfTheBottomBar() async throws {
-        _ = try await js("show('home')")
-        try await Task.sleep(for: .seconds(1))
+        // as it is first drawn, with nothing done to nudge it into place
+        _ = try? await js("sessionStorage.setItem('gym.profileReload','1');window.__old=1;location.reload()")
+        try await until("the page is back") { try await self.yes("return !window.__old&&!!document.querySelector('#nStart')?.offsetParent") }
+        try await Task.sleep(for: .seconds(3))
         let gap = try await js("return document.querySelector('#dock').getBoundingClientRect().top-document.querySelector('#nStart').getBoundingClientRect().bottom") as? Double
         XCTAssertGreaterThan(gap ?? -999, 0)
     }
