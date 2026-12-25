@@ -1,4 +1,5 @@
 import CoreLocation
+import OSLog
 import UIKit
 
 /// Measures an outdoor session. Runs only while one is open, and goes on behind a locked screen. Every position is kept until the page has it.
@@ -13,6 +14,7 @@ final class Track: NSObject, CLLocationManagerDelegate {
     private var single: CheckedContinuation<[String: Any], Never>?
     private var ruler = Ruler()
     private var unsaved = 0
+    private let log = Logger(subsystem: "com.bothplates.app", category: "track")
     private let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("track.json")
 
     override init() {
@@ -35,6 +37,7 @@ final class Track: NSObject, CLLocationManagerDelegate {
             if since == 0 { ruler = Ruler() }
             ruler.cap = cap
             on = true
+            log.notice("started, access \(self.manager.authorizationStatus.rawValue)")
             manager.allowsBackgroundLocationUpdates = true
             manager.showsBackgroundLocationIndicator = true
             manager.startUpdatingLocation()
@@ -90,6 +93,9 @@ final class Track: NSObject, CLLocationManagerDelegate {
             locations.forEach { ruler.add($0) }
             LiveBoard.shared.distance(ruler.metres)
             onPoints?(points)
+            #if DEBUG
+            log.notice("\(points.count) in, \(self.waiting.count) waiting, \(self.ruler.metres) m, accuracy \(points.last?[3] ?? -1), app \(UIApplication.shared.applicationState.rawValue)")
+            #endif
             unsaved += points.count
             if unsaved >= 30 { unsaved = 0; if let data = try? JSONEncoder().encode(waiting) { try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) } }
         }

@@ -1,4 +1,3 @@
-import CoreLocation
 import XCTest
 
 /// Uses the app the way a thumb does, with the real permission questions and a real locked screen.
@@ -32,21 +31,17 @@ final class FlowTests: XCTestCase {
         tap("Start Push"); sleep(4); shot("workout")
     }
 
-    /// Starts a run, locks the phone, moves 180 metres, unlocks it, and expects the distance to be there.
-    func test3ARunGoesOnBehindTheLock() {
-        let start = CLLocationCoordinate2D(latitude: -31.9505, longitude: 115.8605)
-        func move(_ metres: Double) { XCUIDevice.shared.location = XCUILocation(location: CLLocation(coordinate: .init(latitude: start.latitude + metres / 111_195, longitude: start.longitude), altitude: 10, horizontalAccuracy: 5, verticalAccuracy: 5, timestamp: Date())) }
-        move(0)
+    /// Starts a run, locks the phone for most of a minute while it moves at 3 metres a second (see iphone.yml), unlocks it, and expects the distance to be there.
+    func test3ARunGoesOnBehindTheLock() throws {
         open(["-fresh", "-sample", "-skipstart", "-cardio"])
         XCTAssertTrue(button("Start").waitForExistence(timeout: 20))
         tap("Start")
         allow(["Allow While Using App"])
-        sleep(5)
-        for i in 1...10 { move(Double(i) * 3); usleep(1_000_000) }
+        sleep(16)
         shot("run")
+        let before = try reading()
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
-        sleep(1)
-        for i in 11...60 { move(Double(i) * 3); usleep(1_000_000) }
+        sleep(50)
         XCUIDevice.shared.press(.home)
         sleep(2)
         shot("lock screen")
@@ -56,11 +51,21 @@ final class FlowTests: XCTestCase {
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15))
         sleep(4)
         shot("run after the lock")
-        let text = app.webViews.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: "|")
-        add(XCTAttachment(string: text))
-        let found = text.components(separatedBy: CharacterSet(charactersIn: "| ")).compactMap(Double.init).contains { $0 >= 0.15 && $0 <= 0.20 }
-        XCTAssertTrue(found, "about 0.18 km should be on the screen: \(text)")
+        let after = try reading(), ran = after.seconds - before.seconds, moved = after.metres - before.metres
+        note("before \(before), after \(after): \(moved) m in \(ran) s")
+        XCTAssertGreaterThan(ran, 45)
+        XCTAssertEqual(moved, ran * 3, accuracy: 35, "every metre behind the lock is counted")
     }
+
+    /// The session as the page keeps it.
+    private func reading() throws -> (seconds: Double, metres: Double) {
+        let saved = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'probe '")).firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 10))
+        let parts = saved.label.split(separator: " ").compactMap { Double($0) }
+        XCTAssertEqual(parts.count, 2, saved.label)
+        return (parts.first ?? 0, parts.last ?? 0)
+    }
+    private func note(_ text: String) { let a = XCTAttachment(string: text); a.name = "note"; a.lifetime = .keepAlways; add(a); print("NOTE \(text)") }
 
     func test4AppleHealth() {
         open(["-fresh", "-sample", "-skipstart", "-health"])

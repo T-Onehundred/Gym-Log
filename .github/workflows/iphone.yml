@@ -6,7 +6,7 @@ on:
     branches: [main, iphone-app]
     paths: ["ios/**", "index.html", ".github/workflows/iphone.yml"]
 permissions:
-  contents: read
+  contents: write # only to keep the pictures on their own branch
 concurrency:
   group: iphone-${{ github.ref }}
   cancel-in-progress: true
@@ -17,9 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: newest iOS, mac: macos-latest, xcode: "", ios: ""}
-          - {name: iOS 18, mac: macos-15, xcode: "26.3", ios: "18"}
-          - {name: spare, mac: macos-15-intel, xcode: "26.3", ios: ""}
+          - {name: newest iOS, slug: ios-new, mac: macos-latest, xcode: "", ios: ""}
+          - {name: iOS 18, slug: ios-18, mac: macos-15, xcode: "26.3", ios: "18"}
+          - {name: spare, slug: spare, mac: macos-15-intel, xcode: "26.3", ios: ""}
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 60
@@ -58,6 +58,8 @@ jobs:
         if: success() || failure()
         run: |
           set -o pipefail
+          # a steady run south at 3 metres a second, for as long as the tests last
+          xcrun simctl location $PHONE start --speed=3 --interval=1 -31.9000,115.8605 -31.9900,115.8605
           xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
       - name: A release build, the way the App Store gets it
         if: success() || failure()
@@ -66,6 +68,9 @@ jobs:
           xcodebuild build -project BothPlates.xcodeproj -scheme BothPlates -configuration Release -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*ios/|BUILD|\*\*" | head -40
           A=build/Build/Products/Release-iphoneos/BothPlates.app
           du -sh $A; ls $A $A/web $A/PlugIns; test ! -e $A/sample.js; plutil -p $A/Info.plist | head -80
+      - name: What the app said
+        if: failure()
+        run: xcrun simctl spawn $PHONE log show --last 12m --style compact --predicate 'subsystem == "com.bothplates.app"' | tail -60
       - name: Pictures
         if: always()
         run: |
@@ -79,7 +84,11 @@ jobs:
                       n=a['suggestedHumanReadableName'].rsplit('_',2)[0].replace(' ','-');e=os.path.splitext(a['exportedFileName'])[1]
                       os.rename('shots/'+a['exportedFileName'],f'shots/{n}{e}')
           P
-          ls -la shots
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: "pictures ${{ matrix.name }}", path: ios/shots, if-no-files-found: ignore, retention-days: 14}
+          cd shots; for f in *.png; do [ -e "$f" ] && sips -s format jpeg -s formatOptions 88 "$f" --out "${f%.png}.jpg" >/dev/null && rm "$f"; done; rm -f manifest.json *.mp4; ls -la
+      - name: Keep the pictures on their own branch
+        if: always() && github.ref != 'refs/heads/main'
+        run: |
+          D=$(mktemp -d); cp shots/*.jpg shots/*.txt $D/ 2>/dev/null || true
+          cd $D; git init -q -b "pictures-$SLUG"; git add -A; git -c user.name="BothPlates build" -c user.email=noreply@github.com commit -qm "Pictures from $GITHUB_SHA" --allow-empty
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:pictures-$SLUG"
+        env: {TOKEN: "${{ github.token }}", SLUG: "${{ matrix.slug }}"}

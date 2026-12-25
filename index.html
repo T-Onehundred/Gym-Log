@@ -10184,7 +10184,7 @@ DO.health=()=>{
 function native(type,data){if(APP)HK.out(type,data)}
 window.BothPlatesHealth={version:1,
  importWorkouts(list){const got=(Array.isArray(list)?list:[]).map(K.fromHealth).filter(Boolean);let n=0;if(!change(have=>{const m=K.merge(have,got);n=m.added.length;return m.list}))return {added:0,skipped:got.length-n,full:true};if(n)refresh();return {added:n,skipped:got.length-n}},
- heartRate:bpm=>heartRate(bpm,"device"),status:()=>({live:!!L,running:run(),sessions:C.length})};
+ heartRate:bpm=>heartRate(bpm,"device"),status:()=>({live:!!L,running:run(),sessions:C.length,...(L?.segs.length?{seconds:secsNow(),metres:L.gps?.d||0}:{})})};
 
 /* ---- keeping up with other tabs, locks and restarts ---- */
 function refresh(){

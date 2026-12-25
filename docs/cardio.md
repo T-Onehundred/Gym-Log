@@ -159,7 +159,7 @@ It is built: see [ios/README.md](../ios/README.md). The page is the same file, a
 version                      // 1
 importWorkouts([workout])    // returns {added, skipped}, plus full: true if the phone had no room
 heartRate(bpm)               // live reading; returns false when no session is open
-status()                     // {live, running, sessions}
+status()                     // {live, running, sessions}, plus seconds and metres while one is open
 ```
 
 A `workout` is:

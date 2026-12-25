@@ -10,7 +10,11 @@ enum Samples {
         if args.contains("-sample"), let url = Bundle.main.url(forResource: "sample", withExtension: "js"), let code = try? String(contentsOf: url, encoding: .utf8) { out.append(code) }
         if args.contains("-skipstart") { out.append("try{sessionStorage.setItem('gym.profileReload','1')}catch(e){}") }
         // opens one screen, for tests that are about that screen
-        if args.contains("-cardio") { out.append(later("show('cardio')")) }
+        if args.contains("-cardio") {
+            out.append(later("show('cardio')"))
+            // reads the open session out loud, for the test that locks the phone in the middle of one
+            out.append("addEventListener('load',()=>{const d=document.createElement('p');d.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;font-size:1px;z-index:99;pointer-events:none';document.body.append(d);setInterval(()=>{try{const s=window.BothPlatesHealth.status();d.textContent=s.seconds?`probe ${s.seconds.toFixed(1)} ${s.metres.toFixed(1)}`:''}catch(e){}},500)})")
+        }
         if args.contains("-health") { out.append(later("show('settings');setTimeout(()=>document.querySelector('#settingsBody [data-c=health]').click(),700)")) }
         return out.map { WKUserScript(source: $0, injectionTime: .atDocumentStart, forMainFrameOnly: true) }
     }
