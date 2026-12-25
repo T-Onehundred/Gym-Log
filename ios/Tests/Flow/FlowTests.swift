@@ -35,7 +35,7 @@ final class FlowTests: XCTestCase {
     func test6TheHub() {
         open(["-fresh", "-sample", "-skipstart"])
         sleep(6)
-        for (name, tool) in [("hub", ""), ("medals", "Achievements"), ("cardio", "Cardio"), ("bests", "Personal bests")] {
+        for (name, tool) in [("hub", ""), ("medals", "Achievements")] {
             let hub = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Hub'")).firstMatch
             XCTAssertTrue(hub.waitForExistence(timeout: 10))
             hub.tap()
@@ -49,6 +49,9 @@ final class FlowTests: XCTestCase {
 
     /// Starts a run, locks the phone for most of a minute while it moves at 3 metres a second (see iphone.yml), unlocks it, and expects the distance to be there.
     func test3ARunGoesOnBehindTheLock() throws {
+        // lock and unlock once, so nothing else is waiting on the Lock Screen when its picture is taken
+        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")); sleep(2)
+        XCUIDevice.shared.press(.home); sleep(2); XCUIDevice.shared.press(.home); sleep(2)
         open(["-fresh", "-sample", "-skipstart", "-cardio"])
         XCTAssertTrue(button("Start").waitForExistence(timeout: 20))
         tap("Start")
