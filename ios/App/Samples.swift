@@ -7,7 +7,11 @@ enum Samples {
         let args = ProcessInfo.processInfo.arguments
         var out: [String] = []
         if args.contains("-fresh") { out.append("try{if(!sessionStorage.getItem('fresh')){localStorage.clear();sessionStorage.setItem('fresh','1')}}catch(e){}") }
-        if args.contains("-sample"), let url = Bundle.main.url(forResource: "sample", withExtension: "js"), let code = try? String(contentsOf: url, encoding: .utf8) { out.append(code) }
+        if args.contains("-sample"), let url = Bundle.main.url(forResource: "sample", withExtension: "js"), let code = try? String(contentsOf: url, encoding: .utf8) {
+            out.append(code)
+            // says which screen is open, so a test can tell a tap that was missed from one that is slow
+            out.append("addEventListener('load',()=>{const d=document.createElement('p');d.style.cssText='position:fixed;right:0;top:0;width:2px;height:2px;overflow:hidden;font-size:1px;z-index:99;pointer-events:none';document.body.append(d);setInterval(()=>{const t='screen '+document.querySelector('#app').dataset.view;if(d.textContent!==t)d.textContent=t},200)})")
+        }
         if args.contains("-skipstart") { out.append("try{sessionStorage.setItem('gym.profileReload','1')}catch(e){}") }
         // opens one screen, for tests that are about that screen
         if args.contains("-cardio") {

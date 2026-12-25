@@ -10,6 +10,8 @@ final class FlowTests: XCTestCase {
     private func open(_ args: [String]) { app.launchArguments = args; app.launch(); XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 40), "the page appears") }
     private func button(_ name: String) -> XCUIElement { app.webViews.buttons.matching(NSPredicate(format: "label ==[c] %@ OR label BEGINSWITH[c] %@", name, name + ",")).firstMatch }
     private func tap(_ name: String, wait: Double = 12) { let b = button(name); XCTAssertTrue(b.waitForExistence(timeout: wait), "no button called \(name)"); b.tap() }
+    /// One tap has to be enough, however busy the screen was when it came.
+    private func on(_ screen: String) { XCTAssertTrue(app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "screen " + screen)).firstMatch.waitForExistence(timeout: 12), "the tap opened \(screen)") }
     private func shot(_ name: String) { let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a) }
     private func allow(_ names: [String]) { for name in names { let b = phone.buttons[name]; if b.waitForExistence(timeout: 6) { b.tap(); return } } }
 
@@ -26,9 +28,9 @@ final class FlowTests: XCTestCase {
         open(["-fresh", "-sample", "-skipstart"])
         XCTAssertTrue(button("Progress").waitForExistence(timeout: 20))
         sleep(4); shot("today")
-        for name in ["Progress", "Plan", "Meals"] { tap(name); sleep(3); shot(name.lowercased()) }
-        tap("Today"); sleep(1)
-        tap("Start Push"); sleep(4); shot("workout")
+        for (name, screen) in [("Progress", "prog"), ("Plan", "plan"), ("Meals", "meals")] { tap(name); on(screen); sleep(3); shot(name.lowercased()) }
+        tap("Today"); on("home")
+        tap("Start Push"); on("work"); sleep(4); shot("workout")
         tap("Log set 1"); allow(["Allow"]); sleep(3); shot("resting"); tap("Go"); sleep(1) // nothing left waiting for the Lock Screen pictures
     }
 
