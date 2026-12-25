@@ -47,7 +47,7 @@ jobs:
           sudo systemsetup -settimezone Australia/Perth >/dev/null 2>&1 || true
           xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
           xcrun simctl ui $ID appearance dark
-          xcrun simctl status_bar $ID override --cellularMode active --cellularBars 4 --wifiBars 3 --batteryState charged --batteryLevel 100
+          xcrun simctl status_bar $ID override --cellularMode active --cellularBars 4 --wifiBars 3 --batteryState discharging --batteryLevel 100 --operatorName ''
       - name: Build
         run: |
           set -o pipefail

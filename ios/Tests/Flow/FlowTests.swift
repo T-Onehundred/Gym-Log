@@ -29,18 +29,22 @@ final class FlowTests: XCTestCase {
         for name in ["Progress", "Plan", "Meals"] { tap(name); sleep(3); shot(name.lowercased()) }
         tap("Today"); sleep(1)
         tap("Start Push"); sleep(4); shot("workout")
-        tap("Log set 1"); allow(["Allow"]); sleep(3); shot("resting")
+        tap("Log set 1"); allow(["Allow"]); sleep(3); shot("resting"); tap("Go"); sleep(1) // nothing left waiting for the Lock Screen pictures
     }
 
-    func test6MorePictures() {
-        for (name, screen) in [("medals", "awards"), ("cardio", "cardio"), ("bests", "bests")] {
-            open(["-fresh", "-sample", "-skipstart", "-show", screen])
-            sleep(9)
-            shot(name)
-        }
+    func test6TheHub() {
         open(["-fresh", "-sample", "-skipstart"])
         sleep(6)
-        app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'hub'")).firstMatch.tap(); sleep(3); shot("hub")
+        for (name, tool) in [("hub", ""), ("medals", "Achievements"), ("cardio", "Cardio"), ("bests", "Personal bests")] {
+            let hub = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Hub'")).firstMatch
+            XCTAssertTrue(hub.waitForExistence(timeout: 10))
+            hub.tap()
+            sleep(4)
+            if tool.isEmpty { shot(name); tap("Close Hub"); sleep(1); continue }
+            tap(tool)
+            sleep(5)
+            shot(name)
+        }
     }
 
     /// Starts a run, locks the phone for most of a minute while it moves at 3 metres a second (see iphone.yml), unlocks it, and expects the distance to be there.
@@ -51,7 +55,8 @@ final class FlowTests: XCTestCase {
         allow(["Allow While Using App"])
         // the simulated phone can take a while to set off
         let end = Date().addingTimeInterval(70)
-        repeat { sleep(2) } while Date() < end && (try reading()).metres < 15
+        var off = false
+        while !off && Date() < end { sleep(2); off = try reading().metres >= 15 }
         shot("run")
         let before = try reading()
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
@@ -119,7 +124,8 @@ final class FlowTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         let next = phone.staticTexts.matching(NSPredicate(format: "label CONTAINS 'set 2 of 3'")).firstMatch
         let there = next.waitForExistence(timeout: 15)
-        sleep(2)
+        for name in ["Always Allow", "Allow"] { let b = phone.buttons[name]; if b.waitForExistence(timeout: 2) { b.tap(); break } }
+        sleep(3)
         shot("rest on the lock screen")
         XCTAssertTrue(there, "the countdown and the next set are on the Lock Screen")
     }
