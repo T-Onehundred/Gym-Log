@@ -1,0 +1,10 @@
+name: Which Mac is free
+on: {push: {branches: [iphone-app], paths: [".github/workflows/probe.yml"]}}
+permissions: {contents: read}
+jobs:
+  probe:
+    strategy: {fail-fast: false, matrix: {mac: [macos-15, macos-latest, xcode-27, macos-26]}}
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 3
+    steps:
+      - run: sw_vers; xcodebuild -version; ls /Applications | grep Xcode; xcrun simctl list runtimes
