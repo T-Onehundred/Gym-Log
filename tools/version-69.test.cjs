@@ -98,6 +98,6 @@ test("the line under the bar is short enough to sit between the biggest plates",
   assert.equal(f("bar", 90, 20), "35 a side\n20 kg bar"); assert.match(html, /\.rigt\{[^}]*white-space:pre-line/); assert.match(html, /Go when\nit’s dark/);
 });
 test("medal progress fits one line on the shelf", () => {
-  const f = vm.runInNewContext(cut("const nShort=", "\nconst nMedalLeft") .trim() + ";nShort");
+  const f = vm.runInNewContext(/const nShort=[^\n]+/.exec(html)[0] + ";nShort");
   assert.equal(f("483,356.75 / 1,000,000 kg"), "483k / 1M kg"); assert.equal(f("48 / 100"), "48 / 100"); assert.equal(f("9,412.5 / 10,000 kg"), "9,412.5 / 10k kg"); assert.equal(f("999,999 / 1,000,000 kg"), "999k / 1M kg", "never rounds up to done");
 });

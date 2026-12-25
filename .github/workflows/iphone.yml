@@ -18,10 +18,10 @@ jobs:
       matrix:
         include:
           - {name: newest iOS, slug: ios-new, mac: macos-latest, xcode: "", ios: ""}
-          - {name: iOS 18, slug: ios-18, mac: macos-15, xcode: "26.3", ios: "18"}
+          - {name: iOS 18, slug: ios-18, mac: macos-15-intel, xcode: "26.3", ios: "18"}
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     defaults: {run: {working-directory: ios}}
     steps:
       - uses: actions/checkout@v4
