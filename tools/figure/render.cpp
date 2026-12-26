@@ -44,6 +44,7 @@ static Hit field(V q,const int*idx,int n){
  Hit h{1e9f,1e9f,-1,0};int cur=-1;float D=1e9f,bm=1e9f;int mat=0;
  auto close=[&](){if(cur<0)return;if(D<h.d){h.d2=h.d;h.d=D;h.g=cur;h.mat=mat;}else h.d2=min(h.d2,D);};
  for(int i=0;i<n;i++){const Prim&p=S.P[idx[i]];if(p.group!=cur){close();cur=p.group;D=1e9f;bm=1e9f;}
+  if(len(q-p.c)-p.R>min(h.d,D)+.09f)continue;                 // too far away to matter
   float d=sdp(p,q);if(d<bm){bm=d;mat=p.mat;}
   if(D>1e8f)D=d;else if(p.k>0){float a=max(p.k-fabsf(D-d),0.f)/p.k;D=min(D,d)-a*a*a*p.k*(1/6.f);}else D=min(D,d);}
  close();return h;}
@@ -84,12 +85,12 @@ int main(int c,char**v){
    V base=skin;int m=h.mat;float spec=.10f,gloss=22;
    if(m==1)base=cloth,spec=.05f;else if(m==2)base=shoe,spec=.05f;else if(m==3)base=steel,spec=.35f,gloss=40;else if(m==4)base=pad,spec=.12f;else if(m==5)base=rubber,spec=.12f;else if(m==6)base=matt,spec=.04f;else if(m==8)base=lime;else if(m==9)base=white;
    if(m<=1){float w=0,w2=0;for(auto&q:S.T){V l=p-q.c;V k={dot(l,q.X)/q.h.x,dot(l,q.Y)/q.h.y,dot(l,q.Z)/q.h.z};float a=1-ss(1-q.soft,1+q.soft*.35f,len(k));if(q.mode==0)w=max(w,a*q.w);else w2=max(w2,a*q.w);}
-    V main=m==1?col(122,156,40):lime*.93f,help=m==1?col(76,94,44):limeS;base=base*(1-w2)+help*w2;base=base*(1-w)+main*w;}
+    V main=m==1?col(142,182,44):lime*.93f,help=m==1?col(76,94,44):limeS;base=base*(1-w2)+help*w2;base=base*(1-w)+main*w;}
    for(auto&q:S.D){V l=p-q.o;float a=dot(l,q.u),b=dot(l,q.v),z=dot(l,q.n);
     if((q.kind==0||q.kind==4)&&m==5){float R=sqrtf(a*a+b*b);if(R<q.s&&fabsf(z)<q.hh&&fabsf(dot(n,q.n))>.8f){float sg=dot(n,q.n)>0?1:-1;float k=(q.kind==4?dumb:plate).at(.5f+sg*a/q.s*.5f,.5f-b/q.s*.5f);base=base*(1-k)+lime*k;}}
     else if(q.kind==1&&m==1&&dot(n,q.n)>.25f&&fabsf(a)<q.s&&fabsf(b)<q.s&&z>-q.hh){float k=logo.at(.5f+a/q.s*.5f,.5f-b/q.s*.5f);V cc=q.col?white:lime;base=base*(1-k)+cc*k;}
     else if(q.kind==2&&m==1&&dot(n,q.n)>.3f){float k=(1-ss(.0045f,.0062f,fabsf(a)))*ss(0,.004f,b)*(1-ss(q.s-.004f,q.s,b));V cc=q.col?white:lime;base=base*(1-k)+cc*k;}
-    else if(q.kind==3&&m==2&&b<q.hh){base=lime*.8f;}}
+    else if(q.kind==3&&m==2&&b<q.hh&&b>-.03f&&fabsf(a)<.085f&&fabsf(z)<.21f){base=dot(n,q.v)<-.75f?lime*.30f:lime*.8f;}}
    float ao=0,sc=1;for(int i=1;i<=5;i++){float hh=.006f+.020f*i*i*.28f;V q=p+n*hh;ao+=max(hh-field(q,all.data(),all.size()).d,0.f)*sc;sc*=.72f;}ao=cl(1-ao*4.6f);
    // a fine dark line where one part passes in front of or presses on another
    float seam=0;{Hit q=field(p+n*.0035f,near_,nn);if(q.d<.0024f)seam=cl((.0024f-q.d)/.0024f);}

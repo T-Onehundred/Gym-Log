@@ -7,9 +7,15 @@ class Step:                                                # how far through the
     def swing(j,pivot,a,b):                                # the same for a hand or foot that swings round a joint; a and b are measured from it
         ang,bng=[math.atan2(v[2],-v[1]) for v in(a,b)]; w=j(ang,bng); r=j(math.hypot(a[1],a[2]),math.hypot(b[1],b[2])); return V(*pivot)+V(j(a[0],b[0]),-math.cos(w)*r,math.sin(w)*r)
     def round(j,pivot,a,b): d=j(tuple(unit(a)),tuple(unit(b))); return V(*pivot)+unit(V(*d))*j(np.linalg.norm(a),np.linalg.norm(b))   # and for a wide sweep
+    def arc(j,e,r,a,b,x=None): w=math.radians(j(a,b)); x=x or (e[0],e[0]); return V(j(*x),e[1]-math.cos(w)*r,e[2]+math.sin(w)*r)   # round e, in degrees: 0 hangs down, 90 points forwards, 180 up
     bow=property(lambda j:4*j.t*(1-j.t))                   # 0 at both ends, 1 half way
-def pose(name,cam,main=(),help=()):
-    def add(fn): POSES[name]=dict(cam=cam,main=main,help=help,draw=lambda s,t:fn(s,Step(t),dict(main=main,help=help))); return fn
+def muscles():                                              # what the app says each picture shows: file name to (main, helpers)
+    import json,os; t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../index.html'),encoding='utf-8').read(); i=t.index('const GA=[')+9
+    return {g['f'][0][2:-7]:((g['m'],),tuple(g['x'])) for g in json.loads(t[i:t.index(';\n',i)])}
+APP=muscles()
+def pose(name,cam,main=None,help=None):                    # leave the muscles out to use the app's
+    M=dict(main=APP[name][0] if main is None else main,help=(APP[name][1] if main is None else ()) if help is None else help)
+    def add(fn): POSES[name]=dict(cam=cam,draw=lambda s,t:fn(s,Step(t),M)); return fn
     return add
 at=lambda v,x:(x,v[1],v[2])
 UP=(0,.93,0)

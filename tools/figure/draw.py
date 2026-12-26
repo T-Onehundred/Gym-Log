@@ -3,7 +3,7 @@
 import sys, os, re, subprocess, tempfile, numpy as np, math
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import figure as F, poses, relight
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import figure as F, poses, lifts, relight
 HERE=os.path.dirname(os.path.abspath(__file__)); W,H=438,740
 def textures(d):
     svg=open(HERE+'/../../brand/mark-white.svg').read(); big=1024; im=Image.new('L',(big,big),0); path=re.search(r' d="([^"]+)"',svg)[1]; subs=[]
@@ -54,7 +54,7 @@ def shoot(s,cam,ss):
 def draw(name,out,ss=3,moving=False):
     P=poses.POSES[name]; T=[k/(STEPS-1) for k in range(STEPS)] if moving else [0,1]; A=[]
     for t in T: s=F.Scene(); P['draw'](s,t*t*(3-2*t)); A.append(s)          # slow at both ends
-    cam=camera([A[0],A[-1]],*P['cam']); X=[shoot(s,cam,ss) for s in A]
+    cam=camera(A,*P['cam']); X=[shoot(s,cam,ss) for s in A]
     if moving: relight.strip(X,f'{out}/{name}.webp'); return
     for j,x in enumerate(X): Image.fromarray(x).save(f'{out}/{name}-{j+1}.webp',quality=88,method=6,alpha_quality=95)
 RENDER=os.environ.get('FIGURE_RENDER',HERE+'/render'); TEX=tempfile.mkdtemp()
