@@ -85,7 +85,7 @@ test("the reader finds a barcode in a picture, and nothing in a blank one", () =
 test("a look-up sends the number and nothing else, and says so in the app and on the privacy page", () => {
   assert.match(html, /credentials:"omit",referrerPolicy:"no-referrer"/); assert.match(cut("const offURL=", "\n"), /^const offURL=c=>APP\?`barcode\/\$\{c\}`:`https:\/\/world\.openfoodfacts\.org\/api\/v2\/product\/\$\{c\}\.json\?fields=\$\{OFF_FIELDS\}&app_name=BothPlates`;$/);
   assert.match(html, /The number on the pack is sent to Open Food Facts/); assert.match(read("privacy.html"), /sends that number to <a href="https:\/\/world\.openfoodfacts\.org\/privacy">Open Food Facts/);
-  assert.match(html, /connect-src 'self' https:\/\/world\.openfoodfacts\.org;/); assert.match(read("ios/App/BundleFiles.swift"), /hasPrefix\("\/barcode\/"\)/);
+  assert.match(html, /connect-src 'self' https:\/\/tiles\.openfreemap\.org https:\/\/world\.openfoodfacts\.org;/); assert.match(read("ios/App/BundleFiles.swift"), /hasPrefix\("\/barcode\/"\)/);
 });
 test("the food list and the reader come with the app, offline and on iPhone", () => {
   for (const f of ["food/uk.json", "food/scan.js"]) { assert.ok(read("sw.js").includes(`'${f}'`), f); assert.ok(html.includes(f), f); }

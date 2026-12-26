@@ -90,12 +90,9 @@ test("the whole route fits on the map, whatever its shape, with markers where ea
  const line=(a,b)=>K.routeRead(record(Array.from({length:200},(_,i)=>({lat:a[0]+(b[0]-a[0])*i/199,lon:a[1]+(b[1]-a[1])*i/199}))).s);
  for(const R of [K.routeRead(record(loop()).s),line([51.5,-.1],[51.6,-.1]),line([51.5,-.1],[51.5,.1]),line([64,20],[64.0008,20.0008]),line([-45,179.9],[-45.1,179.95])]){
   const f=K.mapFit(R,360,280,38);for(const r of R)for(const p of r.p){const [x,y]=f.at(p);assert(x>=37.9&&x<=322.1&&y>=37.9&&y<=242.1,x+" "+y)}
-  assert(f.tiles.length>=1&&f.tiles.length<=12,"a handful of pictures: "+f.tiles.length);for(const t of f.tiles)assert(t.z>=1&&t.z<=18&&t.x>=0&&t.x<2**t.z&&t.y>=0&&t.y<2**t.z&&t.size>140&&t.size<310,JSON.stringify(t));
-  const X=f.tiles.map(t=>t.left),Y=f.tiles.map(t=>t.top),z=f.tiles[0].size;assert(Math.min(...X)<=0&&Math.max(...X)+z>=360&&Math.min(...Y)<=0&&Math.max(...Y)+z>=280,"no bare edge");
+const [mx,my]=f.at(f.mid);assert(Math.abs(mx-180)<.01&&Math.abs(my-140)<.01,"the streets are centred where the line is");const o=[f.mid[0],f.mid[1]+.001];assert(Math.abs(f.at(o)[0]-180-.001/360*512*2**f.zoom)<.01,"and drawn at its scale");
  }
  const R=line([51.5,-.1],[51.5+5300/111195,-.1]),m=K.routeMarks(R,1000,5300);assert.equal(m.length,5);m.forEach((p,i)=>assert(Math.abs((p[0]-51.5)*111195-1000*(i+1))<15));assert.equal(K.routeMarks(R,K.MI,5300).length,3);
- // a known point: Greenwich is in map square 1/1/0 at zoom 1, on its left edge
- assert.equal(K.mapFit(K.routeRead(record([{lat:51.4779,lon:-.0005},{lat:51.4779,lon:.0005}]).s),300,300,38).tiles.every(t=>[2**(t.z-1)-1,2**(t.z-1)].includes(t.x)),true);
 });
 test("route maps are off until someone turns them on, and never travel in a backup or a share card",()=>{
  assert.equal(K.cleanSet(null).map,null);assert.equal(K.cleanSet({map:"yes"}).map,null);assert.equal(K.cleanSet({gps:true}).map,null,"having GPS on is not enough");assert.equal(K.mergeSet({map:false},{map:true}).map,false);

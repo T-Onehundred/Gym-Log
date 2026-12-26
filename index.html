@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
-/* What this page may load and contact: its own files, OpenStreetMap's pictures for route maps, and Open Food Facts for a scanned barcode. If hostile code ever got in, this stops it
+/* What this page may load and contact: its own files, OpenFreeMap's streets for route maps, and Open Food Facts for a scanned barcode. If hostile code ever got in, this stops it
    loading more code or posting the log to another server. Claude's own viewer has its own rules, so it is left alone there. A new outside address has to be added here. */
 if(!window.claude&&/^https?:$/.test(location.protocol)&&!/(^|\.)claude/.test(location.hostname)){const m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";
- m.content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob:; connect-src 'self' https://world.openfoodfacts.org; manifest-src 'self'; base-uri 'none'; form-action 'none'";
+ m.content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://tiles.openfreemap.org https://world.openfoodfacts.org; manifest-src 'self'; base-uri 'none'; form-action 'none'";
  document.head.append(m)}
 </script>
 <script>
@@ -2127,15 +2127,14 @@ input,select,textarea{font-size:16px}
 .cv-map{margin:16px 0 0;border-radius:18px;overflow:hidden;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
 .cv-mapb{position:relative;height:clamp(230px,74vw,340px);overflow:hidden;background:#14171a linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/28px 28px;isolation:isolate}
 .cv-mapb::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/28px 28px}
-.cv-tiles{position:absolute;inset:0;filter:invert(1) hue-rotate(180deg) saturate(.38) brightness(.92) contrast(.9)}
-.cv-tiles img{position:absolute;max-width:none;opacity:0;transition:opacity .35s}.cv-tiles img.on{opacity:1}
+.cv-tiles{position:absolute;inset:0;opacity:0;transition:opacity .35s}.cv-tiles.on{opacity:1}.cv-tiles canvas{position:absolute;left:0;top:0}
 .cv-mapb svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .cv-case{stroke:#07090b;stroke-width:9;stroke-opacity:.72}.cv-way{stroke:var(--acc-x);stroke-width:4.6}
 .cv-gap{stroke:#fff;stroke-opacity:.75;stroke-width:2.4;stroke-dasharray:1 7}
 .cv-kms circle{fill:#0b0d0f;stroke:#ffffffb8;stroke-width:1.3}.cv-kms text{fill:#fff;font:800 12px var(--fh);text-anchor:middle}
 .cv-ends .a{fill:#0b0d0f;stroke:#fff;stroke-width:3.4}.cv-ends .z{fill:var(--acc-x);stroke:#0b0d0f;stroke-width:2}
 .cv-tag rect{fill:#0b0d0fe0;stroke:#ffffff38}.cv-tag text{fill:#fff;font:700 13px var(--fh);letter-spacing:.03em;text-anchor:middle}
-.cv-osm{position:absolute;right:0;bottom:0;padding:5px 8px 4px;border-radius:9px 0 0;background:#0b0d0fcc;color:#d5d9dd;font-size:.69rem;line-height:1.2;text-decoration:none}
+.cv-osm a{color:inherit;text-decoration:none}.cv-osm a+a{margin-left:5px}.cv-osm{position:absolute;right:0;bottom:0;padding:5px 8px 4px;border-radius:9px 0 0;background:#0b0d0fcc;color:#d5d9dd;font-size:.69rem;line-height:1.2;text-decoration:none}
 .cv-map .cv-stats{grid-template-columns:repeat(var(--n),auto);justify-content:space-between;margin:0;padding:14px 14px 13px;border:0}@media(max-width:374px){.cv-map .cv-stats{grid-template-columns:1fr 1fr;gap:12px 0;justify-content:stretch}.cv-map .cv-stats>div:nth-child(odd){padding-left:0;border-left:0}}
 .cv-figs .cv-map{margin:-20px -20px 18px;border-radius:0;box-shadow:none;border-bottom:1px solid #ffffff1f}
 .cv-ask1{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:14px;color:var(--ink)}.cv-ask1 p{flex:1;margin:0;color:var(--mute);font-size:.9rem;line-height:1.4}.cv-ask1 p b{display:block;color:var(--ink);font-size:1rem}
@@ -2909,6 +2908,10 @@ html.nlogo #ttl svg{opacity:0}
 .nlv{order:0;position:relative;align-self:stretch;margin:0 calc(-1*var(--pad));height:calc((620px*var(--ls,.6) - 34px)*var(--k));flex:none}
 .nlv .nlsc{left:50%;top:calc(-30px*var(--k));margin-left:calc(-220px*var(--k)*var(--ls,.6));transform:scale(calc(var(--k)*var(--ls,.6)));-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 #v-clive .cv-dial{order:-1;position:relative;width:100%;height:calc(152px*var(--k));aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none;container-type:normal;z-index:2;pointer-events:none}
+.nlv .cv-lmap{position:absolute;z-index:2;inset:calc(6px*var(--k)) var(--pad) calc(14px*var(--k));height:auto;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}.nlv .cv-lmap[hidden]{display:none}.nlv.mapped .nlsc{visibility:hidden}
+.cv-wait{position:absolute;inset:0;display:none;place-items:center;margin:0;font:700 1.05rem var(--f);color:#dfe3da}.cv-lmap.none .cv-wait{display:grid}
+.cv-me circle{fill:var(--acc-x);fill-opacity:.24}.cv-me circle+circle{fill-opacity:1;stroke:#fff;stroke-width:3}
+.nlv .nbeat.nmapb{right:auto;left:calc(14px*var(--k))}.nlv.mapped .nbeat{top:calc(14px*var(--k));right:calc(var(--pad) + 8px)}.nlv.mapped .nbeat.nmapb{right:auto;left:calc(var(--pad) + 8px)}
 .nlnb{order:1}#v-clive .cv-under{order:2}#v-clive .cv-ctl{order:3}
 .nlv .nbeat{position:absolute;z-index:3;right:calc(14px*var(--k));top:calc(18px*var(--k));width:auto;min-height:44px;padding:0 13px;border-radius:22px;font:700 1rem var(--f);background:rgba(16,18,18,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 #v-clive .cv-dial::before,#v-clive .cv-dial svg{display:none}
@@ -3645,14 +3648,22 @@ function routePack(R,max=800){
  do{out=R.map(r=>({joined:r.joined,p:thin(r.p,tol)}));tol*=1.6}while(out.reduce((n,r)=>n+r.p.length,0)>max&&tol<400);
  return routeSay(out);
 }
-/* Where a route sits on a map w by h pixels, in the projection every web map uses, and which map pictures cover it. */
+/* Where a route sits on a flat map w by h pixels (bar: a strip along the top with buttons on it, which the route stays out of), in the projection
+   every web map uses. mid and zoom say the same thing to the map that draws the streets, whose world is 512 pixels wide at zoom 0. */
 const world=([lat,lon])=>[(lon+180)/360*256,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)*128];
-function mapFit(R,w,h,pad){
+function mapFit(R,w,h,pad,bar=0){
  const P=R.flatMap(r=>r.p.map(world)),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),lo=a=>a.reduce((m,v)=>Math.min(m,v)),hi=a=>a.reduce((m,v)=>Math.max(m,v)),[x0,x1,y0,y1]=[lo(X),hi(X),lo(Y),hi(Y)];
- const scale=Math.min(2**17,(w-2*pad)/Math.max(1e-9,x1-x0),(h-2*pad)/Math.max(1e-9,y1-y0)),left=(x0+x1)/2*scale-w/2,top=(y0+y1)/2*scale-h/2;
- const z=Math.max(1,Math.min(18,Math.round(Math.log2(scale)+.25))),size=256*scale/2**z,tiles=[];
- for(let y=Math.floor(top/size);y*size<top+h;y++)for(let x=Math.floor(left/size);x*size<left+w;x++)if(y>=0&&y<2**z)tiles.push({z,x:((x%2**z)+2**z)%2**z,y,left:x*size-left,top:y*size-top,size});
- return {at:p=>{const [x,y]=world(p);return [x*scale-left,y*scale-top]},tiles};
+ const scale=Math.min(2**17,(w-2*pad)/Math.max(1e-9,x1-x0),(h-bar-2*pad)/Math.max(1e-9,y1-y0)),left=(x0+x1)/2*scale-w/2,top=(y0+y1)/2*scale-(h+bar)/2,mx=(left+w/2)/scale,my=(top+h/2)/scale;
+ return {at:p=>{const [x,y]=world(p);return [x*scale-left,y*scale-top]},mid:[Math.atan(Math.sinh(Math.PI*(1-my/128)))*180/Math.PI,mx/256*360-180],zoom:Math.log2(scale)-1};
+}
+/* Where a label W by H goes next to a point, inside a map w by h: above, below, right or left of it, wherever it covers the least of what
+   is already there. taken: boxes [left, top, right, bottom], the ones that matter most first. */
+function tagSpot([x,y],W,H,taken,w,h){
+ const fit=(v,n,max)=>Math.max(6,Math.min(max-n-6,v)),mid=fit(x-W/2,W,w),up=y-H-15,down=y+15,side=fit(y-H/2,H,h);
+ const spots=[[mid,up],[mid,down],[x+15,side],[x-W-15,side],[fit(x,W,w),up],[fit(x-W,W,w),up],[fit(x,W,w),down],[fit(x-W,W,w),down]].filter(([a,b])=>a>=6&&b>=6&&a+W<=w-6&&b+H<=h-6);
+ const over=([a,b])=>taken.reduce((n,q,i)=>n+Math.max(0,Math.min(a+W,q[2])-Math.max(a,q[0]))*Math.max(0,Math.min(b+H,q[3])-Math.max(b,q[1])),0);
+ let best=null,least=Infinity;for(const p of spots){const n=over(p);if(n<least){best=p;least=n}}
+ return best||[mid,fit(up,H,h)];
 }
 /* Where each kilometre or mile ends. The line is a little shorter than the measured distance once it is thinned, so the two are matched up. */
 function routeMarks(R,step,total){
@@ -3877,7 +3888,7 @@ function csv(list){
  return rows.map(r=>r.map(q).join(",")).join("\n");
 }
 return {ACTS,PLACES,METRICS,PBS,GOALS,WEEKLY,FOCUS,LEVELS,MIXES,RANGES,ZONES,ZB,MI,FT,act,outdoor,clock,mins,num,round,dist,pace,speed,elev,txt,iso,midnight,monday,weekNo,inside,clean,cleanOne,cleanIv,merge,sameSession,fromHealth,overlaps,
- elapsed,wallAt,longest,running,ivTotal,phases,phaseAt,ivSplit,stepped,meanStep,beltDist,beltClimb,CAP,metresBetween,gpsNew,gpsStep,gpsPace,gpsQuiet,gpsGap,logAt,trackAdd,routeRead,routeLen,routeCut,routePack,routeMarks,mapFit,metOf,energy,heart,zoneOf,tooFast,scoreFor,records,newBests,pbText,pbGain,
+ elapsed,wallAt,longest,running,ivTotal,phases,phaseAt,ivSplit,stepped,meanStep,beltDist,beltClimb,CAP,metresBetween,gpsNew,gpsStep,gpsPace,gpsQuiet,gpsGap,logAt,trackAdd,tagSpot,routeRead,routeLen,routeCut,routePack,routeMarks,mapFit,metOf,energy,heart,zoneOf,tooFast,scoreFor,records,newBests,pbText,pbGain,
  between,sum,weekRun,bestRun,since,buckets,isCond,goalState,cleanGoal,maxDays,checkPlan,hardDays,planWeek,planIndex,itemSecs,cleanItem,dueOn,matchDue,cleanSet,mergeSet,csv};
 })();
 /* ===================================================================================================
@@ -8166,7 +8177,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=73,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=74,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -10101,7 +10112,7 @@ function paint(t){
  if(d)o.push(["avg",a.pace==="speed"?"Avg speed":"Avg pace",p?p.v:"–",p?.u]);
  if(up>=1&&a.m.includes("elev"))o.push(["up","Climbed",K.elev(up,U()).v,K.elev(up,U()).u,d.src==="gps"?"GPS":"From incline"]);
  if(kg()&&a.m.includes("kcal")){const e=K.energy({act:L.act,secs:Math.max(1,t),...(d?.src==="speed"?{spd:K.meanStep(L.spd,t)}:{dist:d?.m}),inc:K.meanStep(L.inc,t)},kg(),CS.own);o.push(["kcal","Active kcal",String(e),"","Estimate"])}
- tiles(o.slice(0,6));paintHR();
+ tiles(o.slice(0,6));paintHR();liveMap($("#liveBody .cv-lmap"));
  const lack=[a.m.includes("dist")&&!d&&!L.gps?"distance":"",a.m.includes("floors")?"floors":"",a.m.includes("elev")&&!d&&!L.gps?"climb":""].filter(Boolean);txt("#lvHint",lack.length?`Add your ${lack.join(" and ")} when you finish.`:"");
 }
 const worked=t=>{const s=K.ivSplit(L.iv,t+L.skip);return {work:Math.max(0,s.work-L.sk.work),rest:Math.max(0,s.rest-L.sk.rest),done:Math.max(0,K.phaseAt(L.iv,t+L.skip).done-L.cut)}};
@@ -10140,11 +10151,12 @@ function bar(t){
  $("#cvBarN").textContent=L.n+(p&&p.k!=="done"?" · "+PH[p.k].toLowerCase():on?"":" · paused");$("#cvBarT").textContent=K.clock(t);
 }
 /* ---- route maps. Off until the person turns them on. Each route has its own key, pk("gl-map-<session id>"), apart from the sessions, so it
-   is never in a backup code or the CSV, and a share card only gets its shape. Streets are OpenStreetMap pictures: its server sees which area is being looked at,
+   is never in a backup code or the CSV, and a share card only gets its shape. The streets come from OpenFreeMap: its server sees which area is being looked at,
    not the line on top. Without a connection the line is still drawn, on a plain grid.
-   Terms: https://operations.osmfoundation.org/policies/tiles/ (visible credit, nothing fetched ahead of time). To use another map
-   company, change TILES. ---- */
-const TILES={url:t=>`${APP?"tiles":"https://tile.openstreetmap.org"}/${t.z}/${t.x}/${t.y}.png`,by:"© OpenStreetMap",terms:"https://www.openstreetmap.org/copyright"};
+   Terms: https://openfreemap.org/tos/ (free, also for apps that charge, with no promise that it stays up; a visible credit is required). Any server with
+   OpenMapTiles data can take its place: change MAPS.from here, the Content-Security-Policy at the top, and `streets` in ios/App/BundleFiles.swift.
+   MapLibre draws it. It is kept in map/ and only loaded when there is a map to show. ---- */
+const MAPS={from:"https://tiles.openfreemap.org/",lib:"map/maplibre-5.24.2/",by:'<a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'};
 const MK="gl-map-",mapKey=id=>pk(MK+id),mapping=()=>CS.map===true;
 const mapIDs=()=>{const a=pk(MK),out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(a))out.push(k.slice(a.length))}}catch{}return out};
 const mapDrop=ids=>{for(const id of ids)try{localStorage.removeItem(mapKey(id))}catch{}};
@@ -10159,23 +10171,85 @@ function mapStats(s){
 /* The map, empty until drawMap has its width. bare: the screen around it already shows the figures. */
 function mapCard(s,bare=false){
  if(!mapOf(s).length)return "";
- return `<figure class="cv-map${bare?" bare":""}" data-map="${esc(s.id)}"><div class="cv-mapb"><div class="cv-tiles" aria-hidden="true"></div><svg role="img" aria-label="Map of your route${s.dist?", "+dt(s.dist,s.act):""}, with the start and finish marked"></svg><a class="cv-osm" href="${TILES.terms}" target="_blank" rel="noopener" hidden>${TILES.by}</a></div>${bare?"":`<figcaption class="cv-stats" style="--n:${mapStats(s).length}">${mapStats(s).map(([k,v,u])=>`<div><b>${v}${u?`<em>${u}</em>`:""}</b><span>${k}</span></div>`).join("")}</figcaption>`}</figure>`;
+ return `<figure class="cv-map${bare?" bare":""}" data-map="${esc(s.id)}"><div class="cv-mapb"><div class="cv-tiles" aria-hidden="true"></div><svg role="img" aria-label="Map of your route${s.dist?", "+dt(s.dist,s.act):""}, with the start and finish marked"></svg><span class="cv-osm" hidden>${MAPS.by}</span></div>${bare?"":`<figcaption class="cv-stats" style="--n:${mapStats(s).length}">${mapStats(s).map(([k,v,u])=>`<div><b>${v}${u?`<em>${u}</em>`:""}</b><span>${k}</span></div>`).join("")}</figcaption>`}</figure>`;
 }
-function drawMap(root,play=false){
+/* The look of the streets: the app's own dark blue. Later layers sit on top. */
+function mapStyle(tilt){
+ const cls=(...c)=>["match",["get","class"],c,true,false],L1=(id,type,sl,paint,x={})=>({id,type,source:"o","source-layer":sl,paint,...x}),wide=(...a)=>["interpolate",["exponential",1.5],["zoom"],...a],line={"line-cap":"round","line-join":"round"};
+ const road=(id,color,width,...c)=>L1(id,"line","transportation",{"line-color":color,"line-width":wide(...width)},{filter:cls(...c),layout:line});
+ const name=(id,sl,color,size,filter,x={})=>L1(id,"symbol",sl,{"text-color":color,"text-halo-color":"#0b1016","text-halo-width":1.4},{filter,layout:{"text-font":["Noto Sans Bold"],"text-field":["coalesce",["get","name:en"],["get","name"]],"text-size":size,"text-max-width":7,...x}});
+ return {version:8,glyphs:MAPS.from+"fonts/{fontstack}/{range}.pbf",sources:{o:{type:"vector",url:MAPS.from+"planet"}},layers:[{id:"ground",type:"background",paint:{"background-color":"#10161d"}},
+  L1("green","fill","landcover",{"fill-color":"#14302c"},{filter:cls("grass","wood")}),L1("park","fill","park",{"fill-color":"#15332e"}),L1("pitch","fill","landuse",{"fill-color":"#1b443c"},{filter:cls("pitch","track","playground","stadium")}),
+  L1("water","fill","water",{"fill-color":"#12405f"}),L1("river","line","waterway",{"line-color":"#12405f","line-width":wide(12,1,17,6)}),
+  L1("house","fill","building",{"fill-color":"#1a222c","fill-opacity":["interpolate",["linear"],["zoom"],13,0,14.5,1]}),
+  L1("path","line","transportation",{"line-color":"#3f5a63","line-width":wide(13,.5,17,2),"line-dasharray":[2,1.6]},{filter:cls("path","track"),minzoom:12,layout:line}),
+  road("rail","#2b3542",[12,.8,17,3],"rail","transit"),road("minor","#2b3643",[12,.6,14,2,17,14],"minor","service"),road("mid","#364454",[11,.8,14,3.4,17,18],"secondary","tertiary"),road("main","#4a5d72",[9,1,14,4.6,17,22],"motorway","trunk","primary"),
+  ...(tilt?[L1("tower","fill-extrusion","building",{"fill-extrusion-color":"#2a3644","fill-extrusion-height":["*",["coalesce",["get","render_height"],8],1.6],"fill-extrusion-base":["*",["coalesce",["get","render_min_height"],0],1.6],"fill-extrusion-opacity":.85},{minzoom:12})]:[]),
+  name("street","transportation_name","#93a4b5",11,cls("motorway","trunk","primary","secondary","tertiary","minor"),{"symbol-placement":"line","symbol-spacing":220}),
+  name("garden","park","#7fc7ae",12.5,["has","rank"]),name("place","place","#e3ebf2",12.5,cls("city","town","village","suburb","quarter","neighbourhood"))]};
+}
+let libOn=null;
+const mapLib=()=>libOn||=new Promise(done=>{
+ const s=document.createElement("script");s.src=MAPS.lib+"maplibre-gl-csp.js";s.onerror=()=>{libOn=null;s.remove();done(false)};
+ s.onload=()=>{try{maplibregl.setWorkerUrl(new URL(MAPS.lib+"maplibre-gl-csp-worker.js",document.baseURI).href);
+  // In the iPhone app the page fetches the streets, not MapLibre's worker: only the page can count on the app answering on every iOS
+  if(APP)maplibregl.addProtocol("streets",async(q,stop)=>{const r=await fetch(new URL("tiles/"+q.url.slice(10),document.baseURI),{signal:stop.signal});if(!r.ok)throw new Error("streets "+r.status);return {data:q.type==="json"?await r.json():await r.arrayBuffer()}});
+  done(true)}catch{done(false)}};document.head.append(s)});
+const maps=new Set,mapEnd=b=>{const m=b.map;if(!m)return;b.map=null;maps.delete(m);m.remove();b.querySelector(".cv-tiles").classList.remove("on");b.querySelector(".cv-osm").hidden=true};
+/* The streets behind a route. The only place that asks the map server for anything, and only while route maps are on. Gives the map, or null when it
+   can't be drawn. f: the flat view from mapFit. tilt: the route, to look at from the side. lost: called if no streets ever arrive. */
+async function streets(b,f,tilt,lost){
+ if(!mapping()||!await mapLib()||!b.isConnected)return null;
+ const center=[f.mid[1],f.mid[0]];if(b.map){b.map.resize();b.map.jumpTo({center,zoom:f.zoom});return b.map}
+ // A phone only allows a few of these at a time, so the ones whose screen has gone are closed first.
+ for(const m of [...maps])if(!m.getContainer().isConnected){maps.delete(m);m.remove()}
+ const t=b.querySelector(".cv-tiles");let m,got=false;
+ try{m=new maplibregl.Map({container:t,style:mapStyle(!!tilt),center,zoom:f.zoom,pitch:tilt?55:0,bearing:tilt?-18:0,interactive:false,attributionControl:false,fadeDuration:0,pixelRatio:Math.min(2,devicePixelRatio||1),
+  transformRequest:url=>({url:APP?url.replace(MAPS.from,"streets://"):url})})}catch{t.innerHTML="";return null}
+ b.map=m;maps.add(m);
+ m.on("data",e=>{if(!got&&e.dataType==="source"&&e.tile?.state==="loaded"){got=true;t.classList.add("on");b.querySelector(".cv-osm").hidden=false}});
+ // No list of streets means there is nothing to wait for. A square or two can fail and the next still come, so those get a few seconds.
+ const over=()=>{if(!got&&b.map===m){mapEnd(b);lost?.()}};let late=0;
+ m.on("error",e=>{b.why=String(e.error?.message||e.error);if(got||e.sourceId!=="o")return;if(!e.tile)over();else late||=setTimeout(over,4000)});
+ // From the side things far off look smaller, so the view is moved until the whole route fits
+ if(tilt){const w=b.clientWidth,h=b.clientHeight,P=tilt.flatMap(r=>r.p);for(let n=0;n<8;n++){let x0=Infinity,x1=-x0,y0=x0,y1=x1;for(const [a,o] of P){const q=m.project([o,a]);x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}
+  m.jumpTo({center:m.unproject([(x0+x1)/2,(y0+y1)/2])});m.jumpTo({zoom:Math.min(16,m.getZoom()+Math.log2(Math.min((w-76)/Math.max(1,x1-x0),(h-76)/Math.max(1,y1-y0))))})}}
+ return m;
+}
+/* A saved route: looked at from the side, with buildings. While the streets are on their way, or can't come, it is drawn flat on the grid. */
+async function drawMap(root,play=false){
  const box=root?.querySelector(".cv-map"),s=box&&C.find(x=>x.id===box.dataset.map),R=mapOf(s),b=box?.querySelector(".cv-mapb");if(!R.length||!b.clientWidth)return;
- const w=b.clientWidth,h=b.clientHeight,f=K.mapFit(R,w,h,38),step=U()==="mi"?K.MI:1000,n1=v=>v.toFixed(1),xy=p=>f.at(p).map(n1).join(" "),L1=R.map(r=>r.p.map((p,i)=>(i?"L":"M")+xy(p)).join(""));
- // Streets. With route maps off nothing is asked of the map server, and a route saved earlier is drawn on the plain grid.
- const t=b.querySelector(".cv-tiles"),by=b.querySelector(".cv-osm");t.innerHTML="";by.hidden=true;
- if(mapping())for(const x of f.tiles){const i=new Image;i.alt="";i.decoding="async";i.draggable=false;i.style.cssText=`left:${n1(x.left)}px;top:${n1(x.top)}px;width:${n1(x.size+.6)}px;height:${n1(x.size+.6)}px`;i.onload=()=>{i.classList.add("on");by.hidden=false};i.onerror=()=>i.remove();i.src=TILES.url(x);t.append(i)}
- // Where nothing was tracked, a dashed line joins the two ends
- const gaps=R.slice(1).map((r,i)=>"M"+xy(R[i].p.at(-1))+"L"+xy(r.p[0])),A1=f.at(R[0].p[0]),Z=f.at(R.at(-1).p.at(-1)),far=(p,q,d)=>Math.hypot(p[0]-q[0],p[1]-q[1])>=d;
- const marks=K.routeMarks(R,step,s.dist),every=[1,2,5,10,25,50].find(k=>marks.length/k<=9)||100,used=[A1,Z];
- const km=marks.map((p,i)=>[i+1,f.at(p)]).filter(([k,p])=>k%every===0&&used.every(q=>far(p,q,24))&&used.push(p)).map(([k,[x,y]])=>`<g transform="translate(${n1(x)} ${n1(y)})"><circle r="9.5"/><text y="4">${k}</text></g>`).join("");
- const same=!far(A1,Z,30),tag=(p,text)=>{const W=text.length*7.1+16,x=Math.max(6,Math.min(w-W-6,p[0]-W/2)),y=p[1]<44?p[1]+15:p[1]-37;return `<g class="cv-tag" transform="translate(${n1(x)} ${n1(y)})"><rect width="${n1(W)}" height="22" rx="7"/><text x="${n1(W/2)}" y="15.5">${text}</text></g>`};
- const v=b.querySelector("svg");v.setAttribute("viewBox",`0 0 ${w} ${h}`);v.classList.toggle("play",play&&!reduced);
- v.innerHTML=`${gaps.map(d=>`<path class="cv-gap" d="${d}"/>`).join("")}<g class="cv-case">${L1.map(d=>`<path d="${d}" pathLength="1"/>`).join("")}</g><g class="cv-way">${L1.map(d=>`<path d="${d}" pathLength="1"/>`).join("")}</g><g class="cv-kms">${km}</g><g class="cv-ends"><circle class="a" cx="${n1(A1[0])}" cy="${n1(A1[1])}" r="8.5"/><circle class="z" cx="${n1(Z[0])}" cy="${n1(Z[1])}" r="5.5"/>${same?tag(A1,"Start and finish"):tag(A1,"Start")+tag(Z,"Finish")}</g>`;
+ const w=b.clientWidth,h=b.clientHeight,flat=K.mapFit(R,w,h,38),turn=b.turn={};
+ const plain=go=>{if(b.turn===turn&&b.isConnected)drawRoute(b,s,R,flat.at,go)};mapEnd(b);if(!mapping()){plain(play);return}if(!window.maplibregl)plain(false);
+ const m=await streets(b,flat,R,()=>plain(false));if(b.turn!==turn)return;if(m&&b.map===m)drawRoute(b,s,R,([a,o])=>{const q=m.project([o,a]);return [q.x,q.y]},play);else plain(play);
 }
-{let w=0;const again1=()=>{const x=innerWidth;if(x===w)return;w=x;for(const q of ["#sheetIn","#cdoneBody"])drawMap($(q))};w=innerWidth;window.addEventListener("resize",again1)}
+function drawRoute(b,s,R,at,play){
+ const w=b.clientWidth,h=b.clientHeight,step=U()==="mi"?K.MI:1000,n1=v=>v.toFixed(1),xy=p=>at(p).map(n1).join(" "),L1=R.map(r=>r.p.map((p,i)=>(i?"L":"M")+xy(p)).join(""));
+ // Streets. With route maps off nothing is asked of the map server, and a route saved earlier is drawn on the plain grid.
+ // Where nothing was tracked, a dashed line joins the two ends
+ const gaps=R.slice(1).map((r,i)=>"M"+xy(R[i].p.at(-1))+"L"+xy(r.p[0])),A1=at(R[0].p[0]),Z=at(R.at(-1).p.at(-1)),far=(p,q,d)=>Math.hypot(p[0]-q[0],p[1]-q[1])>=d;
+ const marks=K.routeMarks(R,step,s.dist),every=[1,2,5,10,25,50].find(k=>marks.length/k<=9)||100,used=[A1,Z];
+ const km=marks.map((p,i)=>[i+1,at(p)]).filter(([k,p])=>k%every===0&&used.every(q=>far(p,q,24))&&used.push(p)),kms=km.map(([k,[x,y]])=>`<g transform="translate(${n1(x)} ${n1(y)})"><circle r="9.5"/><text y="4">${k}</text></g>`).join("");
+ // The names of the two ends keep clear of the numbers, of each other and of the map credit
+ const ring=(p,r)=>[p[0]-r,p[1]-r,p[0]+r,p[1]+r],taken=[...used.map(p=>ring(p,12)),[w-205,h-24,w,h]],same=!far(A1,Z,30);
+ const tag=(p,text)=>{const W=text.length*7.1+16,[x,y]=K.tagSpot(p,W,22,taken,w,h);taken.push([x,y,x+W,y+22]);return `<g class="cv-tag" transform="translate(${n1(x)} ${n1(y)})"><rect width="${n1(W)}" height="22" rx="7"/><text x="${n1(W/2)}" y="15.5">${text}</text></g>`};
+ const v=b.querySelector("svg");v.setAttribute("viewBox",`0 0 ${w} ${h}`);v.classList.toggle("play",play&&!reduced);
+ v.innerHTML=`${gaps.map(d=>`<path class="cv-gap" d="${d}"/>`).join("")}<g class="cv-case">${L1.map(d=>`<path d="${d}" pathLength="1"/>`).join("")}</g><g class="cv-way">${L1.map(d=>`<path d="${d}" pathLength="1"/>`).join("")}</g><g class="cv-kms">${kms}</g><g class="cv-ends"><circle class="a" cx="${n1(A1[0])}" cy="${n1(A1[1])}" r="8.5"/><circle class="z" cx="${n1(Z[0])}" cy="${n1(Z[1])}" r="5.5"/>${same?tag(A1,"Start and finish"):tag(A1,"Start")+tag(Z,"Finish")}</g>`;
+}
+/* The route so far, while the session runs. The view stays put and the line grows across it. Only when the person nears an edge is it drawn
+   again a little wider. */
+const LIVEMAP=`<div class="cv-tiles" aria-hidden="true"></div><svg role="img" aria-label="Map of your route so far"></svg><p class="cv-wait">Finding GPS</p><span class="cv-osm" hidden>${MAPS.by}</span>`;
+function liveMap(b){
+ const w=b?.clientWidth,h=b?.clientHeight;if(!L?.gps||!mapping()||!w||!h)return;
+ const g=L.gps.last,was=b.was;if(was&&was.trk===L.trk&&was.g===g&&was.w===w&&was.h===h)return;
+ const R=K.routeRead(L.trk?.s),end=R.at(-1)?.p.at(-1);b.classList.toggle("none",!end);if(!end){b.was=null;return}
+ const me=g?[g.lat,g.lon]:end,edge=18,bar=52,[x,y]=was?was.f.at(me):[-1,-1],f=was&&was.w===w&&was.h===h&&x>edge&&x<w-edge&&y>bar+edge&&y<h-edge?was.f:K.mapFit([...R,{p:[me]}],w,h,Math.max(24,Math.min(60,(h-bar)*.2)),bar);
+ if(f!==was?.f)streets(b,f);b.was={trk:L.trk,g,w,h,f};
+ const n1=v=>v.toFixed(1),xy=p=>f.at(p).map(n1).join(" "),D1=R.map((r,i)=>r.p.map((p,j)=>(j?"L":"M")+xy(p)).join("")+(i===R.length-1?"L"+xy(me):"")),gaps=R.slice(1).map((r,i)=>"M"+xy(R[i].p.at(-1))+"L"+xy(r.p[0])),A1=f.at(R[0].p[0]),M=f.at(me),v=b.querySelector("svg");
+ v.setAttribute("viewBox",`0 0 ${w} ${h}`);
+ v.innerHTML=`${gaps.map(d=>`<path class="cv-gap" d="${d}"/>`).join("")}<g class="cv-case">${D1.map(d=>`<path d="${d}"/>`).join("")}</g><g class="cv-way">${D1.map(d=>`<path d="${d}"/>`).join("")}</g><g class="cv-ends"><circle class="a" cx="${n1(A1[0])}" cy="${n1(A1[1])}" r="6"/></g><g class="cv-me" transform="translate(${n1(M[0])} ${n1(M[1])})"><circle r="17"/><circle r="8"/></g>`;
+}
+{let w=0;const again1=()=>{const x=innerWidth;if(x===w)return;w=x;for(const q of ["#sheetIn","#cdoneBody"])drawMap($(q));liveMap($("#liveBody .cv-lmap"))};w=innerWidth;window.addEventListener("resize",again1)}
 /* Turning maps off keeps the saved ones until the person says otherwise. */
 DO.map=()=>{if(set({map:!mapping()}))setupDraw()};
 DO.mapNext=b=>{if(!set({map:true,gps:true}))return;b.closest(".cv-ask1").remove();toast("Route maps are on")};
@@ -10898,7 +10972,7 @@ document.addEventListener("click",ev=>{
  (own&&!inSheet("*")?back&&back():here())?.focus({preventScroll:true});
 });
 const everything=()=>{const ids=new Set(S.map(s=>s.id));return [...S,...C.filter(s=>!ids.has(s.sid))]};
-return {everything,placeOf,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
+return {everything,placeOf,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,liveMap,hasLiveMap:()=>!!L?.gps&&mapping(),LIVEMAP,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
  count:()=>C.length,busy:()=>run()||counting>0,pack:()=>({CX:C,CS}),
  /* Restores a backup: sessions this phone doesn't have, and any settings it hasn't set. Returns how many sessions were added, or -1 when
     there was no room for them. */
@@ -12206,12 +12280,14 @@ function nCardioDress(){const b=$("#cardioBody"),h=b?.querySelector(".cv-hero");
 new MutationObserver(nCardioDress).observe($("#cardioBody"),{childList:true});
 
 /* ---------- a session in progress ---------- */
-const nLv={mv:null,beat:0,lamp:0};
+const nLv={mv:null,beat:0,lamp:0,map:true};
 const nGhost=()=>{const L=CV.n.L;if(!L||L.iv)return null;return CV.n.C.find(s=>s.act===L.act&&s.secs>60&&!s.iv)||null};
 function nLiveDress(){
  const box=$("#liveBody"),r=box?.querySelector(".cv-live"),L=CV.n.L;if(!r||!L||r.dataset.n)return;r.dataset.n="1";const sc=document.createElement("div");sc.className="nlv";sc.innerHTML=`<div class="nlsc"><div class="wall">${nTubes()}</div><canvas aria-hidden="true"></canvas><div class="ngan" hidden>${Array.from({length:3},()=>`<span><img alt="" src="night/lamp-off.webp"><img class="on" alt="" src="night/lamp-on.webp"></span>`).join("")}</div></div>`;r.prepend(sc);
  const cnt=CV.n.counting,ln=document.createElement("div");ln.className="nlnb";ln.innerHTML='<div class="tr"><i class="f"></i></div><p></p>';r.querySelector(".cv-dial").after(ln);if(L.iv){const ph=CARDIO.phases(L.iv),tot=CARDIO.ivTotal(L.iv);ln.querySelector(".tr").innerHTML=ph.map(p=>`<u class="${p.k}" style="flex:${p.len/tot}"><s></s></u>`).join("")}
  if(!cnt){const b=document.createElement("button");b.type="button";b.className="tb nbeat";b.setAttribute("aria-pressed",!!nLv.beat);b.innerHTML=ic("timer")+`<span>${nLv.beat?nLv.beat+" steps a min":"Step beat"}</span>`;sc.append(b);b.addEventListener("click",()=>{const st=[0,150,160,165,170,175,180],row=nFam(L.act)==="row"?[0,20,22,24,26,28,30]:st;nLv.beat=row[(row.indexOf(nLv.beat)+1)%row.length]||0;b.setAttribute("aria-pressed",!!nLv.beat);b.querySelector("span").textContent=nLv.beat?`${nLv.beat} ${nFam(L.act)==="row"?"strokes":"steps"} a min`:"Step beat";initAudio();nBuzz(8)})}
+ /* with route maps on, the map takes the moving figure's place. One tap swaps them, and the choice stays until the app is closed */
+ if(!cnt&&CV.hasLiveMap()){const m=document.createElement("div"),b=document.createElement("button");m.className="cv-mapb cv-lmap none";m.innerHTML=CV.LIVEMAP;b.type="button";b.className="tb nbeat nmapb";const put=()=>{sc.classList.toggle("mapped",nLv.map);m.hidden=!nLv.map;b.innerHTML=ic("route")+`<span>${nLv.map?"Hide map":"Show map"}</span>`;if(nLv.map)CV.liveMap(m)};sc.append(m,b);put();b.addEventListener("click",()=>{nLv.map=!nLv.map;nS.clip();nBuzz(8);put()})}
  if(!nLv.mv||nLv.id!==L.id){nLv.mv=new NMover(L.act);nLv.id=L.id;nLv.beat=0}nLv.mv.onstep=()=>{if(nLv.beat&&CV.running()){if(prefs.cardioCues)nBeatTick();}};nLiveLoop()}
 /* the beat follows the cardio tones switch, not the tap sounds */
 function nBeatTick(){try{initAudio();if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.setValueAtTime(1100,t);o.frequency.exponentialRampToValueAtTime(420,t+.05);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.09)}catch(e){}}

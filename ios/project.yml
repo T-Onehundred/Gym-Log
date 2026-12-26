@@ -73,7 +73,7 @@ targets:
           rm -rf "$TO/web"; mkdir -p "$TO/web/night"
           cp "$FROM/index.html" "$FROM/manifest.webmanifest" "$FROM"/icon-*.png "$TO/web/"
           rm -f "$TO/web/icon-1024.png"
-          for d in fonts cards guides-ice medals night-ice food; do cp -R "$FROM/$d" "$TO/web/$d"; done
+          for d in fonts cards guides-ice medals night-ice map food; do cp -R "$FROM/$d" "$TO/web/$d"; done
           cp "$FROM"/night/lamp-o*.webp "$TO/web/night/"
           if [ "$CONFIGURATION" = "Debug" ]; then cp "$SRCROOT/Tests/sample.js" "$TO/sample.js"; fi
   BothPlatesLive:
