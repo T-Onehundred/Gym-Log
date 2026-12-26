@@ -55,7 +55,7 @@ test("a medal cannot bend", () => {
 
 test("the bottom bar has a solid icon for every shortcut, and all its metal", () => {
   const ids = [...html.slice(html.indexOf("const destinations={"), html.indexOf("const shortcutIDs=")).matchAll(/^ (\w+):\{label:/gm)].map(m => m[1]);
-  const nav = html.slice(html.indexOf("const nNav=("), html.indexOf("   START SCREEN: BOTH PLATES")), icons = [...nav.matchAll(/^  (\w+):"</gm)].map(m => m[1]);
+  const nav = html.slice(html.indexOf("const nNav=("), html.indexOf("   START SCREEN: THE SPLIT")), icons = [...nav.matchAll(/^  (\w+):"</gm)].map(m => m[1]);
   assert.equal(ids.length, 14);
   assert.deepEqual(icons.sort(), ids.sort());
   for (const f of ["base", "key", "key-lit", "hub", "hub-on"]) assert.ok(files.has(`nav-${f}.webp`), f + " is missing");
