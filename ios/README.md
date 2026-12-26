@@ -21,6 +21,7 @@ The same BothPlates as the website, carried inside a real app, plus what a websi
 | `App/Shim.js` | Runs before the page. Swaps in location, vibration, sharing, copying, saving and printing. |
 | `App/Bridge.swift` | The one door between the page and the phone. |
 | `App/Track.swift` | GPS. Positions wait here while the phone is locked, then go to the page with the times they were really taken. |
+| `App/Heart.swift` | Live heart rate over Bluetooth. Readings wait here while the phone is locked, each with the time it came. |
 | `App/Health.swift` | Apple Health, in and out. |
 | `App/LiveBoard.swift`, `Live/` | The Lock Screen and Dynamic Island. |
 | `App/RestAlert.swift`, `App/rest.wav` | The rest alert and its sound. |

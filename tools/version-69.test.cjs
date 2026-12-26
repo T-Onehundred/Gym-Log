@@ -41,7 +41,7 @@ test("every activity that can come in from Health can go out as the same thing",
 /* ---------- the web stays as it was ---------- */
 test("on the web the app's parts are off", () => {
   assert.match(html, /const APP=!!window\.BPApp;/); assert.match(html, /function board\(\)\{if\(!APP\)return;/); assert.match(html, /function storyTo\(copy,get\)\{\n if\(!APP\|\|!BPApp\.instagram\)return;/);
-  assert.match(html, /const TILES=\{url:t=>`\$\{APP\?"tiles":"https:\/\/tile\.openstreetmap\.org"\}/); const h = health({app: false, saved: {in: true, out: true}}); h.ctx.commitDraft(); assert.deepEqual(h.sent, []);
+  assert.match(html, /transformRequest:url=>\(\{url:APP\?url\.replace\(MAPS\.from,/); const h = health({app: false, saved: {in: true, out: true}}); h.ctx.commitDraft(); assert.deepEqual(h.sent, []);
 });
 
 /* ---------- Shim.js ---------- */
@@ -80,6 +80,11 @@ test("the app takes every folder the page asks for", () => {
   for (const d of ["fonts", "cards", "guides-ice", "medals", "night-ice", "night"]) { assert.ok(html.includes(d + "/"), d); assert.ok(copied.includes(d), d + " is missing from ios/project.yml"); }
 });
 test("the privacy and support pages exist, and the app links to the first", () => { for (const p of ["privacy.html", "support.html"]) assert.match(read(p), /data-contact/); assert.match(html, /Gym-Log\/privacy\.html/); });
+test("the support address is in all three places, and it is the same one", () => {
+  const to = /const SUPPORT="([^"]+)"/.exec(html)?.[1]; assert.match(to || "", /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i);
+  for (const p of ["privacy.html", "support.html"]) { assert.ok(read(p).includes(`<a data-contact href="mailto:${to}">${to}</a>`), p); assert.doesNotMatch(read(p), /CONTACT/); }
+});
+test("chest pain gets the UK emergency number, and any other country's own", () => { assert.match(html, /call 999, or your local emergency number, straight away/); assert.doesNotMatch(html, /000 in Australia/); });
 
 /* ---------- alerts for a locked phone ---------- */
 test("rounds still to come are handed over with the right times, and only while the session runs", () => {

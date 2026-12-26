@@ -2,6 +2,8 @@ name: iPhone app
 # Builds the iPhone app on a Mac at GitHub and uses it on a simulated iPhone. Nothing here needs an Apple account.
 on:
   workflow_dispatch:
+    inputs:
+      page_only: {type: boolean, default: false, description: "Only the page inside the app (quicker, for finding a fault)"}
   push:
     branches: [main, iphone-app]
     paths: ["ios/**", "index.html", ".github/workflows/iphone.yml"]
@@ -55,9 +57,10 @@ jobs:
       - name: The page inside the app
         run: |
           set -o pipefail
-          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:PageTests -resultBundlePath build/page.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -80
+          # The phone's picture decoder writes a harmless "failed" line for every WebP. Enough of them once filled the 80 lines kept here and failed the step.
+          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:PageTests -resultBundlePath build/page.xcresult 2>&1 | grep -v makeImagePlus | grep -E "Test Case|error:|failed|passed|\*\*" | head -80
       - name: Using it like a person
-        if: success() || failure()
+        if: (success() || failure()) && !inputs.page_only
         run: |
           set -o pipefail
           # Once the app starts measuring, move the phone at 3 metres a second for two and a half minutes. North of the equator: the tool takes a leading minus for an option.
@@ -75,9 +78,9 @@ jobs:
                   while time.time()-start<200: put(3*(time.time()-start)); time.sleep(.6)
           P
           python3 move.py & MOVE=$!; trap "kill $MOVE" EXIT; sleep 3
-          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
+          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -v makeImagePlus | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
       - name: Packed for the App Store
-        if: success() || failure()
+        if: (success() || failure()) && !inputs.page_only
         run: |
           ./pack.sh 1
           A=build/BothPlates.xcarchive/Products/Applications/BothPlates.app
@@ -85,13 +88,13 @@ jobs:
           test ! -e $A/sample.js
           codesign -d --entitlements - --xml $A 2>/dev/null | grep -q healthkit
           test "$(plutil -extract CFBundleVersion raw $A/Info.plist)" = "$(plutil -extract CFBundleVersion raw $A/PlugIns/BothPlatesLive.appex/Info.plist)"
-          for k in NSLocationWhenInUseUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription NSPhotoLibraryAddUsageDescription NSHealthShareUsageDescription NSHealthUpdateUsageDescription ITSAppUsesNonExemptEncryption; do plutil -extract $k raw $A/Info.plist; done
-          if strings $A/BothPlates | grep -q "gps.witness"; then echo "test code is in the App Store build"; exit 1; fi
+          for k in NSLocationWhenInUseUsageDescription NSBluetoothAlwaysUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription NSPhotoLibraryAddUsageDescription NSHealthShareUsageDescription NSHealthUpdateUsageDescription ITSAppUsesNonExemptEncryption; do plutil -extract $k raw $A/Info.plist; done
+          if strings $A/BothPlates | grep -qE "gps.witness|heart.pretend"; then echo "test code is in the App Store build"; exit 1; fi
       - name: What the app said
         if: failure()
         run: xcrun simctl spawn $PHONE log show --last 60m --style compact --predicate 'subsystem == "com.bothplates.app"' | grep -v "waiting," | tail -90
       - name: Pictures
-        if: always()
+        if: always() && !inputs.page_only
         run: |
           mkdir -p shots && xcrun xcresulttool export attachments --path build/flow.xcresult --output-path shots || true
           python3 - <<'P'
@@ -105,7 +108,7 @@ jobs:
           P
           cd shots; for f in *.png; do [ -e "$f" ] && sips -s format jpeg -s formatOptions 88 "$f" --out "${f%.png}.jpg" >/dev/null && rm "$f"; done; rm -f manifest.json *.mp4; ls -la
       - name: Keep the pictures on their own branch
-        if: always() && github.ref != 'refs/heads/main'
+        if: always() && github.ref != 'refs/heads/main' && !inputs.page_only
         run: |
           D=$(mktemp -d); cp shots/*.jpg shots/*.txt $D/ 2>/dev/null || true
           cd $D; git init -q -b "pictures-$SLUG"; git add -A; git -c user.name="BothPlates build" -c user.email=noreply@github.com commit -qm "Pictures from $GITHUB_SHA" --allow-empty

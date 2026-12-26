@@ -1,0 +1,542 @@
+# The BothPlates food list: what each food is called, how much of it people
+# usually have, and which entry of the official UK tables (CoFID 2021) it uses.
+# tools/food/build.py turns this into food/uk.json. No nutrition values belong
+# in this file. They all come from the official tables.
+#
+#   == Category
+#   Name (other names, other names) [1 thing 50, 2 things 100] ml : Variation code; Other variation code
+#
+# The first portion and the first variation are the ones a quick add uses.
+# "ml" marks a drink. A variation can have its own portions in [ ].
+# A plate made of several foods is written 16-368*170 + 13-485*280, where the
+# numbers after * are grams of each part.
+# Portion weights are typical UK sizes, not measured ones. People can change them.
+
+== Meat
+Chicken breast (chicken fillet, chicken breast fillet) [1 breast 130, small 100, large 170] : Grilled, no skin 18-323; Grilled, with skin 18-325; Stir-fried 18-326; Casseroled, no skin 18-307; Casseroled, with skin 18-308; Breaded, baked 18-504; Raw weight 18-290
+Chicken thigh (thigh fillet) [1 thigh 80, 2 thighs 160, large 110] : Casseroled, no skin 18-319; Casseroled, with skin 18-317; Roast dark meat, no skin 18-329; Raw weight, dark meat 18-289
+Chicken drumstick (drumsticks, chicken leg) [1 drumstick 50, 2 drumsticks 100, 3 drumsticks 150] : Roast, with skin 18-335; Roast, no skin 18-334; Casseroled, with skin 18-311; Casseroled, no skin 18-310
+Chicken leg quarter (chicken leg and thigh) [1 leg quarter 150, large 200] : Roast, with skin 18-337; Casseroled, with skin 18-314; Casseroled, no skin 18-313
+Chicken wings (hot wings, buffalo wings, bbq wings) [3 wings 100, 6 wings 200, 10 wings 330] : Marinated, barbecued 19-541; Roast, with skin 18-339
+Roast chicken (sunday roast chicken, rotisserie chicken) [1 serving 120, small 85, large 170] : Meat only 18-331; With skin 18-341; Breast meat 18-330; Leg meat 18-329; Skin only 18-333 [skin from 1 serving 20]
+Chicken slices (sandwich chicken, wafer thin chicken, chicken ham) [1 slice 20, 2 slices 40, 4 slices 80] : Cooked 19-538
+Breaded chicken (chicken goujons, chicken dippers, chicken kiev, southern fried chicken) [1 serving 120, small 80, large 170] : Breast or steak, baked 18-504; Pieces or dippers, baked 18-503
+Turkey (roast turkey, christmas turkey) [1 serving 120, small 85, large 170] : Roast, no skin 18-361; Roast, with skin 18-367; Roast breast meat 18-359; Roast leg meat 18-358; Grilled breast 18-356; Stir-fried strips 18-357; Raw weight, breast 18-349
+Turkey mince (minced turkey) [1 serving 125, small 90, large 180] : Cooked 18-354
+Turkey slices (sandwich turkey, wafer thin turkey) [1 slice 20, 2 slices 40, 4 slices 80] : Cooked 19-543
+Beef mince (minced beef, ground beef, mince) [1 serving 125, small 90, large 180] : Cooked 18-470; Extra lean, cooked 18-507; Raw weight 18-469; Extra lean, raw weight 18-508; Stewed with onions 19-664
+Rump steak (steak) [1 steak 170, small 110, large 230] : Grilled, fat trimmed 18-474; Fried 18-472; Fried, fat trimmed 18-473; Steakhouse 18-051; Barbecued 18-046; Raw weight 18-471
+Sirloin steak (steak, strip steak) [1 steak 170, small 110, large 230] : Grilled medium-rare 18-071; Grilled medium-rare, fat trimmed 18-070; Grilled rare 18-069; Grilled well-done 18-073; Fried 18-067; Steakhouse 18-075; Raw weight 18-065
+Fillet steak (steak, tenderloin) [1 steak 150, small 110, large 200] : Grilled 18-021; Fried 18-019; Steakhouse 18-023; Raw weight 18-017
+Roast beef (sunday roast beef, topside, beef joint) [1 serving 100, 2 thin slices 60, large 150] : Topside, medium-rare 18-089; Topside, fat trimmed 18-088; Topside, well-done 18-091; Sirloin joint 18-063; Rib 18-034
+Braising steak (stewing steak, stewing beef, slow cooked beef) [1 serving 140, small 100, large 200] : Braised 18-009; Braised, fat trimmed 18-008; Slow cooked 18-011; Stewing steak, stewed 18-081; Raw weight 18-007
+Beef brisket [1 serving 130, small 90, large 180] : Boiled 18-015; Boiled, fat trimmed 18-014
+Salt beef (corned brisket) [1 serving 100, small 60] : Boiled 18-061; Fat trimmed 18-060
+Corned beef (bully beef) [1 slice 30, 2 slices 60, 1/2 tin 170] : Tinned 19-128
+Pork chop (pork loin chop) [1 chop 130, small 100, large 170] : Grilled 18-535; Grilled, fat trimmed 18-534; Roast 18-610; Raw weight 18-536
+Pork loin steak (pork steak) [1 steak 120, small 90, large 160] : Grilled 18-526; Grilled, fat trimmed 18-524; Fried 18-539; Shoulder steak, grilled 18-551; Raw weight 18-522
+Pork fillet (pork tenderloin, pork medallions) [1 serving 120, small 90, large 160] : Grilled 18-532; Stir-fried strips 18-533; Raw weight 18-511
+Roast pork (sunday roast pork, pork joint, pulled pork) [1 serving 100, small 70, large 150] : Leg 18-517; Leg, fat trimmed 18-515; Shoulder 18-604; Belly 18-555
+Pork belly (belly slices, belly pork) [1 slice 110, 2 slices 220] : Grilled 18-556; Roast 18-555; Raw weight 18-557
+Pork mince (minced pork) [1 serving 125, small 90, large 180] : Cooked 18-607; Raw weight 18-606
+Crackling (pork crackling) [1 serving 30, small 15] : Cooked 18-216
+Lamb chop (lamb chops, lamb cutlet) [1 chop 70, 2 chops 140] : Loin, grilled 18-477; Loin, fat trimmed 18-141; Loin, roast 18-151; Cutlet, grilled 18-109 [1 cutlet 50, 2 cutlets 100, 3 cutlets 150]; Leg chop, grilled 18-124
+Lamb steak (leg steak) [1 steak 120, large 170] : Leg, grilled 18-134; Leg, fat trimmed 18-133; Neck fillet, grilled 18-163
+Roast lamb (sunday roast lamb, leg of lamb) [1 serving 100, small 70, large 150] : Leg 18-480; Leg, fat trimmed 18-479; Shoulder 18-180; Shoulder, fat trimmed 18-179; Rack 18-169
+Lamb mince (minced lamb) [1 serving 125, small 90, large 180] : Cooked 18-159; Raw weight 18-481
+Bacon (rashers, streaky bacon, back bacon) [1 rasher 25, 2 rashers 50, 3 rashers 75] : Back, grilled 19-500; Back, fried 19-498; Back, crispy 19-501; Back, fat cut off 19-499; Smoked back, grilled 19-659; Streaky, grilled 19-018 [1 rasher 10, 2 rashers 20, 4 rashers 40]; Streaky, fried 19-504 [1 rasher 10, 2 rashers 20, 4 rashers 40]; Medallions or loin, grilled 19-644
+Gammon (gammon steak, gammon joint) [1 steak 170, small 110, 2 slices 90] : Steak, grilled 19-505; Joint, boiled 19-021
+Ham (sandwich ham, wafer thin ham, honey roast ham) [1 slice 20, 2 slices 40, 4 slices 80] : Sliced 19-496
+Sausage (sausages, bangers, snags) [1 sausage 40, 2 sausages 80, 3 sausages 120] : Pork, grilled 19-509; Pork, fried 19-512; Premium pork, grilled 19-513 [1 sausage 55, 2 sausages 110, 3 sausages 165]; Premium pork, fried 19-661 [1 sausage 55, 2 sausages 110, 3 sausages 165]; Reduced fat pork, grilled 19-511; Beef, grilled 19-489; Beef, fried 19-653
+Black pudding [1 slice 35, 2 slices 70] : Dry-fried 19-114
+Haggis [1 serving 150, small 100] : Boiled 19-132
+Duck (roast duck) [1 serving 140, small 90, large 200] : Roast, no skin 18-372; Roast, with skin 18-374; Crispy aromatic 18-490
+Venison [1 serving 120, large 170] : Roast 18-491
+Rabbit [1 serving 120, large 170] : Stewed 18-388
+Goose (roast goose) [1 serving 120, large 170] : Roast, with skin 18-376
+Pheasant [1 serving 120, large 170] : Roast 18-383
+Liver (lambs liver, calves liver) [1 serving 100, small 60] : Lamb, fried 18-494; Calf, fried 18-410; Chicken, fried 18-412; Ox, stewed 18-416; Pig, stewed 18-418
+Kidney (kidneys) [1 serving 80, small 50] : Lamb, fried 18-493; Pig, fried 18-407; Ox, stewed 18-405
+Oxtail [1 serving 150, large 220] : Stewed 18-420
+Veal (veal escalope) [1 escalope 120, large 160] : Fried 18-487; Schnitzel, breaded 19-641
+Chorizo [5 slices 25, 10 slices 50, 1 serving 60] : Sliced 19-516
+Salami (pepperoni) [4 slices 20, 8 slices 40] : Sliced 19-517; Snack stick 19-508 [1 stick 22, 2 sticks 44]
+Pâté (pate, liver pate) [1 serving 40, large 80] : Liver 19-317; Reduced fat 19-145; Tuna 16-451
+Hot dog sausage (frankfurter) [1 sausage 35, 2 sausages 70] : Tinned or chilled 19-495
+Pork scratchings (pub scratchings) [1 bag 40, small bag 25, large bag 65] : Bag 17-132
+
+== Fish
+Cod (white fish) [1 fillet 130, small 100, large 180] : Baked 16-373; Grilled 16-466; Steamed 16-467; Microwaved 16-374; In batter, chip shop 16-368 [small 120, medium 170, large 225]; In batter, baked 16-369 [1 fillet 120, 2 fillets 240]; In breadcrumbs, baked 16-370 [1 fillet 120, 2 fillets 240]; Raw weight 16-372
+Haddock (white fish) [1 fillet 130, small 100, large 180] : Grilled 16-376; Poached 16-473; Steamed 16-377; Smoked, poached 16-402; In batter, fried 16-055 [small 120, medium 170, large 225]; In batter, fried in dripping 16-053 [small 120, medium 170, large 225]; In breadcrumbs, fried 16-063; Raw weight 16-375
+Plaice [1 fillet 130, small 100, large 180] : Baked 16-434; Steamed 16-435; In batter, fried 16-500 [small 120, medium 170, large 225]; In breadcrumbs, baked 16-403; Raw weight 16-381
+Coley (saithe) [1 fillet 130, small 100] : Baked 16-429; Grilled 16-430; Steamed 16-469
+Pollock [1 fillet 130, small 100] : Baked 16-436; Steamed 16-437
+Rock salmon (huss, dogfish, rock) [medium 170, small 120, large 225] : In batter, fried 16-140
+Sea bass (seabass) [1 fillet 90, 2 fillets 180] : Baked 16-386; Raw weight 16-385
+Basa (pangasius, river cobbler) [1 fillet 120, large 160] : Baked 16-432; Poached 16-433
+Hake [1 fillet 130, large 180] : Grilled 16-071
+Halibut [1 fillet 130, large 180] : Grilled 16-074; Poached 16-076
+Monkfish [1 serving 130, small 90] : Grilled 16-093
+Skate (ray wing) [1 wing 150, large 200] : Grilled 16-144
+Sole (lemon sole) [1 fillet 120, large 170] : Grilled 16-380; Steamed 16-478; Goujons, baked 16-087
+Salmon (salmon fillet) [1 fillet 120, small 100, large 160] : Baked 16-359; Grilled 16-357; Steamed 16-358; Wild, baked 16-485; Wild, grilled 16-486; Raw weight 16-356; Tinned pink 16-420 [1/2 tin 80, 1 tin 160]; Tinned red 16-418 [1/2 tin 80, 1 tin 160]
+Smoked salmon (lox) [2 slices 50, 1 slice 25, 1 pack 100] : Cold smoked 16-412; Hot smoked 16-413 [1 fillet 90, 1/2 fillet 45]
+Tuna (tinned tuna, tuna steak) [1 tin 102, 1/2 tin 51, large tin 145] : Tinned in brine 16-416; Tinned in oil, drained 16-417; Fresh steak, baked 16-400 [1 steak 130, large 170]; Raw weight 16-399 [1 steak 150]
+Mackerel [1 fillet 80, 2 fillets 160] : Smoked 16-414; Grilled 16-394
+Sardines (pilchards) [1 tin 90, 1/2 tin 45] : In tomato sauce 16-422 [1 tin 120, 1/2 tin 60]; In sunflower oil, drained 16-439; In olive oil, drained 16-440; In brine, drained 16-424; Fresh, grilled 16-438 [2 sardines 80, 4 sardines 160]
+Kippers (smoked herring) [1 fillet 85, 2 fillets 170] : Grilled 16-397; Boil in the bag with butter 16-398
+Herring (rollmop) [1 fillet 100, 2 fillets 200] : Grilled 16-176; Pickled 16-183 [1 rollmop 60, 2 rollmops 120]
+Trout [1 fillet 120, large 160] : Rainbow, baked 16-396
+Anchovies [3 fillets 9, 1 tin 30] : Tinned in oil, drained 16-448
+Whitebait [1 serving 100, small 60] : Floured and fried 16-231
+Swordfish [1 steak 130, large 180] : Grilled 16-222
+Red snapper [1 fillet 120, large 160] : Fried 16-129
+Prawns (shrimp, king prawns) [1 serving 80, small 40, large 150] : King, grilled 16-388; Small, boiled 16-245; Frozen, small 16-248; King, raw weight 16-387
+Scampi (scampi bites) [1 serving 170, small 100, large 240] : In breadcrumbs, baked 16-409; In breadcrumbs, fried 16-442
+Crab (crab meat) [1 serving 80, 1/2 tin 60] : White meat 16-392; Brown meat 16-391; Tinned, drained 16-452
+Lobster [1/2 lobster 100, 1 lobster 200] : Boiled 16-332
+Langoustine (dublin bay prawns) [1 serving 80] : Boiled 16-425
+Mussels (moules) [1 serving 120, large 200] : Cooked, no shells 16-390; In white wine sauce 16-411
+Cockles [1 tub 50, large tub 100] : Boiled 16-252
+Whelks [1 tub 50, large tub 100] : Boiled 16-268
+Scallops [3 scallops 75, 6 scallops 150] : Steamed 16-262
+Calamari (squid rings) [1 serving 120, small 80] : In batter, baked 16-404
+Crab sticks (seafood sticks, ocean sticks) [1 stick 16, 3 sticks 48, 6 sticks 96] : Chilled 16-415
+Fish fingers (fishfingers) [3 fingers 84, 4 fingers 112, 5 fingers 140, 1 finger 28] : Cod, baked or grilled 16-405; Cod, fried 16-444; Pollock, grilled 16-371; Salmon, baked or grilled 16-406
+Fishcakes (fish cake) [1 fishcake 85, 2 fishcakes 170] : White fish, baked 16-407; Salmon, baked 16-408; Cod, homemade 16-458
+Taramasalata [2 tbsp 40, 1/2 tub 85] : Tub 16-449
+Salmon en croute [1 serving 175] : Baked 16-453
+Fish paste [1 serving 15, 1/2 jar 38] : Jar 16-450
+
+== Eggs and dairy
+Egg (eggs, hens egg) [1 egg 50, 2 eggs 100, 3 eggs 150] : Boiled 12-940; Fried in oil 12-944; Fried, no oil 12-962; Poached 12-943; Scrambled, no milk 12-963 [1 egg 50, 2 eggs 100, 3 eggs 150]; Scrambled with milk 12-945 [2 eggs 120, 1 egg 60, 3 eggs 180]; Raw 12-937
+Egg white (egg whites) [1 white 30, 2 whites 60, 4 whites 120] : Raw weight 12-938; Boiled 12-941
+Egg yolk [1 yolk 18, 2 yolks 36] : Boiled 12-942; Raw 12-939
+Omelette (omelet) [2 egg omelette 120, 3 egg omelette 180] : Plain 12-946; Cheese 12-947; Spanish 12-957 [1 slice 150]
+Milk (cows milk, blue top, green top, red top) [1 glass 200, splash 30, 1/2 pint 284, 1 pint 568] ml : Semi-skimmed (green top) 12-313; Whole (blue top) 12-596; Skimmed (red top) 12-307; 1% fat (orange top) 12-512; Channel Islands or gold top 12-321; Goats 12-328
+Soya milk (soy milk, plant milk) [1 glass 200, splash 30] ml : Sweetened 12-523; Unsweetened 12-524
+Flavoured milk (chocolate milk, frijj, yazoo) [1 bottle 400, small bottle 250] ml : Chocolate 12-535; Strawberry or banana 12-326
+Evaporated milk (carnation) [2 tbsp 30, 1/2 tin 200] : Whole 12-522; Light 12-324
+Condensed milk [1 tbsp 20, 2 tbsp 40] : Sweetened 12-520
+Yogurt (yoghurt, natural yogurt, fruit yogurt) [1 pot 125, large pot 150, 3 tbsp 120] : Low fat, plain 12-379; Low fat, fruit 12-380; Fat free, plain 12-533; Fat free, fruit 12-532; Whole milk, plain 12-184; Whole milk, fruit 12-375; Twin pot, with cereal or chocolate 12-515 [1 pot 135]
+Greek style yogurt (greek yoghurt) [1 serving 150, 3 tbsp 120, small pot 100] : Plain 12-555; Fruit 12-377
+Soya yogurt (alpro, dairy free yogurt) [1 pot 125, 3 tbsp 120] : Fruit 12-609
+Yogurt drink (yakult, actimel, probiotic drink) [1 bottle 100, small bottle 65] ml : With probiotics 12-513
+Fromage frais (petit filous, childrens yogurt) [1 pot 50, large pot 100] : Children's, fruit 12-534; Fat free, plain 12-528; Fat free, fruit 12-372
+Quark [1 serving 100, 2 tbsp 60, 1 tub 250] : Plain 12-174
+Cheddar (cheese, mature cheddar, cathedral city) [1 slice 25, matchbox size 30, handful grated 40] : Standard 12-346; 30% less fat 12-548; Half fat 12-348
+Cheese slices (processed cheese, burger cheese, dairylea slices) [1 slice 20, 2 slices 40] : Standard 12-527; Reduced fat 12-549
+Cheese spread (dairylea, laughing cow, cheese triangle) [1 triangle 17, 2 triangles 35, 1 tbsp 20] : Standard 12-540; Reduced fat 12-537
+Cream cheese (philadelphia, soft cheese) [1 serving 30, thin spread 15, 1/2 tub 90] : Full fat 12-551; Medium fat 12-538; Light 12-541
+Cottage cheese [1 serving 100, 2 tbsp 60, 1 tub 300] : Standard 12-539; Reduced fat 12-550
+Mozzarella [1/2 ball 63, 1 ball 125, handful grated 30] : Fresh 12-360
+Halloumi [2 slices 60, 3 slices 90, 1/2 block 113] : As bought 12-496
+Feta (greek salad cheese) [1 serving 30, 1/2 block 100] : As bought 12-525
+Parmesan [1 tbsp 10, handful 25] : Fresh 12-526
+Brie and Camembert (soft french cheese) [1 wedge 30, large wedge 50] : Brie, no rind 12-344; Camembert 12-345
+Blue cheese (stilton) [1 wedge 30, large wedge 50] : Stilton 12-367; Danish blue 12-354; Dolcelatte 12-494; Roquefort 12-177
+Other hard cheeses (red leicester, double gloucester, wensleydale, edam, gouda) [1 slice 25, matchbox size 30, large 50] : Red Leicester 12-485; Double Gloucester 12-487; Edam 12-355; Gouda 12-358; Cheshire 12-486; Lancashire 12-488; Wensleydale 12-489; Caerphilly 12-132; Emmental 12-493; Gruyere 12-164
+Goats cheese [1 slice 30, 1/2 log 60] : Soft, with rind 12-357
+Paneer (indian cheese) [1 serving 75, 1/2 block 113] : As bought 12-495
+Mascarpone [1 tbsp 25, 2 tbsp 50] : As bought 12-490
+Ricotta [2 tbsp 55, 1/2 tub 125] : As bought 12-176
+Cream (pouring cream) [2 tbsp 30, 1 tbsp 15, small pot 150] : Single 12-332; Double 12-334; Whipping 12-333; Clotted 12-592 [1 tbsp 30, 2 tbsp 60]; Half 12-112; Spray can 12-338 [1 squirt 10, large squirt 20]
+Crème fraîche (creme fraiche, sour cream) [1 tbsp 20, 2 tbsp 40, 1/2 pot 100] : Full fat 12-335; Half fat 12-336
+Butter [thin spread 7, 1 tsp 5, thick spread 12, 1 tbsp 15] : Salted 17-685; Unsalted 17-661; Spreadable 17-655; Light spreadable 17-656
+Margarine and spreads (flora, lurpak lighter, marge) [thin spread 7, 1 tsp 5, thick spread 12] : Reduced fat, sunflower type 17-710; Reduced fat, olive type 12-505; Low fat 12-497; Low fat, olive type 12-498
+Custard [1 serving 120, small 75, 1/2 tin 200] : Ready to eat 12-543; Made with semi-skimmed milk 12-519; Made with whole milk 12-575
+Quiche (quiche lorraine, flan) [1 slice 140, small slice 90, large slice 200] : Lorraine, shop bought 12-936; Lorraine, homemade 12-952; Cheese and egg 12-948; Vegetable 12-949
+
+== Bread, rice and pasta
+Bread (slice of bread, loaf, sliced bread) [1 medium slice 40, 2 medium slices 80, 1 thin slice 28, 1 thick slice 47] : White 11-980; Wholemeal 11-981; Brown 11-971; Seeded 11-947; Malted or granary 11-972; Wheatgerm (Hovis) 11-975; 50/50 or added fibre 11-1003; White farmhouse 11-977; White, Danish or lighter 11-976 [1 slice 22, 2 slices 44]; Ciabatta 11-969 [1 roll 85, 1/2 loaf 135]; Soda bread 11-1117 [1 slice 60, 2 slices 120]; Malt loaf 11-462 [1 slice 35, 2 slices 70]
+Toast (toasted bread) [1 medium slice 33, 2 medium slices 66, 1 thick slice 38] : White 11-1001; Wholemeal 11-982; Brown 11-1136; 50/50 or added fibre 11-1004; White with butter 11-1001*33+17-685*7 [1 slice 40, 2 slices 80]; Wholemeal with butter 11-982*33+17-685*7 [1 slice 40, 2 slices 80]; White with butter and jam 11-1001*33+17-685*7+17-073*15 [1 slice 55, 2 slices 110]; Fried bread 11-1137 [1 slice 36, 2 slices 72]
+Bread roll (bap, barm, cob, batch, bread bun, burger bun) [1 roll 56, small 40, large 85] : White, soft 11-1006; White, crusty 11-985; Wholemeal 11-986; Brown, soft 11-983; Malted 11-984
+Baguette (french stick, french bread) [1/4 baguette 60, 1/2 baguette 125] : White 11-978
+Garlic bread [2 slices 40, 1/2 baguette 85, 1 baguette 170] : Baked 11-937
+Bagel [1 bagel 85, 1/2 bagel 43, thin 45] : Plain 11-970
+Crumpet (crumpets, pikelet) [1 crumpet 45, 2 crumpets 90] : Toasted, plain 11-989; Toasted, with butter 11-989*45+17-685*8 [1 crumpet 53, 2 crumpets 106]
+English muffin (breakfast muffin) [1 muffin 65, 1/2 muffin 33] : White 11-541; White, toasted 11-542
+Wrap (tortilla, flour tortilla) [1 wrap 62, mini 30, 2 wraps 124] : Wheat 11-925
+Pitta (pita bread) [1 pitta 60, mini 25, 2 pittas 120] : White 11-974
+Naan (nan bread, naan bread) [1/2 naan 65, 1 naan 130, large takeaway 180] : Plain 11-973; Peshwari 11-910
+Chapati (roti, chapatti, phulka) [1 chapati 45, 2 chapatis 90, large 60] : Made without fat 11-459; Made with fat 11-987
+Paratha [1 paratha 80, 2 parathas 160] : Plain 11-1104; Mooli 11-912
+Puri (poori) [1 puri 25, 3 puris 75] : Fried 11-911
+Poppadom (papadum, poppadum, papad) [1 poppadom 13, 2 poppadoms 26] : Takeaway 11-998
+Rice (boiled rice, steamed rice) [1 serving 180, small 120, large 260, 1/2 pouch 125] : White, long grain 11-862; White, easy cook 11-864; Basmati 11-858; Brown 11-869; Brown basmati 11-867; Thai or jasmine 11-875; Microwave pouch, plain 11-884; Wild 11-873; Dry weight, white 11-861 [1 serving 60, small 45, large 90]; Dry weight, basmati 11-857 [1 serving 60, small 45, large 90]; Dry weight, brown 11-868 [1 serving 60, small 45, large 90]
+Pilau rice (pilaf) [1 serving 180, small 120, takeaway tub 300] : Plain 11-968; Mushroom 15-846; Vegetable 12-472; Tomato 15-843
+Egg fried rice (chinese rice, special fried rice) [1 serving 180, small 120, takeaway tub 300] : Takeaway 11-444; Shop bought 11-885
+Savoury rice (batchelors rice, packet rice) [1/2 packet 150, 1 packet 300] : Made up 11-881
+Rice and peas (rice and beans) [1 serving 200, small 130, large 300] : Red kidney beans 15-859; Brown rice and red kidney beans 15-860; Black-eye beans 15-855; Pigeon peas 15-857
+Risotto [1 serving 300, small 200, large 400] : Plain 11-999; Chicken 19-566; Vegetable 15-863
+Pasta (penne, fusilli, macaroni, tagliatelle) [1 serving 180, small 120, large 260] : White, cooked 11-1129; Twists, cooked 11-720; Fresh egg, cooked 11-727; Wholewheat, cooked 11-723; Dry weight, white 11-716 [1 serving 75, small 50, large 110]; Dry weight, wholewheat 11-718 [1 serving 75, small 50, large 110]
+Spaghetti [1 serving 180, small 120, large 260] : White, cooked 11-722; Wholewheat, cooked 11-723
+Filled pasta (ravioli, tortellini) [1/2 pack 200, small 125, 1 pack 400] : Cheese and tomato 11-729; Cheese 11-728; Spinach and cheese 11-731; Meat 11-732; Mushroom 11-730
+Tinned spaghetti (spaghetti hoops, alphabetti, ravioli tin) [1/2 tin 200, 1 tin 400] : In tomato sauce 11-735; Ravioli in tomato sauce 11-736
+Noodles [1 serving 150, small 100, large 230] : Egg, boiled 11-724; Egg, fried 11-1096; Rice, boiled 11-725; Egg, dry weight 11-719 [1 nest 60, 2 nests 120]
+Pot noodle (instant noodles, noodle pot, super noodles) [1 pot 300, large pot 390] : Made up 17-682
+Couscous [1 serving 150, small 100, large 220] : Cooked 11-902; Dry weight 11-901 [1 serving 60, large 90]
+Bulgur wheat (tabbouleh) [1 serving 150, small 80] : Tabbouleh salad 15-885; Dry weight 11-904 [1 serving 60, large 90]
+Quinoa [1 serving 60, small 40, large 90] : Dry weight 14-843
+Yorkshire pudding (yorkie, yorkies) [1 pudding 30, 2 puddings 60, giant 90] : Baked 11-960
+Dumplings (suet dumpling) [1 dumpling 50, 2 dumplings 100] : Boiled 11-962
+Stuffing (sage and onion) [1 serving 50, 2 balls 60] : Packet, made up 17-372; Homemade 11-1000
+Flour [1 tbsp 15, 100 g 100] : Plain 11-886; Self raising 11-888; Wholemeal 11-889; Bread, white 11-887; Gram 11-896; Cornflour 11-1045
+Fu-fu (fufu, pounded yam) [1 serving 250, small 150] : Yam 15-807; Sweet potato 15-806
+
+== Breakfast
+Porridge (oats, porridge oats, readybrek, oatmeal) [1 bowl 230, small bowl 160, large bowl 300] : Made with water 11-1107; Made with milk and water 11-1106; Made with whole milk 11-1108; Instant, with semi-skimmed milk 11-793; Instant oats, dry weight 11-792 [1 serving 40, 1 sachet 27, large 60]
+Weetabix (wheat biscuits, wheatabix, weet-bix) [2 biscuits 38, 1 biscuit 19, 3 biscuits 57] : Dry 11-773; With semi-skimmed milk 11-773*38+12-313*125 [2 biscuits with milk 163]
+Shredded wheat (shreddies, malted wheat) [1 bowl 40, large bowl 60] : Malted wheat (Shreddies type) 11-761; Honey nut 11-778
+Corn flakes (cornflakes, crunchy nut, frosties) [1 bowl 30, large bowl 50] : Plain 11-742; Frosted (Frosties type) 11-749; Honey nut (Crunchy Nut type) 11-746; With semi-skimmed milk 11-742*30+12-313*125 [1 bowl with milk 155]
+Rice pops (rice krispies, coco pops) [1 bowl 30, large bowl 50] : Plain 11-750; Chocolate (Coco Pops type) 11-753
+Bran flakes (all bran, fruit and fibre) [1 bowl 35, large bowl 55] : Bran flakes 11-763; All-Bran type 11-767; Fruit and fibre 11-779
+Special flakes (special k) [1 bowl 30, large bowl 50] : Malted flakes 11-760
+Hoops cereal (cheerios) [1 bowl 30, large bowl 50] : Multigrain 11-1019; Honey nut 11-755
+Chocolate wheat cereal (weetos, chocolate shreddies) [1 bowl 30, large bowl 50] : Chocolate 11-762
+Muesli (alpen) [1 bowl 50, small bowl 35, large bowl 75] : Standard 11-780; No added sugar or salt 11-781
+Granola (country crisp, crunchy cereal, clusters) [1 bowl 50, small bowl 35, large bowl 75] : Without nuts 11-938; With nuts 11-939
+Full English breakfast (full english, fry up, cooked breakfast, fried breakfast) [1 plate 460, small plate 300, large plate 600] : Fried 19-512*80 + 19-498*50 + 12-944*50 + 13-532*130 + 13-602*60 + 13-507*40 + 11-1001*33 + 17-685*7; Grilled, poached egg 19-509*80 + 19-499*50 + 12-943*50 + 13-532*130 + 13-518*60 + 11-982*33
+Bacon roll (bacon sandwich, bacon butty, bacon sarnie, bacon bap, bacon barm) [1 roll 115, large 160] : White roll with butter 11-1006*56 + 19-500*50 + 17-685*9; With ketchup 11-1006*56 + 19-500*50 + 17-685*9 + 17-709*15 [1 roll 130, large 175]
+Sausage roll or bap (sausage sandwich, sausage butty, sausage sarnie, sausage bap) [1 roll 145, large 200] : White roll with butter 11-1006*56 + 19-509*80 + 17-685*9
+Egg roll (egg sandwich, egg butty, egg bap, fried egg sandwich) [1 roll 115, large 165] : Fried egg, white roll 11-1006*56 + 12-944*50 + 17-685*9
+Eggs on toast (egg on toast) [1 serving 180, large 270] : Poached, buttered white toast 12-943*100 + 11-1001*66 + 17-685*14; Scrambled, buttered white toast 12-945*120 + 11-1001*66 + 17-685*14 [1 serving 200, large 300]; Fried, buttered white toast 12-944*100 + 11-1001*66 + 17-685*14; Poached, dry wholemeal toast 12-943*100 + 11-982*66 [1 serving 166, large 249]
+Beans on toast [1 serving 290, 1 slice and beans 175, large 400] : Buttered white toast 13-532*210 + 11-1001*66 + 17-685*14; Dry wholemeal toast 13-532*210 + 11-982*66 [1 serving 276, large 400]
+Avocado on toast (avo toast, smashed avocado) [2 slices 146, 1 slice 73] : Wholemeal 14-386*80 + 11-982*66; Wholemeal with poached eggs 14-386*80 + 11-982*66 + 12-943*100 [2 slices, 2 eggs 246, 1 slice, 1 egg 123]
+Pancakes (crepes, shrove tuesday) [1 pancake 60, 2 pancakes 120, 3 pancakes 180] : Sweet 11-1143; Savoury 11-959
+Scotch pancakes (drop scones, american pancakes) [1 pancake 30, 3 pancakes 90] : Shop bought 11-544; Homemade 11-1116
+Waffles [1 waffle 65, 2 waffles 130] : Sweet 11-1130
+
+== Potatoes and chips
+Chips (chip shop chips, fries, chippy, french fries) [medium 280, small 190, large 380, handful 60] : Chip shop 13-485; Fast food fries 13-486 [medium 115, small 80, large 150]; Oven, plain 13-487 [1 serving 165, small 100, large 230]; Oven, battered or crispy 13-488 [1 serving 165, small 100, large 230]; Homemade, fried in rapeseed oil 13-555 [1 serving 165, small 100, large 230]; Chip shop, beef dripping 13-613; Microwave 13-557 [1 box 100]
+Potato wedges (wedges) [1 serving 150, small 100, large 220] : Shop bought 13-483; Homemade 13-566
+Jacket potato (baked potato, jacket spud) [medium 180, small 120, large 280] : Oven, plain 13-491; Microwaved, plain 13-494; With butter 13-491*180 + 17-685*15 [medium 195, large 300]; With beans 13-491*180 + 13-532*200 [medium 380, large 520]; With cheese 13-491*180 + 12-346*50 [medium 230, large 340]; With beans and cheese 13-491*180 + 13-532*200 + 12-346*40 [medium 420, large 570]; With tuna mayo 13-491*180 + 16-416*80 + 17-654*30 [medium 290, large 410]; With chilli 13-491*180 + 19-478*200 [medium 380, large 520]
+Boiled potatoes (new potatoes) [1 serving 175, small 120, large 220, 1 small potato 40] : Old, peeled 13-490; New, with skin 13-495
+Mashed potato (mash) [1 serving 180, small 120, large 240, 1 scoop 60] : With butter 13-553; With reduced fat spread 13-554; Instant, made with water 13-558
+Roast potatoes (roasties) [3 potatoes 150, 1 potato 50, 5 potatoes 250] : In rapeseed oil 13-534; In sunflower oil 13-492; In lard 13-600
+Potato waffles (potato smiles, birds eye waffles, smiley faces) [2 waffles 90, 1 waffle 45] : Baked 13-533
+Potato croquettes [2 croquettes 80, 4 croquettes 160] : Fried 13-038
+Bubble and squeak [1 serving 140, large 200] : Fried 15-704
+Potato (raw potato) [1 medium 175, small 120, large 250] : Raw weight, peeled 13-489
+Potato salad [1 serving 85, 2 tbsp 50, 1/2 tub 150] : With mayonnaise, shop bought 15-654; French dressing 15-873
+Potato cakes (tattie scones) [1 cake 60, 2 cakes 120] : Fried 15-849; Potato scone 11-1113
+Sweet potato [1 medium 150, small 100, large 220] : Baked 13-672; Boiled 13-646; Steamed 13-671; Wedges or fries, baked 13-647; Raw weight 13-463
+Yam [1 serving 150, small 100, large 220] : Boiled 13-655; Baked 13-398
+Plantain [1/2 plantain 100, 1 plantain 200, small serving 60] : Ripe, fried 13-569; Boiled 13-324
+Cassava (yuca) [1 serving 150, small 100] : Boiled 13-210; Baked 13-209
+
+== Vegetables, beans and salad
+Baked beans (beans, heinz beans) [1/2 tin 207, 3 tbsp 120, 1 tin 415] : In tomato sauce 13-532; Reduced sugar and salt 13-535; With sausages 13-579; Barbecue 13-578
+Kidney beans (red beans) [1/2 tin 120, 3 tbsp 90, 1 tin 240] : Tinned, drained 13-660; Boiled 13-659
+Chickpeas (chick peas, garbanzo) [1/2 tin 120, 3 tbsp 90, 1 tin 240] : Tinned, drained 13-670; Boiled 13-662
+Butter beans [1/2 tin 120, 3 tbsp 90, 1 tin 235] : Tinned, drained 13-559; Boiled 13-663
+Other beans (cannellini beans, haricot beans, black eyed beans, pinto beans) [1/2 tin 120, 3 tbsp 90, 1 tin 240] : Cannellini, tinned 13-666; Haricot, tinned 13-665; Pinto, boiled 13-107; Refried 13-108; Black-eye, boiled 13-063; Soya, boiled 13-116; Edamame 13-667 [1 serving 80, 1/2 cup 60]
+Lentils [1 serving 120, 3 tbsp 90, large 200] : Red, boiled 13-658; Green or brown, boiled 13-661; Red, dry weight 13-657 [1 serving 50, large 75]; Green or brown, dry weight 13-089 [1 serving 50, large 75]
+Tofu (bean curd) [1 serving 100, 1/2 block 140, 1 block 280] : Steamed or plain 13-570; Fried 13-571
+Tempeh [1 serving 100] : Plain 13-118
+Peas (garden peas, petit pois) [3 tbsp 80, small 50, large 120] : Frozen, boiled 13-536; Fresh, boiled 13-439; Tinned 13-564; Mushy 13-563 [1 serving 150, small tub 100, 1/2 tin 150]; Marrowfat, tinned 13-562; Sugar snap, boiled 13-594; Mange tout, boiled 13-641
+Broccoli [1 serving 80, 1 floret 25, large 150] : Boiled 13-503; Steamed 13-504; Raw 13-502; Purple sprouting, boiled 13-176
+Carrots (carrot) [1 serving 80, 1 medium carrot 60, large 120] : Raw 13-496; Boiled 13-497; Tinned 13-565; Microwaved 13-498
+Cauliflower [1 serving 80, large 150] : Boiled 13-513; Raw 13-512
+Cabbage [1 serving 80, large 150] : Boiled 13-581; Raw 13-582; Red, boiled 13-540; White, raw 13-509; Spring greens, boiled 13-350
+Kale (curly kale) [1 serving 80, handful 30] : Boiled 13-649; Raw 13-234
+Brussels sprouts (sprouts) [1 serving 80, large 150, 1 sprout 12] : Boiled 13-630
+Spinach [1 serving 80, handful raw 30, large 150] : Raw, baby 13-521; Boiled 13-573; Frozen, boiled 13-458
+Green beans (french beans, runner beans) [1 serving 80, large 120] : Boiled 13-515; Runner, boiled 13-654
+Broad beans [1 serving 80, large 120] : Boiled 13-648
+Sweetcorn (corn, corn on the cob) [3 tbsp 80, 1 small tin 140] : Tinned 13-529; On the cob, boiled 13-508 [1 cob 125, 1 mini cob 65]; Baby, boiled 13-634
+Mixed vegetables (frozen veg, mixed veg) [1 serving 80, large 150] : Frozen, boiled 13-543; Stir-fry mix, fried 13-604
+Stir-fried vegetables (veg stir fry) [1 serving 150, small 90, large 250] : Takeaway 15-364; Homemade mix 15-661
+Mushrooms [1 serving 80, 1 mushroom 15, handful 40] : Raw 13-505; Fried in rapeseed oil 13-507; Fried in butter 13-545; Boiled or stewed 13-506; Garlic mushrooms 15-642
+Onion (onions, red onion) [1 medium 110, 1 small 60, 2 slices 20] : Raw 13-499; Fried 13-591; Boiled 13-500; Pickled 13-309 [1 onion 15, 3 onions 45]
+Spring onion (scallions) [1 onion 10, 3 onions 30] : Raw 13-352
+Leek (leeks) [1 serving 80, 1 leek 160] : Boiled 13-625; Roast 13-626
+Pepper (bell pepper, red pepper, capsicum) [1/2 pepper 80, 1 pepper 160, handful sliced 40] : Red, raw 13-524; Green, raw 13-318; Yellow, raw 13-526; Red, boiled 13-525
+Chilli (chillies, chili pepper) [1 chilli 10, 1/2 chilli 5] : Red, raw 13-317; Green, raw 13-316
+Tomato (tomatoes, cherry tomatoes) [1 medium 85, 1 small 60, 5 cherry tomatoes 75] : Raw 13-517; Cherry, raw 13-519; Grilled 13-518; Fried 13-602; Tinned 13-530 [1/2 tin 200, 1 tin 400]
+Tomato purée (tomato puree) [1 tbsp 15, 1 tsp 5] : Tube 13-531
+Cucumber [6 slices 40, 1/4 cucumber 90, 1/2 cucumber 180] : Raw 13-523
+Lettuce (salad leaves) [1 bowl 80, handful 25] : Average 13-520; Rocket 13-522; Watercress 13-669
+Mixed salad (side salad, green salad, garden salad) [1 side 90, 1 bowl 180] : Green, no dressing 15-648; Greek 15-871; Tomato and onion 15-876
+Coleslaw (slaw) [2 tbsp 60, 1 tbsp 30, 1/2 tub 150] : Standard 15-635; Reduced calorie 15-636
+Beetroot [3 slices 30, 1 beetroot 60] : Boiled 13-633; Pickled 13-166; Raw 13-164
+Celery [1 stick 30, 2 sticks 60] : Raw 13-636; Boiled 13-637
+Radish [3 radishes 25, 6 radishes 50] : Raw 13-656
+Avocado [1/2 avocado 80, 1 avocado 160, 1/4 avocado 40] : Hass 14-386
+Courgette (zucchini) [1/2 courgette 80, 1 courgette 160] : Raw 13-627; Boiled 13-628; Roast 13-629; Fried 13-587
+Aubergine (eggplant, brinjal) [1/2 aubergine 130, 1/4 aubergine 65] : Roast 13-669; Fried 13-577; Boiled 13-651
+Butternut squash (squash) [1 serving 120, small 80] : Baked 13-644; Boiled 13-643
+Pumpkin [1 serving 120, small 80] : Boiled 13-549
+Parsnip (parsnips) [1 serving 80, large 130] : Roast 13-632; Boiled 13-631
+Swede (neeps) [1 serving 80, large 130] : Boiled 13-650
+Turnip [1 serving 80, large 130] : Boiled 13-391
+Asparagus [5 spears 80, 3 spears 48] : Steamed 13-638; Grilled 13-639; Roast 13-640
+Okra (ladies fingers, bhindi) [1 serving 80, large 130] : Boiled 13-652; Stir-fried 13-302
+Pak choi (bok choy) [1 serving 80, 1 head 130] : Steamed 13-516
+Bean sprouts (beansprouts) [1 serving 80, handful 40] : Raw 13-426; Stir-fried 13-567; Boiled 13-580
+Fennel [1 serving 80] : Boiled 13-542; Raw 13-241
+Olives [5 olives 20, 10 olives 40, 1 pot 75] : Green 14-340
+Gherkin (gherkins, pickled cucumber, wally) [1 small 25, 1 large 70, 3 slices 10] : Pickled 13-246
+Sauerkraut [1 serving 80, 2 tbsp 40] : Drained 13-336
+Garlic [1 clove 4, 2 cloves 8] : Raw 13-244
+Ginger [1 tsp grated 5, thumb 20] : Fresh 13-890
+Callaloo [1 serving 130] : With cho cho 15-706; With okra 15-707
+Ackee [1 serving 80, 1/2 tin 140] : Tinned, drained 13-145
+
+== Fruit
+Apple (apples) [1 medium 100, 1 small 75, 1 large 150] : With skin 14-319; Cooking, stewed with sugar 14-332
+Banana (bananas) [1 medium 100, 1 small 80, 1 large 125] : Peeled 14-318
+Orange (oranges) [1 medium 160, 1 small 120, 1 large 210] : Peeled 14-327
+Satsuma (clementine, tangerine, mandarin, easy peeler) [1 satsuma 65, 2 satsumas 130] : Peeled 14-326; Tinned in juice 14-146 [1/2 tin 150]
+Pear (pears) [1 medium 150, 1 small 110, 1 large 200] : With skin 14-321; Tinned in juice 14-197
+Grapes [1 handful 80, small bunch 100, large bunch 180] : Green 14-322; Red 14-323
+Strawberries [1 handful 80, 1 bowl 140, 1/2 punnet 200] : Raw 14-324
+Raspberries [1 handful 60, 1 punnet 150] : Raw 14-375
+Blueberries [1 handful 60, 1 punnet 150] : Raw 14-325
+Blackberries (brambles) [1 handful 60, 1 punnet 150] : Raw 14-388
+Cherries [1 handful 80, 1 bowl 140] : Raw 14-382; Glacé 14-335 [1 cherry 5, 3 cherries 15]
+Melon [1 slice 150, small slice 80] : Average 14-354; Cantaloupe 14-339; Galia 14-159; Watermelon 14-296 [1 slice 200, small slice 100]
+Pineapple [1 slice 80, 1 pack 150] : Raw 14-376; Tinned in juice 14-211; Tinned in syrup 14-212; Dried 14-396 [handful 30]
+Mango [1/2 mango 80, 1 mango 160, 1 pack 100] : Raw 14-378
+Peach (peaches) [1 peach 110, small 80] : Raw 14-299; Tinned in juice 14-188; Tinned in syrup 14-189
+Nectarine [1 nectarine 130, small 90] : Raw 14-380
+Plum (plums) [1 plum 55, 2 plums 110] : Raw 14-372; Stewed with sugar 14-314
+Apricot (apricots) [1 apricot 40, 3 apricots 120] : Raw 14-025; Dried, ready to eat 14-392 [4 apricots 30, handful 50]
+Kiwi (kiwi fruit) [1 kiwi 60, 2 kiwis 120] : Peeled 14-371
+Grapefruit [1/2 grapefruit 80, 1 grapefruit 160] : Raw 14-384; Tinned in juice 14-107
+Papaya (pawpaw) [1 serving 140, 1/2 papaya 200] : Raw 14-390
+Passion fruit [1 fruit 15, 3 fruits 45] : Raw 14-178
+Pomegranate [1/2 pomegranate 80, 3 tbsp 40] : Seeds 14-226
+Lychees [5 lychees 60, 10 lychees 120] : Raw 14-142
+Figs (fig) [1 fig 55, 2 figs 110] : Fresh 14-091; Dried, ready to eat 14-395 [1 fig 20, 3 figs 60]
+Dates (medjool date) [1 date 20, 3 dates 60] : Dried 14-394; Fresh 14-083
+Raisins (sultanas, currants, dried fruit) [1 tbsp 15, 1 small box 14, handful 30] : Raisins 14-393; Sultanas 14-263; Currants 14-074; Mixed fruit 14-087
+Prunes [3 prunes 30, 6 prunes 60] : Ready to eat 14-391; Tinned in juice 14-237 [1/2 tin 200]
+Fruit salad (fruit cocktail) [1 bowl 140, small bowl 80] : Fresh 14-333; Tinned in juice 14-336; Tinned in syrup 14-097
+Rhubarb [1 serving 140, small 80] : Stewed with sugar 14-253; Stewed, no sugar 14-389
+Lemon and lime [1/2 lemon 30, 1 wedge 10] : Lemon 14-129; Lime 14-131
+
+== Nuts, seeds and spreads
+Almonds [1 handful 30, 10 almonds 12] : Whole 14-896; Ground or flaked 14-870; Toasted 14-897
+Cashews (cashew nuts) [1 handful 30, small bag 50] : Plain 14-811; Roasted and salted 14-812
+Peanuts (nuts, salted peanuts, dry roasted, kp nuts) [1 handful 30, small bag 50, large bag 100] : Roasted and salted 14-834; Dry roasted 14-878; Plain 14-877
+Walnuts [1 handful 30, 5 halves 20] : Plain 14-879
+Other nuts (brazil nuts, hazelnuts, pecans, pistachios, macadamia) [1 handful 30, small handful 15] : Mixed 14-880; Brazil 14-871; Hazelnuts 14-874; Pecans 14-837; Pistachios, no shells 14-840; Macadamia, salted 14-891; Pine nuts 14-839 [1 tbsp 10]; Peanuts and raisins 14-882
+Seeds (sunflower seeds, pumpkin seeds, sesame seeds) [1 tbsp 10, handful 30] : Sunflower 14-845; Pumpkin 14-842; Sesame 14-844
+Trail mix [1 handful 30, small bag 50] : Fruit and nut 14-849
+Peanut butter [1 tbsp 15, thin spread 10, thick spread 25, 1 heaped tbsp 25] : Smooth 14-892
+Chocolate spread (nutella, chocolate hazelnut spread) [1 tbsp 15, thick spread 25] : Hazelnut 17-687; Plain chocolate 17-659
+Jam (jelly, strawberry jam) [1 tbsp 15, thick spread 25, 1 tsp 5] : With seeds 17-073; Stone fruit 17-688; Reduced sugar 17-075
+Marmalade [1 tbsp 15, thick spread 25] : Standard 17-078
+Honey [1 tsp 7, 1 tbsp 21, thick spread 25] : Runny or set 17-050
+Lemon curd [1 tbsp 15, thick spread 25] : Jar 17-762
+Marmite (yeast extract, vegemite) [thin spread 4, 1 tsp 8] : Jar 17-517
+Hummus (houmous) [2 tbsp 50, 1 tbsp 25, 1/2 tub 100, 1 tub 200] : Standard 13-556
+Tahini [1 tbsp 15, 1 tsp 5] : Paste 14-847
+Coconut milk [1/4 tin 100, 1/2 tin 200] : Standard 14-889; Reduced fat 14-890
+Coconut [handful 30, 1 tbsp 5] : Fresh 14-816; Desiccated 14-873
+Sugar [1 tsp 4, 2 tsp 8, 1 tbsp 12] : White 17-063; Brown 17-060; Demerara 17-061; Icing 17-062
+Golden syrup (maple syrup, treacle) [1 tbsp 20, 1 tsp 8] : Golden 17-065; Black treacle 17-826
+
+== Snacks and sweets
+Crisps (potato chips, walkers, quavers, wotsits) [1 bag 25, grab bag 45, large handful 40, 1/2 sharing bag 75] : Potato 17-671; Low fat 17-693; Corn puffs (Wotsits, Monster Munch type) 17-645 [1 bag 20, grab bag 36]; Hoops (Hula Hoops type) 17-643; Stacked (Pringles type) 17-642 [10 crisps 25, 1/2 tube 85]; Twiglets 17-694
+Tortilla chips (doritos, nachos) [1 handful 30, 1 bag 40, 1/2 sharing bag 90] : Plain 17-644
+Popcorn [1 bag 25, small cinema tub 60, large cinema tub 130] : Salted 17-692; Sweet or toffee 17-691
+Bombay mix [1 handful 30, 1 bag 60] : Bag 17-764; Chevda 17-782
+Prawn crackers [1 handful 20, 1/2 takeaway bag 35, 1 takeaway bag 70] : Takeaway 11-1023
+Milk chocolate (dairy milk, galaxy, chocolate bar) [1 bar 45, 4 squares 25, 1 row 20, 1/2 large bar 90] : Bar 17-648
+Dark chocolate (plain chocolate, bournville) [2 squares 20, 1 square 10, 1 bar 45] : Bar 17-491; With mint or fondant centre 17-650
+White chocolate (milkybar) [4 squares 25, 1 bar 45] : Bar 17-091
+Chocolate bars (mars, snickers, twix, bounty, milky way) [1 standard bar 50, fun size 18, duo 80] : Mars type 17-668; Snickers type 17-670; Twix type 17-657; Bounty type 17-766 [1 standard bar 57]; Milky Way type 17-669 [1 bar 22]; Caramel, Rolo or Curly Wurly type 17-649; Lion or Picnic type 17-658; Maltesers type 17-651 [1 bag 37, 5 sweets 10]; Smarties type 17-096 [1 tube 38]
+Chocolate egg (creme egg, easter egg) [1 egg 40, 2 eggs 80] : Creme egg 17-763; Easter egg, milk chocolate 17-648 [1/2 egg 50, 1 egg 100]
+Box of chocolates (celebrations, roses, quality street) [3 chocolates 30, 1 chocolate 10, 6 chocolates 60] : Assorted 17-690
+Sweets (candy, haribo, wine gums) [1 handful 30, small bag 50, large bag 130] : Gums and jellies 17-107; Fruit pastilles 17-824; Boiled 17-101; Chews 17-647; Toffees 17-646; Marshmallows 17-114; Liquorice allsorts 17-777; Mints 17-117; Sherbet 17-828; Turkish delight 17-122
+Fudge [1 piece 15, 3 pieces 45] : Homemade 17-683
+Digestive biscuit (digestives, hobnob, mcvities) [1 biscuit 15, 2 biscuits 30, 3 biscuits 45] : Plain 11-799; Chocolate 11-807 [1 biscuit 17, 2 biscuits 34, 3 biscuits 51]; With oats 11-803; Oat, chocolate (chocolate Hobnob type) 11-1060 [1 biscuit 19, 2 biscuits 38]
+Biscuits (rich tea, custard cream, bourbon, shortbread, ginger nut) [1 biscuit 12, 2 biscuits 24, 4 biscuits 48] : Rich tea type 11-797 [1 biscuit 8, 2 biscuits 16, 4 biscuits 32]; Custard cream or Bourbon type 11-813; Ginger nut 11-798 [1 biscuit 10, 2 biscuits 20, 4 biscuits 40]; Shortbread 11-802 [1 finger 18, 2 fingers 36]; Short sweet 11-796; Jammie Dodger type 11-804 [1 biscuit 18, 2 biscuits 36]; Party ring type, iced 11-808 [1 biscuit 6, 3 biscuits 18]; Fig roll 11-805 [1 biscuit 18, 2 biscuits 36]; Chocolate chip cookie 11-815 [1 cookie 11, 2 cookies 22]; Large American cookie 11-816 [1 cookie 50]
+Chocolate biscuit bar (penguin, club, kitkat, wafer) [1 bar 25, 2 fingers 21, 4 fingers 41] : Coated wafer (KitKat type) 11-812; Coated, with cream (Penguin type) 11-810; Fully coated 11-809; With marshmallow (Tunnock's teacake type) 11-811
+Jaffa cake (jaffa cakes) [1 cake 12, 2 cakes 24, 4 cakes 48] : Standard 11-739
+Crackers (cream crackers, jacobs, ryvita, crispbread) [2 crackers 16, 4 crackers 32] : Cream cracker 11-820; Rye crispbread (Ryvita type) 11-822 [2 crispbreads 20, 4 crispbreads 40]; Cheese biscuit 11-821 [1 handful 25]; Oatcake 11-823 [2 oatcakes 22, 4 oatcakes 44]
+Breadsticks [3 sticks 18, 1 pack 30] : Plain 11-826
+Flapjack (oat bar) [1 flapjack 60, small 35, large 90] : Shop bought 11-814; Chocolate topped 11-1128; Homemade 11-1071
+Sausage roll (greggs) [1 large 105, 1 mini 15, 1 medium 65] : Flaky pastry 19-468; Shortcrust, homemade 19-643
+Pork pie (melton mowbray) [1 individual 140, 1 mini 50, 1 slice 90] : Individual 19-467
+Scotch egg [1 egg 113, 1 mini 20] : Shop bought 19-518
+Cheese and onion roll (cheese and onion pasty) [1 large 105, 1 mini 15] : Pastry 11-997
+Cheese straws [2 straws 20, 4 straws 40] : Shop bought 11-824
+Samosa (samosas) [1 samosa 70, 2 samosas 140, 1 mini 25] : Vegetable 15-305; Meat, takeaway 19-326; Lamb, homemade 19-597
+Falafel [3 falafel 75, 1 falafel 25, 5 falafel 125] : Fried 15-795
+
+== Cakes and puddings
+Cake (birthday cake, victoria sponge, slice of cake) [1 slice 60, small slice 35, large slice 100] : Sponge, jam and buttercream 11-831; Chocolate, iced 11-830; Chocolate fudge 11-527; Carrot, iced 11-836; Fruit 11-829; Rich fruit, iced (Christmas or wedding) 11-991; Plain sponge 11-956; Battenberg 11-835; Loaf (Madeira type) 11-833; Banana bread 11-1029; Gingerbread 11-1079
+Small cakes (cupcake, fairy cake, french fancy, swiss roll) [1 cake 30, 2 cakes 60] : Iced fancies 11-839; Mini Swiss roll, chocolate 11-834; Chocolate cake bar 11-740; Crispie cake 11-990; Rock cake 11-1109 [1 cake 60]; Eccles cake 11-838 [1 cake 50]; Welsh cake 11-1131; Caramel shortcake (millionaire's) 11-837 [1 piece 50]
+Muffin (american muffin, blueberry muffin, chocolate muffin) [1 muffin 85, large coffee shop 125, mini 28] : Chocolate 11-737; Not chocolate 11-738
+Brownie (brownies) [1 brownie 60, small 35, large 85] : Chocolate 11-1127
+Doughnut (donut, krispy kreme) [1 doughnut 70, 2 doughnuts 140] : With jam 11-849; Ring, iced 11-850 [1 doughnut 60, 2 doughnuts 120]
+Croissant [1 croissant 60, mini 30, large 80] : Plain 11-988
+Danish pastry (cinnamon swirl, pain au chocolat) [1 pastry 100, mini 35] : Fruit or custard 11-841
+Scone (cream tea, scones) [1 scone 60, large 90] : Plain 11-827; Fruit 11-993; Cheese 11-1112; With jam and clotted cream 11-827*60 + 17-073*20 + 12-592*40 [1 scone 120, 2 scones 240]
+Teacake and buns (hot cross bun, currant bun, chelsea bun, iced bun, teacake) [1 bun 65, 2 buns 130] : Currant bun or teacake 11-1009; Toasted 11-948; Hot cross bun 11-1084; Iced bun 11-828; Chelsea bun 11-1043 [1 bun 80]
+Eclair (chocolate eclair, profiterole) [1 eclair 55, mini 20] : Cream filled 11-844; Profiteroles with sauce 12-405 [1 serving 90]
+Mince pie [1 pie 55, 2 pies 110, mini 20] : Shop bought 11-848; Homemade 11-1092
+Jam tart (bakewell tart, jam tarts) [1 tart 35, 2 tarts 70] : Jam 11-846; Bakewell, iced (cherry bakewell) 11-845 [1 tart 45]; Custard tart 12-461 [1 tart 90]; Treacle tart 11-1126 [1 slice 90]
+Baklava [1 piece 35, 3 pieces 105] : Shop bought 11-842
+Apple pie (fruit pie) [1 slice 120, individual 60, large slice 170] : Shop bought 11-921; Individual 11-847; Homemade 11-1025; With custard 11-921*120 + 12-543*120 [1 serving 240, large 330]
+Crumble (apple crumble, fruit crumble) [1 serving 170, small 110, large 240] : Apple 11-1055; Fruit, shop bought 11-1020; Apple with custard 11-1055*170 + 12-543*120 [1 serving 290, small 200]
+Sponge pudding (sticky toffee pudding, spotted dick, jam roly poly) [1 serving 110, large 170] : With jam or syrup 11-1121; Tinned 11-1021; Spotted dick 11-1122; Plain 11-1119
+Christmas pudding [1 serving 100, small 60] : Shop bought 11-1022
+Bread and butter pudding [1 serving 170, small 110] : Homemade 11-1037; Bread pudding 11-1038
+Cheesecake [1 slice 110, individual 90, large slice 150] : Fruit 12-395; Individual pot 12-542; Homemade 12-562
+Lemon meringue pie [1 slice 110, large slice 150] : Shop bought 11-548
+Banoffee pie [1 slice 110, large slice 150] : Shop bought 12-394
+Gateau (black forest gateau) [1 slice 90, large slice 130] : Chocolate 11-526; Fruit 11-530
+Trifle [1 serving 150, individual pot 125, large 200] : Fruit 12-409; Homemade 12-600
+Pavlova and meringue (eton mess) [1 slice 100, 1 meringue nest 15] : Pavlova, fruit and cream 12-552; Pavlova, toffee or chocolate 12-475; Meringue 12-517 [1 nest 15, 2 nests 30]
+Tiramisu [1 serving 100, large 150] : Shop bought 12-476
+Rice pudding (muller rice, ambrosia) [1/2 tin 200, 1 pot 180, 1 tin 400] : Tinned 12-580; Tinned, low fat 12-553; Homemade 12-514
+Ice cream (gelato, vienetta) [2 scoops 100, 1 scoop 50, 3 scoops 150] : Vanilla, dairy 12-508; Vanilla, non-dairy 12-509; Luxury, chocolate or caramel 12-511; Low fat 12-482; Sorbet 12-393
+Ice cream cone or lolly (cornetto, magnum, 99, ice lolly, choc ice) [1 lolly 75, small 50] : Magnum type 12-510; Cornetto type 12-507; 99 or cone with ice cream 12-581 [1 cone 90]; Choc ice 12-384 [1 choc ice 45]; Fruit juice lolly 12-389; Lolly with ice cream 12-390
+Dessert pot (chocolate mousse, chocolate pot, creme caramel) [1 pot 60, large pot 100] : Mousse, low fat 12-401; Chocolate pot 12-398 [1 pot 100]; Fruit mousse 12-402; Crème caramel 12-397 [1 pot 100]
+Jelly [1 serving 135, small pot 95] : Made with water 12-237; Sugar free 12-516
+Indian sweets (gulab jamun, jalebi, mithai, halwa) [1 piece 40, 2 pieces 80] : Gulab jamun 11-1083; Jalebi 11-1088; Halwa, carrot 17-798
+Kulfi [1 kulfi 80] : Homemade 12-606
+
+== Meals
+Spaghetti bolognese (spag bol, spagbol, spag bog, pasta bolognese) [1 plate 400, small plate 280, large plate 550] : Homemade 19-628; Ready meal 19-524; Sauce only, homemade 19-476 [1 serving 220, small 150, large 300]; Sauce only, lean mince 19-475 [1 serving 220, small 150, large 300]
+Lasagne (lasagna) [1 serving 350, small 250, large 450] : Homemade 19-481; Homemade, lean mince 19-482; Ready meal 19-523; Vegetable 15-651
+Cottage pie (beef and mash) [1 serving 350, small 250, large 450] : Homemade 19-575; Ready meal 19-494
+Shepherd's pie (shepherds pie, lamb and mash) [1 serving 350, small 250, large 450] : Homemade 19-626; Ready meal 19-494; Vegetable, ready meal 15-655
+Chilli con carne (chili, chilli) [1 serving 220, small 150, large 300] : Homemade 19-478; Ready meal 19-208; With rice, ready meal 19-527 [1 plate 400, small 280, large 500]; Vegetable or bean 15-640; Quorn 15-720
+Macaroni cheese (mac and cheese, mac n cheese) [1 serving 300, small side 150, large 400] : Homemade 11-954
+Cauliflower cheese [1 serving 200, small side 100] : Shop bought 15-637; Homemade 15-639
+Toad in the hole [1 serving 220, small 150, large 300] : Homemade 19-635
+Bangers and mash (sausage and mash) [1 plate 380, large plate 500] : With gravy 19-509*120 + 13-553*200 + 17-725*60
+Sunday roast (roast dinner, carvery, christmas dinner) [1 plate 550, small plate 380, large plate 700] : Chicken 18-331*120 + 13-534*150 + 11-960*30 + 13-497*70 + 13-503*70 + 17-372*30 + 17-725*80; Beef 18-089*100 + 13-534*150 + 11-960*50 + 13-497*70 + 13-503*70 + 17-725*100; Lamb 18-480*100 + 13-534*150 + 11-960*50 + 13-497*70 + 13-536*70 + 17-811*10 + 17-725*100; Pork, with crackling 18-517*100 + 18-216*20 + 13-534*150 + 13-497*70 + 13-581*70 + 17-851*30 + 17-725*100; Nut roast 15-643*130 + 13-534*150 + 13-497*70 + 13-503*70 + 17-725*100
+Stew (casserole, beef stew, hotpot, irish stew) [1 serving 330, small 220, large 450] : Beef 19-473; Beef with dumplings 19-590; Irish (lamb) 19-479; Lancashire hotpot 19-601; Beef bourguignon 19-471; Beef casserole, jar sauce 19-470; Sausage casserole 19-484; Goulash 19-583; Vegetable 15-638
+Fish pie [1 serving 350, small 250, large 450] : Homemade 16-460; Shop bought 16-410
+Pie (chicken pie, steak pie, pie and mash) [1 individual pie 200, 1 slice 150, large slice 220] : Beef or steak, individual 18-506; Beef or steak, family size 18-505; Chicken, individual 19-515; Chicken and mushroom 19-559; Steak and kidney 19-629; Vegetable 15-647; Cheese and potato 12-560; Steak and kidney pudding 19-630
+Pasty (cornish pasty, steak bake) [1 pasty 227, small 140, mini 65] : Cornish, shop bought 19-466; Cornish, homemade 19-573; Chicken slice or bake 19-469 [1 slice 150]; Vegetable 15-646
+Moussaka [1 serving 330, small 220, large 430] : Homemade 19-609; Ready meal 19-507; Vegetable 15-652
+Cannelloni [1 serving 330, small 220] : Spinach 15-708; Vegetable 15-709
+Corned beef hash [1 serving 280, small 180] : Homemade 19-572
+Faggots (faggots and gravy) [2 faggots 190, 1 faggot 95] : In gravy 19-131
+Liver and onions (liver and bacon) [1 serving 200, small 130] : Liver and onions 19-604; Liver and bacon 19-603
+Beef stroganoff [1 serving 250, small 170, large 350] : Homemade 19-551
+Pork ribs (spare ribs, bbq ribs) [1 serving 200, 3 ribs 120] : Barbecue, meat only 19-264; Homemade 19-670
+Meatballs [5 meatballs with sauce 250, small 150] : In tomato sauce 19-613; Kofta 19-642
+Fajitas and enchiladas (chicken fajita, burrito, mexican) [1 serving 200, large 300] : Chicken fajita filling 19-464; Beef enchilada 19-586; Chicken fajita in a wrap 19-464*110 + 11-925*62 [1 wrap 172, 2 wraps 344]
+Kedgeree [1 serving 300, small 200] : Homemade 16-447
+Stir-fry (chicken stir fry, beef stir fry) [1 serving 300, small 200, large 400] : Chicken, peppers, black bean 19-570; Chicken, mushroom, cashew 19-569; Chicken, rice and vegetables 19-521; Beef and green pepper 19-530; Pork and vegetables 19-667; Turkey and vegetables 19-640
+Pasta bake (tuna pasta bake, pasta in sauce) [1 serving 350, small 230, large 450] : Turkey 19-638; Meat and tomato sauce 19-483; Ham and mushroom 19-611
+Coronation chicken [1 serving 120, sandwich filling 60] : Homemade 19-477
+Nut roast [1 serving 130, small 90] : Homemade 15-643; Lentil 15-198
+Ratatouille [1 serving 200, small 100] : Homemade 15-659
+Welsh rarebit (cheese on toast, cheesy toast) [1 slice 70, 2 slices 140] : White 12-602; Wholemeal 12-603
+Quorn pieces (quorn mince, meat free chicken) [1 serving 100, small 75] : Plain 13-574
+Vegetarian sausage (veggie sausage, linda mccartney, quorn sausage) [2 sausages 90, 1 sausage 45, 3 sausages 135] : Baked or grilled 15-658
+Veggie burger (vegeburger, bean burger) [1 burger 60, large 110] : Vegeburger, grilled 15-656; Vegetable and cheese, breaded 15-657; Red bean, fried 15-667; Soya, fried 15-668
+Soup [1 bowl 300, 1/2 tin 200, 1 tin 400, 1 mug 250] : Tomato, tinned 17-652; Tomato, fresh carton 17-636; Chicken, tinned 17-695; Vegetable, tinned 17-712; Mushroom, tinned 17-713; Mushroom, fresh carton 17-635; Lentil, tinned 17-698; Minestrone, tinned 17-711; Oxtail, tinned 17-700; Carrot and coriander 17-634; Broccoli and stilton 17-637; Low calorie, tinned 17-699; Leek and potato, homemade 17-831; Pea and ham, homemade 17-829; Vegetable, homemade 17-684; Scotch broth 17-835; French onion 17-794
+
+== Sandwiches
+Sandwich (sarnie, butty, meal deal) [1 sandwich 180, 1 half 90, large 230] : BLT 11-955; Cheddar and pickle 11-963; Chicken salad 11-964; Egg mayonnaise 11-966; Ham salad 11-965; Tuna mayonnaise 11-967; Ham and butter 11-980*80 + 19-496*40 + 17-685*14 [1 sandwich 134]; Cheese and butter 11-980*80 + 12-346*50 + 17-685*14 [1 sandwich 144]; Peanut butter 11-980*80 + 14-892*30 [1 sandwich 110]; Jam and butter 11-980*80 + 17-073*30 + 17-685*14 [1 sandwich 124]; Fish finger 11-980*80 + 16-405*84 + 17-722*20 [1 sandwich 184]; Chip butty 11-1006*85 + 13-485*110 + 17-685*14 [1 butty 209]
+Toastie (cheese toastie, panini, toasted sandwich, grilled cheese) [1 toastie 145, large 200] : Cheese 11-980*80 + 12-346*50 + 17-685*15; Cheese and ham 11-980*80 + 12-346*40 + 19-496*30 + 17-685*15 [1 toastie 165, large 220]; Tuna melt 11-980*80 + 12-346*40 + 16-416*50 + 17-654*20 + 17-685*10 [1 toastie 200]
+
+== Takeaway and pub
+Fish and chips (chippy, chippy tea, fish supper, fish n chips) [medium 450, small 310, large 605] : Cod, chip shop 16-368*170 + 13-485*280; Haddock 16-055*170 + 13-485*280; Cod with mushy peas 16-368*170 + 13-485*280 + 13-563*130 [medium 580, small 400]; Cod with curry sauce 16-368*170 + 13-485*280 + 15-751*120 [medium 570, small 400]
+Scampi and chips [1 plate 370, small plate 250] : Pub 16-442*170 + 13-485*200
+Cheesy chips (chips and cheese, chips and gravy) [1 portion 330, small 220] : With cheese 13-485*280 + 12-346*50; With gravy 13-485*280 + 17-725*100 [1 portion 380, small 260]; With curry sauce 13-485*280 + 15-751*120 [1 portion 400, small 270]
+Battered sausage and saveloy (chip shop sausage) [1 saveloy 65, large 100] : Saveloy, no batter 19-319
+Fast food burger (mcdonalds, maccies, burger king, big mac, whopper, quarter pounder) [1 burger 215] : Big Mac 19-493; Hamburger 19-544 [1 burger 105]; Cheeseburger 19-545 [1 burger 120, double 175]; Quarter Pounder with cheese 19-487 [1 burger 195]; Whopper 19-514 [1 burger 270]; Chicken burger 19-315 [1 burger 170]
+Burger (hamburger, beef burger, smash burger, pub burger) [1 burger in bun 180, large pub burger 260] : In a bun, grilled 19-556; In a bun, fried 19-554; Patty only, grilled 19-546 [1 patty 90, 1/4 lb 85, 1/2 lb 170]; Patty only, lean 19-491 [1 patty 90, 1/2 lb 170]; Chicken, breaded, no bun 18-502 [1 patty 90]
+Fried chicken (kfc, chicken shop, southern fried chicken) [2 pieces 200, 1 piece 100, 3 pieces 300] : Battered pieces 18-500
+Chicken nuggets (nuggets, mcnuggets, popcorn chicken) [6 nuggets 100, 4 nuggets 65, 9 nuggets 150, 20 nuggets 330] : Takeaway 18-501; Oven baked 18-503
+Pizza (dominos, pizza hut, papa johns, margherita, pepperoni pizza) [1 slice 80, 2 slices 160, 1/2 pizza 190, whole 10 inch 380, whole 12 inch 640] : Cheese and tomato 11-936; Meat or pepperoni 11-1015; Vegetable 11-1014; Chicken 11-1012; Ham and pineapple (Hawaiian) 11-1013; Fish or prawn 11-1011
+Doner kebab (kebab, donner kebab, doner) [1 kebab 350, small 250, large 450] : In pitta with salad 19-526; Meat only 19-539 [small 130, medium 180, large 230]; Meat and chips 19-539*150 + 13-485*200 [1 box 350, large box 500]
+Shish kebab (chicken shish, lamb shish) [1 kebab 330, small 240, large 430] : In pitta with salad 19-525; Meat only 19-150 [1 skewer 80, 2 skewers 160]; With onions and peppers 19-627
+Chicken tikka masala (tikka masala, ctm, butter chicken) [1 serving 300, 1/2 tub 175, large 400] : Shop bought 19-296; With pilau rice 19-296*300 + 11-968*180 [1 plate 480, small plate 320]
+Curry (chicken curry, indian takeaway, ruby murray, korma, balti, madras) [1 serving 300, 1/2 tub 175, large 400] : Chicken, takeaway 19-322; Chicken, ready meal 19-520; Chicken with rice, ready meal 19-528 [1 meal 400]; Chicken korma, homemade 19-565; Chicken balti 19-449; Chicken vindaloo 19-567; Lamb rogan josh 19-595; Beef 19-549; Thai green chicken 19-465; Fish 16-364; Vegetable, ready meal 15-619; Vegetable with rice 15-892 [1 meal 400]; Chickpea (chana) 15-748; Quorn korma 15-262
+Chicken tandoori (tandoori chicken, chicken tikka) [1 serving 180, small 100] : Shop bought 19-540
+Biryani [1 serving 400, small 280, large 550] : Chicken, takeaway 19-454; Lamb, homemade 19-591
+Dal (dahl, daal, lentil curry, tarka dal) [1 serving 200, small 120, large 300] : Red lentil, with oil 15-764; Red lentil, with butter 15-763; Mixed 13-484; Chickpea dal 15-641; Red lentil and tomato 15-760
+Keema (kheema, mince curry) [1 serving 220, small 150] : Lamb 19-480; Beef 19-587
+Saag aloo and Bombay potato (sag aloo, saag, bombay aloo) [1 side 150, small 90, large 220] : Bombay potato 15-739; Spinach and potato 15-695; Saag 15-629; Aloo gobi 15-679
+Vegetable curry sides (bhaji, bhindi, mushroom bhaji) [1 side 150, small 90, large 220] : Mushroom 15-681; Okra 15-685; Cauliflower 15-678; Mixed vegetable 15-699; Aubergine and potato 15-669
+Onion bhaji (bhajis, pakora) [2 bhajis 100, 1 bhaji 50] : Onion 15-828; Vegetable pakora, takeaway 15-620; Vegetable pakora, shop bought 15-653
+Raita [2 tbsp 60, 1 pot 100] : Yogurt 17-832
+Dosa and sambar [1 serving 200, small 100] : Sambar 12-467; Vegetable dosa filling 15-513
+Chow mein (chicken chow mein, chinese noodles) [1 serving 350, 1/2 tub 230, large 450] : Chicken, takeaway 19-321; Beef, ready meal 19-519; Pork and chicken, homemade 19-614
+Sweet and sour chicken (sweet and sour) [1 serving 300, 1/2 tub 175, large 400] : Chicken, takeaway 19-324; Pork, battered, takeaway 19-304; Pork, homemade 19-485
+Beef in black bean sauce (chinese beef, green pepper and black bean) [1 serving 300, 1/2 tub 175, large 400] : Takeaway 19-460
+Lemon chicken (chicken in lemon sauce) [1 serving 300, 1/2 tub 175, large 400] : Homemade 19-602
+Crispy duck pancakes (peking duck, aromatic duck) [1 pancake 45, 3 pancakes 135, 5 pancakes 225] : With pancake 18-490*30 + 11-922*15; Duck only 18-490 [1/4 duck 125, 1/2 duck 250]; Pancakes only 11-922 [1 pancake 15, 3 pancakes 45]
+Spring rolls (spring roll) [1 large 60, 2 large 120, 4 mini 72] : Meat, takeaway 19-327
+Chicken satay (satay skewers) [2 skewers 90, 4 skewers 180] : Takeaway 19-323
+Egg foo yung (egg fu yung) [1 serving 230, small 150] : Takeaway style 12-950
+Sushi [6 pieces 180, 1 piece 30, large box 270] : Vegetable 15-617; Salmon nigiri 16-361 [2 pieces 70, 1 piece 35]; Tuna nigiri 16-362 [2 pieces 70, 1 piece 35]
+Hot dog [1 hot dog 120, large 180] : In a bun 19-581; With ketchup, onions and mustard 19-582 [1 hot dog 150, large 220]
+Ploughman's lunch (ploughmans) [1 plate 330, large plate 450] : Cheddar 12-346*80 + 11-978*100 + 17-685*15 + 17-718*35 + 13-520*30 + 13-517*50 + 13-309*20
+Gammon, egg and chips (ham egg and chips) [1 plate 420, large plate 560] : With fried egg 19-505*170 + 12-944*50 + 13-485*200
+Steak and chips (steak frites) [1 plate 370, large plate 500] : Rump 18-472*170 + 13-485*200; Sirloin 18-071*170 + 13-485*200
+Pie and mash (pie and chips) [1 plate 450, large plate 600] : Pie, mash and gravy 18-506*200 + 13-553*180 + 17-725*70; Pie, chips and gravy 18-506*200 + 13-485*200 + 17-725*70 [1 plate 470, large plate 620]
+Milkshake (mcdonalds milkshake, thick shake) [medium 300, small 200, large 400] ml : Thick, takeaway 12-327; Powder, semi-skimmed milk 12-589
+
+== Sauces and extras
+Ketchup (tomato ketchup, tomato sauce, red sauce) [1 tbsp 15, 1 sachet 10, large squirt 30] : Standard 17-709
+Brown sauce (hp sauce, daddies) [1 tbsp 15, 1 sachet 10, large squirt 30] : Standard 17-706; Reduced salt and sugar 17-678
+Mayonnaise (mayo, hellmanns) [1 tbsp 15, 1 heaped tbsp 30, 1 sachet 10] : Standard 17-654; Light 17-679
+Salad cream [1 tbsp 15, large squirt 30] : Standard 17-703; Light 17-704
+Barbecue sauce (bbq sauce) [1 tbsp 15, 1 dip pot 25] : Standard 17-705
+Sweet chilli sauce (chilli sauce, hot sauce, sriracha) [1 tbsp 15, 1 tsp 5] : Chilli sauce 17-719
+Mustard [1 tsp 5, 1 tbsp 15] : Smooth 17-364; Wholegrain 17-365; English, made up 17-363
+Tartare sauce [1 tbsp 15, 1 pot 30] : Standard 17-722
+Horseradish sauce [1 tbsp 15, 1 tsp 5] : Standard 17-314
+Mint sauce [1 tbsp 15, 1 tsp 5] : Standard 17-707
+Apple sauce [1 tbsp 20, 2 tbsp 40] : Homemade 17-851
+Bread sauce [2 tbsp 45, 1 tbsp 23] : Semi-skimmed milk 17-664
+Soy sauce [1 tbsp 15, 1 tsp 5] : Light or dark 17-721
+Worcestershire sauce (lea and perrins) [1 tsp 5, 1 tbsp 15] : Standard 17-723
+Gravy (bisto) [1 serving 70, small 40, large 120] : Instant, made up 17-725
+Pickle and chutney (branston, mango chutney, piccalilli) [1 tbsp 20, 1 tsp 8, 2 tbsp 40] : Sweet pickle 17-718; Mango chutney 17-343; Tomato chutney 17-345; Piccalilli 17-702; Relish 17-354
+Salad dressing (vinaigrette, french dressing, caesar dressing) [1 tbsp 15, 2 tbsp 30] : French 17-701; French, fat free 17-716; Blue cheese 17-715; Thousand island 17-717; Oil and lemon 17-788
+Guacamole [2 tbsp 50, 1/2 tub 85] : Homemade 17-797
+Tzatziki [2 tbsp 50, 1/2 tub 85] : Shop bought 12-547
+Sour cream dip (dips, chive dip) [2 tbsp 50, 1/2 tub 85] : Standard 17-299; Reduced fat 17-677
+Pesto [1 tbsp 15, 1/4 jar 48, 1/2 jar 95] : Green 17-622; Red 17-623
+Pasta sauce (dolmio, tomato sauce, carbonara sauce) [1/4 jar 125, 1/2 jar 250] : Tomato, for bolognese 17-618; Tomato and herb 17-619; Tomato, reduced fat 17-620; Tomato with vegetables 17-621; Four cheese 17-624; Carbonara 17-625
+Curry sauce (cooking sauce, chip shop curry sauce) [1/4 jar 125, 1/2 jar 250, 1 chip shop pot 120] : Korma or tikka masala, jar 17-626; Other Indian, jar 17-627; Sweet, UK style 15-751; Curry paste 17-720 [1 tbsp 20, 2 tbsp 40]
+Chinese sauces (sweet and sour sauce, stir fry sauce) [1/2 sachet 60, 1 sachet 120, 1/4 jar 125] : Stir-fry 17-629; Sweet and sour, jar 17-628; Sweet and sour, takeaway 17-336 [1 pot 120]
+White and cheese sauce (white sauce, cheese sauce, bechamel, parsley sauce) [1 serving 100, small 60] : Cheese 17-665; White 17-667; Onion 17-815; Hollandaise 17-800 [2 tbsp 40]
+Cooking oil (olive oil, sunflower oil, vegetable oil) [1 tbsp 11, 1 tsp 4, 2 tbsp 22] : Olive 17-038; Sunflower 17-045; Rapeseed 17-041; Vegetable 17-686; Coconut 17-031; Sesame 17-043
+Ghee, lard and dripping (ghee, lard, beef dripping, suet) [1 tbsp 13, 1 tsp 5] : Ghee 17-640; Lard 17-010; Dripping 17-487; Suet 17-011
+Vinegar [1 tbsp 15] : Any 17-339
+Salt [1 pinch 0.5, 1 tsp 5] : Table 17-367
+
+== Drinks
+Tea (cuppa, brew, cup of tea, builders tea) [1 mug 260, 1 cup 190, large 350] ml : Semi-skimmed milk 17-169; Whole milk 17-168; Black 17-165; Semi-skimmed, 1 sugar 17-169*260 + 17-063*4 [1 mug 264]; Semi-skimmed, 2 sugars 17-169*260 + 17-063*8 [1 mug 268]; Green 17-171; Herbal or fruit 17-172
+Coffee (instant coffee, americano, black coffee, white coffee) [1 mug 260, 1 cup 190, large 350] ml : Instant, semi-skimmed milk 17-161; Instant, whole milk 17-160; Black, instant 17-159; Filter, semi-skimmed milk 17-157; Filter, whole milk 17-156; Black, filter or Americano 17-833; Instant, semi-skimmed, 1 sugar 17-161*260 + 17-063*4 [1 mug 264]; Instant, semi-skimmed, 2 sugars 17-161*260 + 17-063*8 [1 mug 268]; Espresso, strong black 17-153 [1 shot 30, double 60]
+Latte or cappuccino (flat white, costa, starbucks, latte, cappuccino) [medium 350, small 240, large 470] ml : As sold, average 17-632
+Hot chocolate (drinking chocolate, cocoa) [1 mug 260, 1 cup 190, large 350] ml : Semi-skimmed milk 17-790; Whole milk 17-792; Skimmed milk 17-791; Cocoa, semi-skimmed milk 12-563
+Malted drinks (horlicks, ovaltine) [1 mug 260, 1 cup 190] ml : Horlicks, semi-skimmed milk 17-801; Horlicks, whole milk 17-803; Ovaltine, semi-skimmed milk 17-818
+Orange juice (oj, fruit juice) [1 glass 150, large glass 250, 1 carton 200] ml : Long life 14-330; Chilled 14-329; Freshly squeezed 14-369
+Apple juice [1 glass 150, large glass 250, 1 carton 200] ml : Clear 14-331
+Other juices (pineapple juice, cranberry juice, tomato juice, grapefruit juice) [1 glass 150, large glass 250] ml : Pineapple 14-286; Grapefruit 14-275; Tomato 13-382; Cranberry juice drink 17-744; Grape 17-745; Mixed fruit 17-746; Carrot 13-607
+Smoothie (innocent) [small bottle 250, 1 glass 150, large bottle 360] ml : Fruit 17-747
+Squash (cordial, robinsons, ribena, orange squash) [1 glass 250, 1 pint 568] ml : No added sugar, made up 17-846; Standard, made up 17-847; High juice, made up 17-848; Blackcurrant, made up 17-845; Lime cordial, made up 17-201; Barley water, made up 17-844
+Cola (coke, coca cola, pepsi, diet coke, coke zero, pepsi max) [1 can 330, 1 bottle 500, 1 glass 250, 1 pint 568] ml : Standard 17-175; Diet or zero 17-505
+Fizzy drinks (lemonade, fanta, tango, orangina, sprite, 7up) [1 can 330, 1 bottle 500, 1 glass 250] ml : Orange or fruit 17-735; No added sugar 17-673; Lemonade 17-179; Tonic water 17-736 [1 small can 150, 1 glass 200]
+Energy drink (red bull, monster, relentless) [1 small can 250, 1 large can 500] ml : Standard 17-672
+Fruit drink (capri sun, fruit shoot, ribena carton) [1 pouch 200, 1 bottle 275] ml : Standard 17-741; No added sugar 17-742
+Lager (beer, pint of lager, carling, fosters, stella, peroni) [1 pint 568, 1/2 pint 284, 1 can 440, 1 bottle 330] ml : Standard 17-749; Premium, about 5% 17-751; Extra strong 17-676; Low alcohol 17-750; Alcohol free 17-212
+Bitter and ale (beer, bitter, real ale, pale ale, john smiths) [1 pint 568, 1/2 pint 284, 1 can 440, 1 bottle 500] ml : Bitter 17-506; Best or premium bitter 17-208; Strong ale, over 5% 17-748
+Stout (guinness) [1 pint 568, 1/2 pint 284, 1 can 440] ml : Guinness 17-767
+Shandy [1 pint 568, 1/2 pint 284, 1 can 330] ml : Half lager 17-760; Bottled or canned 17-821
+Cider (strongbow, magners, scrumpy) [1 pint 568, 1/2 pint 284, 1 can 440, 1 bottle 500] ml : Dry 17-222; Sweet 17-224; Strong 17-822; Low alcohol 17-223
+Red wine (wine) [medium glass 175, small glass 125, large glass 250, 1 bottle 750] ml : Red 17-752; Mulled 17-812
+White wine (wine, sauvignon blanc, pinot grigio, chardonnay) [medium glass 175, small glass 125, large glass 250, 1 bottle 750] ml : Dry 17-755; Medium 17-756; Sweet 17-233
+Rosé wine (rose wine) [medium glass 175, small glass 125, large glass 250, 1 bottle 750] ml : Medium 17-754
+Prosecco and sparkling wine (prosecco, champagne, cava, fizz, bubbly) [1 glass 125, 1 bottle 750, small bottle 200] ml : White sparkling 17-757
+Spirits (vodka, gin, whisky, rum, brandy, tequila) [single 25, double 50, large single 35] ml : Neat 17-247; With cola 17-247*25 + 17-175*150 [single 175, double, tall 350]; With diet cola 17-247*25 + 17-505*150 [single 175]; Gin and tonic 17-247*25 + 17-736*150 [single 175]
+Alcopops (wkd, smirnoff ice, bacardi breezer) [1 bottle 275, large bottle 700] ml : Bottled 17-758
+Liqueur (baileys, tia maria, cointreau) [single 25, double 50] ml : Cream (Baileys type) 17-768; Coffee or fruit 17-245; Strong (Cointreau type) 17-244
+Port, sherry and vermouth (port, sherry, martini) [1 small glass 50, large glass 100] ml : Port 17-234; Medium sherry 17-236; Dry vermouth 17-239
+Water (tap water, sparkling water) [1 glass 250, 1 bottle 500, 1 pint 568] ml : Any 17-377

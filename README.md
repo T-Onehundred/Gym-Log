@@ -27,6 +27,14 @@ This matters on an iPhone. Safari can clear a site's storage once it hasn't been
 ## Sign in and your own plan
 The first time someone opens the app, a short questionnaire (age, height, weight, goal, experience, days a week, session length, equipment, focus areas, anything to go easy on) builds their plan and protein target. After that the app opens straight to their next workout. Each person gets their own profile with an optional 4-digit PIN, so two people can even share one phone. The PIN is asked for when switching person, not each time the app opens, and every fifth wrong try brings a longer wait. Use the round button at the top right to switch person, add a person, or redo the questions.
 
+## Editing the plan and saved workouts
+
+- **Plan → Edit this plan** changes days, exercises, order, supersets, sets, reps and rest. **Build a new one** starts from blank. Nothing changes until you save, and unsaved changes are kept if the app closes.
+- Any exercise in the app can be added, and so can your own: a name, a main muscle and what you lift. Own exercises get their own history, bests and suggested weights.
+- During a workout, **Add an exercise here** puts one after the exercise on screen, for today or for good.
+- **History → a workout → Edit workout** corrects the date, time, sets, effort and note. Personal bests are worked out again for the exercises that changed.
+- Editing a plan never touches the log. Each workout stores the sets and reps it was asked for (`tg`), a renamed day remembers its old names (`was`), and medals already earned are kept. When a rep range changes, the next weight is worked out from your last sets.
+
 ## Share cards
 
 After a workout, tap **Share workout**, or open any session in History. Small see-through cards go on top of your own photo: **Copy** one, then paste it on your story.
@@ -60,6 +68,22 @@ Open **Cardio** from the Hub or the card on Today.
 
 Cardio never changes lifting volume, bests or streaks. On iPhone, the web version needs the screen on for GPS and can't reach Apple Health. The iPhone app does both. [docs/cardio.md](docs/cardio.md) has the details, and the plan for Garmin and Apple Watch.
 
+A Bluetooth chest strap, or a Garmin set to broadcast its heart rate, shows live heart rate during lifting and cardio and is saved with the session. It works in the iPhone app and in Chrome on Android and computers. Strength files from a watch go in the lifting log with their sets, reps and weights. **Settings → Cardio → Connect your Garmin** says what syncs and what doesn't.
+
+## Food log
+
+Open **Meals → Food log → Add food**.
+
+- **Search** forgives typos and knows other names, such as "spag bol". Each food opens on its variations, such as grilled or fried, with portions and any weight in grams.
+- **Scan** reads a barcode on the phone, then looks the number up on [Open Food Facts](https://world.openfoodfacts.org). That number is the only thing sent. Products scanned before work offline.
+- **Earlier days:** use the arrows on **Today's food**, or tap a day under **Last 7 days**. Tap any logged food to change it.
+- **Body weight** keeps weigh-ins and draws a smoothed trend. **Settings → Daily targets → Body units** switches to stones, pounds and feet.
+- **Edit goals** suggests calories from the setup answers and shows the sums.
+
+The list is `food/uk.json`, made by `tools/food/build.py` from the UK government's [Composition of Foods Integrated Dataset 2021](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Open Food Facts data is under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/), so scanned products are stored apart from the UK list and must stay that way.
+
+To add or change a food, edit `tools/food/list.txt` and run the script again. Less common foods are in `tools/food/more.txt`, in the same format: they only show up when someone searches, after everyday foods that match as well. Both files hold names, portions and official food codes only, so every nutrition value comes from the tables. Portion weights are typical UK sizes, not official ones. Plates such as fish and chips are added up from their parts. The tables count carbohydrate as its sugar equivalent, so starchy foods can read a few percent higher than a pack label.
+
 ## 360 scans
 
 Open **360 scans** from the Hub to turn a short film into a picture you can spin, and compare two dates side by side.
@@ -74,7 +98,7 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 
 **Settings → Help → Report an issue** takes a few words and an optional screenshot, shows what goes with them (version, phone, system, last screens and any error) and sends it from the person's own phone. Nothing from the log is included, and there is no server.
 
-`SUPPORT` in `index.html` is the address reports go to. While it is empty, the phone's share sheet opens and the person picks who gets it. The address will be public, so use one made for this.
+`SUPPORT` in `index.html` is the address reports go to. It is public, and the privacy and support pages show it too. Change all three with `node tools/contact.cjs <address>`. While it is empty, the phone's share sheet opens and the person picks who gets it.
 
 ## The picture in a shared link
 

@@ -10,7 +10,7 @@ final class BundleFiles: NSObject, WKURLSchemeHandler {
 
     private let root = Bundle.main.resourceURL!.appendingPathComponent("web", isDirectory: true).standardizedFileURL
     private var open: [ObjectIdentifier: URLSessionDataTask?] = [:]
-    /// Streets behind a route map. OpenStreetMap asks apps to say who they are and to keep what they have fetched.
+    /// Streets behind a route map, from OpenFreeMap, which asks apps to say who they are. What has been fetched is kept, so a map seen before needs no signal.
     private lazy var streets: URLSession = {
         let setup = URLSessionConfiguration.default
         setup.urlCache = URLCache(memoryCapacity: 8 << 20, diskCapacity: 60 << 20)
@@ -27,6 +27,7 @@ final class BundleFiles: NSObject, WKURLSchemeHandler {
         let key = ObjectIdentifier(task)
         open[key] = .some(nil)
         let path = url.path.isEmpty || url.path == "/" ? "/index.html" : url.path
+        if path.hasPrefix("/barcode/") { product(String(path.dropFirst(9)), task, key); return }
         if path.hasPrefix("/tiles/") { street(String(path.dropFirst(7)), task, key); return }
         let file = root.appendingPathComponent(path).standardizedFileURL
         guard file.path.hasPrefix(root.path + "/"), let data = try? Data(contentsOf: file, options: .mappedIfSafe) else {
@@ -39,16 +40,40 @@ final class BundleFiles: NSObject, WKURLSchemeHandler {
         if let running = open.removeValue(forKey: ObjectIdentifier(task)) { running?.cancel() }
     }
 
-    private func street(_ tile: String, _ task: WKURLSchemeTask, _ key: ObjectIdentifier) {
-        let parts = tile.replacingOccurrences(of: ".png", with: "").split(separator: "/").compactMap { Int($0) }
-        guard parts.count == 3, (0...19).contains(parts[0]), let url = URL(string: "https://tile.openstreetmap.org/\(parts[0])/\(parts[1])/\(parts[2]).png") else {
+    /// Only the three kinds of file a map is made of: the list of what there is, squares of streets, and letters for the names.
+    private static let street = /planet|planet\/[A-Za-z0-9_]+\/\d{1,2}\/\d{1,8}\/\d{1,8}\.pbf|fonts\/[A-Za-z ]+\/\d{1,5}-\d{1,5}\.pbf/
+
+    private func street(_ file: String, _ task: WKURLSchemeTask, _ key: ObjectIdentifier) {
+        guard file.wholeMatch(of: Self.street) != nil, let path = file.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed),
+              let url = URL(string: "https://tiles.openfreemap.org/" + path) else {
             answer(task, key, status: 404, type: "text/plain", data: Data()); return
         }
-        let request = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad)
+        // The list names this week's squares, so it follows the server's own rules. If it can't be reached, the last one does.
+        let list = file == "planet"
+        let request = URLRequest(url: url, cachePolicy: list ? .useProtocolCachePolicy : .returnCacheDataElseLoad)
         let running = streets.dataTask(with: request) { [weak self] data, response, _ in
             DispatchQueue.main.async {
-                let ok = (response as? HTTPURLResponse)?.statusCode == 200
-                self?.answer(task, key, status: ok ? 200 : 504, type: "image/png", data: ok ? data ?? Data() : Data())
+                let status = (response as? HTTPURLResponse)?.statusCode
+                let kept = list && status != 200 ? self?.streets.configuration.urlCache?.cachedResponse(for: request)?.data : nil
+                let found = status == 200 ? data : kept
+                self?.answer(task, key, status: found == nil ? 504 : 200, type: list ? "application/json" : "application/x-protobuf", data: found ?? Data())
+            }
+        }
+        open[key] = running
+        running.resume()
+    }
+
+    /// One product by its barcode, from Open Food Facts, which asks apps to say who they are. The number is all that is sent.
+    private func product(_ code: String, _ task: WKURLSchemeTask, _ key: ObjectIdentifier) {
+        let fields = "product_name,product_name_en,brands,quantity,product_quantity,product_quantity_unit,serving_quantity,nutrition_data_per,nutriments"
+        guard code.wholeMatch(of: /[0-9]{8,14}/) != nil, let url = URL(string: "https://world.openfoodfacts.org/api/v2/product/\(code).json?fields=\(fields)") else {
+            answer(task, key, status: 400, type: "text/plain", data: Data()); return
+        }
+        let running = streets.dataTask(with: url) { [weak self] data, response, _ in
+            DispatchQueue.main.async {
+                // 404 means they don't have it, which the page tells apart from no signal.
+                let status = (response as? HTTPURLResponse)?.statusCode ?? 504
+                self?.answer(task, key, status: status, type: "application/json", data: data ?? Data())
             }
         }
         open[key] = running
