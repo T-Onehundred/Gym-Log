@@ -5,7 +5,8 @@ The same BothPlates as the website, carried inside a real app, plus what a websi
 - **GPS behind a locked screen.** Runs, walks, hikes and rides keep measuring in your pocket.
 - **The Lock Screen and Dynamic Island.** The rest countdown and your next set, or the clock and distance of a run.
 - **A rest alert** when the phone is locked or you are in another app.
-- **Apple Health.** Cardio from Apple Watch comes in. Finished sessions go out.
+- **Apple Health.** Cardio from Apple Watch comes in. Its strength workouts add heart rate and calories to the sets logged here. Finished sessions go out, unless the watch recorded them too.
+- **The rest timer on a paired Apple Watch**, which iOS shows there by itself. There is no watch app.
 - **Real taps** for every place the web version asks for vibration.
 - **Sharing.** The share sheet, Save to Files, Mail, printing and Instagram stories.
 - **A second copy of the log**, put back if web storage is ever found empty.

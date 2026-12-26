@@ -74,8 +74,9 @@ jobs:
           for line in log.stdout:
               if 'started, access' in line:
                   print('MOVE begins',flush=True)
-                  start=time.time()
-                  while time.time()-start<200: put(3*(time.time()-start)); time.sleep(.6)
+                  # On a busy machine one move can take over a minute. The phone then carries on from where it was: a leap of 260 m in 2 seconds is rightly refused by the app.
+                  start=was=time.time();metres=0
+                  while time.time()-start<200: t=time.time(); metres+=3*min(t-was,3); was=t; put(metres); time.sleep(.6)
           P
           python3 move.py & MOVE=$!; trap "kill $MOVE" EXIT; sleep 3
           xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -v makeImagePlus | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
