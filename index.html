@@ -12154,7 +12154,7 @@ const nSplit=X=>{
  const mid0=[-.0675,.122],nrm=[-.571,.821];
  const base=()=>[cxw*X.k,(X.hy-cy)*-z0/608,z0*X.k];
  const hero=()=>{const w=X.ease(nClamp(came,0,1)),p=base(),c0=[0,(X.hy-X.VH/2)*-z0/608,z0*X.k];return {c:p.map((v,i)=>nMix(c0[i],v,w)),s:nMix(52*-z0/608,s,w),m:X.spin(X.ry(yaw*w),X.rx(pit*w))}};
- const wallAt=()=>{/* the same slab, seen on the wall. Its size never changes: it is only further away */const [ph,ws,wx,wy]=POSE,q=s/ws,o=X.at(220,450,.067),e=X.at(221,450,.067)[0]-o[0],r=e/X.k,D=1700*X.k*q/r;return {c:[wx*q*X.k+(o[0]-X.cx)*D/X.f,wy*q*X.k-(o[1]-X.hy)*D/X.f,-D],s,m:X.spin(X.ry(WALL),X.rz(ph))}};
+ const wallAt=()=>{/* the same slab, seen on the wall. Its size never changes: it is only further away */const [ph,ws,wx,wy]=POSE,q=s/ws,o=X.at(220,450,.067),e=X.at(221,450,.067)[0]-o[0],D=1700*q*X.k/e;return {c:[wx*q+(o[0]-X.cx)*D/X.f,wy*q-(o[1]-X.hy)*D/X.f,-D],s,m:X.spin(X.ry(WALL),X.rz(ph))}};
  /* a point on the slab, in its own flat space, to the glass */
  const on=(h,x,y,z=.08)=>{const v=X.mul(h.m,[x*h.s,y*h.s,z*h.s]);return X.eye([h.c[0]+v[0],h.c[1]+v[1],h.c[2]+v[2]])},crackAt=(h,u,side=0,g=gap)=>on(h,nMix(.357,-.492,u)+nrm[0]*(side*.03+side*g/s),nMix(.417,-.173,u)+nrm[1]*(side*.03+side*g/s));
  const half=(h,i)=>{const o=X.mul(h.m,[nrm[0]*(i?-1:1)*gap,nrm[1]*(i?-1:1)*gap,0]);return h.c.map((v,j)=>v+o[j])};
@@ -12236,13 +12236,15 @@ startLaunch=()=>{
  X.room=v=>{if(rm){rm.children[1].style.opacity=nClamp(v,0,1);return}nRoom.k=v;nRoom.paint()};
  X.at=(x,y,d)=>{const q=rm?[x,y]:nRoom.at(x,y,d);return [X.sx+q[0]*X.rs,X.rt+q[1]*X.rs]};
  /* the bare wall, where the sign belongs */
- X.bare=on=>{if(on&&!wall.src)wall.src=NI+"wall-"+spot+".webp";wall.hidden=!on;if(on){const a=X.at(13.714,236,.067),b=X.at(13.714+256/1.75,236+294/1.75,.067);wall.style.cssText=`left:${a[0]}px;top:${a[1]}px;width:${b[0]-a[0]}px;height:${b[1]-a[1]}px`}};
+ X.bare=on=>{if(on&&!wall.src)wall.src=NI+"wall-"+spot+".webp";wall.hidden=!on;hang()};
+ /* The room moves a little as it breathes, and grows a touch when its own drawing takes over from the plain picture. The patch goes with it. */
+ let hung="";const hang=()=>{if(wall.hidden)return;const a=X.at(13.714,236,.067),b=X.at(13.714+256/1.75,236+294/1.75,.067),q=[a[0],a[1],b[0]-a[0],b[1]-a[1]].map(v=>v.toFixed(1));if(q.join()===hung)return;hung=q.join();["left","top","width","height"].forEach((k,i)=>wall.style[k]=q[i]+"px")};
  const act=nSplit(X),{SPLIT,HOME,LAND}=act;
  const fit=()=>{if(out)return;const r=nPhone.getBoundingClientRect();X.sb=parseFloat(getComputedStyle(el).paddingBottom)||0;const VH=X.VH=nVH(),k=X.k=nK;X.left=r.left;X.W=innerWidth;X.H=Math.max(VH,el.clientHeight);X.top=nInset();X.cx=r.left+220*k;
   if(rm){const z=Math.max(k,VH/956),sh=Math.min(43*z,Math.max(0,956*z-VH));rm.style.transform=`translate(${X.cx-220*z}px,${-sh}px) scale(${z})`}const rr=(rm||nRoom.sc).getBoundingClientRect();X.rt=rr.top;X.sx=rr.left;X.rs=rr.width/440||k;X.f=608*k;X.hy=X.rt+450*X.rs;X.sg=[rr.left+84*X.rs,X.rt+316*X.rs];
   const d=Math.min(nDevice.px,devicePixelRatio||1,2);if(pl){cv.style.height=X.H+"px";pl.size(X.W,X.H,d,k)}sc.style.left=X.left+"px";sc.style.transform=`scale(${k})`;sc.style.height=VH/k+"px";
   hi.style.top=(Math.max(X.top/k,12)+8).toFixed(1)+"px";nb.style.whiteSpace=own?"":"normal";const most=own?128:78;nb.style.fontSize=most+"px";if(own){const n=[...nb.children].reduce((a,e)=>a+e.offsetWidth,0);if(n>392)nb.style.fontSize=Math.max(44,most*392/n)+"px"}
-  X.low=X.top+(Math.max(0,12-X.top/k)+8+hi.offsetHeight)*k;act.fit();if(!wall.hidden)X.bare(true);seen=[VH,X.sb,X.W,X.top,X.rt,X.rs,k].join();if(up)act.draw()};
+  X.low=X.top+(Math.max(0,12-X.top/k)+8+hi.offsetHeight)*k;act.fit();hang();seen=[VH,X.sb,X.W,X.top,X.rt,X.rs,k].join();if(up)act.draw()};
  const stop=()=>{removeEventListener("resize",fit);for(const [n,h] of ON)removeEventListener(n,h,{capture:true})};
  const done=ms=>{if(out)return;out=true;app.inert=false;el.style.pointerEvents="none";setTimeout(()=>{nStop("start");pl?.end();el.remove();html.classList.remove("nlogo");stop()},ms)};
  const leave=()=>{if(gone)return;gone=performance.now();nLightsOn();nArrive();done(260);el.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"})};
@@ -12278,7 +12280,7 @@ startLaunch=()=>{
  Promise.race([Promise.all([document.fonts.load('italic 800 44px "Barlow Condensed"'),document.fonts.load("600 19px Barlow")]),new Promise(r=>setTimeout(r,700))]).then(show,show);
  const frame=(dt,t)=>{
   if(!el.isConnected){stop();return false}
-  if(!gone&&nHome.lit?.on)nHome.lit.on=false;
+  if(!gone&&nHome.lit?.on)nHome.lit.on=false;hang();
   if(gone){if(fx)run(dt);return true}
   if(calm||!up)return true;
   if(count%20===0){const VH=nVH(),r=(rm||nRoom.sc).getBoundingClientRect();if([VH,parseFloat(getComputedStyle(el).paddingBottom)||0,innerWidth,nInset(),r.top,r.width/440||nK,nK].join()!==seen)fit()}

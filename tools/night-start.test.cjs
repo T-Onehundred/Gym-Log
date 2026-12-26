@@ -37,6 +37,24 @@ test("the logo is two closed solids, cut from the brand's own outline", () => {
   }
 });
 
+test("the halves lock in exactly where the sign hangs, on every width of screen", () => {
+  const lib = cut(" X.eye=p=>", " X.seg="), act = cut("const nSplit=X=>{", "/* ---------- the stage ----------");
+  const made = new Function("X", "nClamp", "nMix", "nS", "nBuzz", lib + act + "return nSplit(X)"), none = () => [], seen = {};
+  for (const w of [320, 375, 402, 440, 755]) {
+    const k = w / 440, X = {pl: {draw: o => seen[w] = o}, hi: {style: {}}, READ: 3300, L: [], k, W: w, H: 956 * k, VH: 956 * k, f: 608 * k, hy: 450 * k, cx: 220 * k, left: 0, top: 0, sb: 0, low: 230 * k, sg: [84 * k, 316 * k], up: 1, t: 0,
+      rnd: (a, b) => (a + b) / 2, ease: x => { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2; }, at: (x, y) => [x * k, y * k], finger: [0, 0], need: () => 0};
+    for (const f of ["seg", "bolt", "spray", "puff", "room", "lights", "arrive", "blow", "bare", "go"]) X[f] = none;
+    const A = made(X, (v, a, b) => Math.max(a, Math.min(b, v)), (a, b, t) => a + (b - a) * t, new Proxy({}, {get: () => none}), none), fx = {t: 0};
+    A.fit(); A.rest(.016, 3000, -1); A.run(-.1, .016, fx); A.run(0, .016, fx); A.run(.4999, .016, fx); A.draw();
+    /* the top of the B and the tip of the P, where they were measured on the picture of the room */
+    for (const [i, p, want] of [[0, [-.6617, 1, 0], [57.4, 263.2]], [1, [-.5226, -1, 0], [65.4, 374.6]]]) {
+      const {m, c, s} = seen[w].halves[i], q = [0, 1, 2].map(r => (m[r] * p[0] + m[3 + r] * p[1] + m[6 + r] * p[2]) * s + c[r]), at = [220 - 608 * q[0] / q[2], 450 + 608 * q[1] / q[2]];
+      assert.ok(Math.hypot(at[0] - want[0], at[1] - want[1]) < 2.5, `${w} wide: half ${i} lands at ${at.map(v => v.toFixed(1))}, the sign is at ${want}`);
+    }
+  }
+  assert.match(start, /if\(!gone&&nHome\.lit\?\.on\)nHome\.lit\.on=false;hang\(\);/, "the bare wall follows the room, which grows a touch once it has loaded");
+});
+
 test("one tap opens it, and the welcome stays long enough to read", () => {
   assert.doesNotMatch(start, /pointermove/, "nothing has to be dragged");
   assert.match(start, /\["pointerdown",touch\],\["touchstart",touch\]/, "it goes when the finger lands");

@@ -57,7 +57,7 @@ for n in ("bench", "curl", "hack2", "incline", "tower"):
     grey += np.random.default_rng(1).normal(0, 1.1, off.shape[:2])[..., None]
     keep = np.zeros_like(sign)  # the lat bar hangs in front of the sign
     if n == "tower": cv2.fillPoly(keep, [np.array([(0, 118), (28, 52), (44, 45), (128, -4), (170, -4), (52, 66), (43, 72), (12, 146), (0, 146)]) + (X0, Y0)], 1)
-    a = cv2.GaussianBlur(cv2.dilate(sign, np.ones((29, 29), np.uint8)).astype(np.float32), (0, 0), 5) * (1 - cv2.GaussianBlur(keep.astype(np.float32), (0, 0), .8))  # soft edges, so nothing else on the wall is doubled
+    a = cv2.GaussianBlur(cv2.dilate(sign, np.ones((37, 37), np.uint8)).astype(np.float32), (0, 0), 5) * (1 - cv2.GaussianBlur(keep.astype(np.float32), (0, 0), .8))  # soft edges, so nothing else on the wall is doubled
     im = np.dstack([grey[..., ::-1], a * 255]).clip(0, 255).astype(np.uint8)[Y0:Y1, X0:X1]
     for d in ("night-ice", "night"): Image.fromarray(im, "RGBA").save(f"{R}{d}/wall-{n}.webp", quality=82, alpha_quality=90)
     print(n, os.path.getsize(f"{R}night-ice/wall-{n}.webp"), "bytes")
