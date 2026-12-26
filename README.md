@@ -100,6 +100,14 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 
 `SUPPORT` in `index.html` is the address reports go to. It is public, and the privacy and support pages show it too. Change all three with `node tools/contact.cjs <address>`. While it is empty, the phone's share sheet opens and the person picks who gets it.
 
+## Credits and licences
+
+`credits.html` names every outside source: food tables, maps, town names, effort values, software and fonts. It is a public page, and **Settings → Help → Credits and licences** shows the same text inside the app, offline too. Add a line there whenever something new from outside goes in.
+
+## Minimum age
+
+BothPlates is for people aged 18 and over. `MIN_AGE` in `index.html` is checked on the first step of setup. The privacy page, the support page and `docs/app-store.md` say the same, and `tools/version-80.test.cjs` fails if they disagree.
+
 ## The picture in a shared link
 
 `link.jpg` shows when someone sends the address. Its source is `tools/link/card.html`, and `node tools/link/shoot.cjs` takes it again.
@@ -118,7 +126,7 @@ Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout l
 
 Every exercise has a start and a move picture in `guides/b`, made for BothPlates. Those are drawn in lime; the icy blue ones the app shows are made from them by `tools/relight.py` and live in `guides-ice/b`. The bright colour marks the main muscle, the same one the muscle map in Progress counts. The paler one marks the muscles that help. `tools/guides.test.cjs` fails if an exercise has no picture or the two disagree. If a picture changes but keeps its file name, raise the `GUIDES` number in `sw.js` so phones fetch the new one.
 
-The 3D source of the first set wasn't kept. `tools/figure` draws new ones to match: `render.cpp` renders, `figure.py` holds the body and the kit, and `poses.py` has one short function per exercise. To add or change a picture (needs g++, and pillow, numpy, fonttools and brotli for Python):
+`tools/figure` draws them all: `render.cpp` renders, `figure.py` holds the body and the kit, and `poses.py` and `lifts.py` have one short function per exercise. To add or change a picture (needs g++, and pillow, numpy, fonttools and brotli for Python):
 
 ```
 g++ -O3 -march=native -ffast-math -fopenmp -o tools/figure/render tools/figure/render.cpp
@@ -127,7 +135,7 @@ python3 tools/relight.py front-squat                  # the icy blue ones
 python3 tools/figure/draw.py --moving guides-ice/s front-squat   # 13 steps from start to move, side by side
 ```
 
-Then add it to `GA` in `index.html`, with the strip as `v`. The app shows one moving picture: it plays the strip, or fades between the two pictures where there is no strip (the first set, whose source is gone).
+Then add it to `GA` in `index.html`, with the strip as `v`. The app shows one moving picture: it plays the strip, or fades between the two pictures while the strip can't be loaded.
 
 ## Updates
 

@@ -17,12 +17,12 @@ test("every illustration the app names is in the repo, and every file there is u
  for(const f of used)assert(existsSync(join(root,"guides",f)),f);
  for(const d of readdirSync(join(root,"guides")))for(const f of readdirSync(join(root,"guides",d)))assert(used.has(d+"/"+f),"unused: "+d+"/"+f);
 });
-test("every moving strip the app names is in the repo, every one there is used, and it is saved with its pictures",()=>{
- const used=new Set(lib.GA.flatMap(g=>g.v||[]));assert(used.size>=27);
+test("every exercise has a moving strip in the repo, every strip there is used, and it is saved with its pictures",()=>{
+ const used=new Set(lib.GA.map(g=>g.v));
  for(const f of used)assert(existsSync(join(root,"guides-ice",f)),f);
  for(const f of readdirSync(join(root,"guides-ice","s")))assert(used.has("s/"+f),"unused: s/"+f);
- for(const g of lib.GA)if(g.v)assert.equal(g.v,g.f[0].replace("b/","s/").replace("-1.webp",".webp"));
- const g=lib.GA.find(g=>g.v);lib.swaps.a="v";lib.names.v=g.n[0];
+ for(const g of lib.GA)assert.equal(g.v,g.f[0].replace("b/","s/").replace("-1.webp",".webp"));
+ const g=lib.GA[0];lib.swaps.a="v";lib.names.v=g.n[0];
  try{const f=lib.gdFiles(plan,0);for(const x of [...g.f,g.v])assert(f.includes(x),x)}finally{delete lib.swaps.a}
 });
 // Every exercise in the 5-day program, the plans built from the questions, older logs and all their swaps.
@@ -46,10 +46,10 @@ test("each picture's main muscle is the one the app counts for that lift",()=>{
 });
 test("the next workout's pictures come first, once each, and exercises without one are skipped",()=>{
  const files=lib.gdFiles(plan,1);
- assert.equal(files.length,4);assert.equal(new Set(files).size,4);
+ assert.equal(files.length,6);assert.equal(new Set(files).size,6);
  assert.match(files[0],/barbell-curl/);
  assert.match(lib.gdFiles(plan,0)[0],/hammer-curl/);
- assert.equal(lib.gdFiles(plan,9).length,4);
+ assert.equal(lib.gdFiles(plan,9).length,6);
 });
 test("a swapped exercise saves the pictures of its replacement",()=>{
  lib.swaps.b="z";
@@ -57,7 +57,7 @@ test("a swapped exercise saves the pictures of its replacement",()=>{
 });
 
 function boot({kept={},online=true,full=false}={}){
- const on={},stores={"gym-log-guides-v1":new Map(Object.entries(kept)),"gym-log-v1":new Map(),"other-app":new Map()},asked=[];
+ const on={},stores={"gym-log-guides-v2":new Map(Object.entries(kept)),"gym-log-v1":new Map(),"other-app":new Map()},asked=[];
  const caches={keys:async()=>Object.keys(stores),delete:async k=>delete stores[k],open:async k=>{const m=stores[k]||(stores[k]=new Map());
   return {match:async r=>m.get(r.url||r),put:async(r,v)=>{if(full)throw Error("quota");m.set(r.url||r,v)},addAll:async()=>{}}}};
  const scope="https://x.test/Gym-Log/";
@@ -70,7 +70,7 @@ function boot({kept={},online=true,full=false}={}){
 const pic="guides-ice/b/hammer-curl-1.webp",url="https://x.test/Gym-Log/"+pic;
 test("a picture is kept once fetched, then opens without signal or another download",async()=>{
  const a=boot();await a.get(pic);
- assert.equal(a.stores["gym-log-guides-v1"].get(url),"saved "+url);
+ assert.equal(a.stores["gym-log-guides-v2"].get(url),"saved "+url);
  const b=boot({kept:{[url]:"kept"},online:false});
  assert.equal(await b.get(pic),"kept");assert.equal(b.asked.length,0);
 });
@@ -79,6 +79,6 @@ test("a picture still shows when the phone has no room to keep it",async()=>{
 });
 test("an update clears the old app files but keeps the pictures and other apps' caches",async()=>{
  const a=boot({kept:{[url]:"kept"}});let done;a.on.activate({waitUntil:p=>done=p});await done;
- assert.deepEqual(Object.keys(a.stores).sort(),["gym-log-guides-v1","other-app"]);
- assert.equal(a.stores["gym-log-guides-v1"].size,1);
+ assert.deepEqual(Object.keys(a.stores).sort(),["gym-log-guides-v2","other-app"]);
+ assert.equal(a.stores["gym-log-guides-v2"].size,1);
 });
