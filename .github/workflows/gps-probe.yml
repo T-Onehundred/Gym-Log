@@ -13,7 +13,6 @@ jobs:
           - {mac: macos-15, ios: "18.0"}
           - {mac: macos-15, ios: "18.2"}
           - {mac: macos-15, ios: "18.4"}
-          - {mac: macos-26, ios: "18.6"}
     name: iOS ${{ matrix.ios }} on ${{ matrix.mac }}
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
@@ -24,7 +23,8 @@ jobs:
           V=${{ matrix.ios }}
           if [ ${{ matrix.mac }} = macos-15 ]; then sudo xcode-select -s /Applications/Xcode_26.3.app; fi
           xcodebuild -version; sw_vers
-          time xcodebuild -downloadPlatform iOS -buildVersion $V 2>&1 | tail -3
+          xcrun simctl list runtimes >/dev/null; sleep 5
+          for i in 1 2 3; do xcodebuild -downloadPlatform iOS -buildVersion $V 2>&1 | tr '\r' '\n' | tail -3; xcrun simctl list runtimes | grep -q "iOS $V" && break; sleep 20; done
           xcrun simctl list runtimes | grep iOS
           ID=$(xcrun simctl create probe "iPhone 16 Pro Max" com.apple.CoreSimulator.SimRuntime.iOS-${V/./-})
           echo "PHONE=$ID" >> $GITHUB_ENV
