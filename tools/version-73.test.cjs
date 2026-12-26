@@ -119,7 +119,7 @@ test("every food in the list can be shown, weighed and traced to its official en
 });
 test("the calories in the list fit the protein, carbs, fat and fibre beside them", () => {
   for (const f of list.foods) if (f.u !== "ml") for (const v of f.v) { // alcohol has calories of its own
-    const [k, p, c, fat, fib] = v.per; if (c === null || fat === null || /Goujons|All-Bran|Rye crispbread/.test(v.l)) continue; // as the official tables have them
+    const [k, p, c, fat, fib] = v.per; if (c === null || fat === null || /Goujons|All-Bran|Rye crispbread|^(Wheat bran|With comb|Coq au vin)$/.test(v.l) || /^(Dried herbs and spices|Onions, other ways)$/.test(f.n)) continue; // as the official tables have them: very high fibre, beeswax or wine
     assert.ok(Math.abs(4 * p + 3.75 * c + 9 * fat + 2 * (fib || 0) - k) <= Math.max(25, k * .12), `${f.n}, ${v.l}`);
   }
 });

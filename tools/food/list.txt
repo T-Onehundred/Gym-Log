@@ -358,7 +358,7 @@ Chocolate biscuit bar (penguin, club, kitkat, wafer) [1 bar 25, 2 fingers 21, 4 
 Jaffa cake (jaffa cakes) [1 cake 12, 2 cakes 24, 4 cakes 48] : Standard 11-739
 Crackers (cream crackers, jacobs, ryvita, crispbread) [2 crackers 16, 4 crackers 32] : Cream cracker 11-820; Rye crispbread (Ryvita type) 11-822 [2 crispbreads 20, 4 crispbreads 40]; Cheese biscuit 11-821 [1 handful 25]; Oatcake 11-823 [2 oatcakes 22, 4 oatcakes 44]
 Breadsticks [3 sticks 18, 1 pack 30] : Plain 11-826
-Flapjack (oat bar, cereal bar) [1 flapjack 60, small 35, large 90] : Shop bought 11-814; Chocolate topped 11-1128; Homemade 11-1071
+Flapjack (oat bar) [1 flapjack 60, small 35, large 90] : Shop bought 11-814; Chocolate topped 11-1128; Homemade 11-1071
 Sausage roll (greggs) [1 large 105, 1 mini 15, 1 medium 65] : Flaky pastry 19-468; Shortcrust, homemade 19-643
 Pork pie (melton mowbray) [1 individual 140, 1 mini 50, 1 slice 90] : Individual 19-467
 Scotch egg [1 egg 113, 1 mini 20] : Shop bought 19-518

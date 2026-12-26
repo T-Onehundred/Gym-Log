@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes food/uk.json from tools/food/list.txt and the official UK food tables.
+"""Makes food/uk.json from tools/food/list.txt, tools/food/more.txt and the official UK food tables.
 
 The tables are McCance and Widdowson's Composition of Foods Integrated Dataset
 2021 (CoFID), Crown copyright, used under the Open Government Licence v3.0:
@@ -127,17 +127,26 @@ def build(xlsx):
             return None
         return tidy(per), "+".join(ids)
 
-    for n, line in enumerate((HERE / "list.txt").read_text(encoding="utf-8").splitlines(), 1):
+    lines = [(name, n, line) for name in ("list.txt", "more.txt")
+             for n, line in enumerate((HERE / name).read_text(encoding="utf-8").splitlines(), 1)]
+    cat = None
+    for name, n, line in lines:
         line = line.strip()
         if not line or line.startswith("#"):
             continue
         if line.startswith("=="):
-            cats.append(line[2:].strip())
+            cat = line[2:].strip()
+            if cat not in cats:
+                if name != "list.txt":
+                    sys.exit(f"{name} line {n}: no heading '{cat}' in list.txt")
+                cats.append(cat)
             continue
         m = re.fullmatch(r"([^(\[]+?)\s*(?:\(([^)]*)\))?\s*\[([^\]]*)\]\s*(ml)?\s*:\s*(.+)", line)
         if not m:
-            sys.exit(f"list.txt line {n}: can't read '{line[:60]}'")
-        food = {"n": m[1], "c": len(cats) - 1}
+            sys.exit(f"{name} line {n}: can't read '{line[:60]}'")
+        food = {"n": m[1], "c": cats.index(cat)}
+        if name == "more.txt":
+            food["x"] = 1  # only shown when it is searched for
         if m[2]:
             food["a"] = [a.strip() for a in m[2].split(",") if a.strip()]
         if m[4]:
@@ -147,7 +156,7 @@ def build(xlsx):
         for var in split(m[5], ";"):
             v = re.fullmatch(r"(.*?\S)\s+(\d\d-\d+[\d\-*+ .]*?)\s*(?:\[([^\]]*)\])?", var)
             if not v:
-                sys.exit(f"list.txt line {n}: can't read '{var}'")
+                sys.exit(f"{name} line {n}: can't read '{var}'")
             got = values(v[2], m[1])
             if not got:
                 continue
