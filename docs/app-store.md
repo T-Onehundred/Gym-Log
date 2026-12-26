@@ -85,12 +85,12 @@ Joe picked these ten, in this order. Apple takes ten at most. `node tools/store/
 
 | Question | Answer |
 |---|---|
-| App privacy: do you collect data? | No. Nothing reaches a server of yours. A report is an email the person writes and sends. |
+| App privacy: do you collect data? | No. Nothing reaches a server of yours. A report is an email the person writes and sends. A scanned barcode goes to Open Food Facts with nothing that says who scanned it, only to answer that one look-up. |
 | Tracking | No |
 | Encryption | Already answered in the app: none beyond what iOS provides |
 | Age rating | None for violence, mature themes, gambling, web access and chat. Say yes to health or wellness topics. BothPlates itself asks for 14 or over. |
 | Regulated medical device | No |
-| Content rights | Map pictures are © OpenStreetMap and town names are from GeoNames (CC BY 4.0). Both are credited in the app. |
+| Content rights | Map pictures are © OpenStreetMap and town names are from GeoNames (CC BY 4.0). Food values are from the UK government's CoFID 2021 (Open Government Licence v3.0) and Open Food Facts (ODbL). All are credited in the app. |
 | Trader status (European Union) | Yours to answer. A trader's address, phone and email are shown on the listing there. You can also leave the EU out. |
 
 ## Notes for the reviewer

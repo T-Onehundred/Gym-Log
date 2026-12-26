@@ -60,6 +60,20 @@ Open **Cardio** from the Hub or the card on Today.
 
 Cardio never changes lifting volume, bests or streaks. On iPhone, the web version needs the screen on for GPS and can't reach Apple Health. The iPhone app does both. [docs/cardio.md](docs/cardio.md) has the details, and the plan for Garmin and Apple Watch.
 
+## Food log
+
+Open **Meals → Food log → Add food**.
+
+- **Search** forgives typos and knows other names, such as "spag bol". Each food opens on its variations, such as grilled or fried, with portions and any weight in grams.
+- **Scan** reads a barcode on the phone, then looks the number up on [Open Food Facts](https://world.openfoodfacts.org). That number is the only thing sent. Products scanned before work offline.
+- **Earlier days:** use the arrows on **Today's food**, or tap a day under **Last 7 days**. Tap any logged food to change it.
+- **Body weight** keeps weigh-ins and draws a smoothed trend. **Settings → Daily targets → Body units** switches to stones, pounds and feet.
+- **Edit goals** suggests calories from the setup answers and shows the sums.
+
+The list is `food/uk.json`, made by `tools/food/build.py` from the UK government's [Composition of Foods Integrated Dataset 2021](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Open Food Facts data is under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/), so scanned products are stored apart from the UK list and must stay that way.
+
+To add or change a food, edit `tools/food/list.txt` and run the script again. The list holds names, portions and official food codes only, so every nutrition value comes from the tables. Portion weights are typical UK sizes, not official ones. Plates such as fish and chips are added up from their parts. The tables count carbohydrate as its sugar equivalent, so starchy foods can read a few percent higher than a pack label.
+
 ## 360 scans
 
 Open **360 scans** from the Hub to turn a short film into a picture you can spin, and compare two dates side by side.
