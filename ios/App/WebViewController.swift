@@ -73,11 +73,11 @@ final class WebViewController: UIViewController {
 extension WebViewController: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { reveal() }
 
-    /// Only BothPlates itself opens in here. A web address goes to Safari, an email to Mail.
+    /// Only BothPlates itself opens in here. A web address goes to Safari, an email to Mail, and a helpline number to Phone or Messages.
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
         guard let url = action.request.url else { return decisionHandler(.cancel) }
         if url.scheme == BundleFiles.scheme || url.absoluteString == "about:blank" { return decisionHandler(.allow) }
-        if ["https", "http", "mailto"].contains(url.scheme ?? ""), action.navigationType == .linkActivated || url.scheme == "mailto" { UIApplication.shared.open(url) }
+        if ["https", "http", "mailto", "tel", "sms"].contains(url.scheme ?? ""), action.navigationType == .linkActivated || url.scheme == "mailto" { UIApplication.shared.open(url) }
         decisionHandler(.cancel)
     }
 
