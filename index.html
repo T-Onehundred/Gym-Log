@@ -10243,7 +10243,7 @@ function ringTo(f,g){
 }
 function renderLive(){
  const box=$("#liveBody"),on=run(),q=machine(L,L.act),strapped=SN.st!=="off"||L.hr?.src==="device",lapOK=!L.iv&&(L.gps||belt(L.act));
- const more=[L.gps||strapped?"":canHR()?`<button type="button" class="tb" data-c="heart">${ic("strap")}Connect heart rate</button>`:"",strapped?"":`<button type="button" class="tb" data-c="hr">${ic("cardio")}Add heart rate</button>`,L.gps&&!strapped&&canHR()?`<button type="button" class="tb" data-c="heart">${ic("strap")}Connect heart rate</button>`:""].join("");
+ const more=[SN.st!=="off"?`<button type="button" class="tb" data-c="heart">${ic("strap")}Heart rate sensor</button>`:"",L.gps||strapped?"":canHR()?`<button type="button" class="tb" data-c="heart">${ic("strap")}Connect heart rate</button>`:"",strapped?"":`<button type="button" class="tb" data-c="hr">${ic("cardio")}Add heart rate</button>`,L.gps&&!strapped&&canHR()?`<button type="button" class="tb" data-c="heart">${ic("strap")}Connect heart rate</button>`:""].join("");
  box.innerHTML=`<div class="cv-live" data-ph="${counting?"count":on?"go":"pause"}">
  <div class="cv-dial"${counting?"":' role="timer"'} aria-label="${esc(L.n)} timer">${dial()}<div class="cv-ctr"><span class="cv-k" id="lvK"></span><b id="lvT">${counting||"0:00"}</b><small id="lvS"></small><em id="lvN"></em></div></div>
  <div class="cv-under"><div class="cv-ms" id="lvM"></div><div id="lvHR"></div>${q.length?`<div class="cv-g2 cv-mach">${q.join("")}</div>`:""}${counting?"":`<div class="cv-more">${more}</div>`}<p class="cap cv-hint" id="lvHint"></p></div>
