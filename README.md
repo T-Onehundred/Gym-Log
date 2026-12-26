@@ -100,6 +100,14 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 
 `SUPPORT` in `index.html` is the address reports go to. It is public, and the privacy and support pages show it too. Change all three with `node tools/contact.cjs <address>`. While it is empty, the phone's share sheet opens and the person picks who gets it.
 
+## Credits and licences
+
+`credits.html` names every outside source: food tables, maps, town names, effort values, software and fonts. It is a public page, and **Settings → Help → Credits and licences** shows the same text inside the app, offline too. Add a line there whenever something new from outside goes in.
+
+## Minimum age
+
+BothPlates is for people aged 18 and over. `MIN_AGE` in `index.html` is checked on the first step of setup. The privacy page, the support page and `docs/app-store.md` say the same, and `tools/version-80.test.cjs` fails if they disagree.
+
 ## The picture in a shared link
 
 `link.jpg` shows when someone sends the address. Its source is `tools/link/card.html`, and `node tools/link/shoot.cjs` takes it again.

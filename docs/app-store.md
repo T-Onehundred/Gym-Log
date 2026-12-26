@@ -61,7 +61,7 @@
     YOURS
     Everything stays on your phone. No account, no ads, nothing collected.
 
-    BothPlates gives general training and food information, not medical advice.
+    BothPlates is for people aged 18 and over. It gives general training and food information, not medical advice.
 
 **Category** Health & Fitness. Second: Food & Drink.
 **Support URL** https://t-onehundred.github.io/Gym-Log/support.html
@@ -89,14 +89,14 @@ Joe picked these ten, in this order. Apple takes ten at most. `node tools/store/
 | App privacy: do you collect data? | No. Nothing reaches a server of yours. A report is an email the person writes and sends. A scanned barcode goes to Open Food Facts with nothing that says who scanned it, only to answer that one look-up. |
 | Tracking | No |
 | Encryption | Already answered in the app: none beyond what iOS provides |
-| Age rating | None for violence, mature themes, gambling, web access and chat. Say yes to health or wellness topics. BothPlates itself asks for 14 or over. |
+| Age rating | None for violence, mature themes, gambling, web access and chat. Say yes to health or wellness topics. BothPlates is for 18 and over, so then choose **Override to Higher Age Rating** and pick **18+**. In the UK, Apple may ask people to confirm they are adults before they download it. |
 | Regulated medical device | No |
-| Content rights | Maps are © OpenMapTiles and © OpenStreetMap and town names are from GeoNames (CC BY 4.0). Food values are from the UK government's CoFID 2021 (Open Government Licence v3.0) and Open Food Facts (ODbL). All are credited in the app. |
+| Content rights | Maps are © OpenMapTiles and © OpenStreetMap and town names are from GeoNames (CC BY 4.0). Food values are from the UK government's CoFID 2021 (Open Government Licence v3.0) and Open Food Facts (ODbL). Two foods use Tesco pack labels. All are credited in the app under Settings > Help > Credits and licences, and at https://t-onehundred.github.io/Gym-Log/credits.html. |
 | Trader status (European Union) | Yours to answer. A trader's address, phone and email are shown on the listing there. You can also leave the EU out. |
 
 ## Notes for the reviewer
 
-    BothPlates needs no account. On first launch, type any name and tap "Skip the questions and use the 5-day muscle program instead", or answer the questions.
+    BothPlates needs no account. On first launch, type any name and an age of 18 or over, then tap "Skip the questions and use the 5-day muscle program instead", or answer the questions.
 
     Everything runs from inside the app and works offline. Native features to try:
     • Background location: Hub > Cardio > Running > Start. Allow location, then lock the phone and walk. Distance continues on the Lock Screen and in the app. Location stops when the session is finished.
