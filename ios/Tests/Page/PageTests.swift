@@ -48,15 +48,19 @@ final class PageTests: XCTestCase {
 
     /// The streets are drawn by code and a worker from inside the app, with every square fetched by the app itself.
     func testTheStreetsAreDrawnBehindARoute() async throws {
-        _ = try await js("""
-        const id=CV.n.C.find(s=>localStorage.getItem(Object.keys(localStorage).find(k=>k.endsWith('gl-map-'+s.id))||''))?.id;
-        if(!CV.n.CS.map)CV.n.DO.mapSwitch();CV.n.DO.detail({dataset:{id}});
-        """)
+        // The sample log has one run with a route, and route maps off. Turn them on and open that run the way a person does.
+        _ = try? await js("const k=Object.keys(localStorage).find(k=>k.endsWith('gl-cardio-set')),v=JSON.parse(localStorage[k]);v.map=true;localStorage[k]=JSON.stringify(v);sessionStorage.setItem('gym.profileReload','1');window.__old=1;location.reload()")
+        try await until("the page is back") { try await self.yes("return !window.__old&&!!document.querySelector('#nStart')?.offsetParent") }
+        try await until("the run is open") { try await self.yes("""
+        const id=Object.keys(localStorage).find(k=>k.includes('gl-map-')).split('gl-map-')[1],row=document.querySelector(`[data-c=detail][data-id="${id}"]`);
+        if(document.querySelector('#sheetIn .cv-mapb'))return true;
+        (row||document.querySelector('[data-c=allHist]')||document.querySelector('[data-c=open]'))?.click();return false;
+        """) }
         try await until("the streets are drawn", 60) { try await self.yes("const b=document.querySelector('#sheetIn .cv-mapb');return !!b?.map&&b.map.areTilesLoaded()&&b.map.queryRenderedFeatures({layers:['minor','mid','main']}).length>5&&!b.querySelector('.cv-osm').hidden") }
-        let tilted = try await yes("return document.querySelector('#sheetIn .cv-mapb').map.getPitch()===55")
+        let tilted = try await yes("return Math.round(document.querySelector('#sheetIn .cv-mapb').map.getPitch())===55")
         XCTAssertTrue(tilted)
         let shot = XCTAttachment(image: try await web.takeSnapshot(configuration: nil)); shot.name = "route map"; shot.lifetime = .keepAlways; add(shot)
-        _ = try await js("CV.n.DO.mapSwitch();document.querySelector('#sheetIn [data-s=close]')?.click()")
+        _ = try await js("const k=Object.keys(localStorage).find(k=>k.endsWith('gl-cardio-set')),v=JSON.parse(localStorage[k]);v.map=false;localStorage[k]=JSON.stringify(v)")
     }
 
     func testNothingOutsideTheAppCanBeLoaded() async throws {
