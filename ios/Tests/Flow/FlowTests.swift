@@ -57,7 +57,7 @@ final class FlowTests: XCTestCase {
         // The iOS 18 simulator never passes on a second position, to any app. There the app feeds itself (see Feed.swift): this then proves everything but Apple's own GPS, which needs a real iPhone.
         var args = ["-fresh", "-sample", "-skipstart", "-cardio"]
         if #unavailable(iOS 26) { args.append("-feed") }
-        note(args.contains("-feed") ? "positions fed by the test build" : "positions from the simulated GPS", "positions")
+        note(args.contains("-feed") ? "iOS 18: MADE-UP positions, not GPS. Check GPS on a real iPhone." : "positions from the simulated GPS", "positions")
         open(args)
         XCTAssertTrue(button("Start").waitForExistence(timeout: 20))
         tap("Start")
