@@ -88,8 +88,8 @@ jobs:
           test ! -e $A/sample.js
           codesign -d --entitlements - --xml $A 2>/dev/null | grep -q healthkit
           test "$(plutil -extract CFBundleVersion raw $A/Info.plist)" = "$(plutil -extract CFBundleVersion raw $A/PlugIns/BothPlatesLive.appex/Info.plist)"
-          for k in NSLocationWhenInUseUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription NSPhotoLibraryAddUsageDescription NSHealthShareUsageDescription NSHealthUpdateUsageDescription ITSAppUsesNonExemptEncryption; do plutil -extract $k raw $A/Info.plist; done
-          if strings $A/BothPlates | grep -q "gps.witness"; then echo "test code is in the App Store build"; exit 1; fi
+          for k in NSLocationWhenInUseUsageDescription NSBluetoothAlwaysUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription NSPhotoLibraryAddUsageDescription NSHealthShareUsageDescription NSHealthUpdateUsageDescription ITSAppUsesNonExemptEncryption; do plutil -extract $k raw $A/Info.plist; done
+          if strings $A/BothPlates | grep -qE "gps.witness|heart.pretend"; then echo "test code is in the App Store build"; exit 1; fi
       - name: What the app said
         if: failure()
         run: xcrun simctl spawn $PHONE log show --last 60m --style compact --predicate 'subsystem == "com.bothplates.app"' | grep -v "waiting," | tail -90

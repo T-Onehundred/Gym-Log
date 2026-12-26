@@ -68,6 +68,8 @@ Open **Cardio** from the Hub or the card on Today.
 
 Cardio never changes lifting volume, bests or streaks. On iPhone, the web version needs the screen on for GPS and can't reach Apple Health. The iPhone app does both. [docs/cardio.md](docs/cardio.md) has the details, and the plan for Garmin and Apple Watch.
 
+A Bluetooth chest strap, or a Garmin set to broadcast its heart rate, shows live heart rate during lifting and cardio and is saved with the session. It works in the iPhone app and in Chrome on Android and computers. Strength files from a watch go in the lifting log with their sets, reps and weights. **Settings → Cardio → Connect your Garmin** says what syncs and what doesn't.
+
 ## Food log
 
 Open **Meals → Food log → Add food**.

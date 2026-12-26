@@ -73,3 +73,10 @@ test("backups carry own exercises, and the narrow-phone rule for Report an issue
  assert.match(slice("async function restoreCode(","takeST&&"),/cleanOwn\(o\.OWN\)/);
  assert.ok(html.lastIndexOf(".rkind{grid-template-columns:1fr 1fr}")>html.indexOf(".rkind{display:grid;grid-template-columns:repeat(4,1fr)"));
 });
+
+test("a watch file finds an exercise of your own by its name, and an edited date moves the start with it",()=>{
+ const f=run(slice("function liftFor(","\n/* A workout already in the log"),"liftFor",{P:[],S:[],E:{},altsOf:()=>[],altId:(a,b)=>a+b,OWN:[{id:"own-a",n:"Zercher squat"}]});
+ assert.deepEqual(plain(f("zercher squat")),{ex:"own-a",n:"Zercher squat"});
+ assert.equal(f("Dips").ex,"g-dips");
+ assert.match(html,/const next=\{\.\.\.s,ts,date:w\.date,mins:m,log\};if\(\+s\.start\)next\.start=\+s\.start\+ts-s\.ts;/);
+});

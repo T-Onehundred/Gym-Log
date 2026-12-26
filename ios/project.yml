@@ -39,7 +39,7 @@ targets:
         InstagramAppID: $(INSTAGRAM_APP_ID)
         LSApplicationQueriesSchemes: [instagram-stories, mailto]
         NSSupportsLiveActivities: true
-        UIBackgroundModes: [location]
+        UIBackgroundModes: [location, bluetooth-central]
         UILaunchScreen: {UIColorName: LaunchBackground, UIImageName: LaunchMark}
         UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
@@ -52,6 +52,7 @@ targets:
         NSLocationWhenInUseUsageDescription: Measures your distance, pace and route on outdoor sessions, including while your phone is locked. It stays on your phone.
         NSLocationTemporaryUsageDescriptionDictionary:
           Route: Distance and pace need your exact position while you’re moving.
+        NSBluetoothAlwaysUsageDescription: Reads your live heart rate from a chest strap, or from a watch that broadcasts it, during a workout you start. It stays on your phone.
         NSCameraUsageDescription: Takes progress photos, films 360 scans and reads food barcodes. The pictures stay on your phone.
         NSMicrophoneUsageDescription: Your iPhone records sound when you film a video for a 360 scan. BothPlates keeps only the pictures.
         NSPhotoLibraryAddUsageDescription: Saves your share cards to your photos.

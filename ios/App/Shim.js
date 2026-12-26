@@ -17,7 +17,9 @@
   clearWatch(id){if(eyes.delete(id)&&!eyes.size)tell("gps.off")},
   getCurrentPosition(ok,no){call("gps.once").then(r=>r?.point?ok(place(r.point,false)):no?.({code:r?.error||2,message:""}),()=>no?.({code:2,message:""}))}};
  put(navigator,"geolocation",geo);
- const collect=()=>{if(!eyes.size)return;late=true;const done=()=>{late=false};setTimeout(done,4000);call("gps.take").then(r=>{hand(r?.points,true);done()},done)};
+ const collect=()=>{if(!eyes.size&&!heart)return;late=true;const done=()=>{late=false};setTimeout(done,4000);Promise.all([eyes.size?call("gps.take").then(r=>hand(r?.points,true)):null,heart?call("heart.take").then(hear):null]).then(done,done)};
+ /* ---- live heart rate, from Bluetooth. The page sets onHear when it starts listening. Readings that waited behind a lock come together when it wakes. ---- */
+ let heart=null;const hear=news=>{if(news)try{heart?.(news)}catch(e){setTimeout(()=>{throw e})}};
  /* first in line for this event, ahead of the page's own listeners */
  document.addEventListener("visibilitychange",()=>{if(document.hidden)keep(true);else collect()},true);
 
@@ -43,7 +45,7 @@
  addEventListener("pagehide",()=>keep(true));
  try{if(localStorage.getItem("gym.profiles")==null&&!sessionStorage.getItem("bp.vault")){sessionStorage.setItem("bp.vault","1");call("vault.get").then(r=>{if(!r?.log||localStorage.getItem("gym.profiles")!=null)return;const o=JSON.parse(r.log);for(const k in o)localStorage.setItem(k,o[k]);location.reload()},()=>{})}}catch(e){}
 
- window.BPApp={...info,call,tell,get late(){return late},hand,
+ window.BPApp={...info,call,tell,get late(){return late},hand,hear,set onHear(f){heart=f},
   mail:async m=>{const r=await call("mail",m);return !!r?.done},
   story:async file=>(await call("story",{image:await dataURL(file)}))?.result||"none"};
 })();
