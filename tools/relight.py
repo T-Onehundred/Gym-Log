@@ -34,6 +34,8 @@ def one(q):
         o.save(d,quality=ql,method=6,alpha_quality=95)
         if os.path.getsize(d)<n*1.12: break
     return s,a,n,os.path.getsize(d)
+def strip(frames,out):                                   # one lift, frame by frame, side by side, in the icy set
+    x=np.concatenate(frames,1); r,_=relight(x[...,:3],True); Image.fromarray(np.dstack([r,x[...,3]])).save(out,quality=80,method=6,alpha_quality=90)
 if __name__=='__main__':
     R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'')+'../'; J=[(f,f.replace('/night'+os.sep,'/night-'+k+os.sep)) for k in ('ice',) for f in glob.glob(R+'night/*')]+[(f,f.replace('/guides/','/guides-'+k+'/')) for k in ('ice',) for f in glob.glob(R+'guides/b/*')]
     if len(sys.argv)>1: J=[j for j in J if any(k in j[0] for k in sys.argv[1].split(','))]
