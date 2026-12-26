@@ -9851,7 +9851,10 @@ function mapStyle(tilt){
 let libOn=null;
 const mapLib=()=>libOn||=new Promise(done=>{
  const s=document.createElement("script");s.src=MAPS.lib+"maplibre-gl-csp.js";s.onerror=()=>{libOn=null;s.remove();done(false)};
- s.onload=()=>{try{maplibregl.setWorkerUrl(new URL(MAPS.lib+"maplibre-gl-csp-worker.js",document.baseURI).href);done(true)}catch{done(false)}};document.head.append(s)});
+ s.onload=()=>{try{maplibregl.setWorkerUrl(new URL(MAPS.lib+"maplibre-gl-csp-worker.js",document.baseURI).href);
+  // In the iPhone app the page fetches the streets, not MapLibre's worker: only the page can count on the app answering on every iOS
+  if(APP)maplibregl.addProtocol("streets",async(q,stop)=>{const r=await fetch(new URL("tiles/"+q.url.slice(10),document.baseURI),{signal:stop.signal});if(!r.ok)throw new Error("streets "+r.status);return {data:q.type==="json"?await r.json():await r.arrayBuffer()}});
+  done(true)}catch{done(false)}};document.head.append(s)});
 const maps=new Set,mapEnd=b=>{const m=b.map;if(!m)return;b.map=null;maps.delete(m);m.remove();b.querySelector(".cv-tiles").classList.remove("on");b.querySelector(".cv-osm").hidden=true};
 /* The streets behind a route. The only place that asks the map server for anything, and only while route maps are on. Gives the map, or null when it
    can't be drawn. f: the flat view from mapFit. tilt: the route, to look at from the side. lost: called if no streets ever arrive. */
@@ -9862,11 +9865,12 @@ async function streets(b,f,tilt,lost){
  for(const m of [...maps])if(!m.getContainer().isConnected){maps.delete(m);m.remove()}
  const t=b.querySelector(".cv-tiles");let m,got=false;
  try{m=new maplibregl.Map({container:t,style:mapStyle(!!tilt),center,zoom:f.zoom,pitch:tilt?55:0,bearing:tilt?-18:0,interactive:false,attributionControl:false,fadeDuration:0,pixelRatio:Math.min(2,devicePixelRatio||1),
-  // In the iPhone app the page may only talk to the app, which fetches the streets for it
-  transformRequest:url=>({url:APP?url.replace(MAPS.from,new URL("tiles/",document.baseURI).href):url})})}catch{t.innerHTML="";return null}
+  transformRequest:url=>({url:APP?url.replace(MAPS.from,"streets://"):url})})}catch{t.innerHTML="";return null}
  b.map=m;maps.add(m);
  m.on("data",e=>{if(!got&&e.dataType==="source"&&e.tile?.state==="loaded"){got=true;t.classList.add("on");b.querySelector(".cv-osm").hidden=false}});
- m.on("error",()=>{if(!got&&b.map===m){mapEnd(b);lost?.()}});
+ // No list of streets means there is nothing to wait for. A square or two can fail and the next still come, so those get a few seconds.
+ const over=()=>{if(!got&&b.map===m){mapEnd(b);lost?.()}};let late=0;
+ m.on("error",e=>{b.why=String(e.error?.message||e.error);if(got||e.sourceId!=="o")return;if(!e.tile)over();else late||=setTimeout(over,4000)});
  // From the side things far off look smaller, so the view is moved until the whole route fits
  if(tilt){const w=b.clientWidth,h=b.clientHeight,P=tilt.flatMap(r=>r.p);for(let n=0;n<8;n++){let x0=Infinity,x1=-x0,y0=x0,y1=x1;for(const [a,o] of P){const q=m.project([o,a]);x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}
   m.jumpTo({center:m.unproject([(x0+x1)/2,(y0+y1)/2])});m.jumpTo({zoom:Math.min(16,m.getZoom()+Math.log2(Math.min((w-76)/Math.max(1,x1-x0),(h-76)/Math.max(1,y1-y0))))})}}
