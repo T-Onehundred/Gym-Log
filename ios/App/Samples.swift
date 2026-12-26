@@ -28,7 +28,7 @@ enum Samples {
             addEventListener('load',()=>{const d=document.createElement('p');d.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;font-size:1px;z-index:99;pointer-events:none';
             const call=(t,x)=>BPApp.call(t,x),rest=ms=>new Promise(r=>setTimeout(r,ms)),ours=async()=>(await call('health.ours')).count;
             const go=setInterval(async()=>{if(!get('gl-health')?.in)return;clearInterval(go);
-            try{await rest(4000);const s=get('gl-sessions')[0],from=+s.start>0?+s.start:s.ts-s.mins*6e4,end=from+s.mins*6e4,copy={id:String(s.id),type:'traditionalStrengthTraining',start:from,end},run0=from-864e5*20.3;
+            try{await rest(4000);const s=get('gl-sessions')[0],from=+s.start>0?+s.start:s.ts-s.mins*6e4,end=from+s.mins*6e4,copy={id:String(s.id),type:'traditionalStrengthTraining',start:from,end},run0=new Date(Date.now()-2*864e5).setHours(3,0,0,0);/* inside the three days it looks back */
             await call('health.save',copy);const before=await ours();
             const a=await call('health.pretend',{type:'lift',start:from,end,energy:240,bpm:120}),b=await call('health.pretend',{type:'running',start:run0,end:run0+18e5,energy:300,bpm:150});
             document.dispatchEvent(new Event('visibilitychange'));let w,run;for(let i=0;i<60;i++){await rest(500);w=get('gl-sessions').find(x=>x.id===s.id);run=get('gl-cardio').find(x=>x.src==='health');if(w.hk&&run?.trace)break}
