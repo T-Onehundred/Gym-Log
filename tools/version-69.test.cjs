@@ -84,6 +84,7 @@ test("the support address is in all three places, and it is the same one", () =>
   const to = /const SUPPORT="([^"]+)"/.exec(html)?.[1]; assert.match(to || "", /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i);
   for (const p of ["privacy.html", "support.html"]) { assert.ok(read(p).includes(`<a data-contact href="mailto:${to}">${to}</a>`), p); assert.doesNotMatch(read(p), /CONTACT/); }
 });
+test("chest pain gets the UK emergency number, and any other country's own", () => { assert.match(html, /call 999, or your local emergency number, straight away/); assert.doesNotMatch(html, /000 in Australia/); });
 
 /* ---------- alerts for a locked phone ---------- */
 test("rounds still to come are handed over with the right times, and only while the session runs", () => {
