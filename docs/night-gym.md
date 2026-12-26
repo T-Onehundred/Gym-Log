@@ -98,3 +98,10 @@ night styles. Each is its own block, so any one can be removed on its own.
   taken off in that time.
 - **The cardio medals** read `CV.n.C` and `dist`. `CV.history()` follows the History filter, so never count with it.
 - **Next** in a workout is lit by the class `xrdy`, only once every set of the lift is logged.
+
+## Version 70: the faults left from the audit of 66
+
+- **Lift picture** (`xMove`) waits for **Play the lift** when motion is reduced. The button is a real one, so the pictures keep their descriptions.
+- **Pinch zoom** stays blocked. The owner decided that on 26 December 2026: an app should not zoom.
+- **Medal dates** for the nine newer medals come from the log (`nExtraWhen`). A later date saved before is corrected once; an earlier one is kept.
+- **Restoring to a new phone** carries the backup over the reload as plain JSON, not as the code, which is a third longer.
