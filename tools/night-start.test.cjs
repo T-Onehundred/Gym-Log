@@ -5,39 +5,54 @@ const {join} = require("node:path");
 
 const root = join(__dirname, ".."), html = readFileSync(join(root, "index.html"), "utf8");
 const files = new Set(readdirSync(join(root, "night")));
-const start = html.slice(html.indexOf("   START SCREEN: BOTH PLATES"), html.indexOf("   HUB, ROUND TWO"));
+const start = html.slice(html.indexOf("   START SCREEN: THE SPLIT"), html.indexOf("   HUB, ROUND TWO"));
 const cut = (a, b) => start.slice(start.indexOf(a), start.indexOf(b));
 
 function welcome({now, sessions = [], name = "Joe Smith", me = {}, profiles = 2}) {
   const real = Date, at = real.parse(now);
   class Fake extends real { constructor(...a) { super(...(a.length ? a : [at])); } static now() { return at; } }
-  return new Function("Date", "ME", "S", "PROFILES", cut("function nWelcome(){", "/* ---------- the split") + "return nWelcome()")(
+  return new Function("Date", "ME", "S", "PROFILES", cut("function nWelcome(){", "/* ---------- the slab") + "return nWelcome()")(
     Fake, () => me && {name, ...me}, sessions, Array(profiles).fill({}));
 }
 const day = (ts, log = [{n: "Seated dip machine", r: 8, w: 75}], dayN = "Arms") => ({ts: Date.parse(ts), dayN, log});
 
-test("the start screen has all its pictures", () => {
+test("the start screen has all its pictures, and nothing is left of the old ones", () => {
   assert.ok(start.length > 9000);
-  const n = +start.match(/const N=(\d+)/)[1];
-  assert.equal(n, 32);
-  for (let i = 0; i < n; i++) assert.ok(files.has(`bar-${String(i).padStart(2, "0")}.webp`));
-  assert.ok(files.has("bar-lit.webp"));
-  assert.ok(![...files].some(f => /^(plates-|atom)/.test(f)), "the old pictures are gone");
+  const spots = Object.keys(new Function("return " + html.match(/const nSpots=(\{[^}]+\})/)[1])()), sw = readFileSync(join(root, "sw.js"), "utf8");
+  assert.equal(spots.length, 5);
+  for (const s of spots) { assert.ok(files.has(`wall-${s}.webp`), "no bare wall for " + s); assert.ok(sw.includes(`'wall-${s}.webp'`), s + " is not kept for offline"); }
+  assert.ok(![...files].some(f => /^(plates-|atom|bar-)/.test(f)), "the old pictures are gone");
+  assert.doesNotMatch(html, /nBlast\(|nSeam|ns-tap/);
+});
+
+test("the logo is two closed solids, cut from the brand's own outline", () => {
+  const halves = JSON.parse(start.match(/const nHalves=(\[.*?\]);\n/)[1]), mark = JSON.parse(readFileSync(join(root, "brand/identity.json"), "utf8")).symbol;
+  assert.deepEqual(halves.map(h => h.r.length), [3, 2], "B has two windows and P has one");
+  const pts = halves.flatMap(h => h.r.flat()).map(([x, y]) => [Math.round(x * 266 + 245), Math.round(266 - y * 266)]);
+  for (const [, x, y] of mark.matchAll(/M(\d+) (\d+)/g)) assert.ok(pts.some(p => Math.abs(p[0] - x) < 2 && Math.abs(p[1] - y) < 2), `${x} ${y} is a corner of the logo`);
+  for (const {r, t} of halves) {
+    const v = r.flat(), area = q => q.reduce((a, p, i) => a + p[0] * q[(i + 1) % q.length][1] - q[(i + 1) % q.length][0] * p[1], 0) / 2;
+    let filled = 0; for (let i = 0; i < t.length; i += 3) { const s = area([v[t[i]], v[t[i + 1]], v[t[i + 2]]]); assert.ok(s > 0, "every triangle faces you"); filled += s; }
+    assert.ok(Math.abs(filled - r.reduce((a, q) => a + area(q), 0)) < 1e-3, "the triangles fill the shape and leave the windows open");
+  }
 });
 
 test("one tap opens it, and the welcome stays long enough to read", () => {
   assert.doesNotMatch(start, /pointermove/, "nothing has to be dragged");
   assert.match(start, /\["pointerdown",touch\],\["touchstart",touch\]/, "it goes when the finger lands");
-  assert.match(start, /for\(const \[n,f\] of ON\)addEventListener\(n,f,\{capture:true/, "on the window, so anywhere on the screen counts");
+  assert.match(start, /for\(const \[n,h\] of ON\)addEventListener\(n,h,\{capture:true/, "on the window, so anywhere on the screen counts");
   assert.match(html.slice(0, html.indexOf("</head>")), /addEventListener\("pointerdown",\(\)=>\{window\.__tap=1\}/, "a touch while the page loads counts too");
-  const num = s => +start.match(new RegExp(s + "=([\\d.]+)"))[1], split = num("SPLIT");
-  assert.ok(split > num("BREATH"));
-  const read = words => Math.max(3300, 900 + words * 260);
   assert.match(start, /READ=Math\.max\(3300,900\+\(big\+" "\+small\)\.split\(\/\\s\+\/\)\.length\*260\)/);
-  for (const words of [6, 10, 16]) {
-    const fall = split * 1000 + 260, wait = Math.max(700, read(words) - fall - 950);
-    assert.ok(wait + 950 + fall >= read(words), words + " words can be read before the wave comes");
-  }
+  const num = s => +start.match(new RegExp(s + "[=:]([\\d.]+)"))[1], breath = num("BREATH"), split = num("SPLIT");
+  assert.ok(split > breath, "there is a breath of dark before it goes");
+  assert.match(start, /h>Math\.max\(300,X\.need\(\)-BREATH\*1000-90\)/, "an early touch still leaves time to read");
+  assert.match(start, /\(!held\|\|h>3000\)/, "holding on can't hold it up for ever");
+});
+
+test("nobody can be kept out by it", () => {
+  assert.match(start, /const flat=!pl,calm=flat\|\|nCalm\(\)/, "no WebGL 2: the plain logo and a button");
+  assert.match(start, /"webglcontextlost",\(\)=>leave\(\)/); assert.match(start, /setTimeout\(\(\)=>\{if\(!up\)leave\(\)\},4000\)/);
+  assert.match(start, /doneCount\(D\)&&Date\.now\(\)-D\.start<4\*36e5\)\{openWork\(\);return\}/, "half way through a workout it is skipped");
 });
 
 test("the letters are never cut off at the edge of their box", () => {
