@@ -57,6 +57,9 @@ final class PageTests: XCTestCase {
         (row||document.querySelector('[data-c=allHist]')||document.querySelector('[data-c=open]'))?.click();return false;
         """) }
         try await until("the streets are drawn", 60) { try await self.yes("const b=document.querySelector('#sheetIn .cv-mapb');return !!b?.map&&b.map.areTilesLoaded()&&b.map.queryRenderedFeatures({layers:['minor','mid','main']}).length>5&&!b.querySelector('.cv-osm').hidden") }
+        // When it fails, this says how far it got
+        let state = try await js("const b=document.querySelector('#sheetIn .cv-mapb');return JSON.stringify({view:document.querySelector('#app').dataset.view,sheet:!!b,lib:typeof maplibregl,map:!!b?.map,loaded:b?.map?.loaded(),tiles:b?.map?.areTilesLoaded(),roads:b?.map?.queryRenderedFeatures().length,zoom:b?.map?.getZoom(),gl2:!!document.createElement('canvas').getContext('webgl2'),list:await fetch('tiles/planet').then(r=>r.status,e=>String(e)),errors:window.nErr})") as? String
+        print("error: route map state \(state ?? "none")")
         let tilted = try await yes("return Math.round(document.querySelector('#sheetIn .cv-mapb').map.getPitch())===55")
         XCTAssertTrue(tilted)
         let shot = XCTAttachment(image: try await web.takeSnapshot(configuration: nil)); shot.name = "route map"; shot.lifetime = .keepAlways; add(shot)
