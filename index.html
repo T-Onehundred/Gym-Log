@@ -1513,6 +1513,8 @@ button.wp:active{transform:scale(.94)}
 .fdn em{font-style:normal;font-weight:500;color:var(--mute);margin-left:7px}
 button.fdn{text-align:left;min-height:48px;min-width:0}
 #sheetIn:has(#mfBrowse){min-height:min(88dvh,880px)}
+.crd h4{font:800 1.35rem/1.1 "Barlow Condensed",sans-serif;margin:26px 0 4px}.crd h5{font:600 1.0625rem/1.3 Barlow,sans-serif;margin:14px 0 2px}.crd p{margin:0 0 8px;color:var(--mute);line-height:1.5}.crd .lead{color:inherit;margin-top:12px}.crd a{color:var(--acc);text-underline-offset:3px}
+.crL{white-space:pre-wrap;overflow-wrap:anywhere;font:500 .875rem/1.5 Barlow,sans-serif;color:var(--mute);margin:14px 0 0}
 .fdSrc{margin-top:16px}.fdSrc a{color:var(--acc);text-underline-offset:3px}
 .scanBox{position:relative;margin-top:12px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}.scanBox video{width:100%;height:100%;object-fit:cover;display:block}.scanBox i{position:absolute;inset:26% 9%;border-radius:14px;box-shadow:0 0 0 3px var(--acc),0 0 0 999px rgba(0,0,0,.38)}
 .scanSay{min-height:1.5em;margin:12px 0 0;font-weight:600}
@@ -5289,6 +5291,7 @@ function cleanPlan(plan){
  if(!Array.isArray(plan)||!plan.length||plan.length>7||!plan.every(day)||new Set(plan.map(d=>d.id)).size!==plan.length)return null;
  return plan.map(d=>{const was=(Array.isArray(d.was)?d.was:[]).filter(n=>txt(n,40)).slice(-12);return {id:d.id,n:d.n,f:d.f,b:d.b.map(b=>b.map(e=>e.slice(0,10))),...(was.length?{was}:{})}});
 }
+// An age under 18 from an older backup is kept, not blanked: it is what holds back calorie targets for that person.
 function cleanProfile(o){
  const plan=o&&typeof o==="object"?cleanPlan(o.plan):null;if(!plan)return null;
  const i=o.info&&typeof o.info==="object"?o.info:{},one=(v,list,d)=>list.includes(v)?v:d,some=(v,list)=>list.map(x=>x[0]).filter(x=>Array.isArray(v)&&v.includes(x));
@@ -5426,6 +5429,8 @@ const protFor=A=>Math.max(90,Math.round((+A.wt||65)*1.8/5)*5);
 const goalName=g=>(GOALS.find(x=>x[0]===g)||GOALS[4])[1];
 const planLine=q=>q.plan==="builtin"?"5-day muscle program":`${Array.isArray(q.plan)?q.plan.length:3} day${Array.isArray(q.plan)&&q.plan.length===1?"":"s"} a week · ${goalName(q.info&&q.info.goal)}`;
 let A=null,stp=0;const STEPS=9;
+// The one minimum age. The privacy and support pages, docs/app-store.md and the App Store rating say the same. It is asked on the first step, before anyone can skip the rest.
+const MIN_AGE=18;
 function startSetup(prev){A=Object.assign({name:"",pin:"",age:"",ht:"",wt:"",sex:"",goal:"muscle",exp:0,days:3,len:45,equip:"gym",focus:[],avoid:[]},prev||{});A.units=prefs.body;if(A.units==="st")toStones();A.focus=(A.focus||[]).slice();A.avoid=(A.avoid||[]).slice();stp=0;show("setup");renderSetup()}
 // Heights and weights are kept in cm and kg. These four boxes only exist while someone types.
 function toStones(){const w=+String(A.wt).replace(",","."),h=+A.ht,s=w?BODY.st(w):null,f=h?BODY.ft(h):null;A.ws=s?s[0]:"";A.wl=s?s[1]:"";A.hf=f?f[0]:"";A.hi=f?f[1]:""}
@@ -5438,8 +5443,8 @@ function renderSetup(){
  $("#suBar").style.width=((stp+1)/STEPS*100)+"%";$("#suErr").textContent="";const nx=$("#suNext"),bk=$("#suBack");
  bk.disabled=stp===0&&!ME()&&!A._redo&&!PROFILES.length;nx.textContent=stp===STEPS-1?"Start training":"Next";
  let h="";
- if(stp===0)h=`<h2>${A._redo?"Update your plan":"Let's build your plan"}</h2><p class="mut">A few quick questions, about two minutes. Your answers stay on this phone.</p>${fld("name","Your name",'autocomplete="given-name" maxlength="20"')}${A._redo?"":fld("pin","PIN, optional (4 digits)",'type="password" inputmode="numeric" maxlength="4" autocomplete="off"')+'<p class="mut sm">Only needed if you share a phone. It stops someone opening your log by accident.</p>'}${A._redo||PROFILES.some(q=>q.plan==="builtin")?"":`<button class="lnk" data-su="builtin" style="margin-top:14px;text-align:left">Skip the questions and use the 5-day muscle program instead</button>`}${A._redo||inClaude?"":`<button class="lnk" data-su="restore" style="display:block;margin-top:14px">I have a backup</button>`}`;
- if(stp===1)h=`<h2>About you</h2><p class="mut">Used for your starting weights, and to suggest protein and calorie targets.</p><div class="g3">${fld("age","Age",'inputmode="numeric" maxlength="2"')}${A.units==="st"?`</div><div class="g2">${fld("hf","Height, feet",'inputmode="numeric" maxlength="1"')}${fld("hi","and inches",'inputmode="decimal" maxlength="4"')}${fld("ws","Weight, stone",'inputmode="numeric" maxlength="2"')}${fld("wl","and pounds",'inputmode="decimal" maxlength="4"')}`:fld("ht","Height (cm)",'inputmode="numeric" maxlength="3"')+fld("wt","Weight (kg)",'inputmode="decimal" maxlength="5"')}</div><div class="seg" role="group" aria-label="Units" style="margin-top:14px"><button type="button" data-units="kg" aria-pressed="${A.units!=="st"}">kg and cm</button><button type="button" data-units="st" aria-pressed="${A.units==="st"}">st and ft</button></div><p class="lbl" style="margin-top:18px">Sex (optional)</p><div class="chips">${chip("sex","f","Female")}${chip("sex","m","Male")}${chip("sex","x","Prefer not to say")}</div><p class="mut sm" style="margin-top:12px">This also sets your default muscle map. You can change the map style in Progress.</p>`;
+ if(stp===0)h=`<h2>${A._redo?"Update your plan":"Let's build your plan"}</h2><p class="mut">A few quick questions, about two minutes. Your answers stay on this phone.</p>${fld("name","Your name",'autocomplete="given-name" maxlength="20"')}${fld("age","Age",'inputmode="numeric" maxlength="2"')}<p class="mut sm">BothPlates is for people aged ${MIN_AGE} and over.</p>${A._redo?"":fld("pin","PIN, optional (4 digits)",'type="password" inputmode="numeric" maxlength="4" autocomplete="off"')+'<p class="mut sm">Only needed if you share a phone. It stops someone opening your log by accident.</p>'}${A._redo||PROFILES.some(q=>q.plan==="builtin")?"":`<button class="lnk" data-su="builtin" style="margin-top:14px;text-align:left">Skip the questions and use the 5-day muscle program instead</button>`}${A._redo||inClaude?"":`<button class="lnk" data-su="restore" style="display:block;margin-top:14px">I have a backup</button>`}`;
+ if(stp===1)h=`<h2>About you</h2><p class="mut">Used for your starting weights, and to suggest protein and calorie targets.</p><div class="g2">${A.units==="st"?`${fld("hf","Height, feet",'inputmode="numeric" maxlength="1"')}${fld("hi","and inches",'inputmode="decimal" maxlength="4"')}${fld("ws","Weight, stone",'inputmode="numeric" maxlength="2"')}${fld("wl","and pounds",'inputmode="decimal" maxlength="4"')}`:fld("ht","Height (cm)",'inputmode="numeric" maxlength="3"')+fld("wt","Weight (kg)",'inputmode="decimal" maxlength="5"')}</div><div class="seg" role="group" aria-label="Units" style="margin-top:14px"><button type="button" data-units="kg" aria-pressed="${A.units!=="st"}">kg and cm</button><button type="button" data-units="st" aria-pressed="${A.units==="st"}">st and ft</button></div><p class="lbl" style="margin-top:18px">Sex (optional)</p><div class="chips">${chip("sex","f","Female")}${chip("sex","m","Male")}${chip("sex","x","Prefer not to say")}</div><p class="mut sm" style="margin-top:12px">This also sets your default muscle map. You can change the map style in Progress.</p>`;
  if(stp===2)h=`<h2>Your main goal</h2><div class="opts">${GOALS.map(g=>opt("goal",g[0],g[1],g[2])).join("")}</div>`;
  if(stp===3)h=`<h2>Lifting experience</h2><div class="opts">${EXPS.map((e,i)=>opt("exp",i,e[0],e[1])).join("")}</div>`;
  if(stp===4)h=`<h2>Your schedule</h2><p class="lbl">Days a week</p><div class="chips">${[2,3,4,5,6].map(d=>chip("days",d,d+" days")).join("")}</div><p class="lbl" style="margin-top:18px">Time per session</p><div class="chips">${[30,45,60].map(m=>chip("len",m,m+" min")).join("")}</div>`;
@@ -5450,8 +5455,8 @@ function renderSetup(){
  $("#suBody").innerHTML=h;
 }
 function suValid(){const e=m=>{$("#suErr").textContent=m;return false};
- if(stp===0){if(!A.name.trim())return e("Add your name.");if(A.pin&&!/^\d{4}$/.test(A.pin))return e("The PIN needs to be 4 digits, or leave it blank.");if(!A._redo&&PROFILES.some(q=>q.name.trim().toLowerCase()===A.name.trim().toLowerCase()))return e("Someone on this phone already uses that name.")}
- if(stp===1){if(A.units==="st")fromStones();const a=+A.age,h=+A.ht,w=+String(A.wt).replace(",",".");if(!(a>=14&&a<=90))return e("Add your age.");if(!(h>=120&&h<=230))return e(A.units==="st"?"Add your height, e.g. 5 ft 5 in.":"Add your height in cm, e.g. 165.");if(!(w>=35&&w<=250))return e(A.units==="st"?"Add your weight, e.g. 9 st 10 lb.":"Add your weight in kg, e.g. 62.");A.wt=w}
+ if(stp===0){const a=+A.age;if(!A.name.trim())return e("Add your name.");if(!(a>=1&&a<=90))return e("Add your age.");if(a<MIN_AGE)return e(`BothPlates is for people aged ${MIN_AGE} and over.`);if(A.pin&&!/^\d{4}$/.test(A.pin))return e("The PIN needs to be 4 digits, or leave it blank.");if(!A._redo&&PROFILES.some(q=>q.name.trim().toLowerCase()===A.name.trim().toLowerCase()))return e("Someone on this phone already uses that name.")}
+ if(stp===1){if(A.units==="st")fromStones();const h=+A.ht,w=+String(A.wt).replace(",",".");if(!(h>=120&&h<=230))return e(A.units==="st"?"Add your height, e.g. 5 ft 5 in.":"Add your height in cm, e.g. 165.");if(!(w>=35&&w<=250))return e(A.units==="st"?"Add your weight, e.g. 9 st 10 lb.":"Add your weight in kg, e.g. 62.");A.wt=w}
  return true}
 // Logs from before profiles existed belong to the first person set up.
 const LEGACY_KEYS=["gl-state","gl-sessions","gl-reviews","gl-draft","gl-prot","gl-prot-hist"];
@@ -8320,7 +8325,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=78,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=80,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9366,7 +9371,7 @@ const MUSCLE=[[/calf/i,"calves"],[/leg curl|nordic curl/i,"hamstrings"],[/leg ex
 const PART=[[/\bchest\b|\bpecs?\b/,"your chest","a bench or machine chest press, an incline press and a fly",/chest press|bench press|incline.*press|fly|pec deck/i,/reverse|rear|supported/i],[/\bback\b|\blats?\b/,"your back","a row, a lat pulldown or pull-up, and a chest-supported row",/row|pulldown|pull-?up/i],[/\bshoulders?\b|\bdelts?\b/,"your shoulders","a shoulder press, a lateral raise and a face pull",/shoulder press|lateral raise|face pull|rear/i],[/\bbiceps?\b/,"your biceps","a dumbbell curl, a cable curl and a hammer curl",/curl/i,/leg|nordic/i],[/\btriceps?\b/,"your triceps","a cable pushdown and an overhead extension",/pushdown|triceps|skull/i],[/\barms?\b/,"your arms","a curl and a hammer curl for biceps, and a pushdown and an overhead extension for triceps",/curl|pushdown|triceps/i,/leg|nordic/i],[/\bglutes?\b|\bbum\b|\bbooty\b/,"your glutes","a hip thrust, a Romanian deadlift and a split squat or lunge",/thrust|glute|romanian|lunge|split squat|abduction/i],[/\bhamstrings?\b/,"your hamstrings","a Romanian deadlift and a leg curl",/romanian|leg curl/i],[/\bcal(f|ves)\b/,"your calves","a standing calf raise and a seated one",/calf/i],[/\blegs?\b|\bquads?\b|\bthighs?\b/,"your legs","a squat or leg press, a Romanian deadlift, a leg curl and a calf raise",/squat|leg|romanian|lunge|calf/i]];
 /* ---- calories ---- */
 const GOAL={fat:"lose fat",muscle:"build muscle",strength:"get stronger",glutes:"build your glutes and legs",general:"stay fit"};
-const MINOR="You're welcome to use BothPlates to learn the lifts and log your training. Start light, get the technique right first, and have a coach, teacher or parent with you for the bigger lifts.\n\nI don't set calorie or weight targets for anyone under 18, because you're still growing. Eat regular meals. If you're worried about your weight or your eating, a parent, a school nurse or your GP is the right person to ask.";
+const MINOR="BothPlates is for people aged 18 and over. I don't set calorie or weight targets for anyone under 18, because you're still growing.\n\nEat regular meals, and ask a PE teacher or a qualified coach to show you the lifts. If you're worried about your weight or your eating, a parent, a school nurse or your GP is the right person to ask.";
 function calories(q,c){
  const i=c.info,goal=/lose|fat|cut|deficit|slim/.test(q)?"fat":/bulk|gain|build|surplus/.test(q)?"muscle":/maint/.test(q)?"general":i.goal,wt=c.weights[0]?.kg||i.wt,e=energyPlan({...i,wt,goal});
  if(!e){const miss=[["age",i.age],["height",i.ht],["weight",wt]].filter(x=>!x[1]).map(x=>x[0]);return R(`I can work that out from your ${list(miss.length?miss:["age","height","weight"])}. Tap your profile button at the top right, then Redo my questions, and add ${miss.length===1?"it":"them"} there.`)}
@@ -12662,6 +12667,7 @@ ICP.dots='<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.9"/><
 ICP.iosShare='<path d="M12 15V3.200M8.200 6.800 12 3l3.800 3.800M8.500 10H6.800A1.800 1.800 0 0 0 5 11.800v7.400A1.800 1.800 0 0 0 6.800 21h10.400a1.800 1.800 0 0 0 1.800-1.800v-7.400a1.800 1.800 0 0 0-1.800-1.800h-1.700"/>';
 ICP.addHome='<rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><path d="M12 8v8M8 12h8"/>';
 ICP.compass='<circle cx="12" cy="12" r="9"/><path d="m15.800 8.200-2.300 5.300-5.300 2.300 2.300-5.300z"/>';
+ICP.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/>';
 ICP.flagIt='<path d="M6 21V4.500M6 5c4-2.300 7 2 12 0v9c-5 2-8-2.300-12 0"/>';
 
 /* ---- Home Screen. Safari may clear a site's storage when it hasn't been opened for seven days of browsing. Something on the Home Screen is left alone,
@@ -12768,9 +12774,24 @@ const REPORT=(()=>{
 const r0=renderSettings;renderSettings=(...a)=>{const r=r0(...a),B=$("#settingsBody"),row=(id,i,n,s)=>`<button type="button" class="pref-row" data-help="${id}">${ic(i)}<span class="pref-name">${n}<small>${s}</small></span>${ic("right")}</button>`;
  const up=B.querySelector("[data-pref=update]"),w=HOMEWARD.way(),end=up?up.closest(".pref-group"):B.querySelector("[data-pref=csvCopy]").closest(".pref-group");
  if(w&&up)up.insertAdjacentHTML("beforebegin",row("home","addHome",S.length+CV.count()&&w!=="android"?"Move to your Home Screen":"Add to Home Screen",w==="android"?"Opens full screen, like any other app":"So your browser can’t clear your log"));
- end.insertAdjacentHTML("afterend",`<p class="lbl">Help</p><div class="pref-group card">${row("report","flagIt","Report an issue","Something broken, confusing or missing")}${row("privacy","file","Privacy","What stays on your phone")}</div>`);return r};
-$("#v-settings").addEventListener("click",e=>{const b=e.target.closest("[data-help]");if(!b)return;if(b.dataset.help==="home")HOMEWARD.open();else if(b.dataset.help==="report")REPORT.open();else if(b.dataset.help==="privacy"){const u="https://t-onehundred.github.io/Gym-Log/privacy.html";if(APP)BPApp.tell("open",{url:u});else window.open(u,"_blank","noopener")}});
+ end.insertAdjacentHTML("afterend",`<p class="lbl">Help</p><div class="pref-group card">${row("report","flagIt","Report an issue","Something broken, confusing or missing")}${row("privacy","file","Privacy","What stays on your phone")}${row("credits","info","Credits and licences","Who made the food tables and maps")}</div>`);return r};
+$("#v-settings").addEventListener("click",e=>{const b=e.target.closest("[data-help]");if(!b)return;if(b.dataset.help==="home")HOMEWARD.open();else if(b.dataset.help==="credits")CREDITS.open();else if(b.dataset.help==="report")REPORT.open();else if(b.dataset.help==="privacy"){const u="https://t-onehundred.github.io/Gym-Log/privacy.html";if(APP)BPApp.tell("open",{url:u});else window.open(u,"_blank","noopener")}});
 }
+
+/* ---- Credits and licences. The words live in credits.html, which is also the public page, so there is one copy to keep right.
+   The full licence texts are files of our own and open here too, so all of it can be read with no signal. ---- */
+const CREDITS=(()=>{
+ const get=async u=>{let r=await fetch(u).catch(()=>null);if(!r?.ok)r=await window.caches?.match(u).catch(()=>null);if(!r?.ok)throw 0;return r.text()};
+ const fail=()=>sheet(`<h3>Credits and licences</h3><p class="mut">This page didn’t load. Connect to the internet and try again.</p>`);
+ async function open(){
+  let h;try{h=(await get("credits.html")).split("<!--credits-->")[1].split("<!--/credits-->")[0]}catch(e){return fail()}
+  sheet(`<h3>Credits and licences</h3><div class="crd">${h.replace(/<(\/?)h3>/g,"<$1h5>").replace(/<(\/?)h2>/g,"<$1h4>")}</div>`);
+  for(const a of document.querySelectorAll("#sheetIn .crd a")){const u=a.getAttribute("href");if(/^https:/.test(u)){a.target="_blank";a.rel="noopener"}else a.onclick=e=>{e.preventDefault();read(u,a.closest("p").previousElementSibling.textContent)}}}
+ async function read(u,name){
+  let t;try{t=await get(u)}catch(e){return toast("Connect to the internet to read this one")}
+  sheet(`<h3>${esc(name)}</h3><button type="button" class="tb" id="crBack">Back to credits</button><pre class="crL">${esc(t)}</pre>`);$("#crBack").onclick=open}
+ return {open};
+})();
 
 
 /* ==========================================================================

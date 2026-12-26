@@ -40,8 +40,9 @@ final class PageTests: XCTestCase {
         await document.fonts.load('italic 800 20px "Barlow Condensed"');
         const pic=await new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='night-ice/bench.webp'});
         const places=await fetch('cards/places.txt').then(r=>r.ok&&r.text()).then(t=>t.length>1000).catch(()=>false);
+        const credits=(await Promise.all(['credits.html','food/zxing-LICENSE.txt','fonts/OFL.txt','map/maplibre-5.24.2/LICENSE.txt'].map(u=>fetch(u).then(r=>r.ok,()=>false)))).every(Boolean);
         const worker=await new Promise(ok=>{try{const w=new Worker(URL.createObjectURL(new Blob(['postMessage(1)'])));w.onmessage=()=>ok(true);w.onerror=()=>ok(false)}catch(e){ok(false)}setTimeout(()=>ok(false),4000)});
-        return {secure:isSecureContext,crypto:!!crypto.subtle,camera:!!navigator.mediaDevices?.getUserMedia,gl:!!gl,db,font:document.fonts.check('italic 800 20px "Barlow Condensed"'),pic,places,worker};
+        return {secure:isSecureContext,crypto:!!crypto.subtle,camera:!!navigator.mediaDevices?.getUserMedia,gl:!!gl,db,font:document.fonts.check('italic 800 20px "Barlow Condensed"'),pic,places,credits,worker};
         """) as? [String: Any]
         for (name, value) in try XCTUnwrap(have) { XCTAssertEqual(value as? Bool, true, name) }
     }
