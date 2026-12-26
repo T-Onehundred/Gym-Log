@@ -170,7 +170,7 @@ This is the only fully automatic route that works on every phone without a nativ
 | Bluetooth heart rate strap, or a Garmin broadcasting | No | While the screen is on | Yes |
 | Import a watch's activity file | Yes | Yes | Yes |
 | Workouts arriving by themselves | No | No | Yes |
-| Apple Health, Apple Watch (cardio in, sessions out) | No | No | Yes |
+| Apple Health, Apple Watch | No | No | Yes |
 
 Apple Health is never shown as connected on the web. **Settings → Health and devices** lists what works on the current device.
 
@@ -181,8 +181,9 @@ It is built: see [ios/README.md](../ios/README.md). The page is the same file, a
 **From the app to the page**, `window.BothPlatesHealth`:
 
 ```js
-version                      // 1
-importWorkouts([workout])    // returns {added, skipped}, plus full: true if the phone had no room
+version                      // 2
+importWorkouts([workout])    // returns {added, skipped, jobs}, plus full: true if the phone had no room
+join(job, more)              // adds the heart rate line, route and calories the app found for one job
 heartRate(bpm)               // live reading; returns false when no session is open
 status()                     // {live, running, sessions}, plus seconds and metres while one is open
 ```
@@ -199,11 +200,15 @@ A `workout` is:
   avgHeartRate, maxHeartRate, indoor }
 ```
 
-Types it accepts: `running`, `walking`, `hiking`, `cycling`, `rowing`, `swimming`, `elliptical`, `stairClimbing`, `stairs`, `highIntensityIntervalTraining`, `jumpRope`, `crossCountrySkiing`, `mixedCardio`. Anything else, including strength training, is skipped.
+Types it accepts: `running`, `walking`, `hiking`, `cycling`, `rowing`, `swimming`, `elliptical`, `stairClimbing`, `stairs`, `highIntensityIntervalTraining`, `jumpRope`, `crossCountrySkiing`, `mixedCardio`. Anything else is skipped, except strength (below).
+
+**Strength:** `traditionalStrengthTraining`, `functionalStrengthTraining` and `coreTraining` never become a workout, because they have no sets. When one shares at least half its time with a workout logged here, `LOGIN.watch` adds its heart rate, zones and active calories. A chest strap's heart rate is kept.
+
+**Jobs:** `importWorkouts` lists the sessions worth asking more about. For the newest thirty the page sends `health.more` and gets back `{beats: [[ms, bpm]], route: [[[lat, lon]]]}`. The route is asked for only with route maps on. A watch can save it late, so it is asked for again for three days.
 
 **From the page to the app:** `HK` in `index.html` sends `health.save` when a session timed or typed in BothPlates is saved, and when a lifting workout is finished. It sends `health.delete` when one is deleted. Sessions that came from Health or a watch file are never sent back.
 
-**Duplicates:** a workout is skipped when its `uuid` is already stored, or when it overlaps at least half of a session of the same kind that was logged here or came from a watch file. The app leaves out workouts BothPlates saved. One that was deleted here stays deleted.
+**Duplicates:** a workout is skipped when its `uuid` is already stored, or when it overlaps at least half of a session of the same kind that was logged here or came from a watch file. The app leaves out workouts BothPlates saved. One that was deleted here stays deleted. Apple Health is kept to one copy as well: `Health.swift` doesn't save a session another app already recorded, and when the watch's workout turns up later, the copy from here is deleted. A joined session keeps the watch's ID in `ext` (cardio) or `hk` (lifting).
 
 **One profile:** Apple Health belongs to whoever owns the phone, so it is switched on for one profile at a time.
 

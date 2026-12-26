@@ -6,7 +6,7 @@ import WidgetKit
 struct LiveWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: Board.self) { context in
-            LockScreen(kind: context.attributes.kind, state: context.state, over: context.isStale)
+            Face(kind: context.attributes.kind, state: context.state, over: context.isStale)
                 .activityBackgroundTint(Color(red: 5 / 255, green: 8 / 255, blue: 13 / 255).opacity(0.86))
                 .activitySystemActionForegroundColor(.ice)
         } dynamicIsland: { context in
@@ -34,6 +34,35 @@ struct LiveWidget: Widget {
             }
             .keylineTint(.ice)
         }
+        .supplementalActivityFamilies([.small])
+    }
+}
+
+/// The same activity on the Lock Screen and, in its small size, on a paired Apple Watch. iOS sends it there by itself.
+private struct Face: View {
+    @Environment(\.activityFamily) private var family
+    let kind: Board.Kind, state: Board.ContentState, over: Bool
+    var body: some View {
+        if family == .small { Wrist(kind: kind, state: state, over: over) } else { LockScreen(kind: kind, state: state, over: over) }
+    }
+}
+
+private struct Wrist: View {
+    let kind: Board.Kind, state: Board.ContentState, over: Bool
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 5) {
+                Mark().frame(width: 13, height: 15)
+                Text(state.title).font(.caption.weight(.semibold)).lineLimit(1)
+                Spacer(minLength: 0)
+                if !state.distance.isEmpty { Text(state.distance).font(.caption.weight(.bold)).foregroundStyle(Color.ice).monospacedDigit() }
+            }
+            Clock(kind: kind, state: state, over: over).font(.system(size: 34, weight: .heavy).width(.condensed).italic())
+            if !state.note.isEmpty { Text(state.note).font(.caption2).foregroundStyle(.secondary).lineLimit(1) }
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .foregroundStyle(.white)
     }
 }
 

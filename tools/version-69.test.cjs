@@ -7,11 +7,11 @@ const cut = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i + 1); a
 const plain = x => JSON.parse(JSON.stringify(x)), wait = () => new Promise(r => setTimeout(r, 0));
 
 /* ---------- Apple Health ---------- */
-function health({app = true, saved = {}, list = []} = {}) {
+function health({app = true, saved = {}, list = [], jobs = []} = {}) {
   const sent = [], store = {"gl-health": saved}, given = [];
   const ctx = {APP: app, BPApp: {call: async (t, d) => { sent.push([t, plain(d ?? null)]); return t === "health.workouts" ? {list} : {ok: true}; }, tell: (t, d) => sent.push([t, plain(d)])}, ls: {get: k => store[k], set: (k, v) => (store[k] = plain(v), true)}, pk: k => k, ME: () => ({id: "a"}), ic: () => "", $: () => null, toast() {},
-    CV: {n: {DO: {}}}, S: [{id: "s1"}], D: {start: 1000}, commitDraft: () => ({id: "s2", sess: {mins: 40}}), delSess: async () => {}, document: {addEventListener() {}, hidden: false}, setTimeout() {}, Date};
-  ctx.window = ctx; ctx.BothPlatesHealth = {importWorkouts: l => (given.push(...l), {added: l.length, skipped: 0})};
+    CV: {n: {DO: {}}}, S: [{id: "s1"}], D: {start: 1000}, commitDraft: () => ({id: "s2", sess: {mins: 40}}), delSess: async () => {}, renderHome() {}, document: {addEventListener() {}, hidden: false}, setTimeout() {}, Date};
+  ctx.window = ctx; ctx.BothPlatesHealth = {importWorkouts: l => (given.push(...l), {added: l.length, skipped: 0, jobs}), join: () => true, redraw() {}};
   vm.createContext(ctx); vm.runInContext(cut("const HK=(()=>{", "\n/* The rest timer, on the Lock Screen") + ";this.HK=HK", ctx);
   return {ctx, HK: ctx.HK, sent, store, given};
 }
@@ -28,6 +28,14 @@ test("lifting is saved too, and taken out again when the workout is deleted", as
 test("a workout from Health that was deleted here stays deleted", async () => {
   const h = health({saved: {in: true, out: true}, list: [{uuid: "A"}, {uuid: "B"}]}); h.HK.out("deleted", {id: "h-A"}); assert.deepEqual(h.sent, [], "it isn't ours to delete from Health");
   await h.HK.pull(); assert.deepEqual(plain(h.given), [{uuid: "B"}]);
+});
+test("once the watch's workout is joined, the copy sent from here is taken back", async () => {
+  const jobs = [{uuid: "U1", id: "h-U1", route: true}, {uuid: "U2", id: "s1", ours: true}], h = health({saved: {in: true, out: true}, jobs}); await h.HK.pull();
+  assert.deepEqual(h.sent.slice(1), [["health.more", {uuid: "U2", route: false}], ["health.delete", {id: "s1"}], ["health.more", {uuid: "U1", route: true}]]);
+});
+test("a session joined with the watch's isn't sent again, and deleting it doesn't bring the watch's back", async () => {
+  const h = health({saved: {in: true, out: true}, list: [{uuid: "U2"}]}); h.HK.out("saved", {id: "c1", src: "live", act: "run", start: 1, ts: 9, ext: "U2"}); assert.deepEqual(h.sent, []);
+  h.HK.out("deleted", {id: "c1", ext: "U2"}); await h.HK.pull(); assert.deepEqual(plain(h.given), []);
 });
 test("it looks back three days past the last time, because a watch can be late", async () => {
   const h = health({saved: {in: true, at: 1e12}}); await h.HK.pull(); assert.deepEqual(h.sent[0], ["health.workouts", {since: 1e12 - 3 * 864e5}]);
