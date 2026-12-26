@@ -1,4 +1,4 @@
-/* Version 71: the live route map, and end labels that keep clear of the distance markers. */
+/* Route maps: the live route map, and end labels that keep clear of the distance markers. */
 const {test} = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
 const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8"), start = html.indexOf("const CARDIO=(()=>{");
 const K = new Function(html.slice(start, html.indexOf("\n})();", start) + 6) + ";return CARDIO")();
