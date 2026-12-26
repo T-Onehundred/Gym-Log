@@ -77,6 +77,10 @@ Distance, climb and heart rate are also noted once a minute, and at the moment a
 
 After an outdoor GPS session, the summary shows the route on a street map with the start, the finish and a marker at each kilometre or mile. The same map is in the session's details, with distance, time, pace and climb under it. Activity files from a watch bring their route too.
 
+**During a session** the map takes the moving figure's place on the live screen and draws the route so far (`liveMap`). It works from the positions the distance is already made of, so it uses no extra GPS. The view only moves when the person nears an edge, which keeps requests to the map server few. **Hide map** brings the figure back. Until the first position it says Finding GPS.
+
+**Labels.** `tagSpot` puts the Start and Finish names wherever they cover the least of the distance markers, each other and the map credit.
+
 **Off until chosen.** Turning GPS on shows a second switch, **Save a route map**, already on. Anyone who had GPS on before maps existed keeps it off until they turn it on. With it off, no positions are recorded and no map server is contacted: a route saved earlier shows on a plain grid. **Settings → Cardio → Route maps** turns it off again and offers to delete the saved maps.
 
 **Where it is kept.** Each route has its own key on the phone, a few hundred bytes to a few kilobytes. It is left out of the session record, backup codes and the CSV, because a route shows where someone lives. The **Map** share card draws only its shape, scaled to fit, with no streets. The town in its corner is worked out on the phone from a list (`cards/places.txt`, from GeoNames), so the position is never sent anywhere, and it can be changed or cleared. Deleting a session or a profile deletes its maps. Moving to a new phone with a backup code brings the sessions but not their maps.
