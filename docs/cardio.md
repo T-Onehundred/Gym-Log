@@ -170,7 +170,7 @@ This is the only fully automatic route that works on every phone without a nativ
 | Bluetooth heart rate strap, or a Garmin broadcasting | No | While the screen is on | Yes |
 | Import a watch's activity file | Yes | Yes | Yes |
 | Workouts arriving by themselves | No | No | Yes |
-| Apple Health, Apple Watch (cardio in, sessions out) | No | No | Yes |
+| Apple Health, Apple Watch | No | No | Yes |
 
 Apple Health is never shown as connected on the web. **Settings → Health and devices** lists what works on the current device.
 

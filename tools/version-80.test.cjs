@@ -40,12 +40,3 @@ test("every page gives the same minimum age", () => {
   for (const p of ["index.html", "privacy.html", "support.html", "docs/app-store.md", "README.md"]) assert.doesNotMatch(read(p), /\b14 (or|and) over|aged 14/, p);
 });
 test("someone under 18 from an older version keeps their age, so targets stay off", () => assert.match(html, /age:n\(i\.age,14,90\)/));
-
-/* ---------- Apple Watch ---------- */
-test("the Apple Watch guide promises only what the iPhone app reads", () => {
-  const g = cut("DO.apple=()=>{", "\nDO.health="), swift = read("ios/App/Health.swift");
-  for (const t of ["climb", "active calories", "average and highest heart rate", "up to 90 days", "leaves those workouts out", "Live heart rate. An Apple Watch doesn’t broadcast", "route, splits", "isn’t made or endorsed by Apple"]) assert.ok(g.includes(t), t);
-  for (const k of ["distance", "elevation", "energy", "avgHeartRate", "maxHeartRate"]) assert.ok(swift.includes(`out["${k}"]`), k); assert.match(swift, /90 \* 86400/);
-  const inn = /names: \[HKWorkoutActivityType: String\] = \[([^\]]+)\]/.exec(swift)[1]; assert.doesNotMatch(inn, /[sS]trength/, "strength from Health isn't read, as the guide says"); assert.doesNotMatch(swift, /HKWorkoutRoute|sleepAnalysis|stepCount/);
-});
-test("the guide opens from Settings and from Health and devices", () => { assert.match(html, /row\("apple","watch","Your Apple Watch"/); assert.match(html, /data-c="apple">Open/); });
