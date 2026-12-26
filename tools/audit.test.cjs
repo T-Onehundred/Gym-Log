@@ -8,8 +8,8 @@ const plain=x=>JSON.parse(JSON.stringify(x));
 const set=(ex,w,r=8,n)=>({ex,w,r,...(n?{n}:{})});
 
 test("a normal week takes its weights from the last normal week, not the deload",()=>{
- const S=[{week:6,log:[set("bench",20)]},{week:5,log:[set("bench",40)]}],code=slice("function lastFor(","// Weight typed by a person");
- const last=(week,sessions=S)=>run(code,"lastFor('bench')",{S:sessions,D:{week}})?.[0].w;
+ const S=[{week:6,log:[set("bench",20)]},{week:5,log:[set("bench",40)]}],code=slice("const askedFor=","// Weight typed by a person"),none={P:[],ED:{},baseId:x=>x,getE:()=>undefined,isObj:x=>!!x&&typeof x==="object"};
+ const last=(week,sessions=S)=>run(code,"lastFor('bench')",{...none,S:sessions,D:{week}})?.[0].w;
  assert.equal(last(1),40);
  assert.equal(last(6),20);
  assert.equal(last(1,[S[0]]),20);
@@ -17,7 +17,7 @@ test("a normal week takes its weights from the last normal week, not the deload"
 });
 
 test("volume comparison skips deloads and days from another plan",()=>{
- const change=run(slice("function recapVolume(","async function finish("),"recapChange");
+ const change=run(slice("function sameDay(","function nextDay(")+slice("function recapVolume(","async function finish("),"recapChange",{P:[]});
  const s=(ts,week,w,dayN="Upper")=>({ts,week,day:"d1",dayN,log:[set("bench",w,10)]});
  assert.equal(change(s(3,1,110),[s(2,6,50),s(1,5,100)]),10);
  assert.equal(change(s(3,6,55),[s(2,6,50),s(1,5,100)]),10);
@@ -51,7 +51,7 @@ test("damaged history entries are dropped instead of breaking the app",()=>{
 });
 
 test("swapped exercises get the right bar weight",()=>{
- const pbFor=run(swaps+slice("const PB={","const PLATES="),"pbFor",{E:{}});
+ const pbFor=run(swaps+slice("const PB={","const PLATES="),"pbFor",{E:{},ownOf:()=>undefined});
  for(const [id,n,bar] of [["bench","Barbell bench press",20],["bench~alt","Machine chest press",undefined],["ht-machine~alt","Barbell hip thrust",20],
   ["hack~alt","Smith machine squat",0],["ez-curl~alt","Dumbbell curl",undefined],["x~alt2","EZ-bar curl",10]])assert.equal(pbFor({id,n}),bar,n);
 });

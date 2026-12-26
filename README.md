@@ -27,6 +27,14 @@ This matters on an iPhone. Safari can clear a site's storage once it hasn't been
 ## Sign in and your own plan
 The first time someone opens the app, a short questionnaire (age, height, weight, goal, experience, days a week, session length, equipment, focus areas, anything to go easy on) builds their plan and protein target. After that the app opens straight to their next workout. Each person gets their own profile with an optional 4-digit PIN, so two people can even share one phone. The PIN is asked for when switching person, not each time the app opens, and every fifth wrong try brings a longer wait. Use the round button at the top right to switch person, add a person, or redo the questions.
 
+## Editing the plan and saved workouts
+
+- **Plan → Edit this plan** changes days, exercises, order, supersets, sets, reps and rest. **Build a new one** starts from blank. Nothing changes until you save, and unsaved changes are kept if the app closes.
+- Any exercise in the app can be added, and so can your own: a name, a main muscle and what you lift. Own exercises get their own history, bests and suggested weights.
+- During a workout, **Add an exercise here** puts one after the exercise on screen, for today or for good.
+- **History → a workout → Edit workout** corrects the date, time, sets, effort and note. Personal bests are worked out again for the exercises that changed.
+- Editing a plan never touches the log. Each workout stores the sets and reps it was asked for (`tg`), a renamed day remembers its old names (`was`), and medals already earned are kept. When a rep range changes, the next weight is worked out from your last sets.
+
 ## Share cards
 
 After a workout, tap **Share workout**, or open any session in History. Small see-through cards go on top of your own photo: **Copy** one, then paste it on your story.

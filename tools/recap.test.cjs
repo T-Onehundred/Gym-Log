@@ -2,7 +2,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"../index.html"),"utf8");
 const {recapVolume,recapChange,recapDuration}=require("node:vm").runInNewContext(
- html.slice(html.indexOf("function recapVolume("),html.indexOf("async function finish("))+"({recapVolume,recapChange,recapDuration})");
+ html.slice(html.indexOf("function sameDay("),html.indexOf("function nextDay("))+html.slice(html.indexOf("function recapVolume("),html.indexOf("async function finish("))+"({recapVolume,recapChange,recapDuration})",{P:[]});
 const session=(w,ts=4,day="upper")=>({ts,day,log:[{w,r:10},{w:0,r:8}]});
 test("weighted volume keeps fractional loads and excludes bodyweight",()=>{
  assert.equal(recapVolume(session(12.25)),122.5);

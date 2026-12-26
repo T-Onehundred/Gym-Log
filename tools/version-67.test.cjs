@@ -64,10 +64,10 @@ test("Copy code counts as a backup only when the copy worked", async () => {
 /* ---------- c. The review and the lifting screen ---------- */
 const LIFTS = [["bench", "Bench", 3, 6, 10], ["fly", "Fly", 3, 10, 12], ["dip", "Dip", 3, 8, 12]], PLAN = [{id: "push", n: "Push", b: [LIFTS]}, {id: "arms", n: "Arms", b: [[["dip", "Dip", 3, 8, 12]]]}];
 function gym(S, swaps = {}) {
-  const E = Object.fromEntries(LIFTS.map(([id, n, s, lo, hi]) => [id, {id, n, s, lo, hi}])), ctx = {S, P: PLAN, D: null, prefs: {step: 2.5}, esc: String, E, baseId: k => k.replace(/~alt$/, ""), eid: k => swaps[k] ? k + "~alt" : k, sameDay: (s, d) => s.day === d.id,
+  const E = Object.fromEntries(LIFTS.map(([id, n, s, lo, hi]) => [id, {id, n, s, lo, hi}])), ctx = {S, P: PLAN, D: null, prefs: {step: 2.5}, esc: String, E, baseId: k => k.replace(/~alt$/, ""), eid: k => swaps[k] ? k + "~alt" : k, sameDay: (s, d) => s.day === d.id, ME: () => null, isObj: x => !!x && typeof x === "object", ED: Object.fromEntries(PLAN.map(d => [d.id, E])),
     getE: k => E[k] || (/~alt$/.test(k) ? {...E[k.slice(0, -4)], id: k, n: "Swap"} : undefined)};
   vm.createContext(ctx);
-  vm.runInContext('const fw=w=>(+w)?String(+(+w).toFixed(2)):"BW",e1=(w,r)=>(+w)*(1+(+r)/30),r25=w=>Math.round(w/2.5)*2.5;' + cut("function trainingDays(", "\n// Rebuilt") + cut("function lastFor(id)", "// Weight typed") + cut("function pick(e,last)", "function saveState(){") + cut("const xK=", "{const b=document.createElement(\"div\");b.id=\"dRev\"") + ";Object.assign(this,{lastFor,hint,xReview,xRevHTML})", ctx);
+  vm.runInContext('const fw=w=>(+w)?String(+(+w).toFixed(2)):"BW",e1=(w,r)=>(+w)*(1+(+r)/30),r25=w=>Math.round(w/2.5)*2.5;' + cut("function trainingDays(", "\n// Rebuilt") + cut("const askedFor=", "function pick(e,last)") + cut("const dayLike=", "\n") + "\n" + cut("function pick(e,last)", "function saveState(){") + cut("const xK=", "{const b=document.createElement(\"div\");b.id=\"dRev\"") + ";Object.assign(this,{lastFor,hint,xReview,xRevHTML})", ctx);
   return ctx;
 }
 const reps = (ex, w, ...r) => r.map(x => ({ex, n: LIFTS.find(l => l[0] === ex)?.[1] || "Swap", w, r: x})), day = (ts, week, log, d = "push") => ({id: "s" + ts, ts, day: d, dayN: d === "push" ? "Push" : "Arms", week, block: 1, log});
@@ -137,7 +137,7 @@ test("both kinds of backup carry the medals but no scan dates, and the backup sc
 
 /* ---------- e. The date after a restore ---------- */
 test("a restore counts as the last backup only on a phone with nothing of its own", async () => {
-  const run = async ({S = [], cardio = 0, o = {}, cx = 1}) => { const kept = {}, ctx = {S, RV: [], ST: {}, P: [], PH: [], PR: {}, D: null, db: null, dbOK: false, planChanged: false, readCode: x => x, ME: () => null, cleanSessions: x => x, alignSwaps: x => x, pk: k => k, ls: {set: (k, v) => { kept[k] = v; return true; }}, CV: {count: () => cardio, unpack: () => cx}, nMedMerge: () => true, saveState() {}};
+  const run = async ({S = [], cardio = 0, o = {}, cx = 1}) => { const kept = {}, ctx = {S, OWN: [], cleanOwn: () => [], RV: [], ST: {}, P: [], PH: [], PR: {}, D: null, db: null, dbOK: false, planChanged: false, readCode: x => x, ME: () => null, cleanSessions: x => x, alignSwaps: x => x, pk: k => k, ls: {set: (k, v) => { kept[k] = v; return true; }}, CV: {count: () => cardio, unpack: () => cx}, nMedMerge: () => true, saveState() {}};
     vm.createContext(ctx); const m = await vm.runInContext("(" + cut("async function restoreCode(code){", "\nconst LIB={") + ")", ctx)({app: "gym-log", S: [{id: "a", ts: 5, log: []}], at: 1e12, ...o}); assert.match(m, /^Restored 1 workout/); return kept["gl-backup-at"]; };
   assert.equal(await run({}), 1e12); assert.equal(await run({S: [{id: "b", ts: 1, log: []}]}), undefined); assert.equal(await run({cardio: 3}), undefined, "cardio counts as its own");
   assert.equal(await run({o: {at: "x"}}), undefined); assert.equal(await run({cx: -1}), undefined, "not all of it was saved"); assert.ok(await run({o: {at: 9e15}}) <= Date.now());
