@@ -31,9 +31,9 @@ test("a backup can't put nonsense where heart rate goes", () => {
 /* ---------- where a reading goes ---------- */
 function page({app = false, D = null, L = null} = {}) {
   const sent = [], store = {}, clock = {t: 1e12}, ctx = {K, APP: app, D, L, sent, store, view: "", prefs: {}, navigator: {}, now: () => clock.t, HZ: () => K.heart({max: 200}, 0), run: () => K.running(ctx.L), secsNow: () => K.elapsed(ctx.L, clock.t), pk: k => k, ls: {get: (k, d) => store[k] ?? d, set: (k, v) => (store[k] = plain(v), true)}, moved: () => false, LOGIN: {keep: () => { store.kept = (store.kept || 0) + 1; }},
-    ic: () => "", esc: x => String(x), toast: t => sent.push(["toast", t]), sheet() {}, jot() { sent.push(["jot"]); }, renderLive() {}, paintHR() {}, setInterval: () => 1, clearInterval() {}, setTimeout: (f, ms) => { sent.push(["later", ms, f]); }, DO: {}, $: q => q === "#hrBox" ? null : {classList: {contains: () => true}, querySelector: () => null}, document: {querySelectorAll: () => []},
+    ic: () => "", esc: x => String(x), toast: t => sent.push(["toast", t]), sheet() {}, jot() { sent.push(["jot"]); }, renderLive() {}, paintHR() {}, setInterval: () => 1, clearInterval() {}, setTimeout: (f, ms) => { sent.push(["later", ms, f]); }, DO: {}, $: q => q === "#hrBox" ? null : {classList: {contains: () => true}, querySelector: () => null}, document: {querySelectorAll: () => [], addEventListener() {}}, nDevice: {ios: false}, closeSheet() {}, location: {origin: "https://x", pathname: "/"},
     BPApp: {late: false, call: async (t, d) => { sent.push([t, plain(d ?? null)]); return t === "heart.resume" ? {state: "looking", id: d.id, name: d.name, found: []} : {ok: true}; }, tell: (t, d) => sent.push([t, plain(d ?? null)])}};
-  ctx.window = ctx; vm.createContext(ctx); vm.runInContext(cut("const SN={", "DO.hr=()=>{sheet(").replace(/^const SN/, "var SN") + ";this.api={heard,news,hrWake,idle,sensor}", ctx); return {ctx, sent, store, clock, ...ctx.api, SN: ctx.SN};
+  ctx.window = ctx; vm.createContext(ctx); vm.runInContext(cut("const SN={", "DO.hr=()=>{sheet(").replace(/^const SN/, "var SN") + ";this.api={heard,news,hrWake,idle,sensor,hrBox,gmRow}", ctx); return {ctx, sent, store, clock, ...ctx.api, SN: ctx.SN};
 }
 test("a reading goes to the running cardio session, or else to the open workout", () => {
   const p = page({D: {start: 1e12, ex: {}}}); for (let i = 0; i < 60; i++) { p.clock.t += 1000; p.heard(120); } assert.equal(Math.round(p.ctx.D.hr.n), 59); assert.ok(p.store.kept >= 3 && p.store.kept < 7, "saved now and then, not on every beat");
@@ -107,7 +107,7 @@ test("a workout already logged here is found, and only gains its heart rate", ()
 /* ---------- what it says ---------- */
 test("the version is raised in both places", () => { const n = +html.match(/const BUILD=(\d+)/)[1]; assert.ok(n >= 75); assert.match(read("sw.js"), new RegExp(`'gym-log-v${n}'`)); });
 test("the guide says what doesn't sync, and nothing in it is medical advice", () => {
-  const g = cut("DO.garmin=()=>{", "\nDO.health="); for (const t of ["straight off the watch", "from here to the watch", "Body Battery", "ANT+", "isn’t made or endorsed by Garmin", "No browser on an iPhone can use Bluetooth"]) assert.ok(g.includes(t), t);
+  const g = cut("DO.garmin=()=>{", "\nDO.health="); for (const t of ["straight off the watch", "from here to the watch", "Body Battery", "ANT+", "isn’t made or endorsed by Garmin", "Safari and Chrome on an iPhone can’t use Bluetooth"]) assert.ok(g.includes(t), t);
   assert.match(html, /const heartCard=.*not medical advice/); assert.doesNotMatch(cut("const SN={", "DO.hr=()=>{sheet("), /doctor|dangerous|unhealthy|too high|abnormal/i);
 });
 test("the coach tells people how to connect a Garmin or a strap", () => {

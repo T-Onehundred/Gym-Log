@@ -131,6 +131,8 @@ Garmin's guides describe exporting on its website, one activity at a time. The w
 
 Many Garmin watches can act as a standard Bluetooth heart rate sensor (service `180D`), found the same way as a chest strap. The watch has to be set to broadcast first: hold the middle left button, then Watch Settings, Health & Wellness, Wrist Heart Rate, Broadcast Heart Rate. It can also be switched on in the settings of one activity, such as Strength. [Garmin's manual](https://www8.garmin.com/manuals/webhelp/GUID-0221611A-992D-495E-8DED-1DD448F7A066/EN-US/GUID-D8D363C2-0690-48D4-95E2-A3557E7D53C2.html) warns that it uses more battery. Older watches that only broadcast over ANT+ can't be heard by a phone.
 
+**Connect Garmin** on Today and Cardio opens the browser's list of watches in one tap. A sensor connected before training waits 15 minutes for a session to start. On an iPhone, Safari and Chrome have no Web Bluetooth, so the button explains [Bluefy](https://apps.apple.com/app/id1492822055), a free browser by PNN Soft that does (checked in the App Store, December 2026). It has not been tried with BothPlates on a real iPhone. It keeps its own storage, so a log only moves there with a backup.
+
 - One sensor serves cardio and lifting. Readings go to the cardio session that is running, or else to the open workout.
 - In a browser the page holds the connection, so it stops when the phone sleeps. It reconnects by itself.
 - In the iPhone app, `Heart.swift` holds it. iOS wakes the app for each reading, and readings wait there until the page is awake. The sensor used last is taken again without asking when a workout opens. **Disconnect** forgets it.
@@ -167,7 +169,7 @@ This is the only fully automatic route that works on every phone without a nativ
 | Screen stays on during a session | Yes, from iOS 18.4 | Yes | Yes |
 | GPS distance | While the screen is on | While the screen is on | Yes |
 | Vibration | No | Android only | Yes |
-| Bluetooth heart rate strap, or a Garmin broadcasting | No | While the screen is on | Yes |
+| Bluetooth heart rate strap, or a Garmin broadcasting | Not in Safari. In Bluefy, while the screen is on | While the screen is on | Yes |
 | Import a watch's activity file | Yes | Yes | Yes |
 | Workouts arriving by themselves | No | No | Yes |
 | Apple Health, Apple Watch | No | No | Yes |
@@ -215,7 +217,7 @@ Types it accepts: `running`, `walking`, `hiking`, `cycling`, `rowing`, `swimming
 - Write: workouts, active energy, and walking, running and cycling distance.
 - Don't ask for steps, body weight, sleep or anything else. BothPlates has nothing that uses them.
 
-**Not yet:** live heart rate from Apple Watch, which needs a watch app that mirrors its session to the phone, and Bluetooth straps in the iPhone app.
+**Not yet:** live heart rate from Apple Watch, which needs a watch app that mirrors its session to the phone.
 
 **Moving people across:** the app does not share storage with Safari or the Home Screen version. Existing users move with a backup.
 

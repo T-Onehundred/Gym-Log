@@ -2099,6 +2099,8 @@ input,select,textarea{font-size:16px}
 .nmeta .cv-chip{gap:5px}.cv-chip .ic{width:15px;height:15px;color:var(--acc-x)}
 .cv-hb{display:flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0}.cv-hb .lbl{margin:0}.cv-hb .ic{width:14px;height:14px;color:var(--mute)}
 .cv-wkv{font-size:.8125rem;color:var(--mute)}.cv-wkv b{font:800 1.3rem/1 var(--fh);color:var(--ink)}
+.cv-gm{display:flex;margin-top:10px;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;border-radius:16px;text-align:left;background:linear-gradient(180deg,var(--s3),var(--s2));color:var(--ink);box-shadow:var(--sh-btn)}.cv-gm>.ic{width:24px;height:24px;flex:none;color:var(--acc)}.cv-gm>.ic:last-child{width:16px;height:16px;color:var(--mute)}.cv-gm span{flex:1;min-width:0}.cv-gm b,.cv-gm small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cv-gm small{color:var(--mute);font-size:.85rem}
+#cvToday.cv-new{flex-wrap:wrap}
 #cvToday .pbar{margin:4px 0 6px}#cvToday .pbar+.cv-row{border-top:0}
 .cv-new{display:flex;align-items:center;gap:12px;padding:12px 4px 12px 14px}.cv-new .wlx{align-self:center}
 .cv-hf{margin:0 0 6px}
@@ -2886,7 +2888,7 @@ html.nlogo #ttl svg{opacity:0}
 /* ---------- cardio ---------- */
 .nln{position:relative;margin:0 calc(-1*var(--pad)) 26px;color:#fff}
 .nln .nlsc,.nlv .nlsc{position:absolute;left:0;top:0;width:440px;height:620px;transform:scale(var(--k));transform-origin:0 0;filter:none;touch-action:pan-y;cursor:grab}
-.nln{--ls:.735;--lo:0;padding-top:calc((620px*var(--ls) - 18px + 1px*var(--lo))*var(--k))}
+.nln{--ls:.62;--lo:16;padding-top:calc((620px*var(--ls) - 18px + 1px*var(--lo))*var(--k))}
 .nln .nlsc{left:50%;top:calc((var(--lo)*1px - 8px)*var(--k));margin-left:calc(-220px*var(--k)*var(--ls));transform:scale(calc(var(--k)*var(--ls)));-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .nlsc .wall{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .nlsc .wall .b{position:absolute;inset:0;width:440px;height:620px}
@@ -2939,7 +2941,7 @@ html.nlogo #ttl svg{opacity:0}
 .ntape{position:relative;transition:height .65s cubic-bezier(.3,.9,.3,1);height:calc(312px*var(--k));margin:0 calc(-1*var(--pad)) 4px}.ntape canvas{filter:none;width:calc(440px*var(--k));height:calc(330px*var(--k))}
 /* a short screen: the lane gets smaller, and moves down so the days of the week clear the line above */
 @media(max-height:610px){.nln{--ls:.40!important;--lo:30!important}}
-@media(max-height:760px){.nln{--ls:.48;--lo:24}.nlv{--ls:.41}#v-clive .cv-dial{height:calc(122px*var(--k))}#v-clive .cv-ctr b{font-size:calc(78px*var(--k))}}
+@media(max-height:760px){.nln{--ls:.37;--lo:32}.nlv{--ls:.41}#v-clive .cv-dial{height:calc(122px*var(--k))}#v-clive .cv-ctr b{font-size:calc(78px*var(--k))}}
 #v-clive .cv-mach .cv-st input{background:none;box-shadow:none;font:italic 800 1.9rem/1 var(--fh);text-align:center}#v-clive .cv-mach .stp{border-radius:50%}
 #v-clive .cv-ctl{width:auto;align-self:stretch;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
 .ntape.done{height:calc(14px*var(--k))}.ntape.done canvas{opacity:0}
@@ -8318,7 +8320,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=76,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=77,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9555,8 +9557,8 @@ const APPQ=[
  ["Does this work with Strava?",/\bstrava\b/,"Not directly. You can bring a Strava activity in as a file: on strava.com, open one of your own activities, tap the three dots and choose Export GPX. Then in BothPlates open Cardio, tap Log one you’ve already done, then Import from a watch."],
  ["How do I change my plan?",/\b(change|edit|rebuild|redo|switch) (my |the )?(training |workout |gym )?(plan|programme|program|routine)\b(?!.*(meal|food|calor|kcal))/,"Open Plan and tap Edit this plan. You can change the days, exercises, order, sets, reps and rest, or tap Build a new one to start from blank. To answer the questions again instead, tap your profile button at the top right, then Redo my questions and rebuild my plan. Your past workouts stay in History. For one week only, tell me the days, such as “I can train Mon, Wed and Fri this week”. For one exercise, tap Swap on it during a workout."],
  ["How do I use the plate calculator?",/\bplate calculator\b|\b(which|what) plates\b/,"Open Plates from the Hub, or tap the plates button on a lift during a workout. Type the total weight and pick your bar, and it shows what goes on each side."],
- ["How do I connect my Garmin?",/\b(garmin|polar|suunto|coros|wahoo|fitbit)\b|\b(import|sync|connect|link)\b.*\bwatch\b/,"Open Settings, then Connect your Garmin under Cardio. There are three ways. Live heart rate comes over Bluetooth while you lift or do cardio, in Chrome on Android or a computer. Cardio arrives by itself through Apple Health, in the BothPlates iPhone app only. And a file from connect.garmin.com brings in any workout, with sets, reps and weights for strength. BothPlates can’t read saved workouts straight off the watch. Files from most other watch apps work too."],
- ["How do I see my live heart rate?",/\b(live|connect|show|see|track|monitor|record|pair)\b.*\b(heart ?rate|hr|pulse|bpm)\b(?! zones?)|\b(heart ?rate|hr) (monitor|strap|sensor|broadcast)|\bchest strap\b/,"During a workout, tap the heart at the top left of a lift. In a cardio session, tap Connect heart rate. It works with a Bluetooth chest strap, or a Garmin set to Broadcast Heart Rate. You need Chrome on Android or a computer: no browser on an iPhone can use Bluetooth. Your average, highest and zones are saved with the session."],
+ ["How do I connect my Garmin?",/\b(garmin|polar|suunto|coros|wahoo|fitbit)\b|\b(import|sync|connect|link)\b.*\bwatch\b/,"Tap Connect Garmin on Today or Cardio for live heart rate. For everything else, open Settings, then Connect your Garmin under Cardio. There are three ways. Live heart rate comes over Bluetooth while you lift or do cardio, in Chrome on Android or a computer. Cardio arrives by itself through Apple Health, in the BothPlates iPhone app only. And a file from connect.garmin.com brings in any workout, with sets, reps and weights for strength. BothPlates can’t read saved workouts straight off the watch. Files from most other watch apps work too."],
+ ["How do I see my live heart rate?",/\b(live|connect|show|see|track|monitor|record|pair)\b.*\b(heart ?rate|hr|pulse|bpm)\b(?! zones?)|\b(heart ?rate|hr) (monitor|strap|sensor|broadcast)|\bchest strap\b/,"During a workout, tap the heart at the top left of a lift. In a cardio session, tap Connect heart rate. It works with a Bluetooth chest strap, or a Garmin set to Broadcast Heart Rate. You need Chrome on Android or a computer. On an iPhone, Safari can’t use Bluetooth, but the free browser Bluefy can. Your average, highest and zones are saved with the session."],
  ["How do I set my heart rate zones?",/\b(heart ?rate|hr) zones?\b|\bmax(imum)? heart ?rate\b/,"Open Cardio, then Heart rate zones. Enter your maximum if you know it. Otherwise the app estimates it from your age, and says so."],
  ["How do I log water?",/\b(log|add|track|record)\b.*\bwater\b/,"In Meals, tap +250, +500 or +750 under Water, or Custom for another amount."],
  ["How do I set my daily goals?",/\b(how|where)\b.*\b(set|change|edit|update)\b.*\b(target|goal)s?\b/,"In Meals, tap Edit goals to set water, calories, protein, carbs and fat."],
@@ -9569,7 +9571,7 @@ const STARTER=["What should I do today?","How did my last workout go?","Am I get
 /* the iPhone app is already on the Home Screen */
 if(APP){APPQ.splice(APPQ.findIndex(f=>/Home Screen/.test(f[0])),1);
  APPQ.find(f=>/Apple Watch/.test(f[0]))[2]="Record the workout on your watch as usual. BothPlates reads it from Apple Health, once you’ve allowed that. Look in Cardio for your sessions.";
- for(const f of APPQ)f[2]=f[2].replace(", in Chrome on Android or a computer. Cardio arrives",". Cardio arrives").replace(", in the BothPlates iPhone app only","").replace(" You need Chrome on Android or a computer: no browser on an iPhone can use Bluetooth.","")}
+ for(const f of APPQ)f[2]=f[2].replace(", in Chrome on Android or a computer. Cardio arrives",". Cardio arrives").replace(", in the BothPlates iPhone app only","").replace(" You need Chrome on Android or a computer. On an iPhone, Safari can’t use Bluetooth, but the free browser Bluefy can.","")}
 const QLIB=[...new Set([...STARTER,...APPQ.map(f=>f[0]),...FAQ.map(f=>f[0]),...PG.map(g=>"How do I do "+(/^[aeiou]/i.test(g[0])?"an ":"a ")+g[0].toLowerCase()+"?")])];
 const AL={sirloin:"sirloin( steak)?",rump:"rump( steak)?",fillet:"fillet steak",thigh:"chicken thighs?",turkeymince:"turkey mince",eggwhite:"egg whites?",smokedsalmon:"smoked salmon",porkchop:"pork (loin )?chop",lamb:"lamb( leg steak)?",bakedbeans:"baked beans",greenbean:"green beans?",soyabean:"soya beans?",weet:"weetabix|wheat biscuits?",newpot:"new potatoes",fusilli:"fusilli( pasta)?",white:"long grain rice",whitebread:"white bread",darkchoc:"dark chocolate",skimmilk:"skimmed milk",wholemilk:"whole milk",stem:"tenderstem broccoli|tender stem broccoli|broccolini",pepper:"mixed peppers?|bell peppers?|peppers?",chicken:"chicken breast|chicken",rice:"basmati|white rice|rice",brown:"brown rice",sweet:"sweet potatoes|sweet potato",potato:"potatoes|potato",egg:"eggs?|boiled eggs?",bean:"kidney beans?",lentil:"lentils?",chickpea:"chickpeas?",whitebean:"white beans?|cannellini beans?",pasta:"pasta|spaghetti",greek:"greek (style )?yoghu?rt",yoghurt:"yoghu?rt|yogurt",beef:"beef|mince",peanut:"peanut butter",berry:"strawberr(y|ies)",blue:"blueberr(y|ies)",rasp:"raspberr(y|ies)",bread:"toast|bread",broc:"broccoli",avo:"avocado",soy:"soy(a)? milk",oil:"olive oil",cottage:"cottage cheese",pine:"pineapple",tom:"tinned tomatoes",tomato:"tomato(es)?",almonds:"almonds?",prawns:"shrimp|prawns?",mushroom:"mushrooms?",oats:"oats|porridge",onion:"onions?",carrot:"carrots?",banana:"bananas?",apple:"apples?",orange:"oranges?",peas:"peas",corn:"sweetcorn|corn"};
 const FD=MP.FD;
@@ -10224,7 +10226,7 @@ function gpsWake(){if(run()&&L.gps&&!(APP&&watch!==null)&&(watch===null||now()-L
 function gpsOff(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}}
 /* ---- live heart rate over Bluetooth: a chest strap, or a watch that broadcasts it. One sensor serves cardio and lifting.
    In a browser this page talks to it. In the iPhone app the app does, so it goes on behind a locked screen, and what the page slept through arrives with the time of each reading. ---- */
-const SN={st:"off",name:"",id:"",found:[],why:"",bpm:0,at:0,dev:null,c:null},HRK=pk("gl-heart");
+const SN={st:"off",name:"",id:"",found:[],why:"",bpm:0,at:0,dev:null,c:null,hold:0},HRK=pk("gl-heart");
 const canHR=()=>APP||!!navigator.bluetooth?.requestDevice,bpmNow=()=>SN.bpm&&now()-SN.at<12e3?SN.bpm:0;
 /* One way in for every reading. It goes to the cardio session that is running, or else to the open workout. Readings more than 5 seconds apart leave a gap. */
 let beatTime=0,hrSaved=0;
@@ -10255,9 +10257,12 @@ function sensor(st,name=SN.name,id=SN.id){
  hrDraw();
 }
 let hrTick=0;
-/* With nothing open there is nothing to measure, so the sensor is let go. */
+/* With nothing open there is nothing to measure, so the sensor is let go. One connected before training waits a quarter of an hour for the start.
+   The iPhone app would otherwise be kept awake by it, so there it is let go when the app leaves the screen. */
 const hrOpenSheet=()=>!$("#sheet").classList.contains("hide")&&$("#hrBox");
-function idle(){if(!L&&!D&&!hrOpenSheet()&&SN.st!=="off")unpair()}
+const HRWAIT=15*60e3,stay=()=>{SN.hold=L||D?0:now()+HRWAIT};
+function idle(){if(L||D)SN.hold=0;else if(!hrOpenSheet()&&SN.st!=="off"&&now()>=SN.hold)unpair()}
+document.addEventListener("visibilitychange",()=>{if(APP&&document.hidden){SN.hold=0;idle()}});
 function unpair(){
  if(APP)BPApp.tell("heart.off");
  const {dev,c}=SN;SN.dev=SN.c=null;SN.found=[];if(c)c.removeEventListener("characteristicvaluechanged",onBeat);try{dev?.gatt.disconnect()}catch{}
@@ -10273,7 +10278,7 @@ async function join(dev){
 const rejoin=(dev,i=0)=>setTimeout(()=>{if(SN.dev===dev&&SN.st==="lost")join(dev).catch(()=>rejoin(dev,i+1))},[2,4,8,15,30][Math.min(i,4)]*1000);
 DO.hrPick=async()=>{
  let dev;try{dev=await navigator.bluetooth.requestDevice({filters:[{services:["heart_rate"]}]})}catch(e){if(e.name!=="NotFoundError"){SN.why="web";hrDraw()}return}
- if(SN.dev&&SN.dev!==dev)unpair();SN.dev=dev;sensor("looking",dev.name||"your sensor",dev.id);
+ if(SN.dev&&SN.dev!==dev)unpair();SN.dev=dev;stay();sensor("looking",dev.name||"your sensor",dev.id);
  if(!dev.bpHeard){dev.bpHeard=true;dev.addEventListener("gattserverdisconnected",()=>{if(SN.dev!==dev||SN.st!=="on")return;sensor("lost");rejoin(dev)})}
  try{await join(dev)}catch{if(SN.dev===dev){unpair();SN.why="join";hrDraw()}}
 };
@@ -10292,23 +10297,29 @@ const known1=()=>{const k=ls.get(HRK,null);return k&&typeof k.id==="string"&&typ
 function hrWake(){const k=APP&&SN.st==="off"&&(L||D)?known1():null;if(k)BPApp.call("heart.resume",k).then(r=>{if(r?.problem)SN.why=r.problem;else news(r);hrDraw()},()=>{})}
 async function look(){const r=await BPApp.call("heart.scan").catch(()=>({problem:"none"}));SN.why=r?.problem||"";hrDraw();
  const t=setInterval(()=>{if(hrOpenSheet())return;clearInterval(t);BPApp.tell("heart.still")},1000)}
-DO.hrTake=async b=>{const f=SN.found.find(x=>x.id===b.dataset.id);if(!f)return;const r=await BPApp.call("heart.connect",{id:f.id}).catch(()=>null);if(r?.ok)sensor("looking",f.name||"your sensor",f.id);else look()};
+DO.hrTake=async b=>{const f=SN.found.find(x=>x.id===b.dataset.id);if(!f)return;const r=await BPApp.call("heart.connect",{id:f.id}).catch(()=>null);if(r?.ok){stay();sensor("looking",f.name||"your sensor",f.id)}else look()};
 DO.hrOff=()=>{ls.set(HRK,null);unpair();if(APP)look()};
 /* -- the one sheet for all of it -- */
 const HRWHY={off:"Bluetooth is off. Turn it on in Control Centre, then try again.",denied:"BothPlates isn’t allowed to use Bluetooth. You can change that in Settings.",none:"Bluetooth isn’t available on this device.",join:"Couldn’t connect. Check that it’s broadcasting and close by, then try again.",web:"This browser couldn’t open Bluetooth. Check that it’s on and allowed for this browser."};
+const BLUEFY="https://apps.apple.com/app/id1492822055";
 const HRHOW=`<ol class="cv-steps"><li><b>Garmin watch:</b> hold the middle left button, then choose Watch Settings, Health &amp; Wellness, Wrist Heart Rate, Broadcast Heart Rate, and press START. Menu names differ a little between models.</li><li><b>Chest strap:</b> dampen the pads and put it on.</li></ol>`;
 function hrBox(){
  const on=SN.st!=="off",z=HZ(),bpm=bpmNow(),b=(c,t,k="")=>`<button type="button" class="${k}" data-c="${c}">${t}</button>`,done=`<button type="button" class="red" data-s="close">Done</button>`;
  if(on){
   const n=esc(SN.name),line={on:bpm?z.max&&K.zoneOf(bpm,z)?`Zone ${K.zoneOf(bpm,z)}, ${K.ZONES[K.zoneOf(bpm,z)-1][0].toLowerCase()}${z.est?" (estimated zones)":""}`:z.max?"Below zone 1":"":"Connected. Waiting for a reading.",looking:"Connecting. Keep it close to your phone.",lost:"Lost touch. It comes back by itself when it’s near and broadcasting.",silent:"Connected, but it isn’t sending a heart rate. Check that Broadcast Heart Rate is on."}[SN.st]||"";
-  return `<div class="hr-now${bpm?" live":""}">${ic("cardio")}<b>${bpm||"–"}</b><small>bpm</small></div><p class="hr-st"><b>${n}</b>${line}</p><p class="mut">${L||D?"It’s saved with this session: your average, highest, time in each zone and a line for the whole session.":"Start a workout or cardio and it’s saved with that session."}</p><div class="sb">${b("hrOff","Disconnect")}${done}</div>`;
+  return `<div class="hr-now${bpm?" live":""}">${ic("cardio")}<b>${bpm||"–"}</b><small>bpm</small></div><p class="hr-st"><b>${n}</b>${line}</p><p class="mut">${L||D?"It’s saved with this session: your average, highest, time in each zone and a line for the whole session.":"It stays connected for 15 minutes. Start a workout or cardio and it’s saved with that session."}</p><div class="sb">${b("hrOff","Disconnect")}${done}</div>`;
  }
  const why=SN.why?`<p class="note" role="alert">${HRWHY[SN.why]||HRWHY.none}</p>`:"",guide=`<button type="button" class="cv-lk" data-c="garmin">More about Garmin</button>`;
- if(!canHR())return `<p class="mut">This browser can’t use Bluetooth, and no browser on an iPhone can. The BothPlates iPhone app will be able to. Chrome on Android phones and computers already can.</p>${guide}<div class="sb">${done}</div>`;
+ if(!canHR())return nDevice.ios?`<p class="mut">Safari and Chrome on an iPhone can’t use Bluetooth. Until the BothPlates iPhone app is out, a free browser called Bluefy can. It’s made by another company, PNN Soft.</p><ol class="cv-steps"><li>Get Bluefy and allow it to use Bluetooth.</li><li>Copy the BothPlates link here and open it in Bluefy.</li><li>Tap <b>Connect Garmin</b> there and pick your watch.</li></ol><p class="mut">Bluefy keeps its own separate log. To bring yours, use Back up in Settings here, then restore it there. Keep the screen on while you train.</p>${guide}<div class="sb">${b("hrLink","Copy link")}<a class="red" style="text-decoration:none" href="${BLUEFY}" target="_blank" rel="noopener">Get Bluefy</a></div>`:`<p class="mut">This browser can’t use Bluetooth. Chrome can, on Android phones and computers.</p>${guide}<div class="sb">${done}</div>`;
  if(!APP)return HRHOW+why+guide+`<div class="sb"><button type="button" data-s="close">Not now</button>${b("hrPick","Connect","red")}</div>`;
  const list=SN.found.map(f=>`<button type="button" class="pref-row" data-c="hrTake" data-id="${esc(f.id)}">${ic("strap")}<span class="pref-name">${esc(f.name||"Heart rate sensor")}</span>${ic("right")}</button>`).join("");
  return HRHOW+(why||`<div class="pref-group card">${list||`<p class="hr-look" role="status">Looking for sensors nearby…</p>`}</div>`)+guide+`<div class="sb"><button type="button" data-s="close">Not now</button>${SN.why==="denied"?b("hrSet","Open Settings","red"):SN.why?b("hrTry","Try again","red"):""}</div>`;
 }
+DO.hrLink=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);toast("Copied. Paste it in Bluefy")}catch{toast("Couldn’t copy. Type the address into Bluefy")}};
+/* The one button for a Garmin, on Today and Cardio. The browser's own list of watches opens on the first tap, with the steps behind it for anyone who closes it. */
+const gmText=()=>({on:[bpmNow()?bpmNow()+" bpm":"Connected",SN.name],looking:["Connecting…",SN.name],lost:["Lost touch. Coming back",SN.name],silent:["No heart rate yet",SN.name]})[SN.st]||["Connect Garmin","Live heart rate over Bluetooth"];
+const gmRow=()=>{const [a,z]=gmText();return `<button type="button" class="cv-gm" data-c="gmGo" data-st="${SN.st}">${ic("watch")}<span><b>${esc(a)}</b><small>${esc(z)}</small></span>${ic("right")}</button>`};
+DO.gmGo=()=>{const pick=!APP&&canHR()&&SN.st==="off";DO.heart();if(pick)DO.hrPick()};
 DO.hrSet=()=>BPApp.tell("settings");DO.hrTry=()=>{SN.why="";look()};
 DO.heart=()=>{SN.why="";sheet(`<h3>Live heart rate</h3><div id="hrBox"></div>`);hrDraw();if(APP&&SN.st==="off")look()};
 /* Every place that shows it. The sheet is only drawn again when something but the number changed, so a button is never pulled from under a finger. */
@@ -10316,6 +10327,7 @@ function hrDraw(){
  const bpm=bpmNow(),z=bpm?K.zoneOf(bpm,HZ()):0,box=$("#hrBox"),t=bpm?String(bpm):SN.st==="off"?"":"–";
  if(box){const k=[SN.st,SN.name,SN.why,!!bpm,z,SN.found.map(f=>f.id+f.name).join()].join("|");if(box.dataset.k!==k){box.dataset.k=k;box.innerHTML=hrBox()}else if(bpm&&box.querySelector(".hr-now b"))box.querySelector(".hr-now b").textContent=t}
  for(const e of document.querySelectorAll(".nx-hr")){const b=e.querySelector("b");if(b.textContent!==t)b.textContent=t;e.dataset.z=z;e.dataset.st=SN.st;e.setAttribute("aria-label",bpm?`Heart rate ${bpm} beats per minute`:SN.st==="off"?"Connect heart rate":"Heart rate, waiting for "+SN.name)}
+ for(const e of document.querySelectorAll(".cv-gm")){const [a,z]=gmText(),b=e.querySelector("b"),m=e.querySelector("small");e.dataset.st=SN.st;if(b.textContent!==a)b.textContent=a;if(m.textContent!==z)m.textContent=z}
  if(view==="clive"&&L?.segs.length)paintHR();
 }
 const hrChip=(off=true)=>canHR()&&(off||SN.st!=="off")?`<button type="button" class="nx-hr" data-c="heart" data-st="${SN.st}" aria-label="Heart rate">${ic("cardio")}<b>${bpmNow()||(SN.st==="off"?"":"–")}</b></button>`:"";
@@ -11172,12 +11184,12 @@ function home(){
  if(prefs.cardioWork)P.forEach((d,k)=>{const x=sameDayKey(d);if(!x)return;const ul=document.querySelector(`#today-day-${k} ul`),li=i=>`<li class="cv-li"><span>${esc(A(i.act).n)}</span><b>${esc(targetText(i))}</b></li>`;ul?.insertAdjacentHTML("afterbegin",x.warm.map(li).join(""));ul?.insertAdjacentHTML("beforeend",x.post.map(li).join(""));
   if(k===(P[ST.next]?ST.next:0)){const m=[...x.warm,...x.post].reduce((n,i)=>n+K.itemSecs(i),0);$("#nMeta").insertAdjacentHTML("beforeend",`<span class="cv-chip">${ic("cardio")}${m?K.mins(m):"Cardio"}</span>`)}});
  el.hidden=!used()&&CS.seen;if(el.hidden)return;
- if(!used()){el.classList.add("cv-new");el.innerHTML=`<span class="cv-i">${ic("cardio")}</span><button type="button" class="cv-tx" data-c="open"><b>Cardio is here</b><small>Runs, rides, rows and intervals, next to your lifting.</small></button><button type="button" class="wlx" data-c="notNow" aria-label="Hide the cardio card">${ic("x")}</button>`;return}
+ if(!used()){el.classList.add("cv-new");el.innerHTML=`<span class="cv-i">${ic("cardio")}</span><button type="button" class="cv-tx" data-c="open"><b>Cardio is here</b><small>Runs, rides, rows and intervals, next to your lifting.</small></button><button type="button" class="wlx" data-c="notNow" aria-label="Hide the cardio card">${ic("x")}</button>${gmRow()}`;return}
  const due=K.matchDue(K.dueOn(CS,now()),C,now(),CS),W=weekView(),g=W.g,done=C.filter(s=>K.iso(s.ts)===K.iso(now())&&!due.some(x=>x.done?.id===s.id)),next=!due.length?upcoming():null,quick=recentActs()[0];
  const [v,of,unit]=g?goalText(g,W.v):[K.mins(W.t.secs),"",""];
  el.classList.remove("cv-new");
  el.innerHTML=`<div class="cv-h"><button type="button" class="cv-hb" data-c="open"><span class="lbl">Cardio</span>${ic("right")}</button><span class="cv-wkv">${g?`<b>${v}</b> ${of} ${unit}`:W.t.n?`<b>${v}</b> this week`:""}</span></div>${g?`<div class="pbar"><i style="width:${Math.round(100*W.f)}%"></i></div>`:""}
- ${due.map(dueRow).join("")}${done.slice(0,2).map(sessRow).join("")}${due.length||done.length?"":`<div class="cv-row">${tile(next?next.x[0].act:quick||"run")}<span class="cv-tx"><b>${next?esc(titleOf(next.x[0])):"Nothing planned today"}</b><small>${next?DL[(next.d.getDay()+6)%7]+" · "+esc(itemLine(next.x[0])):quick?"Last time: "+esc(lastLine(quick)):"Start whenever you like"}</small></span><button type="button" class="cv-go ghost" data-c="${quick?"setup":"lib"}" data-id="${esc(quick||"")}">${quick?esc(A(quick).sh):"Start"}</button></div>`}`;
+ ${due.map(dueRow).join("")}${done.slice(0,2).map(sessRow).join("")}${due.length||done.length?"":`<div class="cv-row">${tile(next?next.x[0].act:quick||"run")}<span class="cv-tx"><b>${next?esc(titleOf(next.x[0])):"Nothing planned today"}</b><small>${next?DL[(next.d.getDay()+6)%7]+" · "+esc(itemLine(next.x[0])):quick?"Last time: "+esc(lastLine(quick)):"Start whenever you like"}</small></span><button type="button" class="cv-go ghost" data-c="${quick?"setup":"lib"}" data-id="${esc(quick||"")}">${quick?esc(A(quick).sh):"Start"}</button></div>`}${gmRow()}`;
 }
 DO.notNow=()=>{if(set({seen:true}))renderHome()};
 DO.open=()=>{closeSheet();show("cardio");$("#v-cardio").scrollTop=0};
@@ -11221,7 +11233,7 @@ DO.csv=()=>{try{const u=URL.createObjectURL(new Blob(["\ufeff"+K.csv(C)],{type:"
 DO.garmin=()=>{
  const tag=(on,t)=>`<em class="cv-st2${on?" on":""}">${t}</em>`,part=(h,on,t,body)=>`<section class="gm-s"><div><h4>${h}</h4>${tag(on,t)}</div>${body}</section>`,btn=(c,i,t)=>`<button type="button" class="tb" data-c="${c}">${ic(i)}${t}</button>`;
  sheet(`<h3>Connect your Garmin</h3><p class="mut">There are three ways, and each brings something different. BothPlates keeps all of it on your phone.</p>
- ${part("Live heart rate",canHR(),canHR()?"Ready":APP?"Not yet":"Not in this browser",`<p>Your watch sends its reading over Bluetooth while you lift or do cardio, and BothPlates saves it with the session.</p><p class="mut">On the watch, hold the middle left button, then Watch Settings, Health &amp; Wellness, Wrist Heart Rate, Broadcast Heart Rate, and press START. To have it on every time, turn on Broadcast Heart Rate in the settings of the watch’s own Strength activity. It uses more battery.</p>${canHR()?btn("heart","strap","Connect heart rate"):`<p class="mut">No browser on an iPhone can use Bluetooth. The BothPlates iPhone app will. Chrome on Android phones and computers can now.</p>`}`)}
+ ${part("Live heart rate",canHR(),canHR()?"Ready":APP?"Not yet":"Not in this browser",`<p>Your watch sends its reading over Bluetooth while you lift or do cardio, and BothPlates saves it with the session.</p><p class="mut">On the watch, hold the middle left button, then Watch Settings, Health &amp; Wellness, Wrist Heart Rate, Broadcast Heart Rate, and press START. To have it on every time, turn on Broadcast Heart Rate in the settings of the watch’s own Strength activity. It uses more battery.</p>${canHR()?btn("heart","strap","Connect heart rate"):`<p class="mut">${nDevice.ios?"Safari and Chrome on an iPhone can’t use Bluetooth. The BothPlates iPhone app will. Until then, a free browser called Bluefy can.":"This browser can’t use Bluetooth. Chrome can, on Android phones and computers."}</p>${btn("heart","strap","Show me how")}`}`)}
  ${part("Cardio, by itself",APP,APP?"Ready":"iPhone app",`<p>${APP?"":"In the BothPlates iPhone app, "}Garmin Connect passes runs, rides and swims to Apple Health, and BothPlates picks them up from there.</p><p class="mut">In Garmin Connect: More, Settings, Connected Apps (Partner Apps on some phones), Apple Health. It starts from the day you turn it on, and Garmin leaves out the route and the splits.</p>${APP?btn("health","cardio","Apple Health settings"):""}`)}
  ${part("Everything, from a file",true,"Ready",`<p>The full workout: splits, heart rate zones${mapping()?", your route":""}, and for strength every set with its reps and weight.</p><p class="mut">On connect.garmin.com, open the activity, tap the gear and choose Export File. If you logged the same workout here, your sets stay and only the heart rate is added.</p>${btn("importHelp","watch","Import a file")}`)}
  ${part("What doesn’t sync",false,"Not possible",`<ul><li>Saved workouts straight off the watch. Garmin only opens that to approved businesses.</li><li>Your plan from here to the watch.</li><li>Sleep, steps, stress and Body Battery.</li><li>Live heart rate from some older or simpler models. They broadcast over ANT+, which phones can’t hear, or not at all.</li></ul>`)}
@@ -11229,7 +11241,7 @@ DO.garmin=()=>{
 };
 DO.health=()=>{
  const row=(i,n,s,t)=>`<div class="cv-row">${`<span class="cv-i">${ic(i)}</span>`}<span class="cv-tx"><b>${n}</b><small>${t}</small></span><em class="cv-st2${s?" on":""}">${s?"Ready":"Not yet"}</em></div>`;
- sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,APP?"For outdoor sessions, even with your phone locked.":"For outdoor sessions, while the screen is on.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Connect your Garmin</b><small>What syncs, how to set it up, and what doesn’t.</small></span><button type="button" class="cv-go ghost" data-c="garmin">Open</button></div><div class="cv-row"><span class="cv-i">${ic("down")}</span><span class="cv-tx"><b>Files from any watch</b><small>Cardio with splits and zones. Strength with sets, reps and weights.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${canHR()?`<div class="cv-row"><span class="cv-i">${ic("strap")}</span><span class="cv-tx"><b>Live heart rate</b><small>A chest strap, or a watch that broadcasts it, for lifting and cardio.</small></span><button type="button" class="cv-go ghost" data-c="heart" aria-label="Live heart rate">${SN.st==="off"?"Set up":"Open"}</button></div>`:row("strap","Live heart rate",false,"This browser can’t use Bluetooth. Chrome on Android and computers can, and so will the BothPlates iPhone app.")}${APP?HK.rows():row("cardio","Apple Health and Apple Watch",false,"A web app can’t read Apple Health or an Apple Watch. The BothPlates iPhone app will. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+ sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,APP?"For outdoor sessions, even with your phone locked.":"For outdoor sessions, while the screen is on.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Connect your Garmin</b><small>What syncs, how to set it up, and what doesn’t.</small></span><button type="button" class="cv-go ghost" data-c="garmin">Open</button></div><div class="cv-row"><span class="cv-i">${ic("down")}</span><span class="cv-tx"><b>Files from any watch</b><small>Cardio with splits and zones. Strength with sets, reps and weights.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${canHR()?`<div class="cv-row"><span class="cv-i">${ic("strap")}</span><span class="cv-tx"><b>Live heart rate</b><small>A chest strap, or a watch that broadcasts it, for lifting and cardio.</small></span><button type="button" class="cv-go ghost" data-c="heart" aria-label="Live heart rate">${SN.st==="off"?"Set up":"Open"}</button></div>`:row("strap","Live heart rate",false,"This browser can’t use Bluetooth. Tap Connect Garmin on Today to see what can.")}${APP?HK.rows():row("cardio","Apple Health and Apple Watch",false,"A web app can’t read Apple Health or an Apple Watch. The BothPlates iPhone app will. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
 };
 
 /* ---- Apple Health. Nothing on the web can open it, so this stays shut until the iPhone app hands over workouts or heart rate (docs/cardio.md).
@@ -11300,7 +11312,7 @@ document.addEventListener("click",ev=>{
  (own&&!inSheet("*")?back&&back():here())?.focus({preventScroll:true});
 });
 const everything=()=>{const ids=new Set(S.map(s=>s.id));return [...S,...C.filter(s=>!ids.has(s.sid))]};
-return {everything,placeOf,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,liveMap,hasLiveMap:()=>!!L?.gps&&mapping(),LIVEMAP,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,lifted,hrChip,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
+return {everything,placeOf,gmRow,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,liveMap,hasLiveMap:()=>!!L?.gps&&mapping(),LIVEMAP,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,lifted,hrChip,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
  count:()=>C.length,busy:()=>run()||counting>0,pack:()=>({CX:C,CS}),
  /* Restores a backup: sessions this phone doesn't have, and any settings it hasn't set. Returns how many sessions were added, or -1 when
     there was no room for them. */
@@ -12581,7 +12593,7 @@ function nLaneHTML(){
  <div class="nlb0">${live?`<h1 class="ext">${esc(live.n)}</h1><p class="nll">Your session is still open.</p><button type="button" class="go nslab" data-c="live">Back to your session</button>`:`
   <div class="nlac"><button type="button" data-la="-1" aria-label="Machine before">${ic("left")}</button><h1 class="ext" aria-live="polite"></h1><button type="button" data-la="1" aria-label="Next machine">${ic("right")}</button></div>
   <div class="nlm" role="group" aria-label="Target">${[["open","Open"],["time","Time"],["dist","Distance"],["iv","Intervals"]].map(([k,t])=>`<button type="button" data-lm="${k}">${t}</button>`).join("")}</div>
-  <div class="nls"></div><button type="button" class="go nslab" data-lgo></button><p class="nll"></p><button type="button" class="nlx" data-lx>All activities and settings</button>`}</div></section>`}
+  <div class="nls"></div><button type="button" class="go nslab" data-lgo></button><p class="nll"></p>${CV.gmRow()}<button type="button" class="nlx" data-lx>All activities and settings</button>`}</div></section>`}
 function nLnSay(first){
  const box=document.getElementById("nLn");if(!box||CV.n.L)return;const acts=nLnActs(),id=nLn.act=acts[nLn.i=(nLn.i+acts.length)%acts.length],a=CV.n.A(id),D=a.m.includes("dist"),met=["500","100"].includes(a.pace);if(nLn.mode==="dist"&&!D)nLn.mode="open";if(first||nLn.sid!==id){nLn.sid=id;nLn.spd=nLn.sp?.[id]??nLnSpd(id);nLn.dist=met?2000:a.fam==="ride"?20000:5000}
  const q=s=>box.querySelector(s);const h=q("h1"),nm=a.n.replace("Treadmill running","Treadmill").replace("Stationary cycling","Bike").replace("Rowing machine","Rower");h.textContent=nm;h.style.fontSize=(Math.min(62,Math.floor(290/(.455*Math.max(4,nm.length))))*nK).toFixed(1)+"px";q(".nll").textContent=nLastOf(id);box.querySelectorAll("[data-lm]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.lm===nLn.mode);b.hidden=b.dataset.lm==="dist"&&!D});
@@ -12670,7 +12682,8 @@ const HOMEWARD=(()=>{
  addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;if(view==="setup"&&stp===0&&document.activeElement?.tagName!=="INPUT"&&!A?.name)renderSetup()});
  addEventListener("appinstalled",()=>{ask=null;if(view==="settings")renderSettings()});
  /* safari, another iPhone browser, a page inside someone else's app, or an Android phone that offers to install */
- const way=()=>nDevice.home||!canUpdate?"":nDevice.ios?/FBAN|FBAV|FB_IAB|Instagram|Snapchat|musical_ly|BytedanceWebview|TikTok|Twitter|LinkedInApp|Pinterest|MicroMessenger|Line\//.test(UA)||!/Safari\//.test(UA)?"inapp":/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|Brave|GSA\//.test(UA)?"other":"safari":ask?"android":"";
+ /* A browser with Bluetooth on an iPhone was chosen for the heart rate, so nobody is sent back to Safari from it. */
+ const way=()=>nDevice.home||!canUpdate||nDevice.ios&&navigator.bluetooth?"":nDevice.ios?/FBAN|FBAV|FB_IAB|Instagram|Snapchat|musical_ly|BytedanceWebview|TikTok|Twitter|LinkedInApp|Pinterest|MicroMessenger|Line\//.test(UA)||!/Safari\//.test(UA)?"inapp":/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|Brave|GSA\//.test(UA)?"other":"safari":ask?"android":"";
  const step=(k,b,s)=>`<li><span class="k">${k}</span><span><b>${b}</b>${s?`<small>${s}</small>`:""}</span></li>`;
  const last=()=>step(app(),"Tap Add, then open it from there","You can close this page after that.");
  const steps=(w=way())=>`<ol class="hw">${w==="inapp"?step(ic("dots"),"Tap the menu","Three dots, or a Share or Safari button.")+step(ic("compass"),"Tap Open in Safari","It might say Open in browser."):
