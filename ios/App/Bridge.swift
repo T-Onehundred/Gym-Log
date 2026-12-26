@@ -8,6 +8,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     weak var web: WKWebView?
     private weak var host: UIViewController?
     private let track = Track()
+    private let heart = Heart()
     private let sharing = Sharing()
     private let vault = Vault()
 
@@ -15,6 +16,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         self.host = host
         super.init()
         track.onPoints = { [weak self] points in self?.send(points) }
+        heart.onNews = { [weak self] news in self?.send(news) }
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping @MainActor (Any?, String?) -> Void) {
@@ -33,6 +35,16 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "gps.once": return await track.once()
         #if DEBUG
         case "gps.witness": return ["metres": track.witness.metres]
+        #endif
+        case "heart.scan": return await heart.scan()
+        case "heart.still": heart.stopScan()
+        case "heart.connect": return ["ok": heart.connect(data["id"] as? String ?? "")]
+        case "heart.resume": return await heart.resume(data["id"] as? String ?? "", data["name"] as? String ?? "")
+        case "heart.off": heart.off()
+        case "heart.status": return heart.status()
+        case "heart.take": return heart.status().merging(["beats": heart.take()]) { a, _ in a }
+        #if DEBUG
+        case "heart.pretend": heart.pretend((data["bytes"] as? [NSNumber] ?? []).map(\.uint8Value))
         #endif
         case "haptic": Taps.shared.play((data["p"] as? [NSNumber] ?? []).map(\.doubleValue))
         case "awake": UIApplication.shared.isIdleTimerDisabled = data["on"] as? Bool ?? false
@@ -67,6 +79,14 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         guard UIApplication.shared.applicationState == .active, let web else { return }
         web.callAsyncJavaScript("window.BPApp&&BPApp.hand(points,false)", arguments: ["points": points], in: nil, in: .page) { [weak self] result in
             if case .success = result { self?.track.taken(upTo: points.last?[0] ?? 0) }
+        }
+    }
+
+    /// Heartbeats follow the same rule. What the page missed about the sensor itself, it asks for when it wakes.
+    private func send(_ news: [String: Any]) {
+        guard UIApplication.shared.applicationState == .active, let web else { return }
+        web.callAsyncJavaScript("window.BPApp&&BPApp.hear(news)", arguments: ["news": news], in: nil, in: .page) { [weak self] result in
+            if case .success = result, let last = (news["beats"] as? [[Double]])?.last { self?.heart.taken(upTo: last[0]) }
         }
     }
 }

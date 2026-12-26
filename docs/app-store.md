@@ -45,7 +45,8 @@
     • GPS distance, pace and routes that keep going with your phone locked
     • Intervals, targets and training plans
     • Cardio from Apple Watch through Apple Health
-    • Garmin and other watch files
+    • Live heart rate from a chest strap, or a Garmin set to broadcast it, while you lift or do cardio
+    • Garmin and other watch files, with sets, reps and weights for strength
 
     EAT
     • Plan a week of meals around foods you like
@@ -113,3 +114,16 @@ Joe picked these ten, in this order. Apple takes ten at most. `node tools/store/
 - [ ] Restore a backup from the website version.
 - [ ] Report an issue arrives with its screenshot.
 - [ ] Low Power Mode, large text, reduced motion.
+
+## Bluetooth in the background
+
+The app asks for the `bluetooth-central` background mode. If the reviewer asks why, or to fill in the review notes:
+
+    The app reads live heart rate from a standard Bluetooth heart rate sensor (service 0x180D), such as a chest strap or a watch set to broadcast heart rate, during a workout the person has started. The background mode keeps readings coming while the phone is locked between sets or during a run. Connect it from a lift (the heart at the top left) or from Settings, Cardio, Health and devices. The sensor is let go when the workout ends.
+
+**Check on a real iPhone before release.** The simulator has no Bluetooth, so none of this can be tested without a phone and a sensor:
+
+1. Connect a Garmin set to Broadcast Heart Rate, and a chest strap.
+2. Lock the phone for ten minutes mid-workout. The line on the finish screen should have no gap.
+3. Walk out of range and back. It should pick up by itself.
+4. Start a second workout. It should connect without asking.
