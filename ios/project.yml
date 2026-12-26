@@ -52,7 +52,7 @@ targets:
         NSLocationWhenInUseUsageDescription: Measures your distance, pace and route on outdoor sessions, including while your phone is locked. It stays on your phone.
         NSLocationTemporaryUsageDescriptionDictionary:
           Route: Distance and pace need your exact position while you’re moving.
-        NSCameraUsageDescription: Takes progress photos and films 360 scans. They stay on your phone.
+        NSCameraUsageDescription: Takes progress photos, films 360 scans and reads food barcodes. The pictures stay on your phone.
         NSMicrophoneUsageDescription: Your iPhone records sound when you film a video for a 360 scan. BothPlates keeps only the pictures.
         NSPhotoLibraryAddUsageDescription: Saves your share cards to your photos.
         NSHealthShareUsageDescription: Brings your cardio from Apple Watch and other apps into your log, with distance, calories and heart rate.
@@ -73,7 +73,7 @@ targets:
           rm -rf "$TO/web"; mkdir -p "$TO/web/night"
           cp "$FROM/index.html" "$FROM/manifest.webmanifest" "$FROM"/icon-*.png "$TO/web/"
           rm -f "$TO/web/icon-1024.png"
-          for d in fonts cards guides-ice medals night-ice; do cp -R "$FROM/$d" "$TO/web/$d"; done
+          for d in fonts cards guides-ice medals night-ice food; do cp -R "$FROM/$d" "$TO/web/$d"; done
           cp "$FROM"/night/lamp-o*.webp "$TO/web/night/"
           if [ "$CONFIGURATION" = "Debug" ]; then cp "$SRCROOT/Tests/sample.js" "$TO/sample.js"; fi
   BothPlatesLive:
