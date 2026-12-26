@@ -10919,7 +10919,7 @@ const inWorkout=sid=>C.filter(s=>s.sid===sid).sort((a,b)=>a.ts-b.ts);
 let doneSid="";
 function workoutCard(sid){doneSid=sid;const l=inWorkout(sid);return (l.length?`<div class="card cv-card cv-inw"><div class="cv-h"><h2>Cardio</h2><span class="mealLabel">${K.mins(sum(l).secs)}</span></div>${l.map(sessRow).join("")}</div>`:"")+heartCard(S.find(s=>s.id===sid))}
 const linkedText=sid=>{const l=inWorkout(sid);return l.length?` · ${K.mins(sum(l).secs)} cardio`:""};
-const linkedLines=sid=>{const s=S.find(x=>x.id===sid);return inWorkout(sid).map(s=>`<p><b>${esc(s.n)}</b> ${esc(bits(s).join(", "))}</p>`).join("")+(s?.hr?`<p><b>Heart rate</b> ${[s.hr.avg&&"average "+s.hr.avg,s.hr.max&&"highest "+s.hr.max].filter(Boolean).join(", ")} bpm</p>${heartLine(s.trace)}`:"")};
+const linkedLines=sid=>{const s=S.find(x=>x.id===sid);return inWorkout(sid).map(s=>`<p><b>${esc(s.n)}</b> ${esc(bits(s).join(", "))}</p>`).join("")+(s?.hr?`<p><b>Heart rate</b> ${[s.hr.avg&&"average "+s.hr.avg,s.hr.max&&"highest "+s.hr.max].filter(Boolean).join(", ")} bpm</p>${heartLine(s.trace)}`:"")+(+s?.kcal>0?`<p><b>Active calories</b> ${Math.round(+s.kcal)} kcal, from your watch</p>`:"")};
 
 /* ---- the Plan tab: cardio on lifting days, the training plan and the weekly repeats ---- */
 function planDays(){
