@@ -59,4 +59,6 @@ Meta only lets an app open the story editor if it has an app number from develop
 
 `Tests/Page` runs inside the app against the real page. `Tests/Flow` uses it like a person: it answers the permission questions, starts a run, locks the phone, moves, and expects the distance to be there.
 
+On iOS 18 the simulator hands an app one position and never another, so there the locked run is fed by `App/Feed.swift`, which is in test builds only. The newest iOS uses the simulated GPS. **GPS behind a lock on iOS 18 has to be checked on a real iPhone.**
+
 A simulator can't show: real GPS under trees, the feel of the taps, workouts from a real Apple Watch, Mail, or Instagram. Check those on a phone through TestFlight.

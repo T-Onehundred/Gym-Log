@@ -17,6 +17,9 @@ final class Track: NSObject, CLLocationManagerDelegate {
     /// Counts every position on its own and is never put right by the page, so a test can compare the two.
     private(set) var witness = Ruler()
     #endif
+    #if DEBUG && targetEnvironment(simulator)
+    private let feed = Feed()
+    #endif
     private var unsaved = 0
     private let log = Logger(subsystem: "com.bothplates.app", category: "track")
     private let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("track.json")
@@ -49,6 +52,9 @@ final class Track: NSObject, CLLocationManagerDelegate {
             manager.allowsBackgroundLocationUpdates = true
             manager.showsBackgroundLocationIndicator = true
             manager.startUpdatingLocation()
+            #if DEBUG && targetEnvironment(simulator)
+            if Feed.wanted { log.notice("positions come from Feed"); feed.start { [weak self] in self?.heard($0) } }
+            #endif
             #if DEBUG
             Control.start()
             #endif
@@ -59,6 +65,9 @@ final class Track: NSObject, CLLocationManagerDelegate {
     func stop() {
         on = false
         manager.stopUpdatingLocation()
+        #if DEBUG && targetEnvironment(simulator)
+        feed.stop()
+        #endif
         manager.allowsBackgroundLocationUpdates = false
         waiting = []
         try? FileManager.default.removeItem(at: file)
@@ -95,25 +104,32 @@ final class Track: NSObject, CLLocationManagerDelegate {
 
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         MainActor.assumeIsolated {
-            #if DEBUG
-            log.notice("heard \(locations.count), \(-(locations.last?.timestamp.timeIntervalSinceNow ?? 0)) s old, at \(locations.last?.coordinate.latitude ?? 0)")
+            #if DEBUG && targetEnvironment(simulator)
+            if Feed.wanted, on { return }
             #endif
-            let points = locations.filter { $0.horizontalAccuracy >= 0 && abs($0.timestamp.timeIntervalSinceNow) < 60 }.map {
-                [($0.timestamp.timeIntervalSince1970 * 1000).rounded(), $0.coordinate.latitude, $0.coordinate.longitude, $0.horizontalAccuracy, $0.altitude, $0.verticalAccuracy > 0 ? $0.verticalAccuracy : 99]
-            }
-            if let single, let point = points.last { self.single = nil; single.resume(returning: ["point": point]) }
-            guard on, !points.isEmpty else { return }
-            waiting += points
-            locations.forEach { ruler.add($0) }
-            LiveBoard.shared.distance(ruler.metres)
-            onPoints?(points)
-            #if DEBUG
-            locations.forEach { witness.add($0) }
-            log.notice("\(points.count) in, \(self.waiting.count) waiting, \(self.ruler.metres) m, accuracy \(points.last?[3] ?? -1), app \(UIApplication.shared.applicationState.rawValue)")
-            #endif
-            unsaved += points.count
-            if unsaved >= 30 { unsaved = 0; if let data = try? JSONEncoder().encode(waiting) { try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) } }
+            heard(locations)
         }
+    }
+
+    private func heard(_ locations: [CLLocation]) {
+        #if DEBUG
+        log.notice("heard \(locations.count), \(-(locations.last?.timestamp.timeIntervalSinceNow ?? 0)) s old, at \(locations.last?.coordinate.latitude ?? 0)")
+        #endif
+        let points = locations.filter { $0.horizontalAccuracy >= 0 && abs($0.timestamp.timeIntervalSinceNow) < 60 }.map {
+            [($0.timestamp.timeIntervalSince1970 * 1000).rounded(), $0.coordinate.latitude, $0.coordinate.longitude, $0.horizontalAccuracy, $0.altitude, $0.verticalAccuracy > 0 ? $0.verticalAccuracy : 99]
+        }
+        if let single, let point = points.last { self.single = nil; single.resume(returning: ["point": point]) }
+        guard on, !points.isEmpty else { return }
+        waiting += points
+        locations.forEach { ruler.add($0) }
+        LiveBoard.shared.distance(ruler.metres)
+        onPoints?(points)
+        #if DEBUG
+        locations.forEach { witness.add($0) }
+        log.notice("\(points.count) in, \(self.waiting.count) waiting, \(self.ruler.metres) m, accuracy \(points.last?[3] ?? -1), app \(UIApplication.shared.applicationState.rawValue)")
+        #endif
+        unsaved += points.count
+        if unsaved >= 30 { unsaved = 0; if let data = try? JSONEncoder().encode(waiting) { try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) } }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {

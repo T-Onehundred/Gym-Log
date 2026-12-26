@@ -54,7 +54,11 @@ final class FlowTests: XCTestCase {
         // lock and unlock once, so nothing else is waiting on the Lock Screen when its picture is taken
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")); sleep(2)
         XCUIDevice.shared.press(.home); sleep(2); XCUIDevice.shared.press(.home); sleep(2)
-        open(["-fresh", "-sample", "-skipstart", "-cardio"])
+        // The iOS 18 simulator never passes on a second position, to any app. There the app feeds itself (see Feed.swift): this then proves everything but Apple's own GPS, which needs a real iPhone.
+        var args = ["-fresh", "-sample", "-skipstart", "-cardio"]
+        if #unavailable(iOS 26) { args.append("-feed") }
+        note(args.contains("-feed") ? "iOS 18: MADE-UP positions, not GPS. Check GPS on a real iPhone." : "positions from the simulated GPS", "positions")
+        open(args)
         XCTAssertTrue(button("Start").waitForExistence(timeout: 20))
         tap("Start")
         allow(["Allow While Using App"])
@@ -96,7 +100,7 @@ final class FlowTests: XCTestCase {
         XCTAssertEqual(parts.count, 3, saved.label)
         return parts.count == 3 ? (parts[0], parts[1], parts[2]) : (0, 0, 0)
     }
-    private func note(_ text: String) { let a = XCTAttachment(string: text); a.name = "note"; a.lifetime = .keepAlways; add(a); print("NOTE \(text)") }
+    private func note(_ text: String, _ name: String = "note") { let a = XCTAttachment(string: text); a.name = name; a.lifetime = .keepAlways; add(a); print("NOTE \(text)") }
 
     func test4AppleHealth() {
         open(["-fresh", "-sample", "-skipstart", "-health"])
