@@ -90,7 +90,7 @@ test("every name a watch can bring is a plain one, and no variation is listed tw
 });
 function log({S = [], room = true} = {}) {
   const ctx = {S, D: null, P: [{id: "a", n: "A", b: [[["bench", "Flat barbell bench press"], ["row", "Machine row"]]]}], E: {bench: {n: "Flat barbell bench press"}, row: {n: "Machine row"}}, altsOf: i => i === "row" ? ["T-bar row", "Seated cable row"] : [], altId: (i, n) => i + "~alt" + (n > 1 ? n : ""), bests: l => { const b = {}; for (const s of l) for (const x of s.log) if (!b[x.ex] || x.w > b[x.ex].v) b[x.ex] = {v: x.w}; return b; }, moved: () => false, cleanSessions: x => x, pk: k => k, ls: {get: () => null, set: () => room}, dstr: () => "2026-12-20", toast() {}};
-  vm.createContext(ctx); vm.runInContext("var S=this.S;" + cut("const LOGIN=(()=>{", "\n/* ====") + ";this.LOGIN=LOGIN", ctx); return ctx;
+  vm.createContext(ctx); vm.runInContext("var S=this.S,OWN=[{id:\"own-a\",n:\"Zercher squat\"}];" + cut("const LOGIN=(()=>{", "\n/* ====") + ";this.LOGIN=LOGIN", ctx); return ctx;
 }
 const file = {start: T0, ts: T0 + 1800e3, secs: 1800, sets: [{n: "Flat barbell bench press", w: 60, r: 8}, {n: "Seated cable row", w: 50, r: 10}, {n: "Sumo deadlift", w: 100, r: 5}, {n: "", w: 5, r: 5}]}, lifts = file.sets.map(s => ({from: s.n, to: s.n || "-"}));
 test("imported sets join the lift they belong to: in the plan, a swap, lifted before, or new", () => {

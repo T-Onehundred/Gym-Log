@@ -46,7 +46,7 @@ test("the last breakfast is named by its weekday only inside a week", () => {
   assert.equal(ctx.f("2026-12-24"), "Thursday"); assert.equal(ctx.f("2026-12-19"), "Saturday"); assert.equal(ctx.f("2026-12-18"), "18 December"); assert.equal(ctx.f("2026-11-20"), "20 November"); assert.equal(ctx.f("2025-12-24"), "24 December 2025");
 });
 function medals({S = [], C = [], PH = [], scans = [], got = {}} = {}) {
-  const nMed = {got, struck: {}}, saved = [], ctx = {S, P: [{id: "a"}, {id: "b"}], PH, ST: {pt: 155}, CV: {n: {C}}, nScanDates: scans, nMed, nMedK: "m", ls: {set: (k, v) => saved.push(JSON.parse(JSON.stringify(v)))}, Date, milestones: () => ctx.list, list: []};
+  const nMed = {got, struck: {}}, saved = [], ctx = {S, P: [{id: "a"}, {id: "b"}], inPlan: () => true, PH, ST: {pt: 155}, CV: {n: {C}}, nScanDates: scans, nMed, nMedK: "m", ls: {set: (k, v) => saved.push(JSON.parse(JSON.stringify(v)))}, Date, milestones: () => ctx.list, list: []};
   vm.createContext(ctx); vm.runInContext(cut("function nMedKeep(){", "\n/* medals from a backup") + "\n" + cut("function nExtraWhen(", "\nfunction nMedalFacts") + ";Object.assign(this,{nMedKeep,nMedalWhen,nExtraWhen})", ctx); ctx.saved = saved; return ctx;
 }
 test("a distance medal shows the day of the run, not the day the app noticed", () => {
