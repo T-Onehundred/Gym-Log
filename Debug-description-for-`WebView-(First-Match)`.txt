@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.bothplates.app'
+  ↪︎Find: Descendants matching type WebView
+    ↪︎Find: First Match
