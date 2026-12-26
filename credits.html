@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BothPlates credits and licences</title>
+<meta name="description" content="Who made the food tables, maps, fonts and tools inside BothPlates, and the licences they come with.">
+<meta name="theme-color" content="#050606">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<style>
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-500.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-600.woff2);font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;src:url(fonts/barlow-condensed-800-italic.woff2);font-display:swap}
+*{box-sizing:border-box}html{background:#050606;color:#d3dae0;font:500 17px/1.6 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;padding:max(28px,env(safe-area-inset-top)) 22px 72px;background:radial-gradient(900px 420px at 50% -120px,#12315f99,transparent) no-repeat}
+main{max-width:640px;margin:0 auto}.home{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:600 1.05rem/1 Barlow;min-height:44px}.home svg{height:34px;filter:drop-shadow(0 0 7px #4691ff)}
+h1,h2{font:italic 800 clamp(2.6rem,11vw,3.5rem)/.98 "Barlow Condensed",sans-serif;color:#fff;text-transform:uppercase;margin:34px 0 14px;text-wrap:balance}h2{font-size:1.65rem;line-height:1.05;margin:38px 0 8px}
+h3{font:600 1.12rem/1.3 Barlow;color:#fff;margin:20px 0 4px}.lead{font-size:1.18rem;line-height:1.5;color:#fff}p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:20px}li{margin:0 0 8px}li::marker{color:#3ba1ff}b{color:#fff;font-weight:600}
+a{color:#8fdcff;text-underline-offset:3px}a:focus-visible{outline:2px solid #7eedff;outline-offset:3px;border-radius:4px}.foot{margin-top:46px;padding-top:18px;border-top:1px solid #ffffff1f;color:#93a0aa;font-size:.95rem}
+</style>
+</head>
+<body><main>
+<a class="home" href="./"><svg viewBox="0 0 491 532" fill="#7EEDFF" fill-rule="evenodd" aria-hidden="true"><path d="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z"/></svg>BothPlates</a>
+<h1>Credits and licences</h1>
+<!-- The app shows everything between the two marks in Settings, Help, Credits and licences. Change it here and both change. -->
+<!--credits-->
+<p class="lead">BothPlates is built with other people’s work. This is who made it, and the licence each part comes with.</p>
+<h2>Food</h2>
+<h3>UK food tables</h3>
+<p>The food list and the meal planner use McCance and Widdowson’s <a href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid">Composition of Foods Integrated Dataset 2021</a> (CoFID), from Public Health England. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+<p>We shortened the names, picked the portion sizes and added up plates such as fish and chips from their parts. Public Health England hasn’t checked or approved BothPlates.</p>
+<h3>Barcodes</h3>
+<p>Scanned products come from <a href="https://world.openfoodfacts.org">Open Food Facts</a> and its volunteers. The database is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>, and its contents under the <a href="https://opendatacommons.org/licenses/dbcl/1-0/">Database Contents Licence</a>.</p>
+<h3>Pack labels</h3>
+<p>Tenderstem broccoli and mixed peppers in the meal planner use the figures on Tesco’s own labels. Tesco has no part in BothPlates.</p>
+<h2>Maps and places</h2>
+<h3>Streets</h3>
+<p>Map data is <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>. The map tiles are <a href="https://openmaptiles.org/">© OpenMapTiles</a>, with a design under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and are served by <a href="https://openfreemap.org/">OpenFreeMap</a>. The dark colours are ours.</p>
+<h3>Town names</h3>
+<p>The towns on share cards come from <a href="https://www.geonames.org/">GeoNames</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We kept towns of 10,000 people or more and rounded their positions.</p>
+<h2>The sums</h2>
+<h3>Cardio calories</h3>
+<p>Effort values come from the <a href="https://pacompendium.com/">2024 Adult Compendium of Physical Activities</a> (Herrmann and others, Journal of Sport and Health Science, 2024). Where it lists two values that fit, our middle one sits between them. Speed and slope use the American College of Sports Medicine’s walking and running equations.</p>
+<h3>Targets and heart rate</h3>
+<p>Calorie targets start from the Mifflin-St Jeor equation (1990). Estimated maximum heart rate is from Tanaka and others (2001).</p>
+<h2>Software and fonts</h2>
+<h3>MapLibre GL JS</h3>
+<p>Draws the maps. © MapLibre contributors, with parts © Mapbox and others, under the BSD 3-Clause licence. <a href="map/maplibre-5.24.2/LICENSE.txt">Read the full licence</a></p>
+<h3>ZXing</h3>
+<p>Reads barcodes on your phone, using the <a href="https://github.com/zxing-js/library">zxing-js</a> version cut down to shop barcodes. Apache License 2.0. <a href="food/zxing-LICENSE.txt">Read the full licence</a></p>
+<h3>Barlow and Barlow Condensed</h3>
+<p>The lettering. © 2017 <a href="https://github.com/jpt/barlow">The Barlow Project Authors</a>, under the SIL Open Font License 1.1. <a href="fonts/OFL.txt">Read the full licence</a></p>
+<h2>Made for BothPlates</h2>
+<p>The exercise pictures, the gym, the medals, the icons and the logo are our own.</p>
+<!--/credits-->
+<p class="foot"><a href="privacy.html">Privacy</a> · <a href="support.html">Help and support</a></p>
+</main></body>
+</html>
