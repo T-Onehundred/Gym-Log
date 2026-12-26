@@ -94,13 +94,14 @@ test("a watch file with thousands of unclosed tags is read in moments",async()=>
 test("the page may only load its own files and the map pictures",()=>{
  const code=slice("if(!window.claude&&/^https?:$/","</script>"),policy=(protocol,hostname,claude)=>{const added=[];vm.runInNewContext(code,{window:{claude},location:{protocol,hostname},document:{createElement:()=>({}),head:{append:m=>added.push(m)}}});return added[0]?.content};
  const p=policy("https:","example.github.io");
- assert.match(p,/default-src 'none'/);assert.match(p,/connect-src 'self'(;|$)/);assert.doesNotMatch(p,/unsafe-eval|\*/);
- assert.deepEqual(p.match(/https?:\/\/[^\s;]+/g),["https://tile.openstreetmap.org"]);
+ assert.match(p,/default-src 'none'/);assert.match(p,/connect-src 'self' https:\/\/tiles\.openfreemap\.org;/);assert.doesNotMatch(p,/unsafe-eval|\*/);
+ assert.deepEqual(p.match(/https?:\/\/[^\s;]+/g),["https://tiles.openfreemap.org"]);
  assert.ok(html.indexOf("Content-Security-Policy")<html.indexOf("<script>",html.indexOf("<script>")+1),"set before any other script");
  assert.equal(policy("https:","x.claudeusercontent.com"),undefined);assert.equal(policy("https:","example.com",{}),undefined);assert.equal(policy("file:",""),undefined);
 });
 test("the map server is only asked while route maps are on",()=>{
- const uses=html.split("\n").filter(l=>l.includes("TILES.url("));assert.equal(uses.length,1);assert.match(uses[0],/^ if\(mapping\(\)\)for\(/);
+ assert.equal(html.split("new maplibregl.Map(").length,2,"one place draws maps");const f=html.slice(html.indexOf("async function streets("),html.indexOf("new maplibregl.Map("));assert.match(f,/^async function streets\([^)]*\)\{\n if\(!mapping\(\)\|\|/);
+ assert.equal(html.split("tiles.openfreemap.org").length,3,"the address is only in the policy and in MAPS");assert.ok(!html.includes("tile.openstreetmap.org"));
 });
 test("a backup made on an old iPhone has everything a normal one has",()=>{
  const keys=s=>[...s.matchAll(/(?:^|[,{])\s*(\w+)(?=[:,}])/g)].map(m=>m[1]);

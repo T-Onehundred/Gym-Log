@@ -27,6 +27,13 @@ test("the live map needs GPS and route maps on, and asks for streets only when i
 });
 test("the route stays out of the strip with the buttons on it", () => {
   const R = [{p: [[51.5, -.1], [51.53, -.09], [51.51, -.12]]}];
-  for (const h of [160, 300]) { const f = K.mapFit(R, 360, h, 24, 52); for (const p of R[0].p) { const [x, y] = f.at(p); assert.ok(y >= 75.9 && y <= h - 23.9 && x >= 23.9 && x <= 336.1, [x, y].join()); }
-    assert.ok(Math.min(...f.tiles.map(t => t.top)) <= 0 && Math.max(...f.tiles.map(t => t.top + t.size)) >= h, "the streets still fill the whole map"); }
+  for (const h of [160, 300]) { const f = K.mapFit(R, 360, h, 24, 52); for (const p of R[0].p) { const [x, y] = f.at(p); assert.ok(y >= 75.9 && y <= h - 23.9 && x >= 23.9 && x <= 336.1, [x, y].join()); } }
 });
+test("what draws the maps is in the app and on the website, and its version is in its address", () => {
+  const lib = /lib:"(map\/maplibre-([\d.]+)\/)"/.exec(html), dir = path.join(__dirname, "..", lib[1]);
+  for (const f of ["maplibre-gl-csp.js", "maplibre-gl-csp-worker.js"]) { const js = fs.readFileSync(path.join(dir, f), "utf8"); assert.ok(js.includes(`/v${lib[2]}/LICENSE.txt`) , f); assert.doesNotMatch(js, /sourceMappingURL/); }
+  assert.ok(fs.existsSync(path.join(dir, "LICENSE.txt")));
+  assert.match(fs.readFileSync(path.join(__dirname, "../ios/project.yml"), "utf8"), /for d in [^;]*\bmap\b[^;]*;/);
+  const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8"); assert.match(sw, /k!==MAP\)/); assert.match(sw, /guide\(r,MAP\)/);
+});
+test("the credit the map data asks for is always there", () => { assert.match(html, /openmaptiles\.org/); assert.match(html, /openstreetmap\.org\/copyright/); assert.equal(html.split('<span class="cv-osm" hidden>${MAPS.by}</span>').length, 3); });

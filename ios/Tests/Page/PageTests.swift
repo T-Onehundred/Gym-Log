@@ -46,6 +46,19 @@ final class PageTests: XCTestCase {
         for (name, value) in try XCTUnwrap(have) { XCTAssertEqual(value as? Bool, true, name) }
     }
 
+    /// The streets are drawn by code and a worker from inside the app, with every square fetched by the app itself.
+    func testTheStreetsAreDrawnBehindARoute() async throws {
+        _ = try await js("""
+        const id=CV.n.C.find(s=>localStorage.getItem(Object.keys(localStorage).find(k=>k.endsWith('gl-map-'+s.id))||''))?.id;
+        if(!CV.n.CS.map)CV.n.DO.mapSwitch();CV.n.DO.detail({dataset:{id}});
+        """)
+        try await until("the streets are drawn", 60) { try await self.yes("const b=document.querySelector('#sheetIn .cv-mapb');return !!b?.map&&b.map.areTilesLoaded()&&b.map.queryRenderedFeatures({layers:['minor','mid','main']}).length>5&&!b.querySelector('.cv-osm').hidden") }
+        let tilted = try await yes("return document.querySelector('#sheetIn .cv-mapb').map.getPitch()===55")
+        XCTAssertTrue(tilted)
+        let shot = XCTAttachment(image: try await web.takeSnapshot(configuration: nil)); shot.name = "route map"; shot.lifetime = .keepAlways; add(shot)
+        _ = try await js("CV.n.DO.mapSwitch();document.querySelector('#sheetIn [data-s=close]')?.click()")
+    }
+
     func testNothingOutsideTheAppCanBeLoaded() async throws {
         let blocked = try await yes("return await fetch('https://example.com/').then(()=>false,()=>true)")
         XCTAssertTrue(blocked)

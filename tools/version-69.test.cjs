@@ -41,7 +41,7 @@ test("every activity that can come in from Health can go out as the same thing",
 /* ---------- the web stays as it was ---------- */
 test("on the web the app's parts are off", () => {
   assert.match(html, /const APP=!!window\.BPApp;/); assert.match(html, /function board\(\)\{if\(!APP\)return;/); assert.match(html, /function storyTo\(copy,get\)\{\n if\(!APP\|\|!BPApp\.instagram\)return;/);
-  assert.match(html, /const TILES=\{url:t=>`\$\{APP\?"tiles":"https:\/\/tile\.openstreetmap\.org"\}/); const h = health({app: false, saved: {in: true, out: true}}); h.ctx.commitDraft(); assert.deepEqual(h.sent, []);
+  assert.match(html, /transformRequest:url=>\(\{url:APP\?url\.replace\(MAPS\.from,/); const h = health({app: false, saved: {in: true, out: true}}); h.ctx.commitDraft(); assert.deepEqual(h.sent, []);
 });
 
 /* ---------- Shim.js ---------- */

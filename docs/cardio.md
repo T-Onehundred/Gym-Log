@@ -77,7 +77,7 @@ Distance, climb and heart rate are also noted once a minute, and at the moment a
 
 After an outdoor GPS session, the summary shows the route on a street map with the start, the finish and a marker at each kilometre or mile. The same map is in the session's details, with distance, time, pace and climb under it. Activity files from a watch bring their route too.
 
-**During a session** the map takes the moving figure's place on the live screen and draws the route so far (`liveMap`). It works from the positions the distance is already made of, so it uses no extra GPS. The view only moves when the person nears an edge, which keeps requests to the map server few. **Hide map** brings the figure back. Until the first position it says Finding GPS.
+**During a session** the map takes the moving figure's place on the live screen and draws the route so far (`liveMap`). It works from the positions the distance is already made of, so it uses no extra GPS. The view only moves when the person nears an edge, so the map stays easy to read at a glance. **Hide map** brings the figure back. Until the first position it says Finding GPS.
 
 **Labels.** `tagSpot` puts the Start and Finish names wherever they cover the least of the distance markers, each other and the map credit.
 
@@ -87,7 +87,9 @@ After an outdoor GPS session, the summary shows the route on a street map with t
 
 **What the line shows.** Only positions that counted towards the distance. A dashed line joins the ends of a pause or a stretch with no GPS signal. If a session is cut short before saving, the map is cut at the same point. Sessions from before this feature have no map, because their routes were never kept.
 
-**The streets** are pictures from [OpenStreetMap's own server](https://operations.osmfoundation.org/policies/tiles/), which needs no account. It sees which area is being looked at, not the line. Its rules ask for a visible credit and forbid saving areas for offline use, so without a connection the line is drawn on a plain grid. The service is free but promises nothing, and access can end without notice, which matters more for an app that charges. Before selling BothPlates, change the one line in `TILES` to a map company with an agreement, such as CARTO or MapTiler, and add its address to the Content-Security-Policy at the top of `index.html`, or the pictures will be blocked.
+**The streets** come from [OpenFreeMap](https://openfreemap.org), which is free, allows commercial use and needs no account or key. It sees which area is being looked at, not the line. [MapLibre](https://maplibre.org) draws them on the phone in the app's own dark blue (`mapStyle`): saved routes from the side with buildings, the live map flat. It is kept in `map/` and loaded only when there is a map to show. The credit to OpenMapTiles and OpenStreetMap must stay visible.
+
+OpenFreeMap [promises nothing about staying up](https://openfreemap.org/tos/). If it can't be reached, or the phone can't draw 3D, the line is drawn on a plain grid. Any server with OpenMapTiles data can replace it, such as MapTiler (paid): change `MAPS.from`, the Content-Security-Policy at the top of `index.html`, and the address in `ios/App/BundleFiles.swift`. In the iPhone app every request goes through `BundleFiles`, which only passes on the three kinds of file a map needs.
 
 ## Garmin and other watches
 
