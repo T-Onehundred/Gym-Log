@@ -91,11 +91,11 @@ test("a watch file with thousands of unclosed tags is read in moments",async()=>
  assert.ok(Date.now()-t<3000);
 });
 
-test("the page may only load its own files and the map pictures",()=>{
+test("the page may only load its own files, the map pictures and a barcode's product",()=>{
  const code=slice("if(!window.claude&&/^https?:$/","</script>"),policy=(protocol,hostname,claude)=>{const added=[];vm.runInNewContext(code,{window:{claude},location:{protocol,hostname},document:{createElement:()=>({}),head:{append:m=>added.push(m)}}});return added[0]?.content};
  const p=policy("https:","example.github.io");
- assert.match(p,/default-src 'none'/);assert.match(p,/connect-src 'self' https:\/\/tiles\.openfreemap\.org;/);assert.doesNotMatch(p,/unsafe-eval|\*/);
- assert.deepEqual(p.match(/https?:\/\/[^\s;]+/g),["https://tiles.openfreemap.org"]);
+ assert.match(p,/default-src 'none'/);assert.match(p,/connect-src 'self' https:\/\/tiles\.openfreemap\.org https:\/\/world\.openfoodfacts\.org;/);assert.doesNotMatch(p,/unsafe-eval|\*/);
+ assert.deepEqual(p.match(/https?:\/\/[^\s;]+/g),["https://tiles.openfreemap.org","https://world.openfoodfacts.org"]);
  assert.ok(html.indexOf("Content-Security-Policy")<html.indexOf("<script>",html.indexOf("<script>")+1),"set before any other script");
  assert.equal(policy("https:","x.claudeusercontent.com"),undefined);assert.equal(policy("https:","example.com",{}),undefined);assert.equal(policy("file:",""),undefined);
 });
