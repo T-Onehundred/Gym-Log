@@ -1893,6 +1893,11 @@ input,select,textarea{font-size:16px}
 @media(max-width:358px){.mp-wk{gap:3px}.mp-wk small{font-size:.7rem}.mp-top{gap:5px}.mp-sv{gap:6px}}
 @media(max-height:710px){.fp-banner{padding-top:12px;padding-bottom:12px;min-height:108px}.fp-banner h2{font-size:2.1rem}.fp-banner .lbl{margin-bottom:8px}.fp-intro .fp-copy{margin:10px 1px;font-size:.85rem}.fp-demo{margin-bottom:12px;padding:9px 12px 4px}.fp-line{margin-bottom:5px}.fp-demo .mp-ing li{padding:6px 0}.fp-demo .mp-ing small{font-size:.6875rem}.fp-intro .go{height:48px;min-height:48px}.fp-art{width:40%}}
 
+/* ===== Live heart rate, on lifting and cardio screens ===== */
+.nx-hr{position:absolute!important;left:-6px;top:8px;min-width:54px;height:54px;min-height:0;padding:0 6px;display:grid;justify-items:center;align-content:center;gap:1px;border-radius:16px;color:var(--mute)}.nx-hr:not([data-st="off"]){background:rgb(8 10 12/.66)}.nx-hr .ic{width:24px;height:24px}.nx-hr b{font:800 1.35rem/1 var(--fh);color:var(--ink);font-variant-numeric:tabular-nums}.nx-hr b:empty{display:none}.nx-hr[data-st="on"] .ic{color:var(--acc)}#nRest .nx-hr{left:var(--pad);top:0;height:46px}
+.hr-now{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:14px 0 4px}.hr-now .ic{align-self:center;width:34px;height:34px;color:var(--mute)}.hr-now.live .ic{color:var(--acc)}.hr-now b{font:800 4.6rem/1 var(--fh);font-variant-numeric:tabular-nums}.hr-now small{font-size:1rem;color:var(--mute)}.hr-st{text-align:center;margin-bottom:12px}.hr-st b{display:block}.hr-look{padding:16px;color:var(--mute)}
+.hr-line{margin:10px 0 4px}.hr-line svg{display:block;width:100%;height:84px}.hr-line .a{fill:var(--acc);opacity:.16}.hr-line .l{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.hr-line figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:.8125rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.gm-s{padding:14px 0;border-top:1px solid var(--line)}.gm-s>div{display:flex;align-items:center;gap:10px;justify-content:space-between}.gm-s h4{font:800 1.2rem var(--fh)}.gm-s p{margin-top:6px}.gm-s ul{margin:6px 0 0;padding-left:20px}.gm-s li{margin-top:4px}.gm-s .tb{margin-top:10px}
 /* ===== Cardio ===== */
 #app{--rec:#ffc85a;--rec-x:#ffc85a;--steel:#858c94}
 .cv-i{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--acc-soft);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc-line)}
@@ -2027,6 +2032,7 @@ input,select,textarea{font-size:16px}
 .cv-m b{display:block;margin-top:5px;font:800 1.6rem/1 var(--fh);font-variant-numeric:tabular-nums;white-space:nowrap}.cv-m em{margin-left:3px;font:700 .8rem var(--fh);color:var(--mute)}
 .cv-m i{display:block;min-height:1.2em;margin-top:3px;font:500 .7rem/1.2 var(--f);color:var(--mute)}
 .cv-ms:not(:has(i:not(:empty))) i{display:none}
+.cv-lft{display:block;margin:10px 0 0}.cv-lft>span{display:block;margin-bottom:5px}.cv-lft .cv-isel{margin-left:0;margin-right:0}.cv-lft small{display:block;color:var(--mute);font-variant-numeric:tabular-nums}
 .cv-hr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
 .cv-bpm{display:flex;align-items:center;gap:6px}.cv-bpm .ic{width:22px;height:22px;color:var(--acc)}.cv-bpm b{font:800 1.75rem/1 var(--fh);font-variant-numeric:tabular-nums}.cv-bpm small{font:700 .75rem var(--fh);color:var(--mute)}
 [data-b] .cv-bpm .ic{animation:cvBeat .3s ease-out}@keyframes cvBeat{40%{transform:scale(1.22)}}
@@ -3277,6 +3283,7 @@ function mealsOf(v){const o=isObj(v)?v:{};for(const k of Object.keys(o))o[k]=row
 function draftOf(d){
  if(!isObj(d))return null;if(!isObj(d.ex))d.ex={};
  for(const k of Object.keys(d.ex)){const x=d.ex[k];if(!isObj(x)){delete d.ex[k];continue}if(!Array.isArray(x.s))x.s=[];if(!(x.n>0))x.n=Math.max(1,x.s.length)}
+ if(d.hr!==undefined){const h=CARDIO.hrOpen(d.hr);if(h)d.hr=h;else delete d.hr}
  return d;
 }
 // The medals in a backup: the days they were earned and struck. The dates of 360 scans stay out, as the scans do.
@@ -3498,9 +3505,7 @@ function cleanOne(x){
  if(o.elev&&x.elevSrc==="belt")o.elevSrc="belt";
  if(["gps","speed","typed","device"].includes(x.distSrc)&&o.dist)o.distSrc=x.distSrc;
  if(o.kcal)o.kcalSrc=["typed","device"].includes(x.kcalSrc)?x.kcalSrc:"est";
- if(x.hr&&typeof x.hr==="object"){const avg=inside(x.hr.avg,30,240),max=inside(x.hr.max,30,240);
-  if(avg||max)o.hr={...(avg?{avg:Math.round(avg)}:{}),...(max?{max:Math.round(Math.max(max,avg||0))}:{}),src:["strap","device"].includes(x.hr.src)?x.hr.src:"typed"}}
- if(Array.isArray(x.zones)&&x.zones.length===5&&x.zones.every(v=>inside(v,0,DAY)!==undefined)&&x.zones.some(v=>+v>0)){o.zones=x.zones.map(v=>Math.round(+v));if(x.zest===true)o.zest=true}
+ Object.assign(o,hrRead(x));
  const iv=cleanIv(x.iv);if(iv)o.iv=iv;
  if(Array.isArray(x.laps)){const L=x.laps.filter(l=>Array.isArray(l)&&inside(l[0],0,1e6)!==undefined&&inside(l[1],.1,DAY)).map(l=>[Math.round(+l[0]),round(+l[1],1)]).slice(0,400);
   if(L.length&&L.every((l,i)=>!i||(l[0]>=L[i-1][0]&&l[1]>L[i-1][1])))o.laps=L}
@@ -3696,6 +3701,37 @@ function heart(cfg,age){
 }
 const zoneOf=(bpm,h)=>h.max&&bpm>0?h.lo.reduce((z,lo,i)=>bpm>=lo?i+1:z,0):0;
 
+/* ---- live heart rate, counted the same way for cardio, lifting and activity files ----
+   n: seconds heard, sum: beats per minute times seconds, z: seconds in each zone, tr: the average of each half minute (0: nothing heard), b: the half minute being filled. */
+const TRACE=30,LONG=480;
+const hrNew=src=>({src,n:0,sum:0,max:0,z:[0,0,0,0,0],tr:[],b:[-1,0,0]});
+/* bpm held for dt seconds, at seconds into the session. */
+function hrAdd(h,bpm,dt,at,zone){
+ h.n+=dt;h.sum+=bpm*dt;h.max=Math.max(h.max,bpm);if(zone)h.z[zone-1]+=dt;
+ const i=Math.floor(Math.max(0,at)/TRACE);if(i>=LONG||i<h.b[0])return;
+ if(i>h.b[0])h.b=[i,0,0];h.b[1]+=bpm*dt;h.b[2]+=dt;while(h.tr.length<=i)h.tr.push(0);h.tr[i]=Math.round(h.b[1]/h.b[2]);
+}
+/* The same counter back from storage, or null. */
+function hrOpen(h){
+ const num=v=>Number.isFinite(v)&&v>=0,five=a=>Array.isArray(a)&&a.length===5&&a.every(num);if(!h||typeof h!=="object"||!num(h.n)||!num(h.sum)||!num(h.max)||!five(h.z))return null;
+ const tr=Array.isArray(h.tr)?h.tr.slice(0,LONG).map(v=>inside(v,30,240)||0):[],b=Array.isArray(h.b)&&h.b.length===3&&h.b.every(Number.isFinite)&&h.b[0]<=tr.length?h.b:[tr.length-1,0,0];
+ return {...h,src:h.src==="device"?"device":"strap",tr,b};
+}
+/* What is kept with a finished session: nothing for less than half a minute. secs: where the session ended. */
+function hrDone(h,est,secs=Infinity){
+ if(!h||h.n<TRACE)return {};
+ return hrRead({hr:{avg:h.sum/h.n,max:h.max,src:h.src},zones:h.z,zest:est,trace:h.tr.slice(0,Math.ceil(secs/TRACE))});
+}
+/* Heart rate as saved with a session. A backup can hold anything, so only what makes sense is read. */
+function hrRead(x){
+ const o={};
+ if(x.hr&&typeof x.hr==="object"){const avg=inside(x.hr.avg,30,240),max=inside(x.hr.max,30,240);
+  if(avg||max)o.hr={...(avg?{avg:Math.round(avg)}:{}),...(max?{max:Math.round(Math.max(max,avg||0))}:{}),src:["strap","device"].includes(x.hr.src)?x.hr.src:"typed"}}
+ if(Array.isArray(x.zones)&&x.zones.length===5&&x.zones.every(v=>inside(v,0,DAY)!==undefined)&&x.zones.some(v=>+v>0)){o.zones=x.zones.map(v=>Math.round(+v));if(x.zest===true)o.zest=true}
+ if(o.hr&&Array.isArray(x.trace)){const t=x.trace.slice(0,LONG).map(v=>Math.round(inside(v,30,240)||0));while(t.length&&!t.at(-1))t.pop();if(t.filter(Boolean).length>1)o.trace=t}
+ return o;
+}
+
 /* ---- personal bests ---- */
 const PBS=[
  {k:"1k",n:"Fastest 1 km",fam:"run",m:1000},{k:"5k",n:"Fastest 5 km",fam:"run",m:5000},{k:"10k",n:"Fastest 10 km",fam:"run",m:10000},
@@ -3888,7 +3924,7 @@ function csv(list){
  return rows.map(r=>r.map(q).join(",")).join("\n");
 }
 return {ACTS,PLACES,METRICS,PBS,GOALS,WEEKLY,FOCUS,LEVELS,MIXES,RANGES,ZONES,ZB,MI,FT,act,outdoor,clock,mins,num,round,dist,pace,speed,elev,txt,iso,midnight,monday,weekNo,inside,clean,cleanOne,cleanIv,merge,sameSession,fromHealth,overlaps,
- elapsed,wallAt,longest,running,ivTotal,phases,phaseAt,ivSplit,stepped,meanStep,beltDist,beltClimb,CAP,metresBetween,gpsNew,gpsStep,gpsPace,gpsQuiet,gpsGap,logAt,trackAdd,tagSpot,routeRead,routeLen,routeCut,routePack,routeMarks,mapFit,metOf,energy,heart,zoneOf,tooFast,scoreFor,records,newBests,pbText,pbGain,
+ elapsed,wallAt,longest,running,ivTotal,phases,phaseAt,ivSplit,stepped,meanStep,beltDist,beltClimb,CAP,metresBetween,gpsNew,gpsStep,gpsPace,gpsQuiet,gpsGap,logAt,trackAdd,tagSpot,routeRead,routeLen,routeCut,routePack,routeMarks,mapFit,metOf,energy,heart,zoneOf,hrNew,hrAdd,hrOpen,hrDone,hrRead,TRACE,tooFast,scoreFor,records,newBests,pbText,pbGain,
  between,sum,weekRun,bestRun,since,buckets,isCond,goalState,cleanGoal,maxDays,checkPlan,hardDays,planWeek,planIndex,itemSecs,cleanItem,dueOn,matchDue,cleanSet,mergeSet,csv};
 })();
 /* ===================================================================================================
@@ -3927,7 +3963,7 @@ function piece(o,step){
  const R=[];let prev=null;for(const p of P)if(OK(p.lat)&&OK(p.lon)&&Math.abs(p.lat)<=85&&Math.abs(p.lon)<=180&&(p.lat||p.lon)){const stop=prev&&stops.some(([a,b])=>a>=prev.t-2e3&&b<=p.t+2e3);if(!prev||stop||p.t-prev.t>6e4)R.push({joined:!!prev&&!stop,p:[]});R.at(-1).p.push([p.lat,p.lon]);prev=p}
  if(R.some(r=>r.p.length>1))out.route=R;
  const H=P.filter(p=>p.hr>=30&&p.hr<=240);let sum=0,n=0,max=0;
- H.forEach((p,i)=>{const dt=Math.min(10,i+1<H.length?timer(H[i+1].t)-timer(p.t):1);if(dt>0){out.beats.push([dt,p.hr]);n+=dt;sum+=dt*p.hr}max=Math.max(max,p.hr)});
+ H.forEach((p,i)=>{const dt=Math.min(10,i+1<H.length?timer(H[i+1].t)-timer(p.t):1);if(dt>0){out.beats.push([dt,p.hr,timer(p.t)]);n+=dt;sum+=dt*p.hr}max=Math.max(max,p.hr)});
  out.avg=o.avg||(n?Math.round(sum/n):undefined);out.max=o.max||max||undefined;
  return out;
 }
@@ -3937,7 +3973,7 @@ function climb(P){let up=0,ref=null;for(const {alt} of P){if(!OK(alt))continue;i
 /* ---- FIT: a list of small records, each described by a definition earlier in the file ---- */
 const SIZE={0:1,1:1,2:1,3:2,4:2,5:4,6:4,8:4,9:8,10:1,11:2,12:4,13:1};
 function fit(b,step){
- const v=new DataView(b.buffer,b.byteOffset,b.length),M={0:[],18:[],19:[],20:[],21:[]};let p=0,good=false;
+ const v=new DataView(b.buffer,b.byteOffset,b.length),M={0:[],18:[],19:[],20:[],21:[],225:[],264:[]};let p=0,good=false;
  const num=(at,t,le)=>{switch(t){case 0:case 2:case 13:{const x=v.getUint8(at);return x===255?undefined:x}case 10:return v.getUint8(at)||undefined;case 1:{const x=v.getInt8(at);return x===127?undefined:x}case 3:{const x=v.getInt16(at,le);return x===32767?undefined:x}case 4:{const x=v.getUint16(at,le);return x===65535?undefined:x}case 11:return v.getUint16(at,le)||undefined;case 5:{const x=v.getInt32(at,le);return x===2147483647?undefined:x}case 6:{const x=v.getUint32(at,le);return x===4294967295?undefined:x}case 12:return v.getUint32(at,le)||undefined;case 8:{const x=v.getFloat32(at,le);return OK(x)?x:undefined}}};
  while(p+12<=b.length&&(b[p]===12||b[p]===14)&&String.fromCharCode(...b.subarray(p+8,p+12))===".FIT"){
   let q=p+b[p],last=0,near=0,far=0;const end=Math.min(b.length,q+v.getUint32(p+4,true)),defs={};good=true;p=end+2;
@@ -3951,7 +3987,11 @@ function fit(b,step){
     defs[id]=d;continue;
    }
    const d=defs[id];if(!d||q+d.n>end)break;const m={};
-   for(const [f,size,t,o] of d.f)if(size===SIZE[t])m[f]=num(q+o,t,d.le);else if(d.g===20&&f===8&&size===3){const x=(b[q+o+1]>>4)|(b[q+o+2]<<4);far+=x-near&4095;near=x;m.far=far/16}
+   for(const [f,size,t,o] of d.f)if(size===SIZE[t])m[f]=num(q+o,t,d.le);
+   // A set can list more than one guess at the exercise, best first. A custom name is text.
+   else if(d.g===225&&SIZE[t]&&size%SIZE[t]===0){for(let i=0;i<size&&m[f]===undefined;i+=SIZE[t])m[f]=num(q+o+i,t,d.le)}
+   else if(d.g===264&&t===7)m[f]=new TextDecoder().decode(b.subarray(q+o,q+o+size)).split("\0")[0].trim();
+   else if(d.g===20&&f===8&&size===3){const x=(b[q+o+1]>>4)|(b[q+o+2]<<4);far+=x-near&4095;near=x;m.far=far/16}
    if(OK(m[253]))last=m[253];else if(at!==undefined)m[253]=at;
    if(M[d.g])M[d.g].push(m);q+=d.n;
   }
@@ -3963,9 +4003,47 @@ function fit(b,step){
  const ev=M[21].filter(m=>m[0]===0&&OK(m[253])),halts=[];let from=0;for(const m of ev){const t=ms(m[253]);if(m[1]===0){if(from)halts.push([from,t]);from=0}else if([1,4,8,9].includes(m[1])&&!from)from=t}
  return M[18].filter(s=>s[5]!==3&&OK(s[2])).map(s=>{
   const start=ms(s[2]),secs=(s[8]??s[7])/1000,end=start+(s[7]??s[8])*1,P=points.filter(x=>x.t>=start&&x.t<=end+2e3),act=sportOf(s[5]??0,s[6]??0);
-  return piece({act,start,end,secs,dist:s[9]?Math.round(s[9]/100):undefined,elev:s[22]||undefined,kcal:s[11],rest:s[196],avg:s[16],max:s[17],points:P,stops:halts.filter(h=>h[0]>=start&&h[0]<end).map(h=>[h[0],Math.min(h[1],end)]),laps:M[19].filter(l=>OK(l[2])&&ms(l[2])>=start-1e3&&ms(l[2])<end).map(l=>[l[9]/100,l[8]/1000])},step);
+  const x=piece({act,start,end,secs,dist:s[9]?Math.round(s[9]/100):undefined,elev:s[22]||undefined,kcal:s[11],rest:s[196],avg:s[16],max:s[17],points:P,stops:halts.filter(h=>h[0]>=start&&h[0]<end).map(h=>[h[0],Math.min(h[1],end)]),laps:M[19].filter(l=>OK(l[2])&&ms(l[2])>=start-1e3&&ms(l[2])<end).map(l=>[l[9]/100,l[8]/1000])},step);
+  // Strength training: every set the watch counted. Rests and sets timed without reps are not lifts.
+  if(act===null){
+   const all=M[225].filter(m=>{const t=ms(m[6]??m[254]??m[253]??0);return m[5]===1&&t>=start-2e3&&t<=end+2e3}),name=(c,n)=>M[264].find(t=>t[0]===c&&t[1]===n&&t[2])?.[2].slice(0,60)||liftName(c,n);
+   if(s[6]===20||all.some(m=>m[3]>0))x.sets=all.filter(m=>m[3]>0).map(m=>({n:m[7]===undefined?"":name(m[7],m[8]),w:tidyKg((m[4]||0)/16),r:Math.min(m[3],999)}));
+   if(x.sets)x.timed=all.length-x.sets.length;
+  }
+  return x;
  });
 }
+/* Watches store kilograms in sixteenths, and people who lift in pounds get odd ones. The nearest quarter is taken when it is within rounding. */
+const tidyKg=w=>{const q=Math.round(w*4)/4;return Math.abs(q-w)<=.035?q:Math.round(w*100)/100};
+/* What a watch calls an exercise is two numbers: a kind and a variation. These are the lifts BothPlates has its own name for, by kind: variation numbers, name.
+   The last entry of a kind, without numbers, is its plain version. A lift that isn't here keeps its kind, and the person can change it before it is saved. */
+const LIFTS={
+0:[[1,"Flat barbell bench press"],[[3,7,15,16],"Dumbbell floor press"],[4,"Close-grip bench press"],[[6,13,21,26],"Dumbbell bench press"],[8,"Incline barbell press"],[[9,14],"Incline dumbbell press"],[10,"Incline Smith machine press"],[20,"Cable chest press"],[22,"Smith machine bench press"],[5,"Decline dumbbell press"],"Flat barbell bench press"],
+1:[[[6,7],"Seated calf raise"],[[15,2],"Single-leg calf raise"],[[16,3],"Single-leg dumbbell calf raise"],[20,"Dumbbell calf raise"],"Standing calf raise"],
+5:[[[3,4,18,19],"Ab wheel rollout"],[[12,13,14,15,46],"Russian twist"],"Core exercise"],
+6:[[[0,78],"Bicycle crunch"],[[1,28,31,64],"Cable crunch"],[[48,49],"Reverse crunch on a bench"],[[46,47],"Reverse crunch"],[[81,82],"Toes to bar"],"Crunch"],
+7:[[3,"Barbell curl"],[8,"Cable curl"],[9,"Rope cable hammer curl"],[[11,38,43],"EZ-bar curl"],[12,"Cross-body hammer curl"],[16,"Hammer curl"],[19,"EZ-bar preacher curl"],[[2,22,23],"Incline dumbbell curl"],[26,"Single-arm dumbbell preacher curl"],[28,"Cable preacher curl"],[29,"Reverse-grip EZ curl"],[44,"Concentration curl"],[[5,18],"Wrist curl"],[[4,17,30],"Reverse wrist curl"],"Dumbbell curl"],
+8:[[[1,25],"Straight-leg deadlift"],[[4,2],"Dumbbell Romanian deadlift"],[7,"Rack pull"],[14,"Single-leg dumbbell RDL"],[[10,11,12],"Single-leg Romanian deadlift"],[15,"Sumo deadlift"],[17,"Trap-bar deadlift"],[23,"Romanian deadlift"],"Barbell deadlift"],
+9:[[0,"Cable fly"],[3,"Incline dumbbell fly"],[6,"Rear-delt cable fly"],[[5,10,11],"Dumbbell rear delt fly"],"Dumbbell fly"],
+10:[[[0,1],"Barbell hip thrust"],[23,"Kettlebell swing"],[[30,31],"Single-leg glute bridge"],[[32,33],"Single-leg hip thrust"],[12,"Glute bridge (one dumbbell)"],"Bodyweight glute bridge"],
+11:[[[1,2],"Dead bug"],[27,"Cable hip abduction"],[[21,22],"Side-lying leg raise"],[11,"Banded side walk"],[16,"Bird dog"],"Hip abduction machine"],
+13:["Back extension"],
+14:[[14,"Cable lateral raise"],[11,"Lean-away dumbbell lateral raise"],[[3,15,25],"Dumbbell rear delt fly"],[[5,10],"Front raise"],[24,"Seated dumbbell lateral raise"],[[17,18],"Ring dip"],"Dumbbell lateral raise"],
+15:[[[2,3,13],"Good morning"],[10,"Swiss ball leg curl"],"Seated leg curl"],
+16:[[[0,19],"Hanging knee raise"],[[1,2],"Hanging leg raise"],"Lying leg raise"],
+17:[[[5,7,18],"Bulgarian split squat"],[[11,82],"Reverse lunge"],[13,"Split squat"],[[76,77,78,79],"Walking lunge"],[[12,25,61,62],"Side lunge"],"Lunge"],
+18:[[[0,2],"Power clean"],[[3,9,28],"Snatch"],[5,"Clean and jerk"],[27,"Clean and press"],"Clean"],
+19:["Plank"],
+21:[[[5,1],"Close-grip lat pulldown"],[13,"Lat pulldown"],[25,"Wide-grip lat pulldown"],[[12,18],"Underhand lat pulldown"],[[19,20],"Straight-arm cable pulldown"],[8,"EZ-bar pullover"],[[0,2,42],"Assisted pull-up"],[[24,27,45],"Weighted pull-up"],[[41,4],"Weighted chin-up"],[[3,39,40],"Chin-up"],"Bodyweight pull-up"],
+22:[[27,"Incline push-up"],[13,"Decline push-up"],[[11,15],"Close-grip push-up"],"Push-up"],
+23:[[[2,13,24,34,47],"One-arm dumbbell row"],[[5,6,39],"Face pull"],[[17,18,32,1],"Seated cable row"],[33,"Wide-grip cable row"],[28,"T-bar row"],[[7,10,26,35,49],"Inverted row"],[40,"Chest-supported dumbbell row"],[[16,45,46],"Barbell row"],"Machine row"],
+24:[[1,"Arnold press"],[[0,15,24],"Standing dumbbell shoulder press"],[17,"Seated dumbbell shoulder press"],[20,"Smith machine shoulder press"],[[3,8],"Push press"],[[23,28],"Front raise"],"Barbell overhead press"],
+26:[[[5,7],"Dumbbell shrug"],[[2,6,24],"Upright row"],"Barbell shrug"],
+28:[[0,"Leg press"],[8,"Barbell front squat"],[9,"Barbell hack squat"],[28,"Dumbbell split squat"],[37,"Goblet squat"],[[17,32,66,67],"Step-up"],[[29,68],"Dumbbell squat"],[[61,100],"Bodyweight squat"],[79,"Thruster"],"Barbell back squat"],
+29:["Full-body lift"],
+30:[[[0,1],"Bench dip"],[[2,40],"Dip"],[3,"Cable kickback"],[4,"Lying cable triceps extension"],[5,"Overhead cable triceps extension"],[6,"Dumbbell kickback"],[7,"Dumbbell skull crusher"],[[8,22],"EZ-bar overhead extension"],[13,"EZ-bar skull crusher"],[[15,21,25],"Dumbbell overhead extension"],[[17,18],"Reverse-grip cable pushdown"],[19,"Rope triceps pushdown"],"Straight-bar pushdown"]};
+function liftName(c,n){const l=LIFTS[c];return !l?"":n===undefined?l.at(-1):(l.find(x=>Array.isArray(x)&&(x[0]===n||Array.isArray(x[0])&&x[0].includes(n)))||[0,l.at(-1)])[1]}
+const liftNames=()=>[...new Set(Object.values(LIFTS).flatMap(l=>l.map(x=>typeof x==="string"?x:x[1])))].sort((a,b)=>a.localeCompare(b));
 
 /* ---- TCX and GPX: XML with a fixed shape ---- */
 /* Each element as [inside, attributes]. Once an end is missing there can be no later one, so it stops: a damaged file is read once, not once for every tag in it. */
@@ -4024,14 +4102,18 @@ async function read(buf,step=1000,deep=0){
  const s=new TextDecoder().decode(b),head=s.slice(0,3000),l=/<(\w+:)?TrainingCenterDatabase/.test(head)?tcx(s,step):/<gpx[\s>]/i.test(head)?gpx(s,step):null;
  if(!l)throw Error("type");if(!l.length)throw Error("cut");return l;
 }
+/* Every heart rate reading in a file, counted like a live one. */
+const beatsOf=(x,zone)=>{const h=K.hrNew("device");for(const [dt,bpm,at] of x.beats)K.hrAdd(h,bpm,dt,at,zone?zone(bpm):0);return h};
+/* The heart rate of a strength workout, for the lifting log. */
+const pulse=(x,{zone,est=false}={})=>{const h=beatsOf(x,zone);return K.hrRead({hr:{avg:x.avg,max:x.max,src:"device"},zones:h.z,zest:est,trace:h.tr})};
 /* A session record. The start second is the ID, so the same activity is recognised whether it comes as FIT, TCX or GPX.
    Watches report total calories. Rest is taken off, because cardio here counts active calories only. */
 function session(x,{act=x.act,name,zone,est=false,kg=0}={}){
- const z=[0,0,0,0,0];if(zone)for(const [dt,bpm] of x.beats){const i=zone(bpm);if(i)z[i-1]+=dt}
+ const h=beatsOf(x,zone);
  const id=String(Math.round(x.start/1000)),kcal=x.total?Math.round(x.total-(x.rest??(kg?3.5*kg/200*x.secs/60:0))):0;
- return K.cleanOne({id:"f-"+id,ext:"file-"+id,src:"file",act,n:name||K.act(act).n,start:x.start,ts:Math.max(x.ts,x.start+x.secs*1000),secs:x.secs,dist:x.dist,distSrc:"device",elev:x.elev,laps:x.laps,km:x.km,cont:x.cont,hr:{avg:x.avg,max:x.max,src:"device"},zones:z,zest:est,...(kcal>0?{kcal,kcalSrc:"device"}:{})});
+ return K.cleanOne({id:"f-"+id,ext:"file-"+id,src:"file",act,n:name||K.act(act).n,start:x.start,ts:Math.max(x.ts,x.start+x.secs*1000),secs:x.secs,dist:x.dist,distSrc:"device",elev:x.elev,laps:x.laps,km:x.km,cont:x.cont,hr:{avg:x.avg,max:x.max,src:"device"},zones:h.z,zest:est,trace:h.tr,...(kcal>0?{kcal,kcalSrc:"device"}:{})});
 }
-return {read,session,sportOf};
+return {read,session,sportOf,pulse,liftName,liftNames};
 })();
 const LEGACY=[["rev-curl","Reverse-grip EZ curl",2,12,15,"60 s","Reverse cable curl"],["smith-sq","Smith machine squat",3,6,10,"2.5–3 min","Hack squat"],["lp","Leg press",3,10,15,"75 s","Pendulum squat"],["lp-calf","Leg press calf raise",3,10,15,"60 s","Calf raise machine"],["cc-raise","Captain's chair knee raise",3,10,15,"60 s","Reverse crunch on a bench"],["ab-machine","Ab crunch machine",3,10,15,"60 s","Cable crunch"],["woodchop","Cable woodchop (each side)",3,12,15,"60 s","Pallof press"]];
 function buildE(){E={};P.forEach(d=>d.b.forEach(bl=>bl.forEach(e=>{E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:e[7]!=null?e[7]:ST0[e[0]],st1:e[8]!=null?e[8]:P===JOE?ST1[e[0]]:undefined,each:e[9]!=null?!!e[9]:undefined}})));LEGACY.forEach(e=>{if(!E[e[0]])E[e[0]]={id:e[0],n:e[1],s:e[2],lo:e[3],hi:e[4],rest:e[5],sw:e[6],st:ST0[e[0]]}})}
@@ -4068,7 +4150,7 @@ let reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let ST=ls.get(pk("gl-state"),null);if(!isObj(ST))ST={week:1,block:1,next:0};
 // One damaged entry must not stop the whole log from opening. A set filed under a name JavaScript objects already use, such as "constructor", is one.
 function cleanSessions(list){
- return (Array.isArray(list)?list:[]).filter(s=>s&&typeof s==="object").map(s=>({...s,ts:+s.ts||0,log:(Array.isArray(s.log)?s.log:[]).filter(x=>x&&typeof x==="object"&&x.ex!=null&&!(String(x.ex).split("~")[0] in {}))}));
+ return (Array.isArray(list)?list:[]).filter(s=>s&&typeof s==="object").map(s=>({...s,...(s.hr||s.zones||s.trace?{hr:undefined,zones:undefined,zest:undefined,trace:undefined,...CARDIO.hrRead(s)}:{}),ts:+s.ts||0,log:(Array.isArray(s.log)?s.log:[]).filter(x=>x&&typeof x==="object"&&x.ex!=null&&!(String(x.ex).split("~")[0] in {}))}));
 }
 // A swap is saved as "exercise~alt", "exercise~alt2"... and the plan decides which exercise that is. After a plan
 // change the same ID can mean a different lift, so match saved sets to the current plan by the name they were logged under.
@@ -4632,7 +4714,7 @@ function commitDraft(end){
  const ts=Math.round(end||Date.now()),id="s"+ts,prevB=bests(S),nb=bests([{ts,log}]),prs=Object.keys(nb).filter(k=>prevB[k]&&nb[k].v>prevB[k].v+0.01);
  // Duration runs to the last logged set plus 10 minutes, so a late tap on Finish doesn't inflate it.
  const stop=Math.min(ts,(+D.at||ts)+10*60e3);
- const sess={ts,date:dstr(new Date(ts)),day:d.id,dayN:d.n,week:D.week,block:D.block,mins:Math.max(1,Math.round((stop-D.start)/60000)),log,prs};
+ const sess={ts,date:dstr(new Date(ts)),day:d.id,dayN:d.n,week:D.week,block:D.block,start:D.start,mins:Math.max(1,Math.round((stop-D.start)/60000)),log,prs,...CV.lifted(D.hr,(stop-D.start)/1000)};
  const all=[{id,...sess},...S].sort((a,b)=>b.ts-a.ts);
  if(!ls.set(pk("gl-sessions"),all))return null;
  S=all;CV.attach(D.start,id,stop);
@@ -7396,14 +7478,14 @@ function histRows(from,to){
   lg.forEach(x=>{(g[x.ex]=g[x.ex]||{n:x.n,a:[]}).a.push(fw(x.w)+" × "+x.r)});
   const m=week(s.ts),key=m.getTime(),hd=key!==gk?`<p class="hgrp">${key>=w0?"This week":key>=w1?"Last week":"Week of "+esc(m.toLocaleDateString("en-AU",{day:"numeric",month:"short"}))}</p>`:"";gk=key;
   if(s.act)return hd+CV.histRow(s,k);
-  return hd+`<div class="sess card"><button data-h="${k}" aria-expanded="false">${dbadge(di)}<span><b>${esc(s.dayN||s.day)}</b><small>${esc(fdate(s.ts))} · Week ${esc(s.week)} · ${lg.length} set${lg.length===1?"":"s"} · ${esc(s.mins)} min${s.rpe?" · effort "+esc(s.rpe)+"/10":""}${Array.isArray(s.prs)&&s.prs.length?" · "+s.prs.length+" PR"+(s.prs.length>1?"s":""):""}${CV.linkedText(s.id)}${s.local?" · this device only":""}</small></span><span class="vol">${Math.round(vol).toLocaleString("en-AU")} kg</span></button><div class="det" id="det-${k}"><div>${Object.values(g).map(v=>`<p><b>${esc(v.n)}</b> ${esc(v.a.join(", "))}</p>`).join("")}${CV.linkedLines(s.id)}${s.note?`<p class="mut">Note: ${esc(s.note)}</p>`:""}${RV.some(r=>r.sid===s.id)?`<button class="tb" data-rv="1">Read coach review</button>`:""}<button class="sharePast" data-card-share="${esc(s.id)}"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Share workout</button><button class="del" data-del="${esc(s.id)}">Delete workout</button></div></div></div>`;
+  return hd+`<div class="sess card"><button data-h="${k}" aria-expanded="false">${dbadge(di)}<span><b>${esc(s.dayN||s.day)}</b><small>${esc(fdate(s.ts))} · ${s.src==="file"?"From your watch":"Week "+esc(s.week)} · ${lg.length} set${lg.length===1?"":"s"} · ${esc(s.mins)} min${s.rpe?" · effort "+esc(s.rpe)+"/10":""}${Array.isArray(s.prs)&&s.prs.length?" · "+s.prs.length+" PR"+(s.prs.length>1?"s":""):""}${CV.linkedText(s.id)}${s.local?" · this device only":""}</small></span><span class="vol">${Math.round(vol).toLocaleString("en-AU")} kg</span></button><div class="det" id="det-${k}"><div>${Object.values(g).map(v=>`<p><b>${esc(v.n)}</b> ${esc(v.a.join(", "))}</p>`).join("")}${CV.linkedLines(s.id)}${s.note?`<p class="mut">Note: ${esc(s.note)}</p>`:""}${RV.some(r=>r.sid===s.id)?`<button class="tb" data-rv="1">Read coach review</button>`:""}<button class="sharePast" data-card-share="${esc(s.id)}"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Share workout</button><button class="del" data-del="${esc(s.id)}">Delete workout</button></div></div></div>`;
  }).join("")+(H.length>to?`<button type="button" class="older" data-older="${to}">Show older workouts<small>${H.length-to} more</small></button>`:"");
 }
 function csv(){
  // Text that starts like a formula gets a quote mark in front, so a spreadsheet shows it instead of running it.
  const q=v=>{if(typeof v==="string"&&/^[=+\-@\t\r]/.test(v))v="'"+v;v=String(v??"");return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- const rows=[["date","block","week","day","exercise","set","weight_kg","reps","minutes","effort_1_10","notes"]];
- [...S].reverse().forEach(s=>{const c={};(s.log||[]).forEach(x=>{c[x.ex]=(c[x.ex]||0)+1;rows.push([s.date,s.block,s.week,s.dayN||s.day,x.n,c[x.ex],x.w,x.r,s.mins,s.rpe||"",s.note||""])})});
+ const rows=[["date","block","week","day","exercise","set","weight_kg","reps","minutes","effort_1_10","notes","avg_hr_bpm","max_hr_bpm"]];
+ [...S].reverse().forEach(s=>{const c={};(s.log||[]).forEach(x=>{c[x.ex]=(c[x.ex]||0)+1;rows.push([s.date,s.block,s.week,s.dayN||s.day,x.n,c[x.ex],x.w,x.r,s.mins,s.rpe||"",s.note||"",s.hr?.avg||"",s.hr?.max||""])})});
  return rows.map(r=>r.map(q).join(",")).join("\n");
 }
 function flash(b,t){const el=b.querySelector("span")||b,o=el.dataset.o||el.textContent;el.dataset.o=o;el.textContent=t;setTimeout(()=>{el.textContent=o},2000)}
@@ -8177,7 +8259,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=74,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=75,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9381,7 +9463,8 @@ const APPQ=[
  ["Does this work with Strava?",/\bstrava\b/,"Not directly. You can bring a Strava activity in as a file: on strava.com, open one of your own activities, tap the three dots and choose Export GPX. Then in BothPlates open Cardio, tap Log one you’ve already done, then Import from a watch."],
  ["How do I change my plan?",/\b(change|edit|rebuild|redo|switch) (my |the )?(training |workout |gym )?(plan|programme|program|routine)\b(?!.*(meal|food|calor|kcal))/,"For good: tap your profile button at the top right, then Redo my questions and rebuild my plan. Your past workouts stay in History. For one week only, tell me the days, such as “I can train Mon, Wed and Fri this week”. For one exercise, tap Swap on it during a workout."],
  ["How do I use the plate calculator?",/\bplate calculator\b|\b(which|what) plates\b/,"Open Plates from the Hub, or tap the plates button on a lift during a workout. Type the total weight and pick your bar, and it shows what goes on each side."],
- ["How do I add my Garmin workouts?",/\b(garmin|polar|suunto|coros|wahoo|fitbit)\b|\b(import|sync|connect|link)\b.*\bwatch\b/,"BothPlates can read activity files from Garmin Connect and most other watch apps. Open Cardio, tap Log one you’ve already done, then Import from a watch. On connect.garmin.com, open the activity, tap the gear and choose Export File."],
+ ["How do I connect my Garmin?",/\b(garmin|polar|suunto|coros|wahoo|fitbit)\b|\b(import|sync|connect|link)\b.*\bwatch\b/,"Open Settings, then Connect your Garmin under Cardio. There are three ways. Live heart rate comes over Bluetooth while you lift or do cardio, in Chrome on Android or a computer. Cardio arrives by itself through Apple Health, in the BothPlates iPhone app only. And a file from connect.garmin.com brings in any workout, with sets, reps and weights for strength. BothPlates can’t read saved workouts straight off the watch. Files from most other watch apps work too."],
+ ["How do I see my live heart rate?",/\b(live|connect|show|see|track|monitor|record|pair)\b.*\b(heart ?rate|hr|pulse|bpm)\b(?! zones?)|\b(heart ?rate|hr) (monitor|strap|sensor|broadcast)|\bchest strap\b/,"During a workout, tap the heart at the top left of a lift. In a cardio session, tap Connect heart rate. It works with a Bluetooth chest strap, or a Garmin set to Broadcast Heart Rate. You need Chrome on Android or a computer: no browser on an iPhone can use Bluetooth. Your average, highest and zones are saved with the session."],
  ["How do I set my heart rate zones?",/\b(heart ?rate|hr) zones?\b|\bmax(imum)? heart ?rate\b/,"Open Cardio, then Heart rate zones. Enter your maximum if you know it. Otherwise the app estimates it from your age, and says so."],
  ["How do I log water?",/\b(log|add|track|record)\b.*\bwater\b/,"In Meals, tap +250, +500 or +750 under Water, or Custom for another amount."],
  ["How do I set my daily goals?",/\b(how|where)\b.*\b(set|change|edit|update)\b.*\b(target|goal)s?\b/,"In Meals, tap Edit goals to set water, calories, protein, carbs and fat."],
@@ -9394,7 +9477,7 @@ const STARTER=["What should I do today?","How did my last workout go?","Am I get
 /* the iPhone app is already on the Home Screen */
 if(APP){APPQ.splice(APPQ.findIndex(f=>/Home Screen/.test(f[0])),1);
  APPQ.find(f=>/Apple Watch/.test(f[0]))[2]="Record the workout on your watch as usual. BothPlates reads it from Apple Health, once you’ve allowed that. Look in Cardio for your sessions.";
- const g=APPQ.find(f=>/Garmin/.test(f[0]));g[2]="If Garmin Connect shares with Apple Health, BothPlates can read your workouts from there. "+g[2]}
+ for(const f of APPQ)f[2]=f[2].replace(", in Chrome on Android or a computer. Cardio arrives",". Cardio arrives").replace(", in the BothPlates iPhone app only","").replace(" You need Chrome on Android or a computer: no browser on an iPhone can use Bluetooth.","")}
 const QLIB=[...new Set([...STARTER,...APPQ.map(f=>f[0]),...FAQ.map(f=>f[0]),...PG.map(g=>"How do I do "+(/^[aeiou]/i.test(g[0])?"an ":"a ")+g[0].toLowerCase()+"?")])];
 const AL={sirloin:"sirloin( steak)?",rump:"rump( steak)?",fillet:"fillet steak",thigh:"chicken thighs?",turkeymince:"turkey mince",eggwhite:"egg whites?",smokedsalmon:"smoked salmon",porkchop:"pork (loin )?chop",lamb:"lamb( leg steak)?",bakedbeans:"baked beans",greenbean:"green beans?",soyabean:"soya beans?",weet:"weetabix|wheat biscuits?",newpot:"new potatoes",fusilli:"fusilli( pasta)?",white:"long grain rice",whitebread:"white bread",darkchoc:"dark chocolate",skimmilk:"skimmed milk",wholemilk:"whole milk",stem:"tenderstem broccoli|tender stem broccoli|broccolini",pepper:"mixed peppers?|bell peppers?|peppers?",chicken:"chicken breast|chicken",rice:"basmati|white rice|rice",brown:"brown rice",sweet:"sweet potatoes|sweet potato",potato:"potatoes|potato",egg:"eggs?|boiled eggs?",bean:"kidney beans?",lentil:"lentils?",chickpea:"chickpeas?",whitebean:"white beans?|cannellini beans?",pasta:"pasta|spaghetti",greek:"greek (style )?yoghu?rt",yoghurt:"yoghu?rt|yogurt",beef:"beef|mince",peanut:"peanut butter",berry:"strawberr(y|ies)",blue:"blueberr(y|ies)",rasp:"raspberr(y|ies)",bread:"toast|bread",broc:"broccoli",avo:"avocado",soy:"soy(a)? milk",oil:"olive oil",cottage:"cottage cheese",pine:"pineapple",tom:"tinned tomatoes",tomato:"tomato(es)?",almonds:"almonds?",prawns:"shrimp|prawns?",mushroom:"mushrooms?",oats:"oats|porridge",onion:"onions?",carrot:"carrots?",banana:"bananas?",apple:"apples?",orange:"oranges?",peas:"peas",corn:"sweetcorn|corn"};
 const FD=MP.FD;
@@ -9644,6 +9727,40 @@ function cwHome(){const box=$("#wNote");if(!box)return;let x=$("#cwLine");const 
  x.innerHTML=`<p><b>This week</b> ${cw.plan.map(([d,id])=>{const p=P.find(q=>q.id===id);return `${MP.DAYS[d].slice(0,3)} ${esc(p?p.n:"?")}`}).join(" · ")}</p><button type="button" class="mp-sm" data-cw="undo">Undo</button>`}
 document.addEventListener("click",ev=>{if(ev.target.closest("[data-cw='undo']"))CO.cwUndo()});
 /* ===================================================================================================
+   FROM A WATCH INTO THE LIFTING LOG: the only place where a heart rate sensor or an activity file writes to a workout.
+   The cardio screens show it and ask the questions, but never write here themselves.
+   =================================================================================================== */
+const LOGIN=(()=>{
+/* The lift in the log a name belongs to: one in the plan, one lifted before, one of the plan's swaps, or else a new one. */
+function liftFor(n){
+ const k=n.toLowerCase(),is=x=>String(x).toLowerCase()===k,ids=P.flatMap(d=>d.b.flat().map(e=>e[0])),id=ids.find(i=>E[i]&&is(E[i].n));if(id)return {ex:id,n:E[id].n};
+ for(const s of S)for(const x of s.log)if(is(x.n))return {ex:x.ex,n:x.n};
+ for(const i of ids){const j=altsOf(i).findIndex(is);if(j>=0)return {ex:altId(i,j+1),n:altsOf(i)[j]}}
+ return {ex:"g-"+k.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),n};
+}
+/* A workout already in the log at the time of this file: at least half of the shorter one falls inside the other. */
+function same(x){
+ const id="sf-"+Math.round(x.start/1000),span=s=>{const m=(+s.mins||1)*60e3,a=+s.start>0&&s.start<s.ts?+s.start:s.ts-m;return [a,a+m]};
+ return S.find(s=>s.id===id)||S.find(s=>{const [a,b]=span(s);return Math.min(b,x.ts)-Math.max(a,x.start)>=.5*Math.min(b-a,x.ts-x.start)})||null;
+}
+/* Adds what the person checked: whole workouts, or only the heart rate of one that is already here. list: {x, how, same, lifts, pulse}.
+   Returns the IDs, or null when there was no room. An imported workout never moves the plan on, because it isn't one of its days. */
+function add(list){
+ let all=moved(pk("gl-sessions"))?cleanSessions(ls.get(pk("gl-sessions"),[])):S;const got=[];
+ for(const {x,how,same,lifts,pulse} of list){
+  if(how==="heart"){all=all.map(s=>s.id===same.id?{...s,...pulse}:s);got.push(same.id);continue}
+  const log=x.sets.flatMap(q=>{const to=lifts.find(l=>l.from===q.n).to;return !to||to==="-"?[]:[{...liftFor(to),w:q.w,r:q.r}]});if(!log.length)continue;
+  const ts=Math.round(Math.max(x.ts,x.start+x.secs*1000)),id="sf-"+Math.round(x.start/1000),was=bests(all.filter(s=>s.ts<ts)),nb=bests([{ts,log}]);
+  all=[{id,ts,date:dstr(new Date(ts)),day:"watch",dayN:"Strength",src:"file",start:x.start,mins:Math.max(1,Math.round((ts-x.start)/60000)),log,prs:Object.keys(nb).filter(k=>was[k]&&nb[k].v>was[k].v+.01),...pulse},...all.filter(s=>s.id!==id)];got.push(id);
+ }
+ all=[...all].sort((a,b)=>b.ts-a.ts);if(got.length&&!ls.set(pk("gl-sessions"),all)){toast("Storage is full, so this wasn’t saved");return null}
+ if(got.length)S=all;return got;
+}
+/* Keeps the heart rate of an open workout through a restart. */
+const keep=()=>{if(D&&!moved(pk("gl-draft")))ls.set(pk("gl-draft"),D)};
+return {liftFor,same,add,keep};
+})();
+/* ===================================================================================================
    CARDIO SCREENS: dashboard, library, live session, summary, plans, goals, zones and analytics.
    Everything is saved per profile: pk("gl-cardio") sessions, pk("gl-cardio-set") settings, goals and plans,
    pk("gl-cardio-live") the open session. Buttons use data-c, handled in one place (see DO).
@@ -9688,7 +9805,7 @@ function cleanLive(x){
  const seg=s=>Array.isArray(s)&&s[0]>0&&(s[1]===0||s[1]>=s[0]),steps=a=>(Array.isArray(a)?a:[]).filter(s=>Array.isArray(s)&&s.every(Number.isFinite)),ok=(o,...ks)=>!!o&&typeof o==="object"&&ks.every(k=>Number.isFinite(o[k])),g=x?.gps,h=x?.hr;
  if(!x||x.v!==1||typeof x.id!=="string"||typeof x.act!=="string"||!Array.isArray(x.segs)||!x.segs.length||!x.segs.every(seg))return null;
  return {...x,iv:K.cleanIv(x.iv),mode:x.mode==="iv"&&!K.cleanIv(x.iv)?"open":x.mode,skip:+x.skip||0,cut:+x.cut||0,sk:{work:+x.sk?.work||0,rest:+x.sk?.rest||0},spd:steps(x.spd),inc:steps(x.inc),trk:x.trk&&typeof x.trk.s==="string"&&ok(x.trk,"a","o")?x.trk:null,laps:steps(x.laps),read:steps(x.read),log:steps(x.log),km:(Array.isArray(x.km)?x.km:[]).filter(Number.isFinite),
-  gps:ok(g,"d","up","at","seen")?{...g,gaps:steps(g.gaps),recent:steps(g.recent),last:ok(g.last,"t","lat","lon")?g.last:null,alt:Number.isFinite(g.alt)?g.alt:null}:null,hr:ok(h,"n","sum","max")&&Array.isArray(h.z)&&h.z.length===5&&h.z.every(Number.isFinite)?h:null,seen:+x.seen||x.segs.at(-1)[1]||x.segs.at(-1)[0]};
+  gps:ok(g,"d","up","at","seen")?{...g,gaps:steps(g.gaps),recent:steps(g.recent),last:ok(g.last,"t","lat","lon")?g.last:null,alt:Number.isFinite(g.alt)?g.alt:null}:null,hr:K.hrOpen(h),seen:+x.seen||x.segs.at(-1)[1]||x.segs.at(-1)[0]};
 }
 
 /* ---- small shared pieces ---- */
@@ -9964,7 +10081,7 @@ function startClock(){
 DO.startNow=()=>startClock();
 const goBack=v=>{if(v==="work"&&D)openWork();else show(v==="work"?"home":v)};
 DO.cancelStart=()=>{endLive();goBack(liveFrom)};
-function endLive(){clearTimeout(tick);counting=0;gpsOff();strapOff();L=null;ls.set(LK,null);keepAwake();board()}
+function endLive(){clearTimeout(tick);counting=0;gpsOff();L=null;ls.set(LK,null);idle();keepAwake();board()}
 DO.pause=b=>{if(bounced(b)||!fresh()||!run())return;const t=secsNow();flip=now();L.segs.at(-1)[1]=flip;if(L.gps)L.gps={...K.gpsQuiet(L.gps,t),last:null,recent:[]};jot(t);gpsOff();saveLive();say("Paused");renderLive();beat(true);keepAwake();board()};
 DO.resume=b=>{if(bounced(b)||!fresh()||run())return;flip=now();L.segs.push([flip,0]);beatTime=0;saveLive();gpsOn();cue("tick");say("Resumed");renderLive();beat(true);keepAwake();board()};
 DO.live=()=>{closeSheet();if(!L)return;if(view!=="clive")liveFrom=["work","home","cardio","plan"].includes(view)?view:"cardio";show("clive")};
@@ -10012,29 +10129,103 @@ function gpsOn(){
 /* Back in view: a watch that went quiet behind a locked screen does not always wake up by itself, so start it again. */
 function gpsWake(){if(run()&&L.gps&&!(APP&&watch!==null)&&(watch===null||now()-L.gps.seen>5e3)){gpsOff();gpsOn()}}
 function gpsOff(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}}
-/* One way in for any live heart rate: a Bluetooth strap here, or a native app later. Readings more than 5 seconds apart leave a gap. */
-let beatTime=0;
-function heartRate(bpm,src="strap"){
- bpm=Math.round(+bpm);if(!L||!(bpm>=30&&bpm<=240))return false;
- const t=now(),h=L.hr||={src,n:0,sum:0,max:0,z:[0,0,0,0,0]},dt=Math.min(5,(t-beatTime)/1000);h.now=bpm;h.at=t;h.src=src;
- if(run()&&beatTime&&dt>0){h.n+=dt;h.sum+=bpm*dt;h.max=Math.max(h.max,bpm);const z=K.zoneOf(bpm,HZ());if(z)h.z[z-1]+=dt}
- beatTime=t;if(view==="clive"&&L.segs.length)paintHR();return true;
+/* ---- live heart rate over Bluetooth: a chest strap, or a watch that broadcasts it. One sensor serves cardio and lifting.
+   In a browser this page talks to it. In the iPhone app the app does, so it goes on behind a locked screen, and what the page slept through arrives with the time of each reading. ---- */
+const SN={st:"off",name:"",id:"",found:[],why:"",bpm:0,at:0,dev:null,c:null},HRK=pk("gl-heart");
+const canHR=()=>APP||!!navigator.bluetooth?.requestDevice,bpmNow=()=>SN.bpm&&now()-SN.at<12e3?SN.bpm:0;
+/* One way in for every reading. It goes to the cardio session that is running, or else to the open workout. Readings more than 5 seconds apart leave a gap. */
+let beatTime=0,hrSaved=0;
+function heard(bpm,src="strap",t=now()){
+ bpm=Math.round(+bpm);if(!(bpm>=30&&bpm<=240)||t<=beatTime)return false;
+ const prev=beatTime;beatTime=t;SN.bpm=bpm;SN.at=t;
+ if(L){
+  const h=L.hr||=K.hrNew(src);h.src=src;h.now=bpm;h.at=t;const at=L.segs.length?K.elapsed(L,t):0,dt=prev&&L.segs.length?Math.min(5,at-K.elapsed(L,prev)):0;
+  if(dt>0)K.hrAdd(h,bpm,dt,at,K.zoneOf(bpm,HZ()));
+  // Behind a lock the page's own clock stands still, so the minute notes are made from the readings.
+  if(dt>0&&!L.gps&&window.BPApp?.late&&at-(L.log.at(-1)?.[0]||0)>=60)jot(at);
+ }
+ // A workout ends ten minutes after its last set, whenever Finish is tapped. Heart rate stops counting there too.
+ if(D&&!run()&&t<=(D.at?D.at+10*60e3:D.start+60*60e3)){
+  const h=D.hr||=K.hrNew(src),dt=prev?Math.min(5,(t-Math.max(prev,D.start))/1000):0;h.src=src;if(dt>0)K.hrAdd(h,bpm,dt,(t-D.start)/1000,K.zoneOf(bpm,HZ()));
+  if(now()-hrSaved>15e3){hrSaved=now();LOGIN.keep()}
+ }
+ return true;
 }
-let strap=null;
-const canStrap=()=>!!navigator.bluetooth?.requestDevice;
-const onBeat=e=>{const v=e.target.value;heartRate(v.getUint8(0)&1?v.getUint16(1,true):v.getUint8(1))};
-async function strapOn(dev){
- const g=await dev.gatt.connect(),s=await g.getPrimaryService("heart_rate"),c=await s.getCharacteristic("heart_rate_measurement");
- await c.startNotifications();c.addEventListener("characteristicvaluechanged",onBeat);strap={dev,c};
+const lifted=(h,secs)=>K.hrDone(h,HZ().est,secs);
+function sensor(st,name=SN.name,id=SN.id){
+ const was=SN.st;SN.st=st;SN.name=name;SN.id=id;if(st!=="off")SN.why="";
+ if(was!==st){
+  if(was==="on"&&st==="lost")toast("Heart rate lost. It comes back by itself");else if(was==="lost"&&st==="on")toast("Heart rate is back");
+  if(st==="off"){SN.bpm=0;clearInterval(hrTick);hrTick=0}else hrTick||=setInterval(()=>{idle();hrDraw()},2000);
+  if(view==="clive"&&L?.segs.length)renderLive();
+ }
+ hrDraw();
 }
-function strapOff(){const s=strap;strap=null;beatTime=0;if(s)try{s.c.removeEventListener("characteristicvaluechanged",onBeat);s.dev.gatt.disconnect()}catch{}}
-DO.strap=async()=>{
- try{
-  const dev=await navigator.bluetooth.requestDevice({filters:[{services:["heart_rate"]}]});
-  dev.addEventListener("gattserverdisconnected",()=>{if(strap?.dev!==dev)return;strap=null;if(!L)return;toast("Heart rate strap disconnected");setTimeout(()=>{if(L&&!strap)strapOn(dev).then(()=>toast("Heart rate strap is back")).catch(()=>{})},1500);if(view==="clive")renderLive()});
-  await strapOn(dev);if(!L){strapOff();return}toast((dev.name||"Heart rate strap")+" connected");if(view==="clive"&&L.segs.length)renderLive();
- }catch(e){if(e.name!=="NotFoundError")toast("Couldn’t connect. Wet the strap, wear it and try again")}
+let hrTick=0;
+/* With nothing open there is nothing to measure, so the sensor is let go. */
+const hrOpenSheet=()=>!$("#sheet").classList.contains("hide")&&$("#hrBox");
+function idle(){if(!L&&!D&&!hrOpenSheet()&&SN.st!=="off")unpair()}
+function unpair(){
+ if(APP)BPApp.tell("heart.off");
+ const {dev,c}=SN;SN.dev=SN.c=null;SN.found=[];if(c)c.removeEventListener("characteristicvaluechanged",onBeat);try{dev?.gatt.disconnect()}catch{}
+ sensor("off","","");
+}
+/* -- in a browser -- */
+const onBeat=e=>{const v=e.target.value,f=v.getUint8(0);if((f&6)===4)return;heard(f&1?v.getUint16(1,true):v.getUint8(1));hrDraw()};
+async function join(dev){
+ const g=await dev.gatt.connect(),s=await g.getPrimaryService("heart_rate"),c=await s.getCharacteristic("heart_rate_measurement");await c.startNotifications();
+ if(SN.dev!==dev){try{dev.gatt.disconnect()}catch{}return}
+ SN.c?.removeEventListener("characteristicvaluechanged",onBeat);SN.c=c;c.addEventListener("characteristicvaluechanged",onBeat);sensor("on",dev.name||"your sensor",dev.id);
+}
+const rejoin=(dev,i=0)=>setTimeout(()=>{if(SN.dev===dev&&SN.st==="lost")join(dev).catch(()=>rejoin(dev,i+1))},[2,4,8,15,30][Math.min(i,4)]*1000);
+DO.hrPick=async()=>{
+ let dev;try{dev=await navigator.bluetooth.requestDevice({filters:[{services:["heart_rate"]}]})}catch(e){if(e.name!=="NotFoundError"){SN.why="web";hrDraw()}return}
+ if(SN.dev&&SN.dev!==dev)unpair();SN.dev=dev;sensor("looking",dev.name||"your sensor",dev.id);
+ if(!dev.bpHeard){dev.bpHeard=true;dev.addEventListener("gattserverdisconnected",()=>{if(SN.dev!==dev||SN.st!=="on")return;sensor("lost");rejoin(dev)})}
+ try{await join(dev)}catch{if(SN.dev===dev){unpair();SN.why="join";hrDraw()}}
 };
+/* -- in the iPhone app -- */
+function news(n){
+ if(!n)return;for(const x of Array.isArray(n.beats)?n.beats:[])heard(x[1],"strap",x[0]);
+ if(typeof n.state==="string"){
+  SN.found=Array.isArray(n.found)?n.found:[];
+  if(n.state==="on"&&n.id&&(SN.st!=="on"||SN.id!==n.id))ls.set(HRK,{id:n.id,name:n.name});
+  sensor(n.state,n.name||"your sensor",n.id);
+ }else hrDraw();
+}
+if(APP)BPApp.onHear=news;
+const known1=()=>{const k=ls.get(HRK,null);return k&&typeof k.id==="string"&&typeof k.name==="string"?k:null};
+/* The sensor from last time is taken again without asking, as soon as a session or a workout is open. */
+function hrWake(){const k=APP&&SN.st==="off"&&(L||D)?known1():null;if(k)BPApp.call("heart.resume",k).then(r=>{if(r?.problem)SN.why=r.problem;else news(r);hrDraw()},()=>{})}
+async function look(){const r=await BPApp.call("heart.scan").catch(()=>({problem:"none"}));SN.why=r?.problem||"";hrDraw();
+ const t=setInterval(()=>{if(hrOpenSheet())return;clearInterval(t);BPApp.tell("heart.still")},1000)}
+DO.hrTake=async b=>{const f=SN.found.find(x=>x.id===b.dataset.id);if(!f)return;const r=await BPApp.call("heart.connect",{id:f.id}).catch(()=>null);if(r?.ok)sensor("looking",f.name||"your sensor",f.id);else look()};
+DO.hrOff=()=>{ls.set(HRK,null);unpair();if(APP)look()};
+/* -- the one sheet for all of it -- */
+const HRWHY={off:"Bluetooth is off. Turn it on in Control Centre, then try again.",denied:"BothPlates isn’t allowed to use Bluetooth. You can change that in Settings.",none:"Bluetooth isn’t available on this device.",join:"Couldn’t connect. Check that it’s broadcasting and close by, then try again.",web:"This browser couldn’t open Bluetooth. Check that it’s on and allowed for this browser."};
+const HRHOW=`<ol class="cv-steps"><li><b>Garmin watch:</b> hold the middle left button, then choose Watch Settings, Health &amp; Wellness, Wrist Heart Rate, Broadcast Heart Rate, and press START. Menu names differ a little between models.</li><li><b>Chest strap:</b> dampen the pads and put it on.</li></ol>`;
+function hrBox(){
+ const on=SN.st!=="off",z=HZ(),bpm=bpmNow(),b=(c,t,k="")=>`<button type="button" class="${k}" data-c="${c}">${t}</button>`,done=`<button type="button" class="red" data-s="close">Done</button>`;
+ if(on){
+  const n=esc(SN.name),line={on:bpm?z.max&&K.zoneOf(bpm,z)?`Zone ${K.zoneOf(bpm,z)}, ${K.ZONES[K.zoneOf(bpm,z)-1][0].toLowerCase()}${z.est?" (estimated zones)":""}`:z.max?"Below zone 1":"":"Connected. Waiting for a reading.",looking:"Connecting. Keep it close to your phone.",lost:"Lost touch. It comes back by itself when it’s near and broadcasting.",silent:"Connected, but it isn’t sending a heart rate. Check that Broadcast Heart Rate is on."}[SN.st]||"";
+  return `<div class="hr-now${bpm?" live":""}">${ic("cardio")}<b>${bpm||"–"}</b><small>bpm</small></div><p class="hr-st"><b>${n}</b>${line}</p><p class="mut">${L||D?"It’s saved with this session: your average, highest, time in each zone and a line for the whole session.":"Start a workout or cardio and it’s saved with that session."}</p><div class="sb">${b("hrOff","Disconnect")}${done}</div>`;
+ }
+ const why=SN.why?`<p class="note" role="alert">${HRWHY[SN.why]||HRWHY.none}</p>`:"",guide=`<button type="button" class="cv-lk" data-c="garmin">More about Garmin</button>`;
+ if(!canHR())return `<p class="mut">This browser can’t use Bluetooth, and no browser on an iPhone can. The BothPlates iPhone app will be able to. Chrome on Android phones and computers already can.</p>${guide}<div class="sb">${done}</div>`;
+ if(!APP)return HRHOW+why+guide+`<div class="sb"><button type="button" data-s="close">Not now</button>${b("hrPick","Connect","red")}</div>`;
+ const list=SN.found.map(f=>`<button type="button" class="pref-row" data-c="hrTake" data-id="${esc(f.id)}">${ic("strap")}<span class="pref-name">${esc(f.name||"Heart rate sensor")}</span>${ic("right")}</button>`).join("");
+ return HRHOW+(why||`<div class="pref-group card">${list||`<p class="hr-look" role="status">Looking for sensors nearby…</p>`}</div>`)+guide+`<div class="sb"><button type="button" data-s="close">Not now</button>${SN.why==="denied"?b("hrSet","Open Settings","red"):SN.why?b("hrTry","Try again","red"):""}</div>`;
+}
+DO.hrSet=()=>BPApp.tell("settings");DO.hrTry=()=>{SN.why="";look()};
+DO.heart=()=>{SN.why="";sheet(`<h3>Live heart rate</h3><div id="hrBox"></div>`);hrDraw();if(APP&&SN.st==="off")look()};
+/* Every place that shows it. The sheet is only drawn again when something but the number changed, so a button is never pulled from under a finger. */
+function hrDraw(){
+ const bpm=bpmNow(),z=bpm?K.zoneOf(bpm,HZ()):0,box=$("#hrBox"),t=bpm?String(bpm):SN.st==="off"?"":"–";
+ if(box){const k=[SN.st,SN.name,SN.why,!!bpm,z,SN.found.map(f=>f.id+f.name).join()].join("|");if(box.dataset.k!==k){box.dataset.k=k;box.innerHTML=hrBox()}else if(bpm&&box.querySelector(".hr-now b"))box.querySelector(".hr-now b").textContent=t}
+ for(const e of document.querySelectorAll(".nx-hr")){const b=e.querySelector("b");if(b.textContent!==t)b.textContent=t;e.dataset.z=z;e.dataset.st=SN.st;e.setAttribute("aria-label",bpm?`Heart rate ${bpm} beats per minute`:SN.st==="off"?"Connect heart rate":"Heart rate, waiting for "+SN.name)}
+ if(view==="clive"&&L?.segs.length)paintHR();
+}
+const hrChip=(off=true)=>canHR()&&(off||SN.st!=="off")?`<button type="button" class="nx-hr" data-c="heart" data-st="${SN.st}" aria-label="Heart rate">${ic("cardio")}<b>${bpmNow()||(SN.st==="off"?"":"–")}</b></button>`:"";
 DO.hr=()=>{sheet(`<h3>Heart rate now</h3><p class="mut">Type the number on your watch or the machine.</p><div class="sb"><input id="cvBpm" class="inp" inputmode="numeric" maxlength="3" placeholder="e.g. 135" aria-label="Beats per minute"><button type="button" class="red" data-c="hrSave">Add</button></div><p class="err2" id="cvErr" role="alert"></p>`);setTimeout(()=>$("#cvBpm")?.focus(),60)};
 DO.hrSave=()=>{const v=parse($("#cvBpm").value);if(!L)return closeSheet();if(!(v>=30&&v<=240)){$("#cvErr").textContent="Enter 30 to 240 beats per minute.";return}if(!fresh())return closeSheet();L.read.push([Math.round(secsNow()),Math.round(v)]);saveLive();closeSheet();if(view==="clive"){renderLive();beat(true)}};
 
@@ -10062,8 +10253,8 @@ function ringTo(f,g){
  let i=0;ringT=setInterval(()=>{if(++i>=n)clearInterval(ringT);at(f+(g-f)*i/n)},1000/n);
 }
 function renderLive(){
- const box=$("#liveBody"),on=run(),q=machine(L,L.act),strapped=strap||L.hr?.src==="device",lapOK=!L.iv&&(L.gps||belt(L.act));
- const more=[L.gps||strapped?"":canStrap()?`<button type="button" class="tb" data-c="strap">${ic("strap")}Connect a strap</button>`:"",strapped?"":`<button type="button" class="tb" data-c="hr">${ic("cardio")}Add heart rate</button>`,L.gps&&!strapped&&canStrap()?`<button type="button" class="tb" data-c="strap">${ic("strap")}Connect a strap</button>`:""].join("");
+ const box=$("#liveBody"),on=run(),q=machine(L,L.act),strapped=SN.st!=="off"||L.hr?.src==="device",lapOK=!L.iv&&(L.gps||belt(L.act));
+ const more=[SN.st!=="off"?`<button type="button" class="tb" data-c="heart">${ic("strap")}Heart rate sensor</button>`:"",L.gps||strapped?"":canHR()?`<button type="button" class="tb" data-c="heart">${ic("strap")}Connect heart rate</button>`:"",strapped?"":`<button type="button" class="tb" data-c="hr">${ic("cardio")}Add heart rate</button>`,L.gps&&!strapped&&canHR()?`<button type="button" class="tb" data-c="heart">${ic("strap")}Connect heart rate</button>`:""].join("");
  box.innerHTML=`<div class="cv-live" data-ph="${counting?"count":on?"go":"pause"}">
  <div class="cv-dial"${counting?"":' role="timer"'} aria-label="${esc(L.n)} timer">${dial()}<div class="cv-ctr"><span class="cv-k" id="lvK"></span><b id="lvT">${counting||"0:00"}</b><small id="lvS"></small><em id="lvN"></em></div></div>
  <div class="cv-under"><div class="cv-ms" id="lvM"></div><div id="lvHR"></div>${q.length?`<div class="cv-g2 cv-mach">${q.join("")}</div>`:""}${counting?"":`<div class="cv-more">${more}</div>`}<p class="cap cv-hint" id="lvHint"></p></div>
@@ -10142,7 +10333,7 @@ function beat(snap=false){
  bar(t);
  // Saved every ten seconds, by one tab: the one with the GPS or the strap, or the one that saved last. A second open tab only takes over
  // when the first goes quiet. Its copy of the heart rate is always a little behind.
- if(on&&Math.floor(t/10)!==beatAt){beatAt=Math.floor(t/10);if(watch!==null||strap||wrote||now()-beatTime<15e3||now()-L.seen>15e3)saveLive();if(!document.hidden)board()}
+ if(on&&Math.floor(t/10)!==beatAt){beatAt=Math.floor(t/10);if(watch!==null||SN.c||APP&&SN.st==="on"||wrote||now()-beatTime<15e3||now()-L.seen>15e3)saveLive();if(!document.hidden)board()}
 }
 /* The strip under the header while a session is open and another screen is showing. */
 function bar(t){
@@ -10322,7 +10513,7 @@ function figures(t){
   if(from<=60){o.dist=Math.round(K.beltDist(L.spd,t));o.distSrc="speed";if(up>=1&&L.inc[0][0]<=60){o.elev=Math.round(up);o.elevSrc="belt"}}else if(from<t)o.late=from;
  }
  const slope=K.meanStep(L.inc,t),said=L.read.filter(x=>x[0]<=t).map(x=>x[1]);if(slope)o.inc=K.round(slope,1);
- if(h?.n>=1){o.avg=Math.round(h.sum/h.n);o.max=Math.round(h.max);o.hrSrc=L.hr.src;if(h.z.some(x=>x>=1))o.zones=h.z}
+ if(h?.n>=1){o.avg=Math.round(h.sum/h.n);o.max=Math.round(h.max);o.hrSrc=L.hr.src;if(h.z.some(x=>x>=1))o.zones=h.z;o.trace=L.hr.tr.slice(0,Math.ceil(t/K.TRACE))}
  // One number typed in is that moment's heart rate. It takes two to say which was highest.
  else if(said.length){o.avg=Math.round(said.reduce((a,b)=>a+b)/said.length);o.hrSrc="typed";if(said.length>1)o.max=Math.max(...said)}
  if(L.iv)o.done=worked(t).done;
@@ -10363,7 +10554,7 @@ DO.save=b=>{
  const s=build({id:L.id,act:L.act,n:L.n,ts:end,start,src:"live",cont:Math.min(v.secs,Math.round(K.longest(L,now()))),elev:f.elev,elevSrc:f.elevSrc,...(f.avg?{hr:{avg:f.avg,max:f.max,src:f.hrSrc}}:{})},v);
  if(L.iv)s.iv={...L.iv,done:roundsOf(L.iv),did:worked(Math.min(v.secs,all)).work};
  if(v.dist){s.distSrc=v.dist===f.dist?f.distSrc:"typed";if(s.distSrc!=="typed"){s.laps=L.laps.filter(l=>l[0]<=v.dist&&l[1]<=v.secs);s.km=L.km.filter((x,i)=>1000*(i+1)<=v.dist&&x<=v.secs)}}
- if(f.zones){s.zones=f.zones;s.zest=HZ().est}
+ if(f.zones){s.zones=f.zones;s.zest=HZ().est}if(f.trace&&s.hr?.src!=="typed")s.trace=f.trace;
  if(L.plan)s.plan=L.plan;if(linked){s.sid="w"+D.start;s.slot=D.cx.find(x=>x.u===k.u).slot}
  // The workout it belongs to was finished first: it still belongs to it.
  else if(k?.sid&&S.some(x=>x.id===k.sid)){s.sid=k.sid;s.slot=k.slot;s.wsecs=Math.min(k.wsecs,v.secs)}
@@ -10400,6 +10591,7 @@ DO.logSave=b=>{
   // Splits belong to the old time. The longest stretch is still what was measured, unless there was no pause at all.
   delete s.laps;delete s.km;if(e.cont)s.cont=e.cont>=e.secs-1?v.secs:Math.min(e.cont,v.secs);if(e.wsecs)s.wsecs=Math.min(e.wsecs,v.secs);
   if(s.zones&&s.zones.reduce((a,z)=>a+z,0)>v.secs+60){delete s.zones;delete s.zest}
+  if(s.trace)s.trace=s.trace.slice(0,Math.ceil(v.secs/K.TRACE));
  }
  if(FM.iv){s.iv={...FM.iv,done:roundsOf(FM.iv)};if(!e||s.iv.done!==e.iv?.done||v.secs!==e.secs)delete s.iv.did}
  s.rpe=FM.rpe||undefined;s.note=$("#cvNote").value.trim()||undefined;
@@ -10419,7 +10611,7 @@ DO.logSave=b=>{
 /* ---- activity files from Garmin Connect and other watch apps. The file is read here and never leaves the phone. ---- */
 let IMP=[];
 const FILEBAD={type:"isn’t an activity file. Use .fit, .tcx, .gpx or the .zip from Garmin Connect.",other:"is a settings or health file, not an activity.",cut:"has no finished activity in it.",big:"is too large to read here."};
-DO.importHelp=()=>sheet(`<h3>Import from a watch</h3><ol class="cv-steps"><li>On <b>connect.garmin.com</b>, open the activity.</li><li>Tap the gear and choose <b>Export File</b>.</li><li>Choose that file here. A .zip is fine.</li></ol><p class="mut">Other watch apps work too, if they export .fit, .tcx or .gpx files. Files are read on this phone, not uploaded.${mapping()?" Routes are kept on this phone as maps.":" Your route isn’t saved, because route maps are off."}</p><div class="sb"><button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="importFile">Choose files</button></div>`);
+DO.importHelp=()=>sheet(`<h3>Import from a watch</h3><p class="mut">Runs, rides and other cardio, and strength workouts with their sets, reps and weights.</p><ol class="cv-steps"><li>On <b>connect.garmin.com</b>, open the activity.</li><li>Tap the gear and choose <b>Export File</b>.</li><li>Choose that file here. A .zip is fine.</li></ol><p class="mut">Other watch apps work too, if they export .fit, .tcx or .gpx files. Files are read on this phone, not uploaded.${mapping()?" Routes are kept on this phone as maps.":" Your route isn’t saved, because route maps are off."}</p><div class="sb"><button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="importFile">Choose files</button></div>`);
 DO.importFile=()=>{
  $("#cvFile")?.remove();const i=document.createElement("input");i.type="file";i.multiple=true;i.hidden=true;i.id="cvFile";
  // No list of accepted types: iPhones grey out .fit files when there is one.
@@ -10431,22 +10623,44 @@ async function importFiles(files){
  for(const f of files.slice(0,40)){try{for(const x of await WATCH.read(await f.arrayBuffer(),U()==="mi"?K.MI:1000))IMP.push(x)}catch(e){bad.push([f.name,FILEBAD[e.message]||"couldn’t be read."])}}
  if(!$("#sheetIn h3")||$("#sheet").classList.contains("hide"))return;
  IMP=IMP.filter((x,i,a)=>x.secs>=10&&a.findIndex(y=>y.start===x.start)===i).sort((a,b)=>b.start-a.start).map(x=>({x,act:x.act,zone:h.max?b=>K.zoneOf(b,h):null}));
+ for(const m of IMP)if(m.x.sets)liftsOf(m);
  for(const m of IMP)m.twin=m.act===null?null:C.find(y=>K.sameSession(rec(m)||{},y))||null;
- const add=IMP.filter(m=>m.act!==null&&!m.twin),left=IMP.filter(m=>m.act===null).length,opts=sel=>(sel?"":'<option value="">Choose the activity</option>')+K.PLACES.map(([k,t])=>{const l=[...Object.keys(K.ACTS),...CS.own.map(c=>c.id)].filter(id=>A(id).g===k);return l.length?`<optgroup label="${t}">${l.map(id=>`<option value="${esc(id)}"${id===sel?" selected":""}>${esc(A(id).n)}</option>`).join("")}</optgroup>`:""}).join("");
+ const add=IMP.filter(m=>m.act!==null&&!m.twin||m.how),left=IMP.filter(m=>m.act===null&&!m.x.sets).length,opts=sel=>(sel?"":'<option value="">Choose the activity</option>')+K.PLACES.map(([k,t])=>{const l=[...Object.keys(K.ACTS),...CS.own.map(c=>c.id)].filter(id=>A(id).g===k);return l.length?`<optgroup label="${t}">${l.map(id=>`<option value="${esc(id)}"${id===sel?" selected":""}>${esc(A(id).n)}</option>`).join("")}</optgroup>`:""}).join("");
  const line=x=>[K.clock(x.secs),x.dist?K.txt(K.dist(x.dist,U())):"",x.avg?x.avg+" bpm":""].filter(Boolean).join(" · "),when=x=>`${esc(fday(x.start))}, ${new Date(x.start).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}`;
- sheet(`<h3>Import from a watch</h3>${add.length?`<p class="mut">Check the activity type, then add ${add.length===1?"it":"them"}.</p>`:""}${IMP.map((m,i)=>m.act===null?"":`<div class="cv-row">${m.twin?tile(m.twin.act):`<span class="cv-i" aria-hidden="true">${ic(m.act?A(m.act).ic:"watch")}</span>`}<span class="cv-tx"><b>${when(m.x)}</b><small>${esc(line(m.x))}</small></span>${m.twin?`<em class="cv-st2">Already here</em>`:""}</div>${m.twin?"":`<label class="selw cv-isel"><select class="cv-sel" data-imp="${i}" aria-label="Activity on ${when(m.x)}">${opts(m.act)}</select>${ic("dn")}</label>`}`).join("")}
- ${left?`<p class="note">${left===1?"One activity wasn’t":left+" activities weren’t"} cardio, so ${left===1?"it was":"they were"} left out.</p>`:""}${bad.map(([n,t])=>`<p class="note"><b>${esc(n)}</b> ${t}</p>`).join("")}
- <p class="err2" id="cvErr" role="alert"></p><div class="sb">${add.length?`<button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="impAdd">Add ${add.length===1?"session":add.length+" sessions"}</button>`:`<button type="button" data-c="importHelp">How to export</button><button type="button" class="red" data-s="close">Done</button>`}</div>`);
+ sheet(`<h3>Import from a watch</h3>${add.some(m=>m.how!=="heart")?`<p class="mut">Check ${add.some(m=>m.act!==null)?"the activity type":"each lift"}, then add ${add.length===1?"it":"them"}.</p>`:""}${IMP.map((m,i)=>m.x.sets?liftRow(m,i,when(m.x)):m.act===null?"":`<div class="cv-row">${m.twin?tile(m.twin.act):`<span class="cv-i" aria-hidden="true">${ic(m.act?A(m.act).ic:"watch")}</span>`}<span class="cv-tx"><b>${when(m.x)}</b><small>${esc(line(m.x))}</small></span>${m.twin?`<em class="cv-st2">Already here</em>`:""}</div>${m.twin?"":`<label class="selw cv-isel"><select class="cv-sel" data-imp="${i}" aria-label="Activity on ${when(m.x)}">${opts(m.act)}</select>${ic("dn")}</label>`}`).join("")}
+ ${left?`<p class="note">${left===1?"One activity wasn’t":left+" activities weren’t"} cardio or strength, so ${left===1?"it was":"they were"} left out.</p>`:""}${bad.map(([n,t])=>`<p class="note"><b>${esc(n)}</b> ${t}</p>`).join("")}
+ <p class="err2" id="cvErr" role="alert"></p><div class="sb">${add.length?`<button type="button" data-s="close">Cancel</button><button type="button" class="red" data-c="impAdd">Add ${add.length>1?add.length+" sessions":add[0].how==="heart"?"heart rate":add[0].how?"workout":"session"}</button>`:`<button type="button" data-c="importHelp">How to export</button><button type="button" class="red" data-s="close">Done</button>`}</div>`);
 }
+/* ---- a strength workout from a watch goes in the lifting log. If the same workout was logged here too, the sets here are kept and only its heart rate is added. ---- */
+/* how: "log" adds the workout, "heart" only adds heart rate to one already here, "" when there is nothing to add. */
+function liftsOf(m){
+ const x=m.x;m.lifts=[];for(const q of x.sets){let l=m.lifts.find(l=>l.from===q.n);if(!l)m.lifts.push(l={from:q.n,to:q.n?LOGIN.liftFor(q.n).n:"",sets:[]});l.sets.push(q)}
+ m.same=LOGIN.same(x);
+ m.pulse=WATCH.pulse(x,{zone:m.zone,est:HZ().est});m.how=m.same?m.pulse.hr&&!m.same.hr?"heart":"":x.sets.length?"log":"";
+}
+function liftRow(m,i,when){
+ const x=m.x,head=(t,tag="")=>`<div class="cv-row"><span class="cv-i" aria-hidden="true">${ic("dumb")}</span><span class="cv-tx"><b>${when}</b><small>${t}</small></span>${tag?`<em class="cv-st2">${tag}</em>`:""}</div>`,bpm=x.avg?` · ${x.avg} bpm`:"";
+ if(m.same)return head(m.how?`Already here as ${esc(m.same.dayN||m.same.day)}. Its heart rate${x.avg?`, average ${x.avg} bpm,`:""} will be added. Your sets stay as you logged them.`:`${esc(m.same.dayN||m.same.day)} · ${plural(x.sets.length,"set")}`,m.how?"":"Already here");
+ if(!m.how)return head("Strength, but no sets with reps in the file, so there’s nothing to log.");
+ const mine=[...new Set(P.flatMap(d=>d.b.flat().map(e=>getE(eid(e[0])).n)))],names=WATCH.liftNames();
+ const opts=l=>{const own=[...mine],rest=[...new Set([...(l.to&&!mine.includes(l.to)?[l.to]:[]),...names])].filter(n=>!mine.includes(n)).sort((a,b)=>a.localeCompare(b)),o=n=>`<option${n===l.to?" selected":""}>${esc(n)}</option>`;return (l.from?"":'<option value="">Choose the lift</option>')+`<option value="-">Leave this out</option><optgroup label="In your plan">${own.map(o).join("")}</optgroup><optgroup label="Other lifts">${rest.map(o).join("")}</optgroup>`};
+ return head(`Strength · ${plural(x.sets.length,"set")} · ${K.mins(x.secs)}${bpm}`)+m.lifts.map((l,j)=>`<label class="cv-lft"><span><b>${esc(l.from||"Not named by your watch")}</b><small>${esc(l.sets.map(q=>(q.w?fw(q.w)+" kg":"BW")+" × "+q.r).join(", "))}</small></span><span class="selw cv-isel"><select class="cv-sel" data-lift="${i}|${j}" aria-label="Lift for ${esc(l.from||"the sets your watch didn’t name")}">${opts(l)}</select>${ic("dn")}</span></label>`).join("")
+  +`<p class="note">These are your watch’s own counts. BothPlates logs dumbbells as the weight of one.${x.timed?` ${plural(x.timed,"set")} had no reps, so ${x.timed===1?"it isn’t":"they aren’t"} included.`:""}</p>`;
+}
+$("#sheet").addEventListener("change",ev=>{const i=ev.target.dataset?.lift;if(i===undefined)return;const [a,b]=i.split("|");IMP[+a].lifts[+b].to=ev.target.value;$("#cvErr").textContent="";ev.target.classList.remove("err")});
 const rec=m=>WATCH.session(m.x,{act:m.act||"steady",name:A(m.act||"steady").n,zone:m.zone,est:HZ().est,kg:kg()});
 $("#sheet").addEventListener("change",ev=>{const i=ev.target.dataset?.imp;if(i===undefined)return;const m=IMP[+i];m.act=ev.target.value;$("#cvErr").textContent="";ev.target.classList.remove("err");const t=ev.target.closest(".selw").previousElementSibling.querySelector(".cv-i");if(t)t.innerHTML=ic(m.act?A(m.act).ic:"watch")});
 DO.impAdd=b=>{
  const add=IMP.filter(m=>m.act!==null&&!m.twin),miss=IMP.findIndex(m=>m.act===""&&!m.twin);
  if(miss>=0){const e=$(`#sheetIn [data-imp="${miss}"]`);$("#cvErr").textContent="Choose what this activity was.";e.classList.add("err");e.focus();return}
- b.disabled=true;let got=[];if(!change(have=>{const m=K.merge(have,add.map(rec).filter(Boolean));got=m.added;return m.list})){b.disabled=false;return}
+ const lifts=IMP.filter(m=>m.how),blank=lifts.flatMap(m=>m.how==="log"?m.lifts.map((l,j)=>l.to?"":IMP.indexOf(m)+"|"+j):[]).find(Boolean);
+ if(blank){const e=$(`#sheetIn [data-lift="${blank}"]`);$("#cvErr").textContent="Choose what this lift was, or leave it out.";e.classList.add("err");e.focus();return}
+ b.disabled=true;let got=[];if(add.length&&!change(have=>{const m=K.merge(have,add.map(rec).filter(Boolean));got=m.added;return m.list})){b.disabled=false;return}
+ const heavy=LOGIN.add(lifts);if(!heavy){b.disabled=false;return}
  for(const m of add){const s=rec(m);if(m.x.route&&got.some(g=>g.id===s?.id)&&!mapSave(s.id,m.x.route))toast("Added, but there was no room for the map")}
  IMP=[];closeSheet();const best=[...new Set(got.flatMap(s=>K.newBests(C,s.id).filter(x=>!x.first).map(x=>x.pb.n)))];
- toast(got.length?`${plural(got.length,"session")} added${best.length?", "+plural(best.length,"new best"):""}`:"Nothing new to add");
+ toast(got.length+heavy.length?`${!got.length&&lifts.length===1&&lifts[0].how==="heart"?"Heart rate":plural(got.length+heavy.length,"session")} added${best.length?", "+plural(best.length,"new best"):""}`:"Nothing new to add");
+ if(heavy.length&&!got.length){show("hist");const k=history().findIndex(s=>s.id===heavy[0]);const e=$(`#hList [data-h="${k}"]`);e?.click();setTimeout(()=>e?.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"}),350);return}
  show("cardio");if(got.length===1)detail(got[0].id);
 };
 
@@ -10455,6 +10669,16 @@ function zoneBars(z){
  const all=z.reduce((a,b)=>a+b,0);
  return `<div class="cv-zb">${z.map((s,i)=>({s,i})).reverse().map(({s,i})=>`<div><span><b>Z${i+1}</b> ${K.ZONES[i][0]}</span><i data-z="${i+1}"><u style="width:${(100*s/all).toFixed(1)}%"></u></i><em>${s?K.clock(s):"–"}</em><small>${Math.round(100*s/all)}%</small></div>`).join("")}</div>`;
 }
+/* The whole session as one line, half a minute at a time. Where nothing was heard, the line is broken. */
+function heartLine(t){
+ if(!t)return "";const on=t.filter(Boolean),lo=Math.min(...on),hi=Math.max(...on),W=320,H=84,pad=6,X=i=>(W-2)*i/Math.max(1,t.length-1)+1,Y=v=>pad+(H-2*pad)*(1-(v-lo)/Math.max(8,hi-lo)),n1=v=>v.toFixed(1);
+ let line="",area="",run=[];const end=()=>{if(run.length){const p=run.map(([x,y])=>n1(x)+" "+n1(y)).join("L"),a=run[0][0],b=Math.max(run.at(-1)[0],a+1.5);line+=`M${p}${run.length<2?`H${n1(b)}`:""}`;area+=`M${n1(a)} ${H}L${p}${run.length<2?`H${n1(b)}`:""}L${n1(b)} ${H}Z`}run=[]};
+ t.forEach((v,i)=>v?run.push([X(i),Y(v)]):end());end();
+ return `<figure class="hr-line"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Heart rate through the session, from ${lo} to ${hi} beats per minute"><path class="a" d="${area}"/><path class="l" d="${line}"/></svg><figcaption><span>0 min</span><span>${lo} to ${hi} bpm, half-minute averages</span><span>${Math.max(1,Math.floor(t.length*K.TRACE/60))} min</span></figcaption></figure>`;
+}
+/* Heart rate in a lifting session, for the finish screen and for History. */
+const heartFacts=s=>factRows([["Average heart rate",s.hr.avg&&s.hr.avg+" bpm"],["Highest heart rate",s.hr.max&&s.hr.max+" bpm"]].filter(x=>x[1]));
+const heartCard=s=>s?.hr?`<div class="card cv-card hr-card"><div class="cv-h"><h2>Heart rate</h2></div>${heartFacts(s)}${heartLine(s.trace)}${s.zones?`<p class="lbl">Time in zones${s.zest?" (estimated)":""}</p>${zoneBars(s.zones)}`:""}<p class="cap">It climbs in a set and settles between sets, so it isn’t a score for your lifting. A training guide, not medical advice.</p></div>`:"";
 /* mapped: the map above already shows time, distance, pace and climb. */
 function facts(s,mapped=false){
  const a=A(s.act),o=[["Time",K.clock(s.secs)]],p=s.dist?K.pace(s.secs,s.dist,a.pace,U()):null,add=(k,v)=>{if(v)o.push([k,v])};
@@ -10475,7 +10699,7 @@ function lapTable(s){
 function detail(id){
  const s=C.find(x=>x.id===id);if(!s)return;const won=K.newBests(C,s.id),w=S.find(x=>x.id===s.sid);
  sheet(`<div class="cv-sh">${tile(s.act," big")}<div><h3>${esc(s.n)}</h3><p class="mut">${esc(fday(s.ts))}, ${new Date(s.start).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}${w?` · part of ${esc(w.dayN||"a workout")}`:""}</p></div></div>
- ${won.length?`<div class="cv-wrap">${won.map(x=>`<span class="cv-won">${ic("trophy")}${x.pb.n}</span>`).join("")}</div>`:""}${mapCard(s)}${factRows(facts(s,!!mapOf(s).length))}${s.zones?`<p class="lbl">Time in zones${s.zest?" (estimated)":""}</p>${zoneBars(s.zones)}`:""}${lapTable(s)}${s.note?`<p class="note">${esc(s.note)}</p>`:""}
+ ${won.length?`<div class="cv-wrap">${won.map(x=>`<span class="cv-won">${ic("trophy")}${x.pb.n}</span>`).join("")}</div>`:""}${mapCard(s)}${factRows(facts(s,!!mapOf(s).length))}${s.trace?`<p class="lbl">Heart rate</p>${heartLine(s.trace)}`:""}${s.zones?`<p class="lbl">Time in zones${s.zest?" (estimated)":""}</p>${zoneBars(s.zones)}`:""}${lapTable(s)}${s.note?`<p class="note">${esc(s.note)}</p>`:""}
  <div class="acts"><button type="button" data-c="again" data-id="${esc(s.id)}">${ic("reset")}Do it again</button><button type="button" data-c="edit" data-id="${esc(s.id)}">${ic("pencil")}Edit</button><button type="button" data-c="share" data-id="${esc(s.id)}">${ic("share")}Share</button><button type="button" class="del" data-c="del" data-id="${esc(s.id)}">${ic("bin")}Delete</button></div>`);
  drawMap($("#sheetIn"));
 }
@@ -10587,9 +10811,9 @@ function liftMins(s){
 const extraMins=()=>Math.round((D?.cx||[]).reduce((n,x)=>n+(cxGot(x)?.secs||K.itemSecs(x)||(x.dist?600:0)),0)/60);
 const inWorkout=sid=>C.filter(s=>s.sid===sid).sort((a,b)=>a.ts-b.ts);
 let doneSid="";
-function workoutCard(sid){doneSid=sid;const l=inWorkout(sid);return l.length?`<div class="card cv-card cv-inw"><div class="cv-h"><h2>Cardio</h2><span class="mealLabel">${K.mins(sum(l).secs)}</span></div>${l.map(sessRow).join("")}</div>`:""}
+function workoutCard(sid){doneSid=sid;const l=inWorkout(sid);return (l.length?`<div class="card cv-card cv-inw"><div class="cv-h"><h2>Cardio</h2><span class="mealLabel">${K.mins(sum(l).secs)}</span></div>${l.map(sessRow).join("")}</div>`:"")+heartCard(S.find(s=>s.id===sid))}
 const linkedText=sid=>{const l=inWorkout(sid);return l.length?` · ${K.mins(sum(l).secs)} cardio`:""};
-const linkedLines=sid=>inWorkout(sid).map(s=>`<p><b>${esc(s.n)}</b> ${esc(bits(s).join(", "))}</p>`).join("");
+const linkedLines=sid=>{const s=S.find(x=>x.id===sid);return inWorkout(sid).map(s=>`<p><b>${esc(s.n)}</b> ${esc(bits(s).join(", "))}</p>`).join("")+(s?.hr?`<p><b>Heart rate</b> ${[s.hr.avg&&"average "+s.hr.avg,s.hr.max&&"highest "+s.hr.max].filter(Boolean).join(", ")} bpm</p>${heartLine(s.trace)}`:"")};
 
 /* ---- the Plan tab: cardio on lifting days, the training plan and the weekly repeats ---- */
 function planDays(){
@@ -10896,13 +11120,23 @@ function settings(choose,toggle){
  return `<p class="lbl">Cardio</p><div class="pref-group card">${choose("distUnit","c-run","Distance units",unitOptions)}
  <button type="button" class="pref-row" role="switch" aria-checked="${onToday()}" data-c="todaySwitch">${ic("home")}<span class="pref-name">Cardio on Today<small>Your plan, your weekly goal and a quick start.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>
  ${toggle("cardioWork","dumb","Cardio in workouts","Warm-ups and cardio inside your lifting days.")}${toggle("cardioCues","speaker","Interval tones","Counts you in and out of each round.")}${toggle("cardioEnergy","flame","Cardio in Meals","Shows active calories. Your target never changes by itself.")}
- ${navigator.geolocation?`<button type="button" class="pref-row" role="switch" aria-checked="${mapping()}" data-c="mapSwitch">${ic("route")}<span class="pref-name">Route maps<small>${mapIDs().length?plural(mapIDs().length,"map")+" on this phone, not in backup codes.":"For GPS sessions. Kept on this phone, not in backup codes."} Town names from GeoNames.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
+ ${navigator.geolocation?`<button type="button" class="pref-row" role="switch" aria-checked="${mapping()}" data-c="mapSwitch">${ic("route")}<span class="pref-name">Route maps<small>${mapIDs().length?plural(mapIDs().length,"map")+" on this phone, not in backup codes.":"For GPS sessions. Kept on this phone, not in backup codes."} Town names from GeoNames.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("garmin","watch","Connect your Garmin","Heart rate, cardio and strength workouts")}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
 }
 DO.todaySwitch=b=>{const on=!onToday();setAP({hide:on?AP.hide.filter(x=>x!=="cardio"):[...AP.hide,"cardio"]});if(on&&!used())set({seen:false});b.setAttribute("aria-checked",String(onToday()))};
 DO.csv=()=>{try{const u=URL.createObjectURL(new Blob(["\ufeff"+K.csv(C)],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="BothPlates-cardio.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch{toast("Couldn’t save")}};
+/* What a Garmin can and can't do with BothPlates, said plainly. Checked against Garmin's manuals and support pages, December 2026 (docs/cardio.md). */
+DO.garmin=()=>{
+ const tag=(on,t)=>`<em class="cv-st2${on?" on":""}">${t}</em>`,part=(h,on,t,body)=>`<section class="gm-s"><div><h4>${h}</h4>${tag(on,t)}</div>${body}</section>`,btn=(c,i,t)=>`<button type="button" class="tb" data-c="${c}">${ic(i)}${t}</button>`;
+ sheet(`<h3>Connect your Garmin</h3><p class="mut">There are three ways, and each brings something different. BothPlates keeps all of it on your phone.</p>
+ ${part("Live heart rate",canHR(),canHR()?"Ready":APP?"Not yet":"Not in this browser",`<p>Your watch sends its reading over Bluetooth while you lift or do cardio, and BothPlates saves it with the session.</p><p class="mut">On the watch, hold the middle left button, then Watch Settings, Health &amp; Wellness, Wrist Heart Rate, Broadcast Heart Rate, and press START. To have it on every time, turn on Broadcast Heart Rate in the settings of the watch’s own Strength activity. It uses more battery.</p>${canHR()?btn("heart","strap","Connect heart rate"):`<p class="mut">No browser on an iPhone can use Bluetooth. The BothPlates iPhone app will. Chrome on Android phones and computers can now.</p>`}`)}
+ ${part("Cardio, by itself",APP,APP?"Ready":"iPhone app",`<p>${APP?"":"In the BothPlates iPhone app, "}Garmin Connect passes runs, rides and swims to Apple Health, and BothPlates picks them up from there.</p><p class="mut">In Garmin Connect: More, Settings, Connected Apps (Partner Apps on some phones), Apple Health. It starts from the day you turn it on, and Garmin leaves out the route and the splits.</p>${APP?btn("health","cardio","Apple Health settings"):""}`)}
+ ${part("Everything, from a file",true,"Ready",`<p>The full workout: splits, heart rate zones${mapping()?", your route":""}, and for strength every set with its reps and weight.</p><p class="mut">On connect.garmin.com, open the activity, tap the gear and choose Export File. If you logged the same workout here, your sets stay and only the heart rate is added.</p>${btn("importHelp","watch","Import a file")}`)}
+ ${part("What doesn’t sync",false,"Not possible",`<ul><li>Saved workouts straight off the watch. Garmin only opens that to approved businesses.</li><li>Your plan from here to the watch.</li><li>Sleep, steps, stress and Body Battery.</li><li>Live heart rate from some older or simpler models. They broadcast over ANT+, which phones can’t hear, or not at all.</li></ul>`)}
+ <p class="cap">BothPlates isn’t made or endorsed by Garmin.</p><div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+};
 DO.health=()=>{
  const row=(i,n,s,t)=>`<div class="cv-row">${`<span class="cv-i">${ic(i)}</span>`}<span class="cv-tx"><b>${n}</b><small>${t}</small></span><em class="cv-st2${s?" on":""}">${s?"Ready":"Not yet"}</em></div>`;
- sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,APP?"For outdoor sessions, even with your phone locked.":"For outdoor sessions, while the screen is on.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Garmin and other watches</b><small>Bring in activity files, with splits and heart rate zones.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${row("strap","Live heart rate",canStrap(),APP?"Chest straps don’t connect to the iPhone app yet. Type it in, or let Apple Health bring it across afterwards.":(canStrap()?"Connect it from a live session: ":"This browser can’t use Bluetooth. Chrome on Android and computers can, with ")+"a chest strap, or a Garmin watch set to Broadcast Heart Rate.")}${APP?HK.rows():row("cardio","Apple Health and Apple Watch",false,"A web app can’t read Apple Health or an Apple Watch. The BothPlates iPhone app will. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+ sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,APP?"For outdoor sessions, even with your phone locked.":"For outdoor sessions, while the screen is on.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Connect your Garmin</b><small>What syncs, how to set it up, and what doesn’t.</small></span><button type="button" class="cv-go ghost" data-c="garmin">Open</button></div><div class="cv-row"><span class="cv-i">${ic("down")}</span><span class="cv-tx"><b>Files from any watch</b><small>Cardio with splits and zones. Strength with sets, reps and weights.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${canHR()?`<div class="cv-row"><span class="cv-i">${ic("strap")}</span><span class="cv-tx"><b>Live heart rate</b><small>A chest strap, or a watch that broadcasts it, for lifting and cardio.</small></span><button type="button" class="cv-go ghost" data-c="heart" aria-label="Live heart rate">${SN.st==="off"?"Set up":"Open"}</button></div>`:row("strap","Live heart rate",false,"This browser can’t use Bluetooth. Chrome on Android and computers can, and so will the BothPlates iPhone app.")}${APP?HK.rows():row("cardio","Apple Health and Apple Watch",false,"A web app can’t read Apple Health or an Apple Watch. The BothPlates iPhone app will. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
 };
 
 /* ---- Apple Health. Nothing on the web can open it, so this stays shut until the iPhone app hands over workouts or heart rate (docs/cardio.md).
@@ -10910,7 +11144,7 @@ DO.health=()=>{
 function native(type,data){if(APP)HK.out(type,data)}
 window.BothPlatesHealth={version:1,
  importWorkouts(list){const got=(Array.isArray(list)?list:[]).map(K.fromHealth).filter(Boolean);let n=0;if(!change(have=>{const m=K.merge(have,got);n=m.added.length;return m.list}))return {added:0,skipped:got.length-n,full:true};if(n)refresh();return {added:n,skipped:got.length-n}},
- heartRate:bpm=>heartRate(bpm,"device"),status:()=>({live:!!L,running:run(),sessions:C.length,...(L?.segs.length?{seconds:secsNow(),metres:L.gps?.d||0}:{})})};
+ heartRate:bpm=>{const ok=!!L&&heard(bpm,"device");hrDraw();return ok},status:()=>({live:!!L,running:run(),sessions:C.length,...(L?.segs.length?{seconds:secsNow(),metres:L.gps?.d||0}:{})})};
 
 /* ---- keeping up with other tabs, locks and restarts ---- */
 function refresh(){
@@ -10938,7 +11172,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){if(L?.segs
 window.addEventListener("pagehide",()=>{if(L?.segs.length&&!moved(LK))saveLive()});
 /* Once at start-up. A session left running is offered back; the clock has kept counting, so the choice is the person's. */
 function boot(){
- if(!L)return;
+ hrWake();if(!L)return;
  const away=(now()-L.seen)/1000,at=secsNow(),ask=run()&&away>=1200;if(ask)stale=L.seen;gpsOn();beat(true);
  if(!ask){if(away<1200&&view!=="work"){liveFrom="cardio";show("clive")}return}
  if(!$("#sheet").classList.contains("hide"))return;
@@ -10950,6 +11184,7 @@ function onShow(v){
  if(v==="clive"){if(!L){show("cardio");return}stale=0;setTtl(L.n,"sm");renderLive();beat(true)}
  if(v==="cardio"){setTtl("Cardio");render()}
  if(v==="cdone")setTtl("Saved","sm");
+ idle();hrWake();if(v==="work")hrDraw();
  if(v==="bests")renderCardioBests();
  bar(L?secsNow():0);
 }
@@ -10972,7 +11207,7 @@ document.addEventListener("click",ev=>{
  (own&&!inSheet("*")?back&&back():here())?.focus({preventScroll:true});
 });
 const everything=()=>{const ids=new Set(S.map(s=>s.id));return [...S,...C.filter(s=>!ids.has(s.sid))]};
-return {everything,placeOf,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,liveMap,hasLiveMap:()=>!!L?.gps&&mapping(),LIVEMAP,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
+return {everything,placeOf,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,liveMap,hasLiveMap:()=>!!L?.gps&&mapping(),LIVEMAP,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,lifted,hrChip,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
  count:()=>C.length,busy:()=>run()||counting>0,pack:()=>({CX:C,CS}),
  /* Restores a backup: sessions this phone doesn't have, and any settings it hasn't set. Returns how many sessions were added, or -1 when
     there was no room for them. */
@@ -11380,7 +11615,7 @@ function nTally(el,n,from){
  for(let i=0;i<n;i++){const b=i%5,q=x0+Math.floor(i/5)*w,j=i*7%5-2,m=document.createElement("i");m.style.cssText=b<4?`left:${((q+b*s)/248*100).toFixed(1)}%;top:${3+j*.6}px;height:${36-j*.6}px;transform-origin:50% 0;rotate:${6+j*1.6}deg`:`left:${((q+1.5*s)/248*100).toFixed(1)}%;top:${22-s*2.1}px;height:${s*4.2}px;rotate:62deg`;el.append(m);if(i>=from&&!nCalm())m.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:130,easing:"ease-out"})}}
 exCard=sl=>{
  const base=E[sl.id],e=getE(eid(sl.id)),last=lastFor(e.id),h=hint(e,last,D.week),pn=sl.partner?getE(eid(sl.partner)).n:"",fig=nFig(e.n);
- return `<div class="ex nex"><div class="nx-h"><div><h2${e.n.length>18?` style="font-size:${e.n.length>26?1.5:1.8}rem"`:""}>${esc(e.n).replace(/-/g,"-\u2060")}</h2><p class="nx-t"><b>${nSetsOf_(e)} × ${e.lo}–${e.hi}</b> &nbsp;${esc(restLabel(e.rest))}${sl.partner?`<br><i>Superset with ${esc(pn)}</i>`:""}</p></div>${fig?`<button type="button" class="nx-f" data-nbig="${gx(e.n)[1]}" aria-label="See how to do ${esc(e.n)}">${nFigHTML(e.n)}</button>`:""}</div>
+ return `<div class="ex nex"><div class="nx-h">${CV.hrChip()}<div><h2${e.n.length>18?` style="font-size:${e.n.length>26?1.5:1.8}rem"`:""}>${esc(e.n).replace(/-/g,"-\u2060")}</h2><p class="nx-t"><b>${nSetsOf_(e)} × ${e.lo}–${e.hi}</b> &nbsp;${esc(restLabel(e.rest))}${sl.partner?`<br><i>Superset with ${esc(pn)}</i>`:""}</p></div>${fig?`<button type="button" class="nx-f" data-nbig="${gx(e.n)[1]}" aria-label="See how to do ${esc(e.n)}">${nFigHTML(e.n)}</button>`:""}</div>
  <button type="button" hidden class="liftToggle" data-fold="${e.id}" aria-controls="lift-${e.id}" aria-expanded="true"></button><div class="liftBody" id="lift-${e.id}"><div><div class="sets" id="sets-${e.id}"></div><p class="nx-why">${h?esc(h):"Match or beat last time"}<span>${last?"Last time: "+esc(last.map(x=>fw(x.w)+" × "+x.r).join(", ")):"No log yet"}</span></p>
  <div class="acts"><button data-swap="${sl.id}">${ic("swap")}${e.alt?"Undo swap":"Swap"}</button>${pbFor(e)!==undefined?`<button data-plates="${e.id}">${ic("disc")}Plates</button>`:""}<button data-rm="${e.id}" aria-label="Remove a set">${ic("minus")}Set</button><button data-add="${e.id}" aria-label="Add a set">${ic("plus")}Set</button></div>${gdHTML(e)}<p class="exmeta">${e.alt?`Swapped from ${esc(base.n)}`:`Equipment taken? ${altsOf(sl.id).length} swaps available`}</p></div></div></div>`};
 const nSetsOf_=e=>nSets(e,D?D.week:ST.week);
@@ -11457,7 +11692,7 @@ function nRule(id){const e=getE(id),x=getEx(id),s=x.s.slice(0,x.n);if(!exDone(id
 function nRestShow(){
  if(!T||view!=="work"||nMini||!nLift.last){nRestHide();return}
  const {id,i}=nLift.last,s=D?.ex[id]?.s[i],e=getE(id);if(!s?.done)return nRestHide();const nx=nNext(),kind=nKind(e),dr=drinks(),goal=dr.goal||2000,got=drinkTotal(dr,today()),rule=nRule(id);
- nRestEl.innerHTML=`<button type="button" class="nmini nglass" aria-label="Show the lift while you rest">${ic("dn")}</button><h2 class="nh">Rest</h2><div class="rigw"><div class="rig" aria-hidden="true"></div><div class="nt"><span></span></div><p class="rigt">Go when
+ nRestEl.innerHTML=`<button type="button" class="nmini nglass" aria-label="Show the lift while you rest">${ic("dn")}</button>${CV.hrChip(false)}<h2 class="nh">Rest</h2><div class="rigw"><div class="rig" aria-hidden="true"></div><div class="nt"><span></span></div><p class="rigt">Go when
 it’s dark</p></div>
  <p class="ns1">Set ${i+1} done: ${esc(+numW(s.w)?fw(s.w)+" kg":"bodyweight")} for ${esc(s.r)}</p><p class="ns2">${rule?rule+"<br>":""}${nx?`Next: ${nx.e.id===id?"":esc(nx.e.n)+", "}set ${nx.n}`:"That’s every set. Finish when you’re ready."}</p>
  <div class="n3"><button type="button" class="nglass" data-nr="undo">${ic("undo")}Undo</button><button type="button" class="nglass nfill" data-nr="drink" style="--lv:${Math.min(100,got/goal*100)}%" aria-label="Log a 250 ml drink"><i></i><span>${ic("drop")}+250 ml</span></button><button type="button" class="nglass" data-nr="more">+30 sec</button></div>
@@ -12546,7 +12781,7 @@ new MutationObserver(()=>requestAnimationFrame(xMissed)).observe(document.getEle
 }
 /* Workouts you can scan */
 {
-{const L=$("#hList"),go=()=>{const H=CV.history(),v=s=>s.log?recapVolume(s):0,top=Math.max(1,...S.map(v));L.querySelectorAll(".sess>button[data-h]:not(.xh)").forEach(b=>{const s=H[+b.dataset.h];if(!s||s.act)return;const t=new Date(s.ts),sm=b.querySelector("small"),pr=Array.isArray(s.prs)?s.prs.length:0;b.classList.add("xh");b.insertAdjacentHTML("afterbegin",`<i class="xdt"><b>${t.getDate()}</b>${t.toLocaleDateString("en-AU",{weekday:"short"})}</i>`);sm.textContent=[`${s.log.length} sets`,`${s.mins} min`,pr?`${pr} best${pr>1?"s":""}`:s.rpe?`effort ${s.rpe}/10`:`week ${s.week}`].map(x=>x.replace(/ /g,"\u00a0")).join(" · ")+CV.linkedText(s.id)+(s.local?" · this device only":"");b.insertAdjacentHTML("beforeend",`<span class="xbar" aria-hidden="true" style="--v:${(v(s)/top).toFixed(3)}"></span>`)})};new MutationObserver(go).observe(L,{childList:true,subtree:true});go()}
+{const L=$("#hList"),go=()=>{const H=CV.history(),v=s=>s.log?recapVolume(s):0,top=Math.max(1,...S.map(v));L.querySelectorAll(".sess>button[data-h]:not(.xh)").forEach(b=>{const s=H[+b.dataset.h];if(!s||s.act)return;const t=new Date(s.ts),sm=b.querySelector("small"),pr=Array.isArray(s.prs)?s.prs.length:0;b.classList.add("xh");b.insertAdjacentHTML("afterbegin",`<i class="xdt"><b>${t.getDate()}</b>${t.toLocaleDateString("en-AU",{weekday:"short"})}</i>`);sm.textContent=[`${s.log.length} sets`,`${s.mins} min`,pr?`${pr} best${pr>1?"s":""}`:s.rpe?`effort ${s.rpe}/10`:s.src==="file"?"from your watch":`week ${s.week}`].map(x=>x.replace(/ /g,"\u00a0")).join(" · ")+CV.linkedText(s.id)+(s.local?" · this device only":"");b.insertAdjacentHTML("beforeend",`<span class="xbar" aria-hidden="true" style="--v:${(v(s)/top).toFixed(3)}"></span>`)})};new MutationObserver(go).observe(L,{childList:true,subtree:true});go()}
 }
 /* Swipe through the months */
 {

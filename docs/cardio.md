@@ -28,6 +28,7 @@ A session looks like this. Only `id`, `act`, `n`, `ts`, `start`, `secs` and `src
 | `elevSrc` | `belt` when the climb was worked out from a treadmill's speed and incline |
 | `hr` | `{avg, max, src}` with `src` `strap`, `device` or `typed` |
 | `zones`, `zest` | Seconds in zones 1 to 5, only from recorded heart rate, and whether the maximum behind them was an estimate |
+| `trace` | Average heart rate for each half minute, 0 where nothing was heard, up to four hours |
 | `kcal`, `kcalSrc` | Active kcal, and `est`, `typed` or `device` |
 | `cont` | Longest stretch without a pause, in seconds |
 | `iv` | Interval settings, rounds done and seconds of work done |
@@ -39,6 +40,10 @@ A session looks like this. Only `id`, `act`, `n`, `ts`, `start`, `secs` and `src
 | `rpe`, `note` | Effort from 1 to 10, notes |
 
 Every record is checked field by field when it is read, because it can come from a backup, another tab or a native app. Damaged fields are dropped. Activities this version doesn't know are kept.
+
+### Heart rate in a lifting workout
+
+A workout can carry `hr`, `zones`, `zest` and `trace` too, in the same shape and checked by the same code (`hrRead`). While it is open the count is in the draft (`D.hr`). It stops ten minutes after the last set, where the workout's own duration stops. `LOGIN` is the only code that writes a sensor's or a file's figures into the lifting log. Heart rate never changes volume, bests or what the app suggests to lift, and it is shown as a training guide, not medical advice.
 
 ### Lifting stays separate
 
@@ -57,7 +62,7 @@ Distance, climb and heart rate are also noted once a minute, and at the moment a
 ## Where the numbers come from
 
 - **Distance:** GPS outdoors, belt speed on a treadmill, or typed in. With none of these the app shows no distance. GPS readings worse than 35 m, impossible jumps and drift while standing still are ignored. More than 25 seconds without GPS counts as a gap, including one at the very end, and the total is shown before saving. If more than a quarter of the session is missing, the distance is left for the person to add. A belt speed counts from when it was typed in, or from the start if that was in the first minute. The route is only kept if route maps are on.
-- **Heart rate:** a Bluetooth strap where the browser allows it, a number the person types, or a native app. A live reading disappears 12 seconds after the last beat.
+- **Heart rate:** a Bluetooth sensor, a watch file, or a number the person types. Readings more than 5 seconds apart leave a gap, and a sensor that says it isn't touching skin is ignored. A live reading disappears 12 seconds after the last beat.
 - **Zones:** the person's own maximum, or 208 − 0.7 × age (Tanaka and others, 2001). The formula version is always labelled as an estimate, and sessions recorded with it keep that label after a real maximum is entered.
 - **Active calories:** (METs − 1) × 3.5 × kg ÷ 200 × minutes, with METs from the [2024 Adult Compendium of Physical Activities](https://pacompendium.com) and the ACSM walking and running equations for speed and slope. Resting calories are left out because a daily target already covers them. A figure from a machine or device replaces the estimate. Watch files give total calories, so resting calories are taken off.
 - **Meals:** cardio never changes a calorie target. The person can add a day's cardio to that one day, and only after saying their target doesn't already allow for exercise.
@@ -93,12 +98,12 @@ OpenFreeMap [promises nothing about staying up](https://openfreemap.org/tos/). I
 
 ## Garmin and other watches
 
-Garmin doesn't need a native app to be useful. There are four ways in, and the first works on iPhone today.
+Garmin doesn't need a native app to be useful. There are four ways in, and the first works on iPhone today. The app explains them under **Settings → Cardio → Connect your Garmin**.
 
 | Route | What people get | What it needs | Status |
 | --- | --- | --- | --- |
-| Activity file | Time, distance, splits, heart rate, zones, climb, calories | Exporting each activity from Garmin Connect's website | Built |
-| Broadcast Heart Rate | Live heart rate and zones | Chrome on Android or a computer. Not on iPhone yet | Built, tested with a simulated sensor |
+| Activity file | Cardio: time, distance, splits, heart rate, zones, climb, calories. Strength: sets, reps, weights, heart rate | Exporting each activity from Garmin Connect's website | Built |
+| Broadcast Heart Rate | Live heart rate and zones | The iPhone app, or Chrome on Android or a computer | Built, tested with a simulated sensor only |
 | Apple Health or Health Connect | Workouts arrive by themselves | The iPhone app | Built for Apple Health |
 | Garmin Connect Developer Program | Workouts arrive by themselves, on any phone | Garmin's approval and a server | Planned |
 
@@ -108,14 +113,28 @@ Garmin doesn't need a native app to be useful. There are four ways in, and the f
 
 - The file is read in the browser and never uploaded. The route is only kept if route maps are on.
 - The start time is the ID, so the same activity is added once whether it comes as FIT, TCX or GPX. A copy of a session already logged here, or already imported from Apple Health, is skipped.
-- Strength, yoga and other sports are left out. A sport the app can't name is asked, not guessed.
+- Strength goes in the lifting log, see below. Yoga and other sports are left out. A sport the app can't name is asked, not guessed.
 - The FIT reader was checked against Garmin's own SDK on 36 activities recorded by Garmin, Wahoo and Coros devices. Start, time, distance, heart rate and climb all matched.
 
 Garmin's guides describe exporting on its website, one activity at a time. The website also works in a phone's browser.
 
+**Strength.** A FIT file lists every set (message 225) with reps, weight and two numbers for the exercise.
+
+- `LIFTS` in `WATCH` turns the numbers into BothPlates' own lift names. It is written by hand and covers the common lifts, with a plain name for the rest of each kind. Garmin's full list isn't shipped, because its SDK licence doesn't allow that.
+- The person sees each lift before anything is saved and can change it or leave it out. Sets the watch couldn't name have to be chosen. A lift with the same name as one in the plan, or one lifted before, joins its history.
+- Timed sets without reps are skipped, and the sheet says so. Weights come in exactly as the watch saved them, within a rounding of 0.03 kg.
+- The workout is `day: "watch"`, `src: "file"`, with no week or block. It counts towards bests, volume and streaks, but doesn't tick off a day of the plan.
+- If a BothPlates workout covers at least half of the same time, its sets are kept and only the heart rate is added.
+- Only FIT files have sets. The sheet was tested with files made by Garmin's own encoder, not yet with one from a real watch.
+
 ### 2. Broadcast Heart Rate
 
-Many Garmin watches can act as a standard Bluetooth heart rate sensor. The **Connect a strap** button in a live session finds them the same way as a chest strap. The watch has to be set to broadcast first.
+Many Garmin watches can act as a standard Bluetooth heart rate sensor (service `180D`), found the same way as a chest strap. The watch has to be set to broadcast first: hold the middle left button, then Watch Settings, Health & Wellness, Wrist Heart Rate, Broadcast Heart Rate. It can also be switched on in the settings of one activity, such as Strength. [Garmin's manual](https://www8.garmin.com/manuals/webhelp/GUID-0221611A-992D-495E-8DED-1DD448F7A066/EN-US/GUID-D8D363C2-0690-48D4-95E2-A3557E7D53C2.html) warns that it uses more battery. Older watches that only broadcast over ANT+ can't be heard by a phone.
+
+- One sensor serves cardio and lifting. Readings go to the cardio session that is running, or else to the open workout.
+- In a browser the page holds the connection, so it stops when the phone sleeps. It reconnects by itself.
+- In the iPhone app, `Heart.swift` holds it. iOS wakes the app for each reading, and readings wait there until the page is awake. The sensor used last is taken again without asking when a workout opens. **Disconnect** forgets it.
+- The sensor is let go when nothing is open.
 
 ### 3. Through Apple Health and Health Connect
 
@@ -148,7 +167,7 @@ This is the only fully automatic route that works on every phone without a nativ
 | Screen stays on during a session | Yes, from iOS 18.4 | Yes | Yes |
 | GPS distance | While the screen is on | While the screen is on | Yes |
 | Vibration | No | Android only | Yes |
-| Bluetooth heart rate strap, or a Garmin broadcasting | No | Yes | Not yet |
+| Bluetooth heart rate strap, or a Garmin broadcasting | No | While the screen is on | Yes |
 | Import a watch's activity file | Yes | Yes | Yes |
 | Workouts arriving by themselves | No | No | Yes |
 | Apple Health, Apple Watch | No | No | Yes |

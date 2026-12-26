@@ -120,6 +120,33 @@ final class PageTests: XCTestCase {
         XCTAssertEqual(far.metres, 0, "a poor fix is left out")
     }
 
+    func testAHeartRateReadingIsUnderstood() {
+        XCTAssertEqual(Heart.beats(in: Data([0b00, 72])), 72)
+        XCTAssertEqual(Heart.beats(in: Data([0b01, 0x2C, 0x01])), 300, "the two-byte form")
+        XCTAssertEqual(Heart.beats(in: Data([0b110, 140, 9, 9])), 140, "on the skin, with more after it")
+        XCTAssertNil(Heart.beats(in: Data([0b100, 140])), "a sensor that isn't touching skin")
+        XCTAssertNil(Heart.beats(in: Data([1, 5])))
+        XCTAssertNil(Heart.beats(in: Data()))
+    }
+
+    func testHeartbeatsReachTheOpenWorkout() async throws {
+        _ = try await js("newDraft(0);openWork()")
+        try await until("the reading is on the lift and kept with the workout", 40) {
+            _ = try await self.js("await BPApp.call('heart.pretend',{bytes:[0,126]})")
+            return try await self.yes("return document.querySelector('.nx-hr b')?.textContent==='126'&&JSON.parse(localStorage['p.preview.gl-draft']||'{}').hr?.n>5")
+        }
+        // leave the log as it was for the other tests
+        _ = try? await js("BPApp.tell('heart.off');localStorage.setItem('p.preview.gl-draft','null');sessionStorage.setItem('gym.profileReload','1');window.__old=1;location.reload()")
+        try await until("the page is back") { try await self.yes("return !window.__old&&!!document.querySelector('#nStart')?.offsetParent") }
+    }
+
+    func testAPhoneWithoutBluetoothSaysSo() async throws {
+        #if targetEnvironment(simulator)
+        let problem = try await js("return (await BPApp.call('heart.scan')).problem") as? String
+        XCTAssertEqual(problem, "none")
+        #endif
+    }
+
     func testAStoryPhotoFillsTheScreen() throws {
         let photo = UIGraphicsImageRenderer(size: CGSize(width: 800, height: 600)).image { UIColor.red.setFill(); $0.fill(CGRect(x: 0, y: 0, width: 800, height: 600)) }
         let made = try XCTUnwrap(UIImage(data: try XCTUnwrap(Sharing.fill(photo))))
