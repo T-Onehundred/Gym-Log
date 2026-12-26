@@ -2600,6 +2600,7 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 #newV b{display:grid;place-items:center;min-height:40px;padding:0 16px;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:700}
 #newV:disabled b{visibility:hidden}
 .toast{border-radius:22px;background:rgba(18,20,20,.9);color:#fff;font-weight:600;font-size:1rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08),0 14px 30px -10px #000}
+.toast{white-space:normal;width:max-content}.toast .ic{flex:none}
 .npc{position:relative;height:168px;margin:12px -4px 4px;filter:none}
 .npc img{position:absolute;max-width:none}
 #sheetIn .restDisc{filter:drop-shadow(0 16px 18px rgba(0,0,0,.6))}
@@ -7734,12 +7735,13 @@ const FOOD=(()=>{
  }
  const near=(q,w)=>{if(q.length<4||q[0]!==w[0])return false;const most=q.length>=7?2:1;return slips(q,w,most)<=most||w.length>q.length&&slips(q,w.slice(0,q.length),1)<=1&&q.length>=5};
  function index(foods){return foods.map((f,i)=>({f,i,name:flat(f.n),nw:words(f.n),aw:words((f.a||[]).join(" ")),al:(f.a||[]).map(flat),vw:f.v.map(v=>words(v.l))}))}
+ // Less common foods (x) stay out of the list until something is typed, and then come after everyday ones unless they are what was typed.
  // Best matches first. Every word typed has to be found somewhere, and v is the variation that fits the words best ("fried egg" opens on Fried).
  function search(ix,text,cat=-1){
   const q=words(text),whole=flat(text),out=[];
   for(const x of ix){
    if(cat>=0&&x.f.c!==cat)continue;
-   if(!q.length){out.push({i:x.i,v:0,s:0});continue}
+   if(!q.length){if(!x.f.x)out.push({i:x.i,v:0,s:0});continue}
    let score=x.name===whole||x.al.includes(whole)?60:x.name.startsWith(whole)?18:0,ok=true,guess=false,named=0;const hits=x.vw.map(()=>0);
    for(const w of q){
     const last=w===q[q.length-1],starts=z=>z.startsWith(w)&&(last||w.length>2);let best=x.nw.includes(w)?12:x.aw.includes(w)?9:x.nw.some(starts)?8:x.aw.some(starts)?6:0;
@@ -7749,7 +7751,7 @@ const FOOD=(()=>{
     if(!best){ok=false;break}score+=best;
    }
    const top=Math.max(...hits);if(ok&&top&&named===x.nw.length&&named+top>=q.length)score+=25;// "fried egg" is all of Egg, and one of its ways
-   if(ok)out.push({i:x.i,v:Math.max(0,top?x.vw.findIndex((vw,i)=>hits[i]===top&&q.includes(vw[0])):0)||hits.indexOf(top),guess,s:score-x.nw.length*.6-(x.nw[0]===q[0]?0:1)});
+   if(ok)out.push({i:x.i,v:Math.max(0,top?x.vw.findIndex((vw,i)=>hits[i]===top&&q.includes(vw[0])):0)||hits.indexOf(top),guess,s:score-x.nw.length*.6-(x.nw[0]===q[0]?0:1)-(x.f.x?25:0)});
   }
   // Spelling guesses only when nothing matches as typed.
   const sure=out.filter(o=>!o.guess);return q.length?(sure.length?sure:out).sort((a,b)=>b.s-a.s||a.i-b.i):out;

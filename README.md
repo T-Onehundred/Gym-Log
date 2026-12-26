@@ -82,7 +82,7 @@ Open **Meals → Food log → Add food**.
 
 The list is `food/uk.json`, made by `tools/food/build.py` from the UK government's [Composition of Foods Integrated Dataset 2021](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Open Food Facts data is under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/), so scanned products are stored apart from the UK list and must stay that way.
 
-To add or change a food, edit `tools/food/list.txt` and run the script again. The list holds names, portions and official food codes only, so every nutrition value comes from the tables. Portion weights are typical UK sizes, not official ones. Plates such as fish and chips are added up from their parts. The tables count carbohydrate as its sugar equivalent, so starchy foods can read a few percent higher than a pack label.
+To add or change a food, edit `tools/food/list.txt` and run the script again. Less common foods are in `tools/food/more.txt`, in the same format: they only show up when someone searches, after everyday foods that match as well. Both files hold names, portions and official food codes only, so every nutrition value comes from the tables. Portion weights are typical UK sizes, not official ones. Plates such as fish and chips are added up from their parts. The tables count carbohydrate as its sugar equivalent, so starchy foods can read a few percent higher than a pack label.
 
 ## 360 scans
 
