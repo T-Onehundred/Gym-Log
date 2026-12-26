@@ -126,6 +126,17 @@ Run `node --test tools/*.test.cjs` before pushing to `main`. It checks workout l
 
 Every exercise has a start and a move picture in `guides/b`, made for BothPlates. Those are drawn in lime; the icy blue ones the app shows are made from them by `tools/relight.py` and live in `guides-ice/b`. The bright colour marks the main muscle, the same one the muscle map in Progress counts. The paler one marks the muscles that help. `tools/guides.test.cjs` fails if an exercise has no picture or the two disagree. If a picture changes but keeps its file name, raise the `GUIDES` number in `sw.js` so phones fetch the new one.
 
+`tools/figure` draws them all: `render.cpp` renders, `figure.py` holds the body and the kit, and `poses.py` and `lifts.py` have one short function per exercise. To add or change a picture (needs g++, and pillow, numpy, fonttools and brotli for Python):
+
+```
+g++ -O3 -march=native -ffast-math -fopenmp -o tools/figure/render tools/figure/render.cpp
+python3 tools/figure/draw.py guides/b front-squat     # leave the name out to draw them all
+python3 tools/relight.py front-squat                  # the icy blue ones
+python3 tools/figure/draw.py --moving guides-ice/s front-squat   # 13 steps from start to move, side by side
+```
+
+Then add it to `GA` in `index.html`, with the strip as `v`. The app shows one moving picture: it plays the strip, or fades between the two pictures while the strip can't be loaded.
+
 ## Updates
 
 `BUILD` in `index.html` and the cache number in `sw.js` go up together with every release (a test checks this). Each time the app starts or comes back to the front it looks at `sw.js`. If the number there is higher, it shows **New version ready** with an **Update** button, except during a workout, a rest or the start screen. **Settings → App → Check for updates** shows the version in use.

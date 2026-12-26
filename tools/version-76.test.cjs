@@ -68,6 +68,13 @@ test("every added exercise has a muscle, a cue and a name of its own",()=>{
  for(const [n,m,cue] of more){assert.ok(groups.has(m),n);assert.ok(cue.length>40,n);assert.doesNotMatch(n,/[<>"]/)}
 });
 
+test("every added exercise has a picture of its own main muscle, listed under its name",()=>{
+ const line=start=>html.split("\n").find(l=>l.startsWith(start));
+ const {GA,gx,MORE}=run([line("const GA="),line("const GX="),line("const gx="),slice("const MORE=","\nfunction gdHTML(")].join("\n"),"({GA,gx,MORE})");
+ assert.equal(MORE.length,29);
+ for(const [n,m,cue] of MORE){const g=gx(n);assert.equal(g[0],cue,n);const p=GA[g[1]];assert.ok(p,"no picture: "+n);assert.ok(p.n.includes(n),n);assert.equal(p.m,m,n)}
+});
+
 test("backups carry own exercises, and the narrow-phone rule for Report an issue comes last",()=>{
  assert.match(slice("const backupCode=","\n"),/OWN,S/);assert.match(html,/OWN:read\("lifts",\[\]\)/); // Settings, and the page shown when the app can’t start
  assert.match(slice("async function restoreCode(","takeST&&"),/cleanOwn\(o\.OWN\)/);
