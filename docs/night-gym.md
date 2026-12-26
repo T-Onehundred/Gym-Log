@@ -61,14 +61,14 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 **The split.** It won a round of four on 26 December 2026, against the bar and plates it replaced and two others.
 
 - It opens on the BP logo, lit, in the middle of the screen at the size of `LaunchMark` in the iPhone app, so the launch picture turns into it with no join. The light goes out and it comes forward as a slab of black chrome with a crack of light in it.
-- One touch anywhere starts it. The current runs from the finger to the crack for as long as the screen is held, and holding makes a bigger split. A quick tap is enough, and more touches change nothing. The first time each day it waits for the touch; after that it opens by itself, but never before the welcome can be read (`READ`, from the number of words). `gym.opened` holds the date. Half way through a workout it is skipped. Every few seconds the crack pushes, the halves shift and lock back: that is the only hint.
+- **It waits for a touch on the logo, every time.** Joe asked for that on 26 December 2026: nothing on this screen may start it on a timer, not even on the second opening of the day. A touch beside the logo only makes the crack flare, to show where (`X.hit` is the logo and a thumb's width round it). The current runs from the finger to the crack for as long as the screen is held, and holding makes a bigger split. A quick tap is enough. After an early touch it holds on until the welcome can be read (`READ`, from the number of words). Half way through a workout the start screen is skipped. At rest only the light in the crack breathes.
 - It splits like an atom, but no atom is ever drawn. It strains, there is a breath of dark from `BREATH` to `SPLIT` seconds, then B goes one way and P the other. A wave runs out from the crack, takes the dark away and blows the welcome off letter by letter. **Both** leaves the B and **Plates** leaves the P, and they meet again as the name at the top.
 - The halves then turn round, fly to the wall and lock in. That is what turns the lights on, in that order. `POSE` and `WALL` say where the sign hangs. Until then the wall has to be bare, so `wall-*.webp` covers the painted sign, one for each corner of the gym. All of it runs off one clock, `fx.t`.
 - `nSlab` draws it live in WebGL 2: the two halves (`nHalves`), then the floor, the dark and the wave in one flat pass, then the sparks. No pictures of the logo are used. `tools/start/make.py` works out `nHalves` and `POSE` and makes the bare walls. Run it again if the logo or a room changes.
 - `nWelcome` writes the message from the log. It never says what is next, because the next screen does.
 - Someone new has no gym behind the page yet, so they are lent the bench for the length of the start.
-- With reduced motion nothing moves: the slab is already there and there is a button. Without WebGL 2 it is the same with the plain logo. If the phone takes the drawing away half way, the app just opens.
-- It listens on the whole window and goes when the finger lands.
+- With reduced motion nothing moves: the slab is already there and there is a button. Without WebGL 2 it is the same with the plain logo, and so it is if the phone takes the drawing away while it waits.
+- It goes when the finger lands, not when it lifts.
 
 ## Hub rail
 
