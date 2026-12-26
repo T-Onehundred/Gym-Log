@@ -59,6 +59,6 @@ test("the guide promises only what the app does", () => {
   assert.match(swift, /90 \* 86400/); assert.match(swift, /HKSeriesType\.workoutRoute\(\)/); assert.match(read("ios/Live/LiveWidget.swift"), /supplementalActivityFamilies\(\[\.small\]\)/); assert.match(read("ios/project.yml"), /deploymentTarget: \{iOS: "18\.0"\}/); assert.doesNotMatch(swift, /sleepAnalysis|stepCount/);
 });
 test("one tap connects, and what is read is named wherever someone would look", () => {
-  assert.match(html, /row\("apple","watch","Your Apple Watch"/); assert.match(html, /<b>Connect Apple Watch<\/b>/); assert.doesNotMatch(html, /data-c="hkin"|data-c="hk\$\{k\}"/);
+  assert.match(html, /\$\{APP\?row\("apple","watch","Your Apple Watch"/, "only in the iPhone app"); assert.match(html, /\$\{APP\?`<div class="cv-row">[^`]*data-c="apple">Open/); assert.match(html, /<b>Connect Apple Watch<\/b>/); assert.doesNotMatch(html, /data-c="hkin"|data-c="hk\$\{k\}"/);
   for (const [p, w] of [["privacy.html", /strength/i], ["privacy.html", /route/i], ["ios/project.yml", /NSHealthShareUsageDescription: [^\n]*routes/], ["support.html", /Your Apple Watch/]]) assert.match(read(p), w, p);
 });
