@@ -8,7 +8,7 @@ const root=join(__dirname,"..");
 const html=readFileSync(join(root,"index.html"),"utf8"),worker=readFileSync(join(root,"sw.js"),"utf8");
 const line=start=>html.split("\n").find(l=>l.startsWith(start));
 function slice(start,end){const a=html.indexOf(start),b=html.indexOf(end,a);assert(a>=0&&b>a);return html.slice(a,b)}
-const lib=vm.runInNewContext([line("const GA="),line("const GX="),line("const gdKey="),line("const gx="),"const esc=String;","const swaps={};const getE=id=>names[id]&&{n:names[id]},eid=id=>swaps[id]||id;",slice("function gdFiles(","/* Fetch them while"),"({GA,swaps,gdFiles,gx,gdKey})"].join("\n"),
+const lib=vm.runInNewContext([line("const GA="),line("const GX="),line("const gdKey="),line("const gx="),slice("const MORE=","\nfunction gdHTML("),"const esc=String;","const swaps={};const getE=id=>names[id]&&{n:names[id]},eid=id=>swaps[id]||id;",slice("function gdFiles(","/* Fetch them while"),"({GA,names,swaps,gdFiles,gx,gdKey})"].join("\n"),
  {names:{a:"Hammer curl",b:"Barbell curl",c:"No such lift",z:"Seated leg curl"}});
 const plan=[{b:[[["a"],["c"]]]},{b:[[["b"]],[["a"]]]}];
 
@@ -16,6 +16,14 @@ test("every illustration the app names is in the repo, and every file there is u
  const used=new Set(lib.GA.flatMap(g=>g.f));
  for(const f of used)assert(existsSync(join(root,"guides",f)),f);
  for(const d of readdirSync(join(root,"guides")))for(const f of readdirSync(join(root,"guides",d)))assert(used.has(d+"/"+f),"unused: "+d+"/"+f);
+});
+test("every moving strip the app names is in the repo, every one there is used, and it is saved with its pictures",()=>{
+ const used=new Set(lib.GA.flatMap(g=>g.v||[]));assert(used.size>=27);
+ for(const f of used)assert(existsSync(join(root,"guides-ice",f)),f);
+ for(const f of readdirSync(join(root,"guides-ice","s")))assert(used.has("s/"+f),"unused: s/"+f);
+ for(const g of lib.GA)if(g.v)assert.equal(g.v,g.f[0].replace("b/","s/").replace("-1.webp",".webp"));
+ const g=lib.GA.find(g=>g.v);lib.swaps.a="v";lib.names.v=g.n[0];
+ try{const f=lib.gdFiles(plan,0);for(const x of [...g.f,g.v])assert(f.includes(x),x)}finally{delete lib.swaps.a}
 });
 // Every exercise in the 5-day program, the plans built from the questions, older logs and all their swaps.
 test("every exercise has written cues and a start and move picture",()=>{

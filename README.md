@@ -124,9 +124,10 @@ The 3D source of the first set wasn't kept. `tools/figure` draws new ones to mat
 g++ -O3 -march=native -ffast-math -fopenmp -o tools/figure/render tools/figure/render.cpp
 python3 tools/figure/draw.py guides/b front-squat     # leave the name out to draw them all
 python3 tools/relight.py front-squat                  # the icy blue ones
+python3 tools/figure/draw.py --moving guides-ice/s front-squat   # 13 steps from start to move, side by side
 ```
 
-Then add it to `GA` in `index.html`.
+Then add it to `GA` in `index.html`, with the strip as `v`. The app shows one moving picture: it plays the strip, or fades between the two pictures where there is no strip (the first set, whose source is gone).
 
 ## Updates
 

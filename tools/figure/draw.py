@@ -1,8 +1,9 @@
-"""Draws the exercise pictures: python3 draw.py out-folder [name ...]     (needs pillow, numpy, fonttools and brotli; build render.cpp first, see the main README.md)"""
+"""Draws the exercise pictures: python3 draw.py [--moving] out-folder [name ...]
+--moving makes the strip of in-between pictures, already in icy blue, instead of the start and move pictures. (Needs pillow, numpy, fonttools and brotli; build render.cpp first, see the main README.md.)"""
 import sys, os, re, subprocess, tempfile, numpy as np, math
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
-import figure as F, poses
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import figure as F, poses, relight
 HERE=os.path.dirname(os.path.abspath(__file__)); W,H=438,740
 def textures(d):
     svg=open(HERE+'/../../brand/mark-white.svg').read(); big=1024; im=Image.new('L',(big,big),0); path=re.search(r' d="([^"]+)"',svg)[1]; subs=[]
@@ -41,18 +42,22 @@ def camera(scenes,az,el,zoom=1,fov=9):
             for k in(-1,1): X.append((v@r+k*q)/z/th/(W/H)); Y.append((v@u+k*q)/z/th)
         at=at+r*((max(X)+min(X))/2*th*W/H*dist)+u*((max(Y)+min(Y))/2+.05)*th*dist; dist*=max((max(X)-min(X))/2/.93,(max(Y)-min(Y))/2/.86)/zoom
     return at+d*dist,at,(f,r,u,th)
-def draw(name,out,ss=3):
-    P=poses.POSES[name]; A=[]
-    for j in (0,1): s=F.Scene(); P['draw'](s,j); A.append(s)
-    eye,at,(f,r,u,th)=camera(A,*P['cam'])
-    for j,s in enumerate(A):
-        with tempfile.TemporaryDirectory(dir='/tmp') as d:
-            for t in('logo','plate','dumb'): os.symlink(f'{TEX}/{t}.pgm',f'{d}/{t}.pgm')
-            open(d+'/s.txt','w').write(s.text('cam %s %s %.3f %d %d %d'%(F.f3(eye),F.f3(at),9,W,H,ss))); subprocess.run([RENDER,d+'/s.txt',d+'/o'],check=True); a=np.fromfile(d+'/o',np.uint8).reshape(H,W,4).astype(float)
-        c=F.V(s.P[0],0,s.P[2])-eye; gx=(c@r/(c@f)/th/(W/H)+1)/2*W; gy=(1-c@u/(c@f)/th)/2*H; gy=min(gy,H-52); yy,xx=np.mgrid[0:H,0:W]; g=np.clip(1-np.sqrt(((xx-gx)/215)**2+((yy-gy)/62)**2),0,1)**1.6*30/255
-        g*=np.clip((H-1-yy)/30,0,1)*np.clip(xx/40,0,1)*np.clip((W-1-xx)/40,0,1); al=a[...,3]/255; o=al+g*(1-al); rgb=(a[...,:3]*al[...,None]+np.array([193,248,50.])*(g*(1-al))[...,None])/np.maximum(o,1e-6)[...,None]
-        Image.fromarray(np.dstack([np.clip(rgb,0,255),o*255+.5]).astype(np.uint8)).save(f'{out}/{name}-{j+1}.webp',quality=88,method=6,alpha_quality=95)
+STEPS=13                                                # pictures in a moving strip, start and move included
+def shoot(s,cam,ss):
+    eye,at,(f,r,u,th)=cam
+    with tempfile.TemporaryDirectory(dir='/tmp') as d:
+        for t in('logo','plate','dumb'): os.symlink(f'{TEX}/{t}.pgm',f'{d}/{t}.pgm')
+        open(d+'/s.txt','w').write(s.text('cam %s %s %.3f %d %d %d'%(F.f3(eye),F.f3(at),9,W,H,ss))); subprocess.run([RENDER,d+'/s.txt',d+'/o'],check=True); a=np.fromfile(d+'/o',np.uint8).reshape(H,W,4).astype(float)
+    c=F.V(s.P[0],0,s.P[2])-eye; gx=(c@r/(c@f)/th/(W/H)+1)/2*W; gy=(1-c@u/(c@f)/th)/2*H; gy=min(gy,H-52); yy,xx=np.mgrid[0:H,0:W]; g=np.clip(1-np.sqrt(((xx-gx)/215)**2+((yy-gy)/62)**2),0,1)**1.6*30/255
+    g*=np.clip((H-1-yy)/30,0,1)*np.clip(xx/40,0,1)*np.clip((W-1-xx)/40,0,1); al=a[...,3]/255; o=al+g*(1-al); rgb=(a[...,:3]*al[...,None]+np.array([193,248,50.])*(g*(1-al))[...,None])/np.maximum(o,1e-6)[...,None]
+    return np.dstack([np.clip(rgb,0,255),o*255+.5]).astype(np.uint8)
+def draw(name,out,ss=3,moving=False):
+    P=poses.POSES[name]; T=[k/(STEPS-1) for k in range(STEPS)] if moving else [0,1]; A=[]
+    for t in T: s=F.Scene(); P['draw'](s,t*t*(3-2*t)); A.append(s)          # slow at both ends
+    cam=camera([A[0],A[-1]],*P['cam']); X=[shoot(s,cam,ss) for s in A]
+    if moving: relight.strip(X,f'{out}/{name}.webp'); return
+    for j,x in enumerate(X): Image.fromarray(x).save(f'{out}/{name}-{j+1}.webp',quality=88,method=6,alpha_quality=95)
 RENDER=os.environ.get('FIGURE_RENDER',HERE+'/render'); TEX=tempfile.mkdtemp()
 if __name__=='__main__':
-    textures(TEX); out=sys.argv[1]; os.makedirs(out,exist_ok=True)
-    for n in sys.argv[2:] or poses.POSES: draw(n,out,int(os.environ.get('SS','3'))); print(n,flush=True)
+    textures(TEX); args=[a for a in sys.argv[1:] if a!='--moving']; out=args[0]; os.makedirs(out,exist_ok=True)
+    for n in args[1:] or poses.POSES: draw(n,out,int(os.environ.get('SS','3')),'--moving' in sys.argv); print(n,flush=True)

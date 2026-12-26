@@ -9,7 +9,7 @@ const DAY = 864e5;
 
 /* ---------- the lift picture ---------- */
 function lift(calm) {
-  const el = () => { const c = new Set, e = {kids: [], isConnected: true, children: [], style: {setProperty() {}}, classList: {add: k => c.add(k), contains: k => c.has(k), toggle: (k, v) => v ? c.add(k) : c.delete(k)}, after(x) { e.next = x; }, attrs: {}, setAttribute(k, v) { e.attrs[k] = v; }}; return e; };
+  const el = () => { const c = new Set, e = {kids: [], isConnected: true, dataset: {}, closest: () => null, children: [], style: {setProperty() {}}, classList: {add: k => c.add(k), contains: k => c.has(k), toggle: (k, v) => v ? c.add(k) : c.delete(k)}, after(x) { e.next = x; }, attrs: {}, setAttribute(k, v) { e.attrs[k] = v; }}; return e; };
   const made = [], ticks = [], ctx = {nCalm: () => calm, document: {hidden: false, createElement: tag => { const e = el(); e.tag = tag; e.children = [el(), el(), el()]; made.push(e); return e; }}, setInterval: f => ticks.push(f), clearInterval() {}};
   vm.createContext(ctx); vm.runInContext(cut("function xMove(p){", "\nnew MutationObserver") + ";this.xMove=xMove", ctx);
   const p = el(); ctx.xMove(p); return {p, b: made.find(e => e.tag === "button"), tick: () => ticks[0](), second: () => p.classList.contains("b")};
