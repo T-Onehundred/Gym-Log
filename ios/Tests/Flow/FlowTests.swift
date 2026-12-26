@@ -99,7 +99,7 @@ final class FlowTests: XCTestCase {
     private func note(_ text: String) { let a = XCTAttachment(string: text); a.name = "note"; a.lifetime = .keepAlways; add(a); print("NOTE \(text)") }
 
     func test4AppleHealth() {
-        open(["-fresh", "-sample", "-skipstart", "-health"])
+        open(["-fresh", "-sample", "-skipstart", "-health", "-watch"])
         tap("Connect", wait: 20)
         sleep(4)
         shot("health question")
@@ -108,9 +108,14 @@ final class FlowTests: XCTestCase {
         let yes = app.buttons["UIA.Health.Allow.Button"].exists ? app.buttons["UIA.Health.Allow.Button"] : app.buttons["Allow"]
         XCTAssertTrue(yes.waitForExistence(timeout: 10))
         yes.tap()
-        let on = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Save to Apple Health'")).firstMatch
-        XCTAssertTrue(on.waitForExistence(timeout: 15), "the switches replace Connect")
+        let on = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Connected to Apple Health'")).firstMatch
+        XCTAssertTrue(on.waitForExistence(timeout: 15), "a switch replaces Connect")
         shot("health on")
+        // One copy goes out. The watch's workout joins the sets, its copy is taken back, and saving again doesn't bring it back.
+        let said = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'watch true' OR label BEGINSWITH 'watch f'")).firstMatch
+        XCTAssertTrue(said.waitForExistence(timeout: 90), "the watch's workouts were read")
+        note(said.label)
+        XCTAssertEqual(said.label, "watch true copies 1 0 0 lift 120 240 true run 150 true true")
     }
 
     /// Logs a set, locks the phone, and expects the countdown on the Lock Screen.

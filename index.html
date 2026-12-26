@@ -8329,7 +8329,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=82,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=83,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9579,7 +9579,7 @@ const APPQ=[
 const STARTER=["What should I do today?","How did my last workout go?","Am I getting stronger?","How many calories should I eat?","Am I eating enough protein this week?","I only have 20 minutes today","2,000 calories, two meals and a snack","Make me a vegan week","Give me 3 meals and 2 snacks","How much protein is in 150 g chicken?","Show today’s macros","What can I swap for chicken?","What’s for dinner?","Build my shopping list","I can train three days this week","How do I do a front squat?","What can I eat before training?","How long should I rest between sets?"];
 /* the iPhone app is already on the Home Screen */
 if(APP){APPQ.splice(APPQ.findIndex(f=>/Home Screen/.test(f[0])),1);
- APPQ.find(f=>/Apple Watch/.test(f[0]))[2]="Record the workout on your watch as usual. BothPlates reads it from Apple Health, once you’ve allowed that. Look in Cardio for your sessions.";
+ APPQ.find(f=>/Apple Watch/.test(f[0]))[2]="Record the workout on your watch as usual. Tap Connect Apple Watch on Today, or open Your Apple Watch in Settings under Cardio. After that, cardio arrives by itself, and heart rate and calories join the sets you log here.";
  for(const f of APPQ)f[2]=f[2].replace(", in Chrome on Android or a computer. Cardio arrives",". Cardio arrives").replace(", in the BothPlates iPhone app only","").replace(" You need Chrome on Android or a computer: no browser on an iPhone can use Bluetooth.","")}
 const QLIB=[...new Set([...STARTER,...APPQ.map(f=>f[0]),...FAQ.map(f=>f[0]),...PG.map(g=>"How do I do "+(/^[aeiou]/i.test(g[0])?"an ":"a ")+g[0].toLowerCase()+"?")])];
 const AL={sirloin:"sirloin( steak)?",rump:"rump( steak)?",fillet:"fillet steak",thigh:"chicken thighs?",turkeymince:"turkey mince",eggwhite:"egg whites?",smokedsalmon:"smoked salmon",porkchop:"pork (loin )?chop",lamb:"lamb( leg steak)?",bakedbeans:"baked beans",greenbean:"green beans?",soyabean:"soya beans?",weet:"weetabix|wheat biscuits?",newpot:"new potatoes",fusilli:"fusilli( pasta)?",white:"long grain rice",whitebread:"white bread",darkchoc:"dark chocolate",skimmilk:"skimmed milk",wholemilk:"whole milk",stem:"tenderstem broccoli|tender stem broccoli|broccolini",pepper:"mixed peppers?|bell peppers?|peppers?",chicken:"chicken breast|chicken",rice:"basmati|white rice|rice",brown:"brown rice",sweet:"sweet potatoes|sweet potato",potato:"potatoes|potato",egg:"eggs?|boiled eggs?",bean:"kidney beans?",lentil:"lentils?",chickpea:"chickpeas?",whitebean:"white beans?|cannellini beans?",pasta:"pasta|spaghetti",greek:"greek (style )?yoghu?rt",yoghurt:"yoghu?rt|yogurt",beef:"beef|mince",peanut:"peanut butter",berry:"strawberr(y|ies)",blue:"blueberr(y|ies)",rasp:"raspberr(y|ies)",bread:"toast|bread",broc:"broccoli",avo:"avocado",soy:"soy(a)? milk",oil:"olive oil",cottage:"cottage cheese",pine:"pineapple",tom:"tinned tomatoes",tomato:"tomato(es)?",almonds:"almonds?",prawns:"shrimp|prawns?",mushroom:"mushrooms?",oats:"oats|porridge",onion:"onions?",carrot:"carrots?",banana:"bananas?",apple:"apples?",orange:"oranges?",peas:"peas",corn:"sweetcorn|corn"};
@@ -9862,7 +9862,13 @@ function add(list){
 }
 /* Keeps the heart rate of an open workout through a restart. */
 const keep=()=>{if(D&&!moved(pk("gl-draft")))ls.set(pk("gl-draft"),D)};
-return {liftFor,same,add,keep};
+/* What an Apple Watch measured during a workout logged here. A chest strap's heart rate stays, and nothing already joined is changed. */
+function watch(id,uuid,{kcal,...pulse}){
+ let all=moved(pk("gl-sessions"))?cleanSessions(ls.get(pk("gl-sessions"),[])):S,hit=false;
+ all=all.map(s=>{if(s.id!==id||s.hk)return s;hit=true;return {...s,hk:uuid,...(s.hr?{}:pulse),...(kcal>0?{kcal:Math.round(kcal)}:{})}});
+ if(!hit||!ls.set(pk("gl-sessions"),all))return false;S=all;return true;
+}
+return {liftFor,same,add,keep,watch};
 })();
 /* ===================================================================================================
    CARDIO SCREENS: dashboard, library, live session, summary, plans, goals, zones and analytics.
@@ -10782,7 +10788,7 @@ function heartLine(t){
 }
 /* Heart rate in a lifting session, for the finish screen and for History. */
 const heartFacts=s=>factRows([["Average heart rate",s.hr.avg&&s.hr.avg+" bpm"],["Highest heart rate",s.hr.max&&s.hr.max+" bpm"]].filter(x=>x[1]));
-const heartCard=s=>s?.hr?`<div class="card cv-card hr-card"><div class="cv-h"><h2>Heart rate</h2></div>${heartFacts(s)}${heartLine(s.trace)}${s.zones?`<p class="lbl">Time in zones${s.zest?" (estimated)":""}</p>${zoneBars(s.zones)}`:""}<p class="cap">It climbs in a set and settles between sets, so it isn’t a score for your lifting. A training guide, not medical advice.</p></div>`:"";
+const heartCard=s=>s?.hr||+s?.kcal>0?`<div class="card cv-card hr-card"><div class="cv-h"><h2>${s.hr?"Heart rate":"From your watch"}</h2></div>${s.hr?heartFacts(s):""}${+s.kcal>0?factRows([["Active calories",Math.round(+s.kcal)+" kcal, from your watch"]]):""}${heartLine(s.trace)}${s.zones?`<p class="lbl">Time in zones${s.zest?" (estimated)":""}</p>${zoneBars(s.zones)}`:""}${s.hr?`<p class="cap">It climbs in a set and settles between sets, so it isn’t a score for your lifting. A training guide, not medical advice.</p>`:""}</div>`:"";
 /* mapped: the map above already shows time, distance, pace and climb. */
 function facts(s,mapped=false){
  const a=A(s.act),o=[["Time",K.clock(s.secs)]],p=s.dist?K.pace(s.secs,s.dist,a.pace,U()):null,add=(k,v)=>{if(v)o.push([k,v])};
@@ -10810,7 +10816,7 @@ function detail(id){
 DO.detail=b=>detail(b.dataset.id);DO.edit=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)logForm(s.act,s)};
 DO.again=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)setup(s.act,s.iv?{iv:s.iv,inc:s.inc,res:s.res}:s.dist?{dist:s.dist,inc:s.inc,res:s.res}:{secs:Math.max(60,Math.round(s.secs/60)*60),inc:s.inc,res:s.res})};
 DO.share=b=>{const s=C.find(x=>x.id===b.dataset.id);if(s)openShareCard(s)};
-DO.del=b=>{if(!arm(b,"Tap again to delete"))return;const id=b.dataset.id;if(!drop(id))return;mapDrop([id]);if(D?.cx){for(const x of D.cx)if(x.done===id)x.done=null;ls.set(pk("gl-draft"),D)}native("deleted",{id});closeSheet();toast("Session deleted");if(view==="work")openWork();else if(view==="cdone")show("cardio");else refresh()};
+DO.del=b=>{if(!arm(b,"Tap again to delete"))return;const id=b.dataset.id,ext=C.find(s=>s.id===id)?.ext;if(!drop(id))return;mapDrop([id]);if(D?.cx){for(const x of D.cx)if(x.done===id)x.done=null;ls.set(pk("gl-draft"),D)}native("deleted",{id,ext});closeSheet();toast("Session deleted");if(view==="work")openWork();else if(view==="cdone")show("cardio");else refresh()};
 
 /* ---- the summary after a session: the week's lap moves on, then any bests ---- */
 function versus(s){
@@ -10917,7 +10923,7 @@ const inWorkout=sid=>C.filter(s=>s.sid===sid).sort((a,b)=>a.ts-b.ts);
 let doneSid="";
 function workoutCard(sid){doneSid=sid;const l=inWorkout(sid);return (l.length?`<div class="card cv-card cv-inw"><div class="cv-h"><h2>Cardio</h2><span class="mealLabel">${K.mins(sum(l).secs)}</span></div>${l.map(sessRow).join("")}</div>`:"")+heartCard(S.find(s=>s.id===sid))}
 const linkedText=sid=>{const l=inWorkout(sid);return l.length?` · ${K.mins(sum(l).secs)} cardio`:""};
-const linkedLines=sid=>{const s=S.find(x=>x.id===sid);return inWorkout(sid).map(s=>`<p><b>${esc(s.n)}</b> ${esc(bits(s).join(", "))}</p>`).join("")+(s?.hr?`<p><b>Heart rate</b> ${[s.hr.avg&&"average "+s.hr.avg,s.hr.max&&"highest "+s.hr.max].filter(Boolean).join(", ")} bpm</p>${heartLine(s.trace)}`:"")};
+const linkedLines=sid=>{const s=S.find(x=>x.id===sid);return inWorkout(sid).map(s=>`<p><b>${esc(s.n)}</b> ${esc(bits(s).join(", "))}</p>`).join("")+(s?.hr?`<p><b>Heart rate</b> ${[s.hr.avg&&"average "+s.hr.avg,s.hr.max&&"highest "+s.hr.max].filter(Boolean).join(", ")} bpm</p>${heartLine(s.trace)}`:"")+(+s?.kcal>0?`<p><b>Active calories</b> ${Math.round(+s.kcal)} kcal, from your watch</p>`:"")};
 
 /* ---- the Plan tab: cardio on lifting days, the training plan and the weekly repeats ---- */
 function planDays(){
@@ -11224,13 +11230,14 @@ function settings(choose,toggle){
  return `<p class="lbl">Cardio</p><div class="pref-group card">${choose("distUnit","c-run","Distance units",unitOptions)}
  <button type="button" class="pref-row" role="switch" aria-checked="${onToday()}" data-c="todaySwitch">${ic("home")}<span class="pref-name">Cardio on Today<small>Your plan, your weekly goal and a quick start.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>
  ${toggle("cardioWork","dumb","Cardio in workouts","Warm-ups and cardio inside your lifting days.")}${toggle("cardioCues","speaker","Interval tones","Counts you in and out of each round.")}${toggle("cardioEnergy","flame","Cardio in Meals","Shows active calories. Your target never changes by itself.")}
- ${navigator.geolocation?`<button type="button" class="pref-row" role="switch" aria-checked="${mapping()}" data-c="mapSwitch">${ic("route")}<span class="pref-name">Route maps<small>${mapIDs().length?plural(mapIDs().length,"map")+" on this phone, not in backup codes.":"For GPS sessions. Kept on this phone, not in backup codes."} Town names from GeoNames.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("garmin","watch","Connect your Garmin","Heart rate, cardio and strength workouts")}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
+ ${navigator.geolocation?`<button type="button" class="pref-row" role="switch" aria-checked="${mapping()}" data-c="mapSwitch">${ic("route")}<span class="pref-name">Route maps<small>${mapIDs().length?plural(mapIDs().length,"map")+" on this phone, not in backup codes.":"For GPS sessions. Kept on this phone, not in backup codes."} Town names from GeoNames.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("garmin","watch","Connect your Garmin","Heart rate, cardio and strength workouts")}${APP?row("apple","watch","Your Apple Watch","What it can and can’t do"):""}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
 }
 DO.todaySwitch=b=>{const on=!onToday();setAP({hide:on?AP.hide.filter(x=>x!=="cardio"):[...AP.hide,"cardio"]});if(on&&!used())set({seen:false});b.setAttribute("aria-checked",String(onToday()))};
 DO.csv=()=>{try{const u=URL.createObjectURL(new Blob(["\ufeff"+K.csv(C)],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="BothPlates-cardio.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch{toast("Couldn’t save")}};
+/* the parts both watch guides are made of */
+const tag=(on,t)=>`<em class="cv-st2${on?" on":""}">${t}</em>`,part=(h,on,t,body)=>`<section class="gm-s"><div><h4>${h}</h4>${tag(on,t)}</div>${body}</section>`,btn=(c,i,t)=>`<button type="button" class="tb" data-c="${c}">${ic(i)}${t}</button>`;
 /* What a Garmin can and can't do with BothPlates, said plainly. Checked against Garmin's manuals and support pages, December 2026 (docs/cardio.md). */
 DO.garmin=()=>{
- const tag=(on,t)=>`<em class="cv-st2${on?" on":""}">${t}</em>`,part=(h,on,t,body)=>`<section class="gm-s"><div><h4>${h}</h4>${tag(on,t)}</div>${body}</section>`,btn=(c,i,t)=>`<button type="button" class="tb" data-c="${c}">${ic(i)}${t}</button>`;
  sheet(`<h3>Connect your Garmin</h3><p class="mut">There are three ways, and each brings something different. BothPlates keeps all of it on your phone.</p>
  ${part("Live heart rate",canHR(),canHR()?"Ready":APP?"Not yet":"Not in this browser",`<p>Your watch sends its reading over Bluetooth while you lift or do cardio, and BothPlates saves it with the session.</p><p class="mut">On the watch, hold the middle left button, then Watch Settings, Health &amp; Wellness, Wrist Heart Rate, Broadcast Heart Rate, and press START. To have it on every time, turn on Broadcast Heart Rate in the settings of the watch’s own Strength activity. It uses more battery.</p>${canHR()?btn("heart","strap","Connect heart rate"):`<p class="mut">No browser on an iPhone can use Bluetooth. The BothPlates iPhone app will. Chrome on Android phones and computers can now.</p>`}`)}
  ${part("Cardio, by itself",APP,APP?"Ready":"iPhone app",`<p>${APP?"":"In the BothPlates iPhone app, "}Garmin Connect passes runs, rides and swims to Apple Health, and BothPlates picks them up from there.</p><p class="mut">In Garmin Connect: More, Settings, Connected Apps (Partner Apps on some phones), Apple Health. It starts from the day you turn it on, and Garmin leaves out the route and the splits.</p>${APP?btn("health","cardio","Apple Health settings"):""}`)}
@@ -11238,16 +11245,57 @@ DO.garmin=()=>{
  ${part("What doesn’t sync",false,"Not possible",`<ul><li>Saved workouts straight off the watch. Garmin only opens that to approved businesses.</li><li>Your plan from here to the watch.</li><li>Sleep, steps, stress and Body Battery.</li><li>Live heart rate from some older or simpler models. They broadcast over ANT+, which phones can’t hear, or not at all.</li></ul>`)}
  <p class="cap">BothPlates isn’t made or endorsed by Garmin.</p><div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
 };
+/* The same for an Apple Watch. What comes in is what Health.swift reads. Only the iPhone app shows it: the owner wants it to start with the App Store launch. */
+DO.apple=()=>{
+ sheet(`<h3>Your Apple Watch</h3><p class="mut">Record on your watch as you always do, and log your sets here. ${APP?"BothPlates joins the two through Apple Health.":"The BothPlates iPhone app joins the two through Apple Health, which no website can open."}</p>
+ ${APP?HK.rows():""}
+ ${part("Lifting",APP,APP?"Ready":"iPhone app",`<p>Start a strength workout on the watch, then your workout here. Afterwards your heart rate, zones and active calories join the sets you logged.</p><p class="mut">Your lifts, reps and weights are logged here. The watch doesn’t note them.</p>`)}
+ ${part("Cardio",APP,APP?"Ready":"iPhone app",`<p>Runs, walks, rides, rows, swims and more arrive by themselves, with time, distance, climb, calories and heart rate. Outdoor routes come too, with route maps on in Settings.</p><p class="mut">The first time, it looks back up to 90 days.</p>`)}
+ ${part("Rest timer",APP,APP?"Ready":"iPhone app",`<p>It shows on your watch while you rest. With your phone locked, the watch tells you when rest is over.</p><p class="mut">This needs iOS 18 and watchOS 11 or later.</p>`)}
+ ${part("What doesn’t work",false,"Not here",`<ul><li>Heart rate on the phone while you train. It arrives when you end the workout on the watch.</li><li>Logging sets from the watch.</li><li>Sleep, steps and activity rings.</li></ul>`)}
+ <p class="cap">Workouts you finish here are saved to Apple Health, once, even if your watch recorded them too. BothPlates isn’t made or endorsed by Apple.</p><div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+};
 DO.health=()=>{
  const row=(i,n,s,t)=>`<div class="cv-row">${`<span class="cv-i">${ic(i)}</span>`}<span class="cv-tx"><b>${n}</b><small>${t}</small></span><em class="cv-st2${s?" on":""}">${s?"Ready":"Not yet"}</em></div>`;
- sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,APP?"For outdoor sessions, even with your phone locked.":"For outdoor sessions, while the screen is on.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Connect your Garmin</b><small>What syncs, how to set it up, and what doesn’t.</small></span><button type="button" class="cv-go ghost" data-c="garmin">Open</button></div><div class="cv-row"><span class="cv-i">${ic("down")}</span><span class="cv-tx"><b>Files from any watch</b><small>Cardio with splits and zones. Strength with sets, reps and weights.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${canHR()?`<div class="cv-row"><span class="cv-i">${ic("strap")}</span><span class="cv-tx"><b>Live heart rate</b><small>A chest strap, or a watch that broadcasts it, for lifting and cardio.</small></span><button type="button" class="cv-go ghost" data-c="heart" aria-label="Live heart rate">${SN.st==="off"?"Set up":"Open"}</button></div>`:row("strap","Live heart rate",false,"This browser can’t use Bluetooth. Chrome on Android and computers can, and so will the BothPlates iPhone app.")}${APP?HK.rows():row("cardio","Apple Health and Apple Watch",false,"A web app can’t read Apple Health or an Apple Watch. The BothPlates iPhone app will. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+ sheet(`<h3>Health and devices</h3><p class="mut">BothPlates only shows live numbers from something that measured them.</p>${row("pencil","Typing it in",true,"Works everywhere, offline too.")}${row("pin","GPS distance",!!navigator.geolocation,APP?"For outdoor sessions, even with your phone locked.":"For outdoor sessions, while the screen is on.")}<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Connect your Garmin</b><small>What syncs, how to set it up, and what doesn’t.</small></span><button type="button" class="cv-go ghost" data-c="garmin">Open</button></div>${APP?`<div class="cv-row"><span class="cv-i">${ic("watch")}</span><span class="cv-tx"><b>Your Apple Watch</b><small>What comes in, and what doesn’t.</small></span><button type="button" class="cv-go ghost" data-c="apple">Open</button></div>`:""}<div class="cv-row"><span class="cv-i">${ic("down")}</span><span class="cv-tx"><b>Files from any watch</b><small>Cardio with splits and zones. Strength with sets, reps and weights.</small></span><button type="button" class="cv-go ghost" data-c="importHelp">Import</button></div>${canHR()?`<div class="cv-row"><span class="cv-i">${ic("strap")}</span><span class="cv-tx"><b>Live heart rate</b><small>A chest strap, or a watch that broadcasts it, for lifting and cardio.</small></span><button type="button" class="cv-go ghost" data-c="heart" aria-label="Live heart rate">${SN.st==="off"?"Set up":"Open"}</button></div>`:row("strap","Live heart rate",false,"This browser can’t use Bluetooth. Chrome on Android and computers can, and so will the BothPlates iPhone app.")}${APP?HK.rows():row("cardio","Apple Health and Apple Watch",false,"A web app can’t read Apple Health or an Apple Watch. The BothPlates iPhone app will. Until then, type in your heart rate and calories after a session.")}<div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
 };
 
 /* ---- Apple Health. Nothing on the web can open it, so this stays shut until the iPhone app hands over workouts or heart rate (docs/cardio.md).
    Imports are checked like a backup, and duplicates are skipped. ---- */
 function native(type,data){if(APP)HK.out(type,data)}
-window.BothPlatesHealth={version:1,
- importWorkouts(list){const got=(Array.isArray(list)?list:[]).map(K.fromHealth).filter(Boolean);let n=0;if(!change(have=>{const m=K.merge(have,got);n=m.added.length;return m.list}))return {added:0,skipped:got.length-n,full:true};if(n)refresh();return {added:n,skipped:got.length-n}},
+const LIFTING=["traditionalStrengthTraining","functionalStrengthTraining","coreTraining"];
+window.BothPlatesHealth={version:2,
+ /* jobs: the ones worth asking the watch more about, each with the session here it belongs to. ours: that session was sent to Apple Health from here,
+    so the watch's own workout makes that copy a double. */
+ importWorkouts(list){
+  const raw=(Array.isArray(list)?list:[]).filter(w=>w&&typeof w==="object"),got=raw.map(K.fromHealth).filter(Boolean),jobs=[];let fresh=[];
+  if(!change(have=>{const m=K.merge(have,got);fresh=m.added;return m.list}))return {added:0,skipped:got.length,full:true,jobs};
+  for(const x of got){
+   const isNew=fresh.some(y=>y.id===x.id),own=C.find(y=>y.id===x.id)||C.find(y=>K.sameSession(x,y));if(!own)continue;
+   const route=mapping()&&K.outdoor(own.act)&&!mapOf(own).length,job={uuid:x.ext,id:own.id,route,x};
+   if(isNew)jobs.push(job);
+   else if(["live","log"].includes(own.src)&&!own.ext)jobs.push({...job,ours:true});
+   else if(own.id===x.id&&route&&now()-own.ts<3*864e5)jobs.push(job);
+  }
+  for(const w of raw){
+   if(!LIFTING.includes(w.type)||typeof w.uuid!=="string")continue;const start=+new Date(w.start),ts=+new Date(w.end);if(!(ts>start))continue;
+   const s=LOGIN.same({start,ts});if(s&&!s.hk)jobs.push({uuid:w.uuid,id:s.id,lift:true,ours:s.src!=="file",x:{hr:{avg:w.avgHeartRate,max:w.maxHeartRate,src:"device"},kcal:+w.energy||0}});
+  }
+  if(fresh.length)refresh();return {added:fresh.length,skipped:got.length-fresh.length,jobs};
+ },
+ /* more: {beats: [[ms, bpm]], route: [[[lat, lon]]]}, either of them missing. Returns whether anything was joined. */
+ join(job,more){
+  const s=job.lift?S.find(s=>s.id===job.id):C.find(s=>s.id===job.id);if(!s)return false;
+  const z=HZ(),from=+s.start>0?+s.start:s.ts-(+s.mins||1)*6e4,end=job.lift?from+(+s.mins||1)*6e4:s.ts,h=K.hrNew("device"),B=(Array.isArray(more?.beats)?more.beats:[]).filter(b=>b?.[0]>=from&&b[0]<=end&&b[1]>=30&&b[1]<=240).sort((a,b)=>a[0]-b[0]);
+  B.forEach(([t,bpm],i)=>{const dt=Math.min(15,((B[i+1]?.[0]??end)-t)/1000);if(dt>0)K.hrAdd(h,bpm,dt,(t-from)/1000,K.zoneOf(bpm,z))});
+  let pulse=K.hrDone(h,z.est);if(!pulse.hr)pulse=K.hrRead({hr:job.x.hr});
+  if(!job.lift&&pulse.zones&&pulse.zones.reduce((a,b)=>a+b,0)>s.secs+60){delete pulse.zones;delete pulse.zest}
+  if(job.lift)return LOGIN.watch(s.id,job.uuid,{...pulse,kcal:job.x.kcal});
+  const own=s.src!=="health";
+  if(!change(list=>list.map(y=>y.id!==s.id?y:K.cleanOne({...y,...(own&&y.hr?{}:pulse),...(own?{ext:job.uuid}:{}),...(own&&job.x.kcal&&!["typed","device"].includes(y.kcalSrc)?{kcal:job.x.kcal,kcalSrc:"device"}:{})})||y)))return false;
+  const R=(Array.isArray(more?.route)?more.route:[]).filter(Array.isArray).map(p=>({joined:false,p:p.filter(q=>Math.abs(q?.[0])<=85&&Math.abs(q[1])<=180)})).filter(r=>r.p.length>1);
+  if(R.length&&!mapOf(s).length)mapSave(s.id,R);return true;
+ },redraw:()=>refresh(),
  heartRate:bpm=>{const ok=!!L&&heard(bpm,"device");hrDraw();return ok},status:()=>({live:!!L,running:run(),sessions:C.length,...(L?.segs.length?{seconds:secsNow(),metres:L.gps?.d||0}:{})})};
 
 /* ---- keeping up with other tabs, locks and restarts ---- */
@@ -12914,31 +12962,40 @@ const CREDITS=(()=>{
 /* Apple Health belongs to whoever owns the phone, so it is switched on for one profile at a time. */
 const HK=(()=>{
  const TYPE={run:"running","tread-run":"running",trail:"running",sprint:"highIntensityIntervalTraining",walk:"walking","tread-walk":"walking","incline-walk":"walking",hike:"hiking",cycle:"cycling",bike:"cycling",spin:"cycling",assault:"cycling",row:"rowing",swim:"swimming",ellip:"elliptical",stair:"stairClimbing",hiit:"highIntensityIntervalTraining",skip:"jumpRope",skierg:"crossCountrySkiing"};
- const st=()=>({in:false,out:false,at:0,gone:[],...(ls.get(pk("gl-health"),{})||{})}),put=x=>ls.set(pk("gl-health"),{...st(),...x});
+ const st=()=>({in:false,out:false,hide:false,at:0,gone:[],...(ls.get(pk("gl-health"),{})||{})}),put=x=>ls.set(pk("gl-health"),{...st(),...x});
  let busy=false;
  /* New workouts since last time, with three days' overlap because a watch can be late. Ones deleted here stay deleted. */
  async function pull(loud){
   const s=st();if(!APP||!s.in||busy||!ME())return 0;busy=true;const me=ME().id;
   try{const r=await BPApp.call("health.workouts",{since:s.at?s.at-3*864e5:0});if(ME()?.id!==me)return 0;
    const gone=new Set(s.gone),got=window.BothPlatesHealth.importWorkouts((r?.list||[]).filter(w=>!gone.has(w.uuid)));if(!got.full)put({at:Date.now()});
-   if(got.added)toast(`${got.added} workout${got.added===1?"":"s"} from Apple Health`);else if(loud)toast(r?.list?.length?"Apple Health is up to date":"Nothing new in Apple Health");return got.added}
+   /* The newest thirty get their heart rate line and route as well. Older ones keep their averages, so a first import stays quick. */
+   let joined=0;const jobs=(got.jobs||[]).sort((a,b)=>+(b.ours||false)-+(a.ours||false));
+   for(const [i,j] of jobs.entries()){const more=i<30?await BPApp.call("health.more",{uuid:j.uuid,route:!!j.route}).catch(()=>null):null;if(ME()?.id!==me)return 0;
+    if(window.BothPlatesHealth.join(j,more)&&j.ours){joined++;if(st().out)BPApp.tell("health.delete",{id:j.id})}}
+   if(jobs.length)window.BothPlatesHealth.redraw();
+   if(joined&&!got.added)toast(joined===1?"Heart rate and calories added from your watch":`${joined} sessions joined with your watch`);
+   else if(got.added)toast(`${got.added} workout${got.added===1?"":"s"} from Apple Health`);else if(loud)toast(r?.list?.length?"Apple Health is up to date":"Nothing new in Apple Health");return got.added}
   catch(e){return 0}finally{busy=false}}
  function out(type,x){
-  if(type==="deleted"){const id=String(x?.id||"");if(id.startsWith("h-")){put({gone:[...st().gone,id.slice(2)].slice(-400)});return}if(st().out)BPApp.tell("health.delete",{id});return}
+  if(type==="deleted"){const id=String(x?.id||"");const seen=id.startsWith("h-")?id.slice(2):x?.ext;if(seen)put({gone:[...st().gone,seen].slice(-400)});if(id.startsWith("h-"))return;if(st().out)BPApp.tell("health.delete",{id});return}
   /* what came from Health or a watch file is there already, or will be */
-  if(type!=="saved"||!st().out||!x||!["live","log"].includes(x.src))return;
+  if(type!=="saved"||!st().out||!x||!["live","log"].includes(x.src)||x.ext)return;
   BPApp.tell("health.save",{id:x.id,type:TYPE[x.act]||"mixedCardio",start:x.start,end:x.ts,distance:x.dist||0,energy:x.kcal||0,indoor:!["run","walk","hike","cycle","trail"].includes(x.act)})}
  const lifted=(id,start,end)=>{if(APP&&st().out&&end>start)BPApp.tell("health.save",{id,type:"traditionalStrengthTraining",start,end})};
- const sw=(k,t,s)=>`<button type="button" class="pref-row" role="switch" aria-checked="${st()[k]}" data-c="hk${k}">${ic("cardio")}<span class="pref-name">${t}<small>${s}</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`;
- const rows=()=>{const s=st();return s.in||s.out?`<div class="pref-group card" id="hkBox" style="margin:6px 0">${sw("in","Bring in cardio","From Apple Watch and other apps, up to 90 days back.")}${sw("out","Save to Apple Health","Your lifting and cardio, when you finish.")}</div>`:
-  `<div class="cv-row" id="hkBox"><span class="cv-i">${ic("cardio")}</span><span class="cv-tx"><b>Apple Health and Apple Watch</b><small>Brings in your cardio and saves your sessions. You choose what’s shared.</small></span><button type="button" class="cv-go ghost" data-c="hkGo">Connect</button></div>`};
- const redraw=()=>{const b=$("#hkBox");if(b)b.outerHTML=rows()};
+ const on=()=>st().in||st().out;
+ const rows=()=>on()?`<div class="pref-group card" id="hkBox" style="margin:6px 0"><button type="button" class="pref-row" role="switch" aria-checked="true" data-c="hkOff">${ic("cardio")}<span class="pref-name">Connected to Apple Health<small>Works by itself. Tap to turn it off.</small></span><span class="pref-toggle" aria-hidden="true"></span></button></div>`:
+  `<div class="cv-row" id="hkBox"><span class="cv-i">${ic("cardio")}</span><span class="cv-tx"><b>Apple Health and Apple Watch</b><small>One tap, then it works by itself.</small></span><button type="button" class="cv-go ghost" data-c="hkGo">Connect</button></div>`;
+ /* On Today until it is connected or closed. */
+ const offer=()=>{$("#hkToday")?.remove();if(!APP||on()||st().hide||!ME())return;const e=document.createElement("div");e.id="hkToday";e.className="card cv-card cv-new";e.innerHTML=`<span class="cv-i">${ic("watch")}</span><button type="button" class="cv-tx" data-c="hkGo"><b>Connect Apple Watch</b><small>Heart rate, calories and cardio, through Apple Health.</small></button><button type="button" class="wlx" data-c="hkHide" aria-label="Hide the Apple Watch card">${ic("x")}</button>`;$("#cvToday")?.before(e)};
+ const redraw=()=>{const b=$("#hkBox");if(b)b.outerHTML=rows();offer()};
  if(APP){
-  const DO=CV.n.DO,flip=async k=>{const on=!st()[k];if(on&&!(await BPApp.call("health.connect"))?.ok){toast("Couldn’t reach Apple Health");return}put({[k]:on,...(k==="in"&&on?{at:0}:{})});redraw();if(k==="in"&&on)pull(true)};
+  const DO=CV.n.DO;
   DO.hkGo=async b=>{b.disabled=true;const r=await BPApp.call("health.connect").catch(()=>null);if(!r?.ok){b.disabled=false;toast("Couldn’t reach Apple Health");return}put({in:true,out:true,at:0});redraw();pull(true)};
-  DO.hkin=()=>flip("in");DO.hkout=()=>flip("out");
+  DO.hkOff=()=>{put({in:false,out:false});redraw()};DO.hkHide=()=>{put({hide:true});offer()};
+  const h0=renderHome;renderHome=(...a)=>{const r=h0(...a);offer();return r};
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(pull,1200)});setTimeout(pull,3500);
-  const c0=commitDraft;commitDraft=end=>{const from=+D?.start,r=c0(end);if(r&&from)lifted(r.id,from,Math.max(from+6e4,from+r.sess.mins*6e4));return r};
+  const c0=commitDraft;commitDraft=end=>{const from=+D?.start,r=c0(end);if(r&&from){lifted(r.id,from,Math.max(from+6e4,from+r.sess.mins*6e4));setTimeout(pull,4000)}return r};
   const d0=delSess;delSess=async id=>{const was=S.some(s=>String(s.id)===id),r=await d0(id);if(was&&st().out)BPApp.tell("health.delete",{id});return r};
  }
  return {rows,out,pull,st,TYPE};

@@ -56,7 +56,7 @@ targets:
         NSCameraUsageDescription: Takes progress photos, films 360 scans and reads food barcodes. The pictures stay on your phone.
         NSMicrophoneUsageDescription: Your iPhone records sound when you film a video for a 360 scan. BothPlates keeps only the pictures.
         NSPhotoLibraryAddUsageDescription: Saves your share cards to your photos.
-        NSHealthShareUsageDescription: Brings your cardio from Apple Watch and other apps into your log, with distance, calories and heart rate.
+        NSHealthShareUsageDescription: Brings workouts from Apple Watch and other apps into your log, with distance, routes, calories and heart rate. It stays on your phone.
         NSHealthUpdateUsageDescription: Saves the workouts you finish in BothPlates to Apple Health.
     entitlements:
       path: App/BothPlates.entitlements

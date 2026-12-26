@@ -44,7 +44,7 @@
     RUN, RIDE, ROW
     • GPS distance, pace and routes that keep going with your phone locked
     • Intervals, targets and training plans
-    • Cardio from Apple Watch through Apple Health
+    • Apple Watch through Apple Health: cardio arrives by itself, and heart rate and calories join the sets you log
     • Live heart rate from a chest strap, or a Garmin set to broadcast it, while you lift or do cardio
     • Garmin and other watch files, with sets, reps and weights for strength
 
@@ -101,7 +101,7 @@ Joe picked these ten, in this order. Apple takes ten at most. `node tools/store/
     Everything runs from inside the app and works offline. Native features to try:
     • Background location: Hub > Cardio > Running > Start. Allow location, then lock the phone and walk. Distance continues on the Lock Screen and in the app. Location stops when the session is finished.
     • Live Activity and rest alert: Today > Start, log a set, then lock the phone during the rest.
-    • Apple Health: Settings > Cardio > Health and devices > Connect. Cardio workouts are read into the log, and workouts finished in BothPlates are saved to Health. Health data never leaves the phone.
+    • Apple Health: Today > Connect Apple Watch, or Settings > Cardio > Your Apple Watch > Connect. Cardio workouts are read into the log with their heart rate, and with their route if route maps are on. Strength workouts add heart rate and active calories to sets logged at the same time. Workouts finished in BothPlates are saved to Health. Health data never leaves the phone.
     • Haptics on every control, 360 scans with the camera, and share cards.
 
 ## Check on a real iPhone
@@ -109,7 +109,9 @@ Joe picked these ten, in this order. Apple takes ten at most. `node tools/store/
 - [ ] A run of 2 km or more with the phone locked in a pocket. Compare the distance with a watch or a known route.
 - [ ] The rest alert with the phone locked, with sound and on silent.
 - [ ] Taps: logging a set, the weight steppers, the start screen.
-- [ ] Apple Health: a watch workout comes in once, and a finished session goes out once.
+- [ ] Apple Watch, lifting: start Strength Training on the watch and a workout here, log a few sets, end both. The sets show heart rate and calories, and the Health app has one workout, not two. Try ending the watch first, then ending it last.
+- [ ] Apple Watch, outdoors: a run or ride comes in once, with its heart rate line, and its route with route maps on.
+- [ ] Apple Watch, rest: the countdown shows on the watch, and it taps the wrist when rest is over with the phone locked.
 - [ ] Progress photo, 360 scan, share card to Instagram, backup saved to Files.
 - [ ] Restore a backup from the website version.
 - [ ] Report an issue arrives with its screenshot.
