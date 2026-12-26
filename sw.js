@@ -1,8 +1,8 @@
 /* BothPlates offline support. Pages load from the network when online (so updates arrive) and from the cache when offline. */
-const CACHE='gym-log-v80';
+const CACHE='gym-log-v81';
 // Exercise pictures have a cache of their own, so an app update doesn't download them all again.
 // They are served from it first. If a picture ever changes under the same file name, raise this number.
-const GUIDES='gym-log-guides-v1';
+const GUIDES='gym-log-guides-v2';
 // The pictures of the gym. Same idea: kept apart, served from the cache first. Raise the number when one changes under the same name.
 // The app has one look, icy blue. Colours could once be picked, so a phone may still hold pictures of other sets: keep() clears those out.
 const NIGHT='gym-log-night-v1',SET='night-ice/';
