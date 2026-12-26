@@ -46,6 +46,26 @@ final class PageTests: XCTestCase {
         for (name, value) in try XCTUnwrap(have) { XCTAssertEqual(value as? Bool, true, name) }
     }
 
+    /// The streets are drawn by code and a worker from inside the app, with every square fetched by the app itself.
+    func testTheStreetsAreDrawnBehindARoute() async throws {
+        // The sample log has one run with a route, and route maps off. Turn them on and open that run the way a person does.
+        _ = try? await js("const k=Object.keys(localStorage).find(k=>k.endsWith('gl-cardio-set')),v=JSON.parse(localStorage[k]);v.map=true;localStorage[k]=JSON.stringify(v);sessionStorage.setItem('gym.profileReload','1');window.__old=1;location.reload()")
+        try await until("the page is back") { try await self.yes("return !window.__old&&!!document.querySelector('#nStart')?.offsetParent") }
+        try await until("the run is open") { try await self.yes("""
+        const id=Object.keys(localStorage).find(k=>k.includes('gl-map-')).split('gl-map-')[1],row=document.querySelector(`[data-c=detail][data-id="${id}"]`);
+        if(document.querySelector('#sheetIn .cv-mapb'))return true;
+        (row||document.querySelector('[data-c=allHist]')||document.querySelector('[data-c=open]'))?.click();return false;
+        """) }
+        try await until("the streets are drawn", 60) { try await self.yes("const b=document.querySelector('#sheetIn .cv-mapb');return !!b?.map&&b.map.areTilesLoaded()&&b.map.queryRenderedFeatures({layers:['minor','mid','main']}).length>5&&!b.querySelector('.cv-osm').hidden") }
+        // In the log either way, so a failure says how far it got
+        let state = try await js("const b=document.querySelector('#sheetIn .cv-mapb');return JSON.stringify({view:document.querySelector('#app').dataset.view,sheet:!!b,lib:typeof maplibregl,map:!!b?.map,why:b?.why,loaded:b?.map?.loaded(),tiles:b?.map?.areTilesLoaded(),roads:b?.map?.queryRenderedFeatures().length,zoom:b?.map?.getZoom(),gl2:!!document.createElement('canvas').getContext('webgl2'),list:await fetch('tiles/planet').then(r=>r.status,e=>String(e)),errors:window.nErr})") as? String
+        print("Test Case route map state \(state ?? "none")")
+        let tilted = try await yes("return Math.round(document.querySelector('#sheetIn .cv-mapb').map.getPitch())===55")
+        XCTAssertTrue(tilted)
+        let shot = XCTAttachment(image: try await web.takeSnapshot(configuration: nil)); shot.name = "route map"; shot.lifetime = .keepAlways; add(shot)
+        _ = try await js("const k=Object.keys(localStorage).find(k=>k.endsWith('gl-cardio-set')),v=JSON.parse(localStorage[k]);v.map=false;localStorage[k]=JSON.stringify(v)")
+    }
+
     func testNothingOutsideTheAppCanBeLoaded() async throws {
         let blocked = try await yes("return await fetch('https://example.com/').then(()=>false,()=>true)")
         XCTAssertTrue(blocked)
