@@ -4,7 +4,7 @@
 
 1. **Join the Apple Developer Program** at developer.apple.com/programs, US$99 a year. An individual account shows your legal name as the seller. To show a business name instead, join as an organisation, which needs a registered business and a D-U-N-S number.
 2. **Make a support address** and run `node tools/contact.cjs name@example.com`. Apple needs a support page with a way to reach you, and a privacy page. Both are written: `support.html` and `privacy.html`.
-3. **App Store Connect → Apps → New App.** Platform iOS, name **BothPlates**, language English (Australia), bundle ID `com.bothplates.app`, SKU `bothplates`. If the bundle ID isn't in the list, add it first under developer.apple.com → Identifiers, with HealthKit ticked. This is also where you find out whether the name is free.
+3. **App Store Connect → Apps → New App.** Platform iOS, name **BothPlates**, language English (U.K.), bundle ID `com.bothplates.app`, SKU `bothplates`. If the bundle ID isn't in the list, add it first under developer.apple.com → Identifiers, with HealthKit ticked. This is also where you find out whether the name is free.
 4. **Add the four secrets** in `ios/README.md`, then **Actions → Send to TestFlight → Run workflow**.
 5. **TestFlight** on your own phone. Go through the list at the bottom of this page.
 6. **Friends on TestFlight**, for at least a week of real training.
