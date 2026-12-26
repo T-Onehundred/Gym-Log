@@ -3077,7 +3077,6 @@ html[data-text=large] #nStart{white-space:nowrap;font-size:min(2.15rem,7vw);padd
 /* an exercise with no picture gets a plain dumbbell */
 .nfig:empty{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d868e' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 12h8M6 7v10M18 7v10M3 9.500v5M21 9.500v5'/%3E%3C/svg%3E") center/34px no-repeat}
 </style>
-<script>addEventListener("pointerdown",()=>{window.__tap=1},{once:true,capture:true})</script>
 </head>
 <body>
 <div id="splash">
@@ -8329,7 +8328,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=82,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=83,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12021,7 +12020,7 @@ const nNav=(()=>{
 /* =====================================================================================================
    START SCREEN: THE SPLIT
    It opens on the logo you just tapped, lit, in the same place and size as the launch picture of the iPhone app. It loses its light and comes
-   forward: a slab of black chrome in the dark gym, with a crack of light in it. Touch the screen and the current jumps from your finger into the
+   forward: a slab of black chrome in the dark gym, with a crack of light in it. Nothing else happens until you touch it. Then the current jumps from your finger into the
    crack. It strains, there is one breath of dark, and it splits like an atom, without an atom to be seen: B one way, P the other, Both and Plates.
    Then the halves turn round, fly to the wall and lock in, and that is the sign that turns the gym on.
    ===================================================================================================== */
@@ -12150,7 +12149,7 @@ a=mix(a,1.,dp);c*=1.-dp;ad*=1.-dp;o=vec4(c+ad,clamp(a+max(max(ad.r,ad.g),ad.b)*.
 const nSplit=X=>{
  /* where the sign hangs: [how far it is turned on the wall, its size, across, up] at 1700 away, and the slant of that wall. Measured from the picture of the room by tools/start/make.py. */
  const POSE=[0.0111, 146.6807, -363.6346, 354.5545],WALL=.6713,HEROY=-.36,BREATH=.44;
- let s=150,cxw=6,cy=520,z0=-560,key=0,hot=0,lit=1,gap=0,gv=0,crk=0,hit=.5,arc=0,flash=0,dark=1,flo=1,ring=0,strain=0,sign=0,yaw=0,pit=0,shk=0,jx=0,jy=0,nudge=0,out=[null,null],dock=0,came=0,pow=1;X.black=0;
+ let s=150,cxw=6,cy=520,z0=-560,key=0,hot=0,lit=1,gap=0,gv=0,crk=0,hit=.5,arc=0,flash=0,dark=1,flo=1,ring=0,strain=0,sign=0,yaw=0,pit=0,shk=0,jx=0,jy=0,out=[null,null],dock=0,came=0,pow=1;X.black=0;
  const mid0=[-.0675,.122],nrm=[-.571,.821];
  const base=()=>[cxw*X.k,(X.hy-cy)*-z0/608,z0*X.k];
  const hero=()=>{const w=X.ease(nClamp(came,0,1)),p=base(),c0=[0,(X.hy-X.VH/2)*-z0/608,z0*X.k];return {c:p.map((v,i)=>nMix(c0[i],v,w)),s:nMix(52*-z0/608,s,w),m:X.spin(X.ry(yaw*w),X.rx(pit*w))}};
@@ -12158,16 +12157,16 @@ const nSplit=X=>{
  /* a point on the slab, in its own flat space, to the glass */
  const on=(h,x,y,z=.08)=>{const v=X.mul(h.m,[x*h.s,y*h.s,z*h.s]);return X.eye([h.c[0]+v[0],h.c[1]+v[1],h.c[2]+v[2]])},crackAt=(h,u,side=0,g=gap)=>on(h,nMix(.357,-.492,u)+nrm[0]*(side*.03+side*g/s),nMix(.417,-.173,u)+nrm[1]*(side*.03+side*g/s));
  const half=(h,i)=>{const o=X.mul(h.m,[nrm[0]*(i?-1:1)*gap,nrm[1]*(i?-1:1)*gap,0]);return h.c.map((v,j)=>v+o[j])};
- const A={LEAP:.04,SPLIT:.53,HOME:.53+.46,LAND:.53+.98,FREE:.46,TAIL:.45,LEAD:1200,
-  fit(){const k=X.k,bot=X.VH-X.sb-(X.calm?96:26)*k,h=Math.min(bot-X.low-12*k,418*k);s=h/2/1.06*-z0/608;cy=X.low+12*k+(bot-X.low-12*k)*.5;cxw=-7;X.floor=cy+h*.53;if(!dock&&X.pl)X.bare(true)},
+ const A={LEAP:.04,SPLIT:.53,HOME:.53+.46,LAND:.53+.98,FREE:.46,TAIL:.45,
+  fit(){const k=X.k,bot=X.VH-X.sb-(X.calm?96:26)*k,h=Math.min(bot-X.low-12*k,418*k);s=h/2/1.06*-z0/608;cy=X.low+12*k+(bot-X.low-12*k)*.5;cxw=-7;X.floor=cy+h*.53;/* what counts as touching the logo: all of it, and a thumb's width round it */X.hit=[X.cx+cxw*k,cy,h*.42+26*k,h*.5+26*k];if(!dock&&X.pl)X.bare(true)},
   still(){key=1;lit=0;came=1;yaw=HEROY;hot=.35;crk=2;A.draw()},
+  nudge(){if(came<1)return;A.flare=.22;gv=62*X.k;hot=.95;arc=1.1;nS.clank(8,.22);nS.hiss(.05,5200,1,.25,2600);nBuzz(5)},
   press(){nS.hiss(.12,6200,.8,.7,1200);nS.tone(180,.20,.25,"triangle",420);nBuzz([14,20,10]);A.p=1},
   rest(dt,u,h,held){const k=X.k;key=nMix(key,1,1-Math.exp(-dt*3));came=nClamp((u-160)/900,0,1);/* the sign you tapped comes forward and loses its light: the gym is shut */
    const off=u<260?1:u<330?.35:u<420?.9:u<470?.15:u<560?.5:0;lit=off;yaw=HEROY+Math.sin(u/1700)*.15;pit=.05+Math.sin(u/2300)*.035;arc*=Math.exp(-dt*9);strain*=Math.exp(-dt*9);sign*=Math.exp(-dt*7);flash=0;jx=jy=0;gv+=(-gap*420-13*gv)*dt;gap+=gv*dt;
    const beat=.5+.5*Math.sin(u/520),H=hero();
-   if(h<0){hot=nMix(hot,came<1?0:.34+.10*beat,1-Math.exp(-dt*5));crk=nMix(crk,came<1?-.2:1.2,1-Math.exp(-dt*3));hit=.5;
-    /* every few seconds the light in the crack pushes, the halves shift and lock back */
-    if(!X.quick&&u>1900){const c=Math.floor((u-1900)/3200);if(c!==nudge-1){nudge=c+1;gv=62*k;hot=.95;arc=1.1;nS.clank(8,.22);nS.hiss(.05,5200,1,.25,2600);nBuzz(5)}const w=(u-1900)%3200;if(w<220)for(let i=0;i<2;i++){const a=X.rnd(.1,.9);X.bolt(crackAt(H,a,1),crackAt(H,nClamp(a+X.rnd(-.16,.16),0,1),-1),.7,.9,.8,5)}}}
+   if(h<0){hot=nMix(hot,came<1?0:.30+.22*beat,1-Math.exp(-dt*5));crk=nMix(crk,came<1?-.2:1.2,1-Math.exp(-dt*3));hit=.5;
+    if(A.flare>0){A.flare-=dt;for(let i=0;i<2;i++){const a=X.rnd(.1,.9);X.bolt(crackAt(H,a,1),crackAt(H,nClamp(a+X.rnd(-.16,.16),0,1),-1),.7,.9,.8,5)}}}
    else{/* the current: from your finger to the crack, for as long as you hold */
     const F=X.finger||[X.cx,X.VH*.8],tgt=(()=>{let b=.5,m=1e9;for(let i=0;i<=20;i++){const p=crackAt(H,i/20),d=Math.hypot(p[0]-F[0],p[1]-F[1]);if(d<m){m=d;b=i/20}}return nClamp(b,.06,.94)})();if(A.p===1){A.p=2;hit=tgt;crk=0;A.h=tgt}hit=A.h;crk=Math.min(2,crk+dt*4.2);const w=nClamp(h/380,0,1),more=nClamp((h-380)/2200,0,1);pow=1+.25*more;
     hot=nMix(hot,.55+.25*w+.35*more,1-Math.exp(-dt*9));arc=.7+1.1*w+Math.random()*.5+more;strain=.10+.16*w+.2*more;gap=(1.2*w+2.4*more)*k*(.7+.6*Math.random());const live=held||h<240;
@@ -12212,17 +12211,18 @@ startLaunch=()=>{
  if(me&&D&&doneCount(D)&&Date.now()-D.start<4*36e5){openWork();return}
  const cv=document.createElement("canvas");cv.className="ns-gl";let pl=null;try{pl=nSlab(cv)}catch(e){console.error(e)}
  /* A phone that can't draw it gets the plain logo and a button, the same as with Reduce Motion.
-    The first time each day it waits for your touch. After that it opens by itself, but never before the welcome can be read. */
- const flat=!pl,calm=flat||nCalm(),dd=new Date().toDateString(),quick=!calm&&!window.__startFull&&ls.get("gym.opened","")===dd;ls.set("gym.opened",dd);
+    Every time, first or not, it stays as it is until you touch the logo. Nothing here may start it on a timer. */
+ let flat=!pl,calm=flat||nCalm();
  const el=document.createElement("div"),[big,small]=nWelcome(),nm=String(me?.name||"").trim().split(/\s+/)[0],own=nm&&big.endsWith(", "+nm),lead=own?big.slice(0,-nm.length).trim():"",name=own?nm:big,cut=s=>[...s].map(c=>c===" "?" ":`<i>${esc(c)}</i>`).join("");
  el.id="nstart";el.className=(calm?"calm":"")+(flat?" flat":"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",`BothPlates. ${big}. ${small}`);
  /* Someone new, or nobody signed in, has no gym behind the page yet. They get one for the length of the start. */
  const away=!me||view!=="home",spot=away?"bench":nSpot(P[P[ST.next]?ST.next:0]),hands=(()=>{const d=new Date(),m=d.getMinutes()+d.getSeconds()/60,h=d.getHours()%12+m/60,l=(a,z)=>`M191.85 309.3l${(14.9*Math.sin(a)*z).toFixed(2)} ${(2.7*Math.sin(a)*z-19.1*Math.cos(a)*z).toFixed(2)}`;return `<svg viewBox="0 0 440 956" fill="none" stroke="#0b0c0c" stroke-linecap="round"><path stroke-width="3.2" d="${l(h*Math.PI/6,.5)}"/><path stroke-width="2.3" d="${l(m*Math.PI/30,.74)}"/></svg>`})();
- el.innerHTML=(away?`<div class="ns-rm" aria-hidden="true"><img alt="" src="${NI}bench-off.webp"><img alt="" src="${NI}bench.webp">${hands}</div>`:"")+`<img class="ns-wall" alt="" hidden>${flat?`<svg class="ns-flat" viewBox="0 0 491 532" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${document.querySelector("#ttl svg path").getAttribute("d")}"/></svg>`:""}<div class="ns-sc"><div class="ns-hi" aria-hidden="true">${lead?`<span>${esc(lead)}</span>`:""}<b>${cut(name)}</b><p>${esc(small)}</p></div><div class="ns-word" aria-hidden="true" style="left:0;top:0"><span>${nWordSVG(0,4,0,252)}</span><span>${nWordSVG(4,10,252,346)}</span></div></div><button type="button" class="ns-skip">Open the gym</button>`;
+ const logo=`<svg class="ns-flat" viewBox="0 0 491 532" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${document.querySelector("#ttl svg path").getAttribute("d")}"/></svg>`;
+ el.innerHTML=(away?`<div class="ns-rm" aria-hidden="true"><img alt="" src="${NI}bench-off.webp"><img alt="" src="${NI}bench.webp">${hands}</div>`:"")+`<img class="ns-wall" alt="" hidden>${flat?logo:""}<div class="ns-sc"><div class="ns-hi" aria-hidden="true">${lead?`<span>${esc(lead)}</span>`:""}<b>${cut(name)}</b><p>${esc(small)}</p></div><div class="ns-word" aria-hidden="true" style="left:0;top:0"><span>${nWordSVG(0,4,0,252)}</span><span>${nWordSVG(4,10,252,346)}</span></div></div><button type="button" class="ns-skip">Open the gym</button>`;
  if(!flat)el.querySelector(".ns-sc").before(cv);document.body.append(el);app.inert=true;html.classList.add("nstarting");if(nHome.lit){nHome.lit.on=false;nRoom.k=0;nRoom.paint(true)}if(nFX.cv)nFX.cv.style.zIndex=90;
  const rm=el.querySelector(".ns-rm"),wall=el.querySelector(".ns-wall"),sc=el.querySelector(".ns-sc"),hi=el.querySelector(".ns-hi"),nb=hi.querySelector("b"),word=el.querySelector(".ns-word"),[w0,w1]=word.children,skb=el.querySelector(".ns-skip"),WH=40,READ=Math.max(3300,900+(big+" "+small).split(/\s+/).length*260);
- let up=0,out=false,gone=0,fx=null,press=0,tap=0,held=0,seen="",count=0,slow=0,sp=[];
- const X={pl,el,hi,wall,calm,quick,READ,spot,L:[],k:1,W:0,H:0,VH:0,f:608,hy:450,cx:220,left:0,top:0,sb:0,rt:0,rs:1,sg:[84,316],away,t:0,rnd:(a,b)=>a+Math.random()*(b-a)};
+ let up=0,out=false,gone=0,fx=null,press=0,held=0,missed=0,seen="",count=0,slow=0,sp=[];
+ const X={pl,el,hi,wall,calm,READ,spot,L:[],k:1,W:0,H:0,VH:0,f:608,hy:450,cx:220,left:0,top:0,sb:0,rt:0,rs:1,sg:[84,316],away,t:0,rnd:(a,b)=>a+Math.random()*(b-a)};
  /* a point in the gym to a point on the glass */
  X.eye=p=>[X.cx+X.f*p[0]/-p[2],X.hy-X.f*p[1]/-p[2]];
  X.spin=(...m)=>m.reduce((a,b)=>[0,1,2].map(c=>[0,1,2].map(r=>a[0][r]*b[c][0]+a[1][r]*b[c][1]+a[2][r]*b[c][2])));
@@ -12248,8 +12248,8 @@ startLaunch=()=>{
  const stop=()=>{removeEventListener("resize",fit);for(const [n,h] of ON)removeEventListener(n,h,{capture:true})};
  const done=ms=>{if(out)return;out=true;app.inert=false;el.style.pointerEvents="none";setTimeout(()=>{nStop("start");pl?.end();el.remove();html.classList.remove("nlogo");stop()},ms)};
  const leave=()=>{if(gone)return;gone=performance.now();nLightsOn();nArrive();done(260);el.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"})};
- /* if the phone takes the drawing away half way, nobody is kept waiting */
- cv.addEventListener("webglcontextlost",()=>leave());
+ /* a phone can take the drawing away, say while the app is in the background: then it is the plain logo, still waiting for you */
+ cv.addEventListener("webglcontextlost",()=>{if(gone||flat)return;flat=calm=X.calm=true;pl=X.pl=null;cv.remove();wall.hidden=true;el.classList.add("calm","flat");sc.insertAdjacentHTML("beforebegin",logo);fit()});
  X.lights=()=>{X.onAt=fx.t;nLightsOn()};X.arrive=()=>nArrive(false,(LAND-SPLIT)*1000-120);
  /* it has happened: from here everything runs off one clock */
  X.go=t=>{gone=t;const TT=document.querySelector("#ttl svg"),r=TT?.getBoundingClientRect(),q=w0.firstChild.getBoundingClientRect(),b=word.getBoundingClientRect();let to=null;
@@ -12270,13 +12270,16 @@ startLaunch=()=>{
   if(q.to&&q.t>=LAND&&!q.land){q.land=true;html.classList.remove("nlogo");word.style.visibility="hidden";nS.clip();const m=q.to.T.querySelector("path");if(m){m.style.transformBox="fill-box";m.style.transformOrigin="50% 50%";m.animate([{transform:"scale(.2) rotate(-24deg)",opacity:0},{transform:"scale(1.22)",opacity:1,offset:.55},{transform:"none",opacity:1}],{duration:340,easing:"cubic-bezier(.3,0,.2,1)"})}}
   if(q.t>LAND+act.TAIL)done(0)};
  /* ---------- your finger ---------- */
- const begin=t=>{if(out||gone||press)return;if(calm){leave();return}if(!up){tap=t;return}press=t;X.press=t;act.press(t)};
+ const begin=t=>{if(out||gone||press||!up)return;if(calm){leave();return}press=t;X.press=t;act.press(t)};
  /* Listened for on the window, so nothing on the page can be in the way. Phones only let sound start when a finger lifts, so that is asked for again then. */
- const touch=e=>{if(!el.isConnected||e.button||out||fx?.rel||gone&&!fx)return;if(e.target.closest?.(".ns-skip"))return;if(e.cancelable)e.preventDefault();if(e.type!=="click")held=1;if(press||tap||gone)return;initAudio();const p=e.touches?.[0]||e;X.finger=[p.clientX||X.cx,p.clientY||X.hy];begin(performance.now())},lift=()=>{held=0;if(el.isConnected)initAudio()};
+ const touch=e=>{if(!el.isConnected||e.button||out||fx?.rel||gone&&!fx)return;if(e.target.closest?.(".ns-skip"))return;if(e.cancelable)e.preventDefault();if(press){if(e.type!=="click")held=1;return}if(gone||!up)return;initAudio();const p=e.touches?.[0]||e,[x,y,w,h]=X.hit,t=performance.now();
+  /* only the logo starts it. Anywhere else and the crack flares, to show where. */
+  if(Math.abs(p.clientX-x)>w||Math.abs(p.clientY-y)>h){if(!calm&&t-missed>450){missed=t;act.nudge()}return}
+  if(e.type!=="click")held=1;X.finger=[p.clientX,p.clientY];begin(t)},lift=()=>{held=0;if(el.isConnected)initAudio()};
  const ON=[["pointerdown",touch],["touchstart",touch],["mousedown",touch],["click",touch],["pointerup",lift],["touchend",lift],["pointercancel",lift],["touchcancel",lift],["mouseup",lift]];for(const [n,h] of ON)addEventListener(n,h,{capture:true,passive:false});
  skb.addEventListener("click",()=>begin(performance.now()));el.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key===" "||e.key==="Enter")begin(performance.now())});
  fit();addEventListener("resize",fit);skb.focus({preventScroll:true});skb.blur();
- const show=()=>{if(up||!el.isConnected)return;fit();up=performance.now()||1;X.up=up;el.classList.add("up");if(calm)act.still();if(tap||window.__tap){tap=0;X.finger??=[X.cx,X.hy];begin(performance.now())}};
+ const show=()=>{if(up||!el.isConnected)return;fit();up=performance.now()||1;X.up=up;el.classList.add("up");if(calm)act.still()};
  Promise.race([Promise.all([document.fonts.load('italic 800 44px "Barlow Condensed"'),document.fonts.load("600 19px Barlow")]),new Promise(r=>setTimeout(r,700))]).then(show,show);
  const frame=(dt,t)=>{
   if(!el.isConnected){stop();return false}
@@ -12286,7 +12289,7 @@ startLaunch=()=>{
   if(count%20===0){const VH=nVH(),r=(rm||nRoom.sc).getBoundingClientRect();if([VH,parseFloat(getComputedStyle(el).paddingBottom)||0,innerWidth,nInset(),r.top,r.width/440||nK,nK].join()!==seen)fit()}
   /* if the phone cannot keep up here, everything after this is drawn a little lighter */
   if(++count>10&&count<=50){slow+=dt;if(count===50&&slow/40>.037){nDevice.ease();fit()}}
-  X.t+=dt;X.L.length=0;const u=t-up;if(!press&&quick&&u>Math.max(700,READ-act.LEAD))begin(t);
+  X.t+=dt;X.L.length=0;const u=t-up;
   act.rest(dt,u,press?t-press:-1,held);flow(dt);act.draw();return true};
  X.need=()=>Math.max(0,READ-(press-up));
  nLoop("start",frame);

@@ -55,11 +55,16 @@ test("the halves lock in exactly where the sign hangs, on every width of screen"
   assert.match(start, /if\(!gone&&nHome\.lit\?\.on\)nHome\.lit\.on=false;hang\(\);/, "the bare wall follows the room, which grows a touch once it has loaded");
 });
 
-test("one tap opens it, and the welcome stays long enough to read", () => {
-  assert.doesNotMatch(start, /pointermove/, "nothing has to be dragged");
+test("nothing starts it but a touch on the logo, however often the app is opened", () => {
+  assert.doesNotMatch(html, /gym\.opened|__tap|__startFull|\bLEAD\b/, "no timer on the second opening, and no touch from before it could be seen");
+  assert.equal(start.match(/[^.\w]begin\(/g).length, 3, "it is started from three places: a touch, the button and the keyboard");
+  assert.doesNotMatch(start.slice(start.indexOf("const frame=(dt,t)=>{"), start.indexOf("X.need=()=>")), /begin\(|leave\(/, "never from the clock");
+  assert.match(start, /if\(Math\.abs\(p\.clientX-x\)>w\|\|Math\.abs\(p\.clientY-y\)>h\)\{[^}]*act\.nudge\(\)\}return\}/, "a touch beside the logo only makes the crack flare");
   assert.match(start, /\["pointerdown",touch\],\["touchstart",touch\]/, "it goes when the finger lands");
-  assert.match(start, /for\(const \[n,h\] of ON\)addEventListener\(n,h,\{capture:true/, "on the window, so anywhere on the screen counts");
-  assert.match(html.slice(0, html.indexOf("</head>")), /addEventListener\("pointerdown",\(\)=>\{window\.__tap=1\}/, "a touch while the page loads counts too");
+  assert.doesNotMatch(start, /pointermove/, "nothing has to be dragged");
+});
+
+test("the welcome stays long enough to read", () => {
   assert.match(start, /READ=Math\.max\(3300,900\+\(big\+" "\+small\)\.split\(\/\\s\+\/\)\.length\*260\)/);
   const num = s => +start.match(new RegExp(s + "[=:]([\\d.]+)"))[1], breath = num("BREATH"), split = num("SPLIT");
   assert.ok(split > breath, "there is a breath of dark before it goes");
@@ -68,8 +73,8 @@ test("one tap opens it, and the welcome stays long enough to read", () => {
 });
 
 test("nobody can be kept out by it", () => {
-  assert.match(start, /const flat=!pl,calm=flat\|\|nCalm\(\)/, "no WebGL 2: the plain logo and a button");
-  assert.match(start, /"webglcontextlost",\(\)=>leave\(\)/); assert.match(start, /setTimeout\(\(\)=>\{if\(!up\)leave\(\)\},4000\)/);
+  assert.match(start, /let flat=!pl,calm=flat\|\|nCalm\(\)/, "no WebGL 2: the plain logo and a button");
+  assert.match(start, /"webglcontextlost",\(\)=>\{if\(gone\|\|flat\)return;flat=calm=X\.calm=true/, "a lost drawing leaves the plain logo, still waiting"); assert.match(start, /setTimeout\(\(\)=>\{if\(!up\)leave\(\)\},4000\)/);
   assert.match(start, /doneCount\(D\)&&Date\.now\(\)-D\.start<4\*36e5\)\{openWork\(\);return\}/, "half way through a workout it is skipped");
 });
 
