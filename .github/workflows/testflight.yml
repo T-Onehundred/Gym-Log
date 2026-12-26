@@ -1,0 +1,47 @@
+name: Send to TestFlight
+# Builds the App Store version, signs it with the Apple account in the repository's secrets and uploads it. Run it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults: {run: {working-directory: ios}}
+    env:
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is everything there?
+        env: {KEY: "${{ secrets.ASC_KEY }}"}
+        run: |
+          for n in TEAM KEY_ID ISSUER KEY; do if [ -z "${!n}" ]; then echo "::error::The secret for $n is missing. ios/README.md says where each one comes from."; exit 1; fi; done
+          if grep -q 'const SUPPORT=""' ../index.html || grep -q 'mailto:CONTACT' ../privacy.html ../support.html; then echo "::error::There is no support address yet. Run: node tools/contact.cjs name@example.com"; exit 1; fi
+          mkdir -p ~/keys && printf '%s' "$KEY" > ~/keys/AuthKey.p8 && chmod 600 ~/keys/AuthKey.p8
+      - name: Build
+        run: |
+          set -o pipefail
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen && xcodegen
+          ./pack.sh $GITHUB_RUN_NUMBER
+      - name: Sign and upload
+        run: |
+          set -o pipefail
+          cat > options.plist <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>teamID</key><string>$TEAM</string>
+          <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath build/BothPlates.xcarchive -exportOptionsPlist options.plist -exportPath build/out -allowProvisioningUpdates \
+            -authenticationKeyPath ~/keys/AuthKey.p8 -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+      - name: Clear the key
+        if: always()
+        run: rm -rf ~/keys options.plist

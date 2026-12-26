@@ -1,0 +1,79 @@
+import Foundation
+import UniformTypeIdentifiers
+import WebKit
+
+/// Serves BothPlates to the web view from inside the app, at bothplates://app/. Nothing is fetched from the website, so the app opens with no signal
+/// and the version Apple reviewed is the version people run.
+final class BundleFiles: NSObject, WKURLSchemeHandler {
+    static let scheme = "bothplates"
+    static let home = URL(string: "bothplates://app/index.html")!
+
+    private let root = Bundle.main.resourceURL!.appendingPathComponent("web", isDirectory: true).standardizedFileURL
+    private var open: [ObjectIdentifier: URLSessionDataTask?] = [:]
+    /// Streets behind a route map. OpenStreetMap asks apps to say who they are and to keep what they have fetched.
+    private lazy var streets: URLSession = {
+        let setup = URLSessionConfiguration.default
+        setup.urlCache = URLCache(memoryCapacity: 8 << 20, diskCapacity: 60 << 20)
+        setup.timeoutIntervalForRequest = 15
+        setup.httpAdditionalHeaders = ["User-Agent": "BothPlates/\(AppInfo.version) (iPhone app; +\(AppInfo.site))"]
+        return URLSession(configuration: setup)
+    }()
+
+    /// What the page may load. If hostile code ever got in, this stops it loading more or sending the log anywhere.
+    private static let policy = "default-src 'none'; script-src 'unsafe-inline' bothplates:; worker-src bothplates: blob:; style-src 'unsafe-inline'; font-src bothplates:; img-src bothplates: data: blob:; media-src bothplates: blob:; connect-src bothplates: blob: data:; base-uri 'none'; form-action 'none'"
+
+    func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
+        guard let url = task.request.url else { return }
+        let key = ObjectIdentifier(task)
+        open[key] = .some(nil)
+        let path = url.path.isEmpty || url.path == "/" ? "/index.html" : url.path
+        if path.hasPrefix("/tiles/") { street(String(path.dropFirst(7)), task, key); return }
+        let file = root.appendingPathComponent(path).standardizedFileURL
+        guard file.path.hasPrefix(root.path + "/"), let data = try? Data(contentsOf: file, options: .mappedIfSafe) else {
+            answer(task, key, status: 404, type: "text/plain", data: Data()); return
+        }
+        answer(task, key, status: 200, type: Self.type(file.pathExtension), data: data)
+    }
+
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {
+        if let running = open.removeValue(forKey: ObjectIdentifier(task)) { running?.cancel() }
+    }
+
+    private func street(_ tile: String, _ task: WKURLSchemeTask, _ key: ObjectIdentifier) {
+        let parts = tile.replacingOccurrences(of: ".png", with: "").split(separator: "/").compactMap { Int($0) }
+        guard parts.count == 3, (0...19).contains(parts[0]), let url = URL(string: "https://tile.openstreetmap.org/\(parts[0])/\(parts[1])/\(parts[2]).png") else {
+            answer(task, key, status: 404, type: "text/plain", data: Data()); return
+        }
+        let request = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad)
+        let running = streets.dataTask(with: request) { [weak self] data, response, _ in
+            DispatchQueue.main.async {
+                let ok = (response as? HTTPURLResponse)?.statusCode == 200
+                self?.answer(task, key, status: ok ? 200 : 504, type: "image/png", data: ok ? data ?? Data() : Data())
+            }
+        }
+        open[key] = running
+        running.resume()
+    }
+
+    /// A task that was stopped must not be answered: WebKit raises an exception.
+    private func answer(_ task: WKURLSchemeTask, _ key: ObjectIdentifier, status: Int, type: String, data: Data) {
+        guard open.removeValue(forKey: key) != nil, let url = task.request.url else { return }
+        var headers = ["Content-Type": type, "Content-Length": String(data.count), "Cache-Control": "no-cache"]
+        if type.hasPrefix("text/html") { headers["Content-Security-Policy"] = Self.policy }
+        task.didReceive(HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!)
+        task.didReceive(data)
+        task.didFinish()
+    }
+
+    private static func type(_ ending: String) -> String {
+        switch ending.lowercased() {
+        case "html": return "text/html; charset=utf-8"
+        case "js": return "text/javascript; charset=utf-8"
+        case "json", "webmanifest": return "application/json"
+        case "txt": return "text/plain; charset=utf-8"
+        case "woff2": return "font/woff2"
+        case "webp": return "image/webp"
+        default: return UTType(filenameExtension: ending)?.preferredMIMEType ?? "application/octet-stream"
+        }
+    }
+}

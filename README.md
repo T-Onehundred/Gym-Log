@@ -20,6 +20,10 @@ Open the address in Safari, tap the three dots, then **Share → Add to Home Scr
 
 This matters on an iPhone. Safari can clear a site's storage once it hasn't been opened for seven days of browsing, and the whole log lives there. An app on the Home Screen is left alone, but it starts with an empty store of its own. So BothPlates shows the steps before the first setup question, and someone who already has a log in Safari gets a reminder on Today that carries it across in a backup. `HOMEWARD` in `index.html` holds all of it, including the steps for other browsers and for pages opened inside apps like Instagram.
 
+## The iPhone app
+
+`ios/` is a real iPhone app that carries this same page and adds what a website can't do: GPS behind a locked screen, Apple Health, the Lock Screen, a rest alert and Instagram stories. [ios/README.md](ios/README.md) explains it, and [docs/app-store.md](docs/app-store.md) has the listing and the steps to launch.
+
 ## Sign in and your own plan
 The first time someone opens the app, a short questionnaire (age, height, weight, goal, experience, days a week, session length, equipment, focus areas, anything to go easy on) builds their plan and protein target. After that the app opens straight to their next workout. Each person gets their own profile with an optional 4-digit PIN, so two people can even share one phone. The PIN is asked for when switching person, not each time the app opens, and every fifth wrong try brings a longer wait. Use the round button at the top right to switch person, add a person, or redo the questions.
 
@@ -54,7 +58,7 @@ Open **Cardio** from the Hub or the card on Today.
 - After an outdoor GPS session, a **route map** shows where you went. It stays on the phone and can be turned off in **Settings → Cardio**.
 - To leave cardio out, use **Settings → Cardio**: turn off **Cardio on Today** and **Cardio in workouts**.
 
-Cardio never changes lifting volume, bests or streaks. On iPhone, GPS distance needs the screen on, and Apple Health, Apple Watch and Bluetooth straps need a native app. [docs/cardio.md](docs/cardio.md) has the details, and the plan for Garmin and Apple Watch.
+Cardio never changes lifting volume, bests or streaks. On iPhone, the web version needs the screen on for GPS and can't reach Apple Health. The iPhone app does both. [docs/cardio.md](docs/cardio.md) has the details, and the plan for Garmin and Apple Watch.
 
 ## 360 scans
 
@@ -70,7 +74,7 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 
 **Settings → Help → Report an issue** takes a few words and an optional screenshot, shows what goes with them (version, phone, system, last screens and any error) and sends it from the person's own phone. Nothing from the log is included, and there is no server.
 
-`SUPPORT` in `index.html` is the address reports go to. While it is empty, the phone's share sheet opens and the person picks who gets it. The address will be public, so use one made for this.
+`SUPPORT` in `index.html` is the address reports go to. It is public, and the privacy and support pages show it too. Change all three with `node tools/contact.cjs <address>`. While it is empty, the phone's share sheet opens and the person picks who gets it.
 
 ## The picture in a shared link
 

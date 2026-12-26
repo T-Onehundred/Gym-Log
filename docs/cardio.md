@@ -92,8 +92,8 @@ Garmin doesn't need a native app to be useful. There are four ways in, and the f
 | Route | What people get | What it needs | Status |
 | --- | --- | --- | --- |
 | Activity file | Time, distance, splits, heart rate, zones, climb, calories | Exporting each activity from Garmin Connect's website | Built |
-| Broadcast Heart Rate | Live heart rate and zones | Chrome on Android or a computer. On iPhone, a native app | Built, tested with a simulated sensor |
-| Apple Health or Health Connect | Workouts arrive by themselves | A native BothPlates app | Import side built |
+| Broadcast Heart Rate | Live heart rate and zones | Chrome on Android or a computer. Not on iPhone yet | Built, tested with a simulated sensor |
+| Apple Health or Health Connect | Workouts arrive by themselves | The iPhone app | Built for Apple Health |
 | Garmin Connect Developer Program | Workouts arrive by themselves, on any phone | Garmin's approval and a server | Planned |
 
 ### 1. Activity files
@@ -113,7 +113,7 @@ Many Garmin watches can act as a standard Bluetooth heart rate sensor. The **Con
 
 ### 3. Through Apple Health and Health Connect
 
-Garmin Connect can write workouts to Apple Health on iPhone and to Health Connect on Android. The native app planned below for Apple Watch would therefore pick up Garmin workouts with no extra work. [The copy in Apple Health is thinner than the file](https://askvora.com/blog/does-garmin-sync-with-health-connect): no route, and only the highest and lowest heart rate for an activity. Distance bests that need splits will still need the file.
+Garmin Connect can write workouts to Apple Health on iPhone and to Health Connect on Android. The iPhone app therefore picks up Garmin workouts with no extra work. [The copy in Apple Health is thinner than the file](https://askvora.com/blog/does-garmin-sync-with-health-connect): no route, and only the highest and lowest heart rate for an activity. Distance bests that need splits will still need the file.
 
 ### 4. Garmin Connect Developer Program
 
@@ -131,27 +131,27 @@ This is the only fully automatic route that works on every phone without a nativ
 - The Activity API includes FIT files, so `WATCH` can read them as it is.
 - The Training API works the other way: BothPlates could send planned cardio to the watch.
 
-**Suggested order:** files now, Health import with the first native app, then Garmin's Starter tier once BothPlates has a server and enough Garmin users to justify it.
+**Suggested order:** files now, Health import with the iPhone app, then Garmin's Starter tier once BothPlates has a server and enough Garmin users to justify it.
 
 ## What a web app can't do
 
-| | iPhone Home Screen app | Chrome on Android or a computer | Native iPhone app (not built) |
+| | iPhone Home Screen app | Chrome on Android or a computer | iPhone app |
 | --- | --- | --- | --- |
 | Timer correct after a lock | Yes | Yes | Yes |
-| Interval tones while locked | No | Not reliable | Yes |
+| Interval cues while locked | No | Not reliable | Yes, as alerts |
 | Screen stays on during a session | Yes, from iOS 18.4 | Yes | Yes |
 | GPS distance | While the screen is on | While the screen is on | Yes |
 | Vibration | No | Android only | Yes |
-| Bluetooth heart rate strap, or a Garmin broadcasting | No | Yes | Yes |
+| Bluetooth heart rate strap, or a Garmin broadcasting | No | Yes | Not yet |
 | Import a watch's activity file | Yes | Yes | Yes |
 | Workouts arriving by themselves | No | No | Yes |
 | Apple Health, Apple Watch | No | No | Yes |
 
-The app never shows Apple Health as connected on the web. **Settings → Health and devices** lists what works on the current device.
+Apple Health is never shown as connected on the web. **Settings → Health and devices** lists what works on the current device.
 
-## Adding a native iPhone app later
+## The iPhone app
 
-A native app can load BothPlates in a web view and talk to it through one small interface. No other code needs to change.
+It is built: see [ios/README.md](../ios/README.md). The page is the same file, and talks to the app through `window.BPApp`.
 
 **From the app to the page**, `window.BothPlatesHealth`:
 
@@ -159,7 +159,7 @@ A native app can load BothPlates in a web view and talk to it through one small 
 version                      // 1
 importWorkouts([workout])    // returns {added, skipped}, plus full: true if the phone had no room
 heartRate(bpm)               // live reading; returns false when no session is open
-status()                     // {live, running, sessions}
+status()                     // {live, running, sessions}, plus seconds and metres while one is open
 ```
 
 A `workout` is:
@@ -176,21 +176,23 @@ A `workout` is:
 
 Types it accepts: `running`, `walking`, `hiking`, `cycling`, `rowing`, `swimming`, `elliptical`, `stairClimbing`, `stairs`, `highIntensityIntervalTraining`, `jumpRope`, `crossCountrySkiing`, `mixedCardio`. Anything else, including strength training, is skipped.
 
-**From the page to the app**, `webkit.messageHandlers.bothplates` receives `{type: "saved", data: session}` and `{type: "deleted", data: {id}}`, so the app can write a workout to Health or remove it.
+**From the page to the app:** `HK` in `index.html` sends `health.save` when a session timed or typed in BothPlates is saved, and when a lifting workout is finished. It sends `health.delete` when one is deleted. Sessions that came from Health or a watch file are never sent back.
 
-**Duplicates:** a workout is skipped when its `uuid` is already stored, or when it overlaps at least half of a session of the same kind that was logged here or came from a watch file. The app should also leave out workouts whose source is BothPlates itself.
+**Duplicates:** a workout is skipped when its `uuid` is already stored, or when it overlaps at least half of a session of the same kind that was logged here or came from a watch file. The app leaves out workouts BothPlates saved. One that was deleted here stays deleted.
 
-**Garmin through Health:** workouts written by Garmin Connect come in the same way and need nothing special. Send `avgHeartRate` only when Health really has it.
+**One profile:** Apple Health belongs to whoever owns the phone, so it is switched on for one profile at a time.
 
-**Permissions:** ask when the person taps connect, not at launch.
+**GPS behind a lock:** the page sleeps, so `ios/App/Track.swift` keeps every position. When the page wakes it collects them before drawing anything, each with the time it was taken, and runs them through the same `gpsStep`. The Lock Screen shows a distance worked out by the same rules.
 
-- Read: workouts, heart rate, resting heart rate, active energy, and walking, running, cycling and swimming distance.
-- Write: workouts only, and only if the person turns it on.
+**Permissions:** asked when the person taps Connect, not at launch.
+
+- Read: workouts, heart rate, active energy, and walking, running, cycling, swimming and rowing distance.
+- Write: workouts, active energy, and walking, running and cycling distance.
 - Don't ask for steps, body weight, sleep or anything else. BothPlates has nothing that uses them.
 
-**Live Apple Watch heart rate** needs a watch app that runs a workout session and mirrors it to the phone. The phone then calls `heartRate(bpm)`.
+**Not yet:** live heart rate from Apple Watch, which needs a watch app that mirrors its session to the phone, and Bluetooth straps in the iPhone app.
 
-**Moving people across:** a native web view does not share storage with Safari or the Home Screen app. Existing users move with a backup code.
+**Moving people across:** the app does not share storage with Safari or the Home Screen version. Existing users move with a backup.
 
 ## Tests
 

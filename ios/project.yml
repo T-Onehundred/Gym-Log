@@ -1,0 +1,113 @@
+# The BothPlates iPhone app. XcodeGen turns this into BothPlates.xcodeproj:  brew install xcodegen && xcodegen
+name: BothPlates
+options:
+  bundleIdPrefix: com.bothplates
+  deploymentTarget: {iOS: "18.0"}
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    # The number Meta gives an app at developers.facebook.com. While it is empty the Instagram button stays away.
+    INSTAGRAM_APP_ID: ""
+targets:
+  BothPlates:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Live/Board.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bothplates.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MACCATALYST: "NO"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: BothPlates
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.healthcare-fitness
+        ITSAppUsesNonExemptEncryption: false
+        InstagramAppID: $(INSTAGRAM_APP_ID)
+        LSApplicationQueriesSchemes: [instagram-stories, mailto]
+        NSSupportsLiveActivities: true
+        UIBackgroundModes: [location]
+        UILaunchScreen: {UIColorName: LaunchBackground, UIImageName: LaunchMark}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Main
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        NSLocationWhenInUseUsageDescription: Measures your distance, pace and route on outdoor sessions, including while your phone is locked. It stays on your phone.
+        NSLocationTemporaryUsageDescriptionDictionary:
+          Route: Distance and pace need your exact position while you’re moving.
+        NSCameraUsageDescription: Takes progress photos and films 360 scans. They stay on your phone.
+        NSMicrophoneUsageDescription: Your iPhone records sound when you film a video for a 360 scan. BothPlates keeps only the pictures.
+        NSPhotoLibraryAddUsageDescription: Saves your share cards to your photos.
+        NSHealthShareUsageDescription: Brings your cardio from Apple Watch and other apps into your log, with distance, calories and heart rate.
+        NSHealthUpdateUsageDescription: Saves the workouts you finish in BothPlates to Apple Health.
+    entitlements:
+      path: App/BothPlates.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    dependencies:
+      - target: BothPlatesLive
+    postCompileScripts:
+      - name: Put BothPlates inside the app
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          FROM="$SRCROOT/.."; TO="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+          rm -rf "$TO/web"; mkdir -p "$TO/web/night"
+          cp "$FROM/index.html" "$FROM/manifest.webmanifest" "$FROM"/icon-*.png "$TO/web/"
+          rm -f "$TO/web/icon-1024.png"
+          for d in fonts cards guides-ice medals night-ice; do cp -R "$FROM/$d" "$TO/web/$d"; done
+          cp "$FROM"/night/lamp-o*.webp "$TO/web/night/"
+          if [ "$CONFIGURATION" = "Debug" ]; then cp "$SRCROOT/Tests/sample.js" "$TO/sample.js"; fi
+  BothPlatesLive:
+    type: app-extension
+    platform: iOS
+    sources: [Live]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bothplates.app.live
+    info:
+      path: Live/Info.plist
+      properties:
+        CFBundleDisplayName: BothPlates
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension: {NSExtensionPointIdentifier: com.apple.widgetkit-extension}
+  PageTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/Page]
+    dependencies: [{target: BothPlates}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: "YES", PRODUCT_BUNDLE_IDENTIFIER: com.bothplates.app.pagetests}}
+  FlowTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/Flow]
+    dependencies: [{target: BothPlates}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: "YES", PRODUCT_BUNDLE_IDENTIFIER: com.bothplates.app.flowtests}}
+schemes:
+  BothPlates:
+    build: {targets: {BothPlates: all}}
+    run: {config: Debug}
+    test:
+      config: Debug
+      commandLineArguments: {"-fresh": true, "-sample": true, "-skipstart": true}
+      targets: [PageTests, FlowTests]
+    archive: {config: Release}
