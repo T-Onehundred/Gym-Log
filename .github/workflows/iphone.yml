@@ -55,7 +55,8 @@ jobs:
       - name: The page inside the app
         run: |
           set -o pipefail
-          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:PageTests -resultBundlePath build/page.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -80
+          # The phone's picture decoder writes a harmless "failed" line for every WebP. Enough of them once filled the 80 lines kept here and failed the step.
+          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:PageTests -resultBundlePath build/page.xcresult 2>&1 | grep -v makeImagePlus | grep -E "Test Case|error:|failed|passed|\*\*" | head -80
       - name: Using it like a person
         if: success() || failure()
         run: |
@@ -75,7 +76,7 @@ jobs:
                   while time.time()-start<200: put(3*(time.time()-start)); time.sleep(.6)
           P
           python3 move.py & MOVE=$!; trap "kill $MOVE" EXIT; sleep 3
-          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
+          xcodebuild test-without-building -project BothPlates.xcodeproj -scheme BothPlates -destination "id=$PHONE" -derivedDataPath build -only-testing:FlowTests -resultBundlePath build/flow.xcresult 2>&1 | grep -v makeImagePlus | grep -E "Test Case|error:|failed|passed|\*\*" | head -120
       - name: Packed for the App Store
         if: success() || failure()
         run: |
