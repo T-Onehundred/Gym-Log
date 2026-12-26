@@ -1,5 +1,5 @@
 /* BothPlates offline support. Pages load from the network when online (so updates arrive) and from the cache when offline. */
-const CACHE='gym-log-v76';
+const CACHE='gym-log-v77';
 // Exercise pictures have a cache of their own, so an app update doesn't download them all again.
 // They are served from it first. If a picture ever changes under the same file name, raise this number.
 const GUIDES='gym-log-guides-v1';
