@@ -118,6 +118,7 @@ Ask Coach answers from rules on the phone. `AIC` in `index.html` can pass on the
 
 - **Off by default.** `COACH_AI`, at the top of `index.html`, holds the Worker's address, and also lets the page contact it. If it is emptied nobody can turn the AI on. A person taps **AI coach** in Ask Coach, or **Ask the AI coach** under a reply that didn't know, reads what is sent, and turns it on. The same button turns it off.
 - **Ask AI.** Typing "Ask AI", or tapping the button, makes the AI the only one who replies (`aiChat`) until the person taps **Back to local coach** or types it. If the AI can't be reached or the day's questions run out, the chat says so and never swaps in a local answer. Health questions and crisis messages still get the app's own safety replies. `localAnswer` marks those `safety`.
+- **Hand-over.** With the AI on and the local coach replying, a question goes to the AI by itself when the coach is `unsure`, only shares a word with the question (`covers`, `STRAY`), or would have to ask which movement is meant.
 - **Units.** `convert` works out weights, lengths, volumes and energy on the phone.
 - **Crisis messages never go to the AI.** `CARE` runs first, on the phone. Nothing is sent after a crisis message in the same chat, and the AI can hand a message back to the same helplines.
 - **No made-up numbers.** An answer with a calorie figure, a weight in kg or a dose that is in neither the question nor the facts isn't shown (`AIC.honest`).

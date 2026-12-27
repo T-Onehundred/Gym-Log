@@ -12,7 +12,7 @@ test("units are worked out on the phone", () => {
 });
 const setup = (answer, local = {text: "Local answer.", unsure: true}) => {
   const asked = [], ctx = {log: [], note() {}, logCtx: () => ({}), reply: () => local, AIC: {DAILY: 50, left: () => ctx.left, safe: q => !/knee hurts/.test(q), DOC: {text: "GP"}, ask: async (q, l, c, own) => { asked.push([q, own]); return answer; }}, left: 9};
-  vm.createContext(ctx); vm.runInContext(cut("async function aiChat", "\nconst COACH=") + ";this.aiChat=aiChat", ctx); return {ctx, asked, go: q => ctx.aiChat(q)};
+  vm.createContext(ctx); vm.runInContext(cut("const NOPE=", "\n") + cut("async function aiChat", "\nconst COACH=") + ";this.aiChat=aiChat", ctx); return {ctx, asked, go: q => ctx.aiChat(q)};
 };
 test("the AI replies, even to a question the local coach could answer", async () => {
   const s = setup({text: "Hi", ai: true}, {text: "Rest two minutes.", soft: true}), r = await s.go("how long should i rest");
@@ -39,4 +39,9 @@ test("typing Ask AI switches, and so does Ask AI with a question", () => {
 });
 test("the AI's rules allow everyday questions and keep safety first", () => {
   const w = read("coach-ai/worker.js"); assert.match(w, /converting pounds to kg/); assert.match(w, /choose CARE first, then DOCTOR/); assert.match(w, /NO for anything that needs live information/);
+});
+test("the coach hands over by itself when its answer only shares a word with the question", () => {
+  const STRAY = vm.runInNewContext(cut("const STRAY=", "\n") + ";STRAY");
+  for (const q of ["what shoes are best for squats", "what time should i train", "how many days a week should i train", "which is better squats or leg press", "can i build muscle at 50"]) assert.match(q, STRAY);
+  for (const q of ["what should i do today", "am i getting stronger", "should i train or rest today", "what's my best squat", "is my squat good at 80 kg", "how do i do a belt squat", "why am i not losing weight"]) assert.doesNotMatch(q, STRAY);
 });
