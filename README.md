@@ -94,6 +94,13 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 
 [docs/360-scans.md](docs/360-scans.md) has the details.
 
+## Food typed in words, saved meals and the weekly check-in
+
+- **Type a whole meal** (Meals, Add food) turns "two eggs on toast and a flat white" into foods from the UK list. `FOOD.parse` does it on the phone. Nothing is logged until the person has seen each line. A loose match is marked, and foods the list has no figures for, such as oat milk and protein shakes, are named and never swapped for something else (`NOT`). Ask Coach reads food the same way.
+- **Saved** holds foods and whole meals for one-tap adding, under `gl-saved`. Backups carry them.
+- **Weekly check-in** compares food logged with the weight trend over the same days (`weekCheck`) and suggests a new calorie target. It needs ten full days of food and four weigh-ins over ten days or more, moves the target by 150 kcal at most, never goes under the lowest figure `energyPlan` allows, and changes nothing without a tap. Decisions are kept under `gl-checkin`.
+- **Ask Coach follow-ups**: `coachLog.follow` turns "what about tomorrow?" back into a whole question using the one before it, and the answer shows how it was read. The chat is kept in memory only. Crisis messages are checked first, on the person's own words, and nothing carries on past one.
+
 ## Report an issue
 
 **Settings → Help → Report an issue** takes a few words and an optional screenshot, shows what goes with them (version, phone, system, last screens and any error) and sends it from the person's own phone. Nothing from the log is included, and there is no server.
