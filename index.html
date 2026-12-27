@@ -10105,10 +10105,10 @@ function localAnswer(text,ctx){
  const g=EX.slice().sort((a,b)=>b[0].length-a[0].length).find(e=>clean(q).includes(clean(e[0])));
  if(g&&!/instead of|substitute|alternative/.test(q))return R(g[0].charAt(0).toUpperCase()+g[0].slice(1)+" · "+g[1]+(g[2]?" There's an illustration under View illustration on this exercise in your workout.":""));
  for(const f of FAQ)if(f[1].test(q))return {...R(f[2]),soft:true,loose:!covers(q,f)};
- if(/form|technique|squat|curl|press|lunge|deadlift|row\b|raise|exercises?|how do i do/.test(q)){
+ if(/form|technique|squat|curl|press|lunge|deadlift|\brow\b|raise|exercises?|how do i do/.test(q)){
   const ms=EX.filter(e=>q.split(" ").some(w=>w.length>3&&clean(e[0]).includes(clean(w))));
   if(ms.length===1)return R(ms[0][0]+" · "+ms[0][1]);
-  return {...R("Which movement? Try one of these names: "+(ms.length?ms:EX).slice(0,7).map(e=>e[0]).join(", ")+"."),unsure:!ms.length}}
+  return {...R("Which movement? Try one of these names: "+(ms.length?ms:EX).slice(0,7).map(e=>e[0]).join(", ")+"."),unsure:!ms.length,loose:true}}
  if(/\b(meals?|menu|calories?|food|eat|snacks?|lunch|dinner|breakfast)\b/.test(q))return {...R("I can make meal drafts, check food portions and show your day's nutrients. Try “2,000 calories, 2 meals and 1 snack” or “Make a vegetarian week”.","plan"),unsure:true};
  if(/^(thanks?|thank you|thx|ta|cheers|great|nice|perfect|ok(ay)?|cool|brilliant)\b/.test(q))return R("You're welcome. Good luck with "+P[P[ST.next]?ST.next:0].n+".");
  if(/^(hi|hello|hey|help|start|what can you do)\b/.test(q))return R("Hello. I can tell you what to train today, how your lifts are going, what to load next and how your food is looking. I can also draft meals, give exercise cues and rearrange your training week.");
