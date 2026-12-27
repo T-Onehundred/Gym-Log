@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
 /* What this page may load and contact: its own files, OpenFreeMap's streets for route maps, and Open Food Facts for a scanned barcode. If hostile code ever got in, this stops it
-   loading more code or posting the log to another server. Claude's own viewer has its own rules, so it is left alone there. A new outside address has to be added here. */
+   loading more code or posting the log to another server. COACH_AI is the small server behind the coach's AI test (coach-ai/). While it is empty the test can't be turned on. Claude's own viewer has its own rules, so it is left alone there. A new outside address has to be added here. */
+const COACH_AI="";
 if(!window.claude&&/^https?:$/.test(location.protocol)&&!/(^|\.)claude/.test(location.hostname)){const m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";
- m.content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://tiles.openfreemap.org https://world.openfoodfacts.org; manifest-src 'self'; base-uri 'none'; form-action 'none'";
+ m.content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://tiles.openfreemap.org https://world.openfoodfacts.org"+(COACH_AI&&" "+COACH_AI)+"; manifest-src 'self'; base-uri 'none'; form-action 'none'";
  document.head.append(m)}
 </script>
 <script>
@@ -2694,6 +2695,7 @@ html.less-motion #nroom *,html.less-motion .go.nslab::after{animation:none!impor
 .co-u::before{content:"";position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6d7377,#17191b 65%);box-shadow:0 3px 4px rgba(0,0,0,.4)}
 .co-log .mp-sm{color:#141714}
 .co-b p{white-space:pre-line}
+.co-panel p+p{margin-top:12px}
 .co-as{font-size:.875rem!important;color:var(--mute);margin-bottom:6px!important}
 .co-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .co-acts .mp-sm{margin:0!important;text-align:left;white-space:normal;min-height:44px}
@@ -8520,7 +8522,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=85,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=86,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9866,6 +9868,41 @@ const FD=MP.FD;
 function matchFoods(s){const f=Object.keys(FD).flatMap(k=>{const m=s.match(new RegExp("\\b("+(AL[k]||k+"s?")+")\\b"));return m?[{k,len:m[0].length,i:m.index}]:[]});return f.sort((a,b)=>b.len-a.len).filter((a,i,all)=>!all.slice(0,i).some(b=>a.i>=b.i&&a.i<b.i+b.len)).map(x=>x.k)}
 const DOW={mon:0,monday:0,tue:1,tues:1,tuesday:1,wed:2,weds:2,wednesday:2,thu:3,thur:3,thurs:3,thursday:3,fri:4,friday:4,sat:5,saturday:5,sun:6,sunday:6};
 const SPREAD={1:[0],2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5],7:[0,1,2,3,4,5,6]};
+/* ---- the AI test ----
+   Off for everyone unless they type "ai code" and a code they were given, read what is sent, and agree. The coach above always answers first. Only a question it marks
+   as unsure goes to the AI, and never one that sounds like a crisis, one about medicines, or anything after a crisis message in the same chat. If the AI can't help, the coach's own reply stands. */
+const AIC=(()=>{
+const DAILY=20,key=()=>pk("gl-ai"),get=()=>{const x=ls.get(key(),null);return x&&typeof x.code==="string"?x:null};
+const on=()=>!!(COACH_AI&&!APP&&get()),left=()=>{const x=get();return x?x.d===today()?Math.max(0,DAILY-(+x.n||0)):DAILY:0};
+const MED=/\b(medic\w*|meds|tablets?|pills?|dos(e|es|age|ing)|mg|inject\w*|steroids?|sarms?|anavar|trt|testosterone|hgh|clen\w*|ozempic|wegovy|mounjaro|insulin|antidepressants?|doctor|gp|symptoms?|surgery|operation|blood pressure|heart condition|asthma|epilep\w*)\b/i;
+const want=(q,r,log)=>on()&&!!r.unsure&&!r.care&&!CARE.find(q)&&!MED.test(q)&&!log.some(m=>m.r.care)&&left()>0;
+/* Everything the AI is told about the person. No name, age, height, weight, photos or routes. The consent text in ask() lists the same things. */
+function facts(c){const day=c.P[c.ST.next]||c.P[0],L=c.S.reduce((a,s)=>!a||s.ts>a.ts?s:a,null),best={},food=c.meals(c.day(0)),sum=k=>Math.round(food.reduce((a,m)=>a+(+m[k]||0),0)),names=d=>d.b.flat().map(e=>c.getE(c.eid(e[0]))?.n).filter(Boolean).slice(0,8).join(", ");
+ (L?.log||[]).forEach(x=>{const n=c.getE(x.ex)?.n||x.n;if(n&&+x.r>0&&(!best[n]||+x.w>best[n].w))best[n]={w:+x.w||0,r:+x.r}});
+ const goal={fat:"lose fat",muscle:"build muscle",strength:"get stronger",glutes:"build glutes and legs",general:"stay fit"}[c.info.goal];
+ return [goal&&"Goal: "+goal+".",day&&`Next session in their plan: ${day.n} (${names(day)}).`,
+  L&&`Last workout: ${(n=>n<1?"in the last day":n===1?"1 day ago":n+" days ago")(Math.round((c.now-L.ts)/864e5))}.`+(Object.keys(best).length?" Best sets: "+Object.entries(best).slice(0,8).map(([n,b])=>`${n} ${b.w?b.w+" kg x ":""}${b.r}${b.w?"":" reps"}`).join("; ")+".":""),
+  +c.ST.kt>0&&`Daily calorie target: ${+c.ST.kt} kcal.`,+c.ST.pt>0&&`Daily protein target: ${+c.ST.pt} g.`,food.length?`Food logged today: ${sum("kcal")} kcal, ${sum("p")} g protein.`:"No food logged today."].filter(Boolean).join("\n").slice(0,2000)}
+/* A calorie figure, a weight in kg or a dose that is in neither the question nor the facts was made up, so the answer isn't shown. "1.6 g per kg" is general advice and passes. */
+const nums=t=>[...String(t).replace(/(\d),(?=\d{3}\b)/g,"$1").matchAll(/(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?\s*(?:kcals?|cals?|calories|kilos?|kgs?|mg)\b/gi)].flatMap(m=>[m[1],m[2]].filter(Boolean).map(Number));
+const honest=(text,known)=>{const k=new Set((String(known).replace(/(\d),(?=\d{3}\b)/g,"$1").match(/\d+(?:\.\d+)?/g)||[]).map(Number));return nums(text).every(n=>k.has(n))};
+const DOC={text:"That's one for a pharmacist, your GP or a physio, because the right answer depends on you. In the UK you can call NHS 111 at any time if it can't wait.\n\nIf it's an emergency, call 999, or your local emergency number.",action:"",data:null};
+function take(a,known){if(!a||typeof a!=="object")return null;if(a.kind==="care")return {text:CARE.HELP.crisis.text,action:"",data:null,care:"crisis"};if(a.kind==="doctor")return DOC;
+ return a.kind==="answer"&&typeof a.text==="string"&&a.text.trim()&&a.text.length<=900&&honest(a.text,known)?{text:a.text.trim(),action:"",data:null,ai:true}:null}
+const WHY={used:"The AI has used up today's free amount, so this is the usual coach.",code:"The AI test didn't accept your code. Type “ai off”, then enter it again."};
+/* resolves to a reply, or to {why} when the coach's own reply should stand */
+async function ask(q,log,c){const x=get(),f=facts(c),prev=log.filter(m=>m.r.ai).slice(-2).map(m=>({q:m.q,a:m.r.text.slice(0,900)}));ls.set(key(),{...x,d:today(),n:(x.d===today()?+x.n||0:0)+1});
+ const stop=new AbortController(),t=setTimeout(()=>stop.abort(),15000);
+ try{const r=await fetch(COACH_AI+"/",{method:"POST",signal:stop.signal,referrerPolicy:"no-referrer",credentials:"omit",headers:{"content-type":"application/json","x-coach-code":x.code},body:JSON.stringify({q:q.slice(0,400),prev,facts:f})}),a=await r.json();
+  return r.ok?take(a,[q,f,...prev.map(p=>p.q+" "+p.a)].join(" "))||{why:"The AI couldn't help with that one either."}:{why:WHY[a.error]||"The AI didn't answer, so this is the usual coach."}}
+ catch(e){return {why:"The AI couldn't be reached, so this is the usual coach."}}finally{clearTimeout(t)}}
+const consent=()=>`<h3>Try the AI coach</h3><p>This is a test. The usual coach still answers first. When it doesn't know, your question goes to an AI that runs on Cloudflare.</p><p><b>What is sent, only for those questions:</b> your question, the last two questions the AI answered for you, your goal, your next session, the best sets from your last workout, your calorie and protein targets, and today's food totals.</p><p><b>What is never sent:</b> your name, age, height, weight, photos, routes, or anything that sounds like a crisis.</p><p>BothPlates doesn't keep any of it, and Cloudflare says it doesn't train AI on it. The AI can be wrong, so don't use it for medical advice. Type “ai off” to stop.</p><div class="sb"><button type="button" class="mp-sm" data-co="back">Not now</button><button type="button" class="mp-sm on" data-co="aion">Turn it on</button></div>`;
+let code="";
+/* "ai code …" and "ai off" are for the app, so they are never treated as a question */
+function command(t){if(!COACH_AI||APP)return "";const m=/^ai code ([\w-]{16,64})$/i.exec(t);if(m){code=m[1];return "consent"}if(/^ai off$/i.test(t)){localStorage.removeItem(key());code="";return "off"}return ""}
+const start=()=>code?ls.set(key(),{code,d:today(),n:0}):false;
+return {on,left,want,facts,honest,take,ask,consent,command,start,DAILY}})();
+
 /* ---- a message that sounds like a crisis is answered before any other matching, on the phone, with no gym or food advice ----
    When a message could be read either way it leans towards care: a kind reply to a joke costs little, a missed one could cost a life.
    Every number was checked on the service's own page on 26 Dec 2026. Check them again before changing one. */
@@ -9950,7 +9987,7 @@ function localAnswer(text,ctx){
   const g=amt?Number(amt[1])*(amt[2]==="kg"?1000:1):100,k=foods[0];
   if(g>0&&g<10000)return R(FD[k][0]+" · "+g+" g. "+MP.ntext(MP.calc({[k]:g}))+(k==="stem"||k==="pepper"?" From the Tesco UK label for “":" From the UK CoFID entry “")+FD[k][3]+"” ("+FD[k][2]+"). Weights are for that preparation.");
  }
- if(/\b(how much|calories|protein|macros?)\b.*\b(in|of)\b/.test(q)&&!foods.length&&amt)return R("That food isn't in this app's nutrition table yet. I can look up foods like chicken, rice, oats, eggs, salmon, lentils, yoghurt and peanut butter.");
+ if(/\b(how much|calories|protein|macros?)\b.*\b(in|of)\b/.test(q)&&!foods.length&&amt)return {...R("That food isn't in this app's nutrition table yet. I can look up foods like chicken, rice, oats, eggs, salmon, lentils, yoghurt and peanut butter."),unsure:true};
  const tar=q.match(/\b(\d{3,5})\s*(?:kcals?|cals?|calories?)\b/)||q.match(/(?:calorie target|target|calories?|kcal)\D{0,8}(\d{3,5})\b/)||q.match(/^([1-4]\d{3})$/)||q.match(/\b(\d{4})\b(?=.*(?:plan|meal|day|week))/);
  const meals=q.match(/(\d+)\s*(?:main )?meals?\b/),sn=q.match(/(\d+|an?|none)\s*snacks?\b/),weekly=/week|7 days?/.test(q);
  let diet;if(/vegan|plant based/.test(q))diet="vegan";else if(/vegetarian|veggie|meat free/.test(q))diet="veggie";else if(/pescatarian/.test(q))diet="sea";else if(/mixed diet|omnivore|everything/.test(q))diet="mixed";
@@ -10002,12 +10039,12 @@ function localAnswer(text,ctx){
  if(/form|technique|squat|curl|press|lunge|deadlift|row\b|raise|exercises?|how do i do/.test(q)){
   const ms=EX.filter(e=>q.split(" ").some(w=>w.length>3&&clean(e[0]).includes(clean(w))));
   if(ms.length===1)return R(ms[0][0]+" · "+ms[0][1]);
-  return R("Which movement? Try one of these names: "+(ms.length?ms:EX).slice(0,7).map(e=>e[0]).join(", ")+".")}
- if(/\b(meals?|menu|calories?|food|eat|snacks?|lunch|dinner|breakfast)\b/.test(q))return R("I can make meal drafts, check food portions and show your day's nutrients. Try “2,000 calories, 2 meals and 1 snack” or “Make a vegetarian week”.","plan");
+  return {...R("Which movement? Try one of these names: "+(ms.length?ms:EX).slice(0,7).map(e=>e[0]).join(", ")+"."),unsure:!ms.length}}
+ if(/\b(meals?|menu|calories?|food|eat|snacks?|lunch|dinner|breakfast)\b/.test(q))return {...R("I can make meal drafts, check food portions and show your day's nutrients. Try “2,000 calories, 2 meals and 1 snack” or “Make a vegetarian week”.","plan"),unsure:true};
  if(/^(thanks?|thank you|thx|ta|cheers|great|nice|perfect|ok(ay)?|cool|brilliant)\b/.test(q))return R("You're welcome. Good luck with "+P[P[ST.next]?ST.next:0].n+".");
  if(/^(hi|hello|hey|help|start|what can you do)\b/.test(q))return R("Hello. I can tell you what to train today, how your lifts are going, what to load next and how your food is looking. I can also draft meals, give exercise cues and rearrange your training week.");
  const w=q.split(" ").filter(x=>x.length>3&&!/^(what|when|where|which|that|this|with|have|should|could|would|does|from|about|much|many|your|need|want)$/.test(x)),close=QLIB.map(x=>[x,w.filter(k=>x.toLowerCase().includes(k)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
- return {...R("I don't know that one, and I'd rather say so than guess. "+(close.length?"Did you mean one of these?":"I can help with your workouts, exercises, food and meal plans.")),btns:(close.length?close:STARTER.slice(0,3)).map(x=>({a:"ask",label:x,data:x}))}}
+ return {...R("I don't know that one, and I'd rather say so than guess. "+(close.length?"Did you mean one of these?":"I can help with your workouts, exercises, food and meal plans.")),btns:(close.length?close:STARTER.slice(0,3)).map(x=>({a:"ask",label:x,data:x})),unsure:true}}
 
 /* ---- training week drafts use the person's real sessions and exercise IDs ---- */
 const TD={};let tdN=0;
@@ -10041,7 +10078,7 @@ function cwUndo(){const cw=ls.get(pk("gl-coachweek"),null);if(!cw)return;if(D&&O
 /* ---- the Ask coach panel ---- */
 let open=false,log=[],lastFocus=null,inPanel=false;
 const ctx=()=>{const s=MP.st(),L=mealsDay(today());return {plan:s,logged:L.length?{kcal:L.reduce((a,x)=>a+(+x.kcal||0),0),p:L.reduce((a,x)=>a+(+x.p||0),0)}:null,log:logCtx()}};
-/* everything the coach may read from the log. It stays on the phone: approvedContext() below is the only thing a server could ever be sent. */
+/* everything the coach may read from the log. It stays on the phone. With the AI test on, AIC.facts() is the only part of it that is sent. */
 function logCtx(){const d=i=>{const x=new Date();x.setDate(x.getDate()-i);return dstr(x)},w=ls.get(pk("gl-weight"),[]),dates=new Set(S.map(s=>dstr(new Date(s.ts))));let streak=0;for(let i=dates.has(d(0))?0:1;dates.has(d(i));i++)streak++;
  const pt=x=>x===today()?protDay().g:PH.find(h=>h.date===x)?.g||mealsDay(x).reduce((a,m)=>a+(+m.p||0),0);
  return {S,P,ST,D,info:ME()?.info||{},QF,getE,eid,altsOf,altId,lastFor,aim,bests,nSets,fw,fdate,now:Date.now(),step:+prefs.step||2.5,mins:(i,k)=>nMins(P[i],k),meals:mealsDay,day:d,streak,extra:ST.kt?CV.extra(today()):0,known:[...PG.map(g=>g[0]),...Object.keys(GX)],
@@ -10058,7 +10095,8 @@ function reply(question){
  return q&&!r.care?{...r,asked:q}:r}
 /* future: COACH.ask may be swapped for a server-side adapter with the same shape; it would only receive approvedContext() */
 const approvedContext=()=>{const s=MP.st(),d=s.week[s.day];return {day:MP.DAYS[s.day],settings:d?d.c:s.cfg,meals:d?d.items.map(m=>({label:m.label,name:m.name,kcal:Math.round(m.n[0]),protein:Math.round(m.n[1])})):[],sessions:P.map(p=>p.n)}};
-const COACH={mode:"Local coach",ask:(question)=>Promise.race([loadFoods(),new Promise(r=>setTimeout(r,1200))]).then(()=>reply(question))};
+const COACH={mode:"Local coach",ask:(question)=>Promise.race([loadFoods(),new Promise(r=>setTimeout(r,1200))]).then(async()=>{const r=reply(question);if(!AIC.want(question,r,log))return r;note("Asking the AI…");const a=await AIC.ask(r.asked||question,log,logCtx());return a.why?{...r,why:a.why}:r.asked?{...a,asked:r.asked}:a})};
+let turn=0;
 const ACT={preview:"Review draft",plan:"Open planner",week:"Open week",shop:"Shopping list",fill:"Preview filled week",swap:"See swaps",train:"Review training week"};
 function el(){let o=$("#coach");if(o)return o;o=document.createElement("div");o.id="coach";o.className="coach";o.hidden=true;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","coT");document.body.appendChild(o);
  o.addEventListener("keydown",ev=>{if(ev.key==="Tab"){const f=[...o.querySelectorAll("button:not([disabled]),input,select,a[href],[tabindex='0']")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}});
@@ -10066,7 +10104,8 @@ function el(){let o=$("#coach");if(o)return o;o=document.createElement("div");o.
  o.addEventListener("input",ev=>{if(ev.target.id==="coF")drawLib()});
  o.addEventListener("click",ev=>{const b=ev.target.closest("[data-co]");if(!b)return;const a=b.dataset.co;try{
   if(a==="close")close();else if(a==="back")panel(null);else if(a==="ex")post(b.dataset.q);else if(a==="lib")panel(`<h3>Question library</h3><input id="coF" class="inp" type="search" placeholder="Search ${QLIB.length} questions" aria-label="Search questions" autocomplete="off"><div id="coL" class="co-lib"></div>`),drawLib();
-  else if(a==="clear"){log=[];draw();const q=$("#coQ");if(q)q.focus({preventScroll:true})}else if(a==="act")act(+b.dataset.i);else if(a==="do")doIt(+b.dataset.i,+b.dataset.j);
+  else if(a==="aion"){panel(null);const ok=AIC.start();draw();note(ok?"The AI test is on. Type “ai off” to stop.":"That couldn't be saved.")}
+  else if(a==="clear"){log=[];turn++;draw();const q=$("#coQ");if(q)q.focus({preventScroll:true})}else if(a==="act")act(+b.dataset.i);else if(a==="do")doIt(+b.dataset.i,+b.dataset.j);
   else if(a==="tdow"){const t=TD[b.dataset.id];if(!t)return;const v=+b.dataset.v;t.days=t.days.includes(v)?t.days.filter(x=>x!==v):[...t.days,v].sort((x,y)=>x-y);if(t.days.length>t.ids.length)t.days=t.days.filter(x=>x!==t.days.find(y=>y!==v));panel(trainHTML(b.dataset.id))}
   else if(a==="tday"){const t=TD[b.dataset.id];if(!t)return;const k=+b.dataset.k,cur=P.findIndex(p=>p.id===t.ids[k]);let n=cur;for(let j=1;j<=P.length;j++){const c=(cur+j)%P.length;if(!t.ids.includes(P[c].id)||c===cur){n=c;break}}t.ids[k]=P[n].id;Object.keys(t.sw).forEach(ex=>{if(!t.ids.some(dId=>P.find(p=>p.id===dId).b.flat()[0][0]===ex))delete t.sw[ex]});panel(trainHTML(b.dataset.id))}
   else if(a==="tsw"){const t=TD[b.dataset.id];if(!t)return;const ex=b.dataset.ex;if(b.checked)t.sw[ex]=1;else delete t.sw[ex];panel(trainHTML(b.dataset.id))}
@@ -10079,8 +10118,8 @@ function drawLib(){const f=(($("#coF")||{}).value||"").toLowerCase(),L=QLIB.filt
 function ctxCard(){const s=MP.st(),d=s.week[s.day];if(!MP.ready())return "";return `<div class="co-ctx"><p class="lbl">Plan in focus</p><b>${MP.DAYS[s.day]}${s.dirty?" · draft":""}</b><small>${d?esc(MP.describe(d.c).replace(/ · [\d,]+ kcal$/,""))+" · target "+MP.num(d.c.target)+" · planned "+MP.num(MP.dayN(d)[0])+" kcal":"Nothing planned yet"}</small></div>`}
 /* after a crisis message the calorie target and the meal prompts stay away until the next question */
 function draw(){const o=el(),calm=!!(log.length&&log[log.length-1].r.care),keep=$("#coQ")?$("#coQ").value:"";
- o.innerHTML=`<div class="co-in"><header class="co-hd"><div><h2 id="coT">Ask coach</h2><span class="co-mode">${COACH.mode}</span></div>${log.length?`<button type="button" class="mp-sm" data-co="clear">Clear chat</button>`:""}<button type="button" class="shx" data-co="close" aria-label="Close coach">${ic("x")}</button></header>`+
- `${calm?"":`<div id="coCtx">${ctxCard()}</div>`}<div class="co-log" id="coLog" role="log" aria-live="polite">${log.length?log.map((m,i)=>`<div class="co-u">${esc(m.q)}</div><div class="co-b"><small>Local coach</small>${m.r.asked?`<p class="co-as">Taking that as “${esc(m.r.asked)}”</p>`:""}<p>${esc(m.r.text)}</p>${m.r.care?CARE.html(m.r.care):""}${m.r.action?`<button type="button" class="mp-sm on" data-co="act" data-i="${i}">${ACT[m.r.action]}${ic("right")}</button>`:""}${m.r.btns?.length?`<div class="co-acts">${m.r.btns.map((b,j)=>`<button type="button" class="mp-sm on" data-co="do" data-i="${i}" data-j="${j}">${b.undo?ic("check")+"Done. Undo":esc(b.label)+ic("right")}</button>`).join("")}</div>`:""}</div>`).join(""):`<p class="mut co-hi">Ask about your workouts, your lifts, your food or this week's training. I read your log on this phone and nothing is sent anywhere. You can ask follow-ups, such as “what about tomorrow?”. Answers come from rules in the app, not a live AI.</p>`}</div>`+
+ o.innerHTML=`<div class="co-in"><header class="co-hd"><div><h2 id="coT">Ask coach</h2><span class="co-mode">${COACH.mode}${AIC.on()?" + AI test":""}</span></div>${log.length?`<button type="button" class="mp-sm" data-co="clear">Clear chat</button>`:""}<button type="button" class="shx" data-co="close" aria-label="Close coach">${ic("x")}</button></header>`+
+ `${calm?"":`<div id="coCtx">${ctxCard()}</div>`}<div class="co-log" id="coLog" role="log" aria-live="polite">${log.length?log.map((m,i)=>`<div class="co-u">${esc(m.q)}</div><div class="co-b"><small>${m.r.ai?"AI coach · test":"Local coach"}</small>${m.r.asked?`<p class="co-as">Taking that as “${esc(m.r.asked)}”</p>`:""}<p>${esc(m.r.text)}</p>${m.r.ai?`<p class="co-as">Written by AI, so it can be wrong.</p>`:m.r.why?`<p class="co-as">${esc(m.r.why)}</p>`:""}${m.r.care?CARE.html(m.r.care):""}${m.r.action?`<button type="button" class="mp-sm on" data-co="act" data-i="${i}">${ACT[m.r.action]}${ic("right")}</button>`:""}${m.r.btns?.length?`<div class="co-acts">${m.r.btns.map((b,j)=>`<button type="button" class="mp-sm on" data-co="do" data-i="${i}" data-j="${j}">${b.undo?ic("check")+"Done. Undo":esc(b.label)+ic("right")}</button>`).join("")}</div>`:""}</div>`).join(""):`<p class="mut co-hi">Ask about your workouts, your lifts, your food or this week's training. ${AIC.on()?"I read your log on this phone. If I don't know, I ask the AI you turned on.":"I read your log on this phone and nothing is sent anywhere."} You can ask follow-ups, such as “what about tomorrow?”. Answers come from rules in the app, not a live AI.</p>`}</div>`+
  (calm?"":`<div class="co-chips">${STARTER.slice(0,4).map(x=>`<button type="button" class="chip" data-co="ex" data-q="${esc(x)}">${esc(x)}</button>`).join("")}<button type="button" class="chip" data-co="lib">All ${QLIB.length} questions</button></div>`)+
  `<form class="co-f" autocomplete="off"><input id="coQ" class="inp" maxlength="400" placeholder="Ask a question…" aria-label="Ask the coach" enterkeyhint="send" value="${esc(keep)}"><button type="submit" class="red" aria-label="Send">${ic("arrow")}</button></form><div class="co-note" id="coN" role="status"></div>`+
  `<div class="co-panel" id="coP" hidden></div></div>`;
@@ -10090,9 +10129,13 @@ async function post(text){text=String(text||"").trim();const i=$("#coQ");if(!tex
  const last=log.at(-1),say=text.toLowerCase().replace(/[^a-z ]/g,"").trim(),L=last&&!last.r.care?last.r.btns||[]:[];
  if(last&&!last.r.care&&/^(yes|yeah|yep|yup|sure|go on|go ahead|do it|yes please|please do|ok do it|sounds good)$/.test(say)&&(L.length===1&&!L[0].undo&&!last.r.action||!L.length&&ACT[last.r.action])){if(i)i.value="";const at=log.length-1;try{if(L.length)doIt(at,0);else act(at)}catch(e){note(e.message)}return}
  if(last&&!last.r.care&&/^(no|nope|nah|no thanks|not now|leave it)$/.test(say)&&(L.length||last.r.action)){log.push({q:text,r:{text:"No problem. Nothing has changed."}});if(i)i.value="";draw();return}
+ const cmd=AIC.command(text);if(cmd){if(i)i.value="";if(cmd==="consent")panel(AIC.consent());else{panel(null);draw();note("The AI test is off, and the code is gone from this phone.")}return}
+ // A slow AI answer must not land after Clear chat, or push a crisis reply out of view.
+ if(CARE.find(text))turn++;const now=turn;
  panel(null);let r;try{r=await COACH.ask(text,approvedContext())}catch(e){r={text:"Sorry, that went wrong: "+e.message}}
  if(!r||typeof r.text!=="string")r={text:"I couldn't work that out. Try rephrasing it."};
- const s=MP.st();log.push({q:text,r,mon:s.mon,rev:s.rev,day:s.day});log=log.slice(-30);if(i)i.value="";draw();const q=$("#coQ");if(q&&!r.care)q.focus({preventScroll:true})}
+ if(now!==turn)return;if(r.care)turn++;
+ const s=MP.st();log.push({q:text,r,mon:s.mon,rev:s.rev,day:s.day});log=log.slice(-30);const box=$("#coQ");if(box&&box.value.trim()===text)box.value="";draw();const q=$("#coQ");if(q&&!r.care)q.focus({preventScroll:true})}
 /* Buttons that change something turn into Undo, so a tap can be taken back and can't be counted twice. */
 function doIt(i,j){const b=log[i]?.r.btns?.[j];if(!b)return;const {a,data:v}=b,again=msg=>{const q=$("#coQ"),y=$("#coLog").scrollTop;draw();$("#coLog").scrollTop=y;if(msg)note(msg);(document.querySelector(`#coLog [data-co="do"][data-i="${i}"][data-j="${j}"]`)||q)?.focus({preventScroll:true})};
  if(b.undo){const u=b.undo;b.undo=null;const ok=u();again(ok===false?"That was already changed somewhere else.":"Undone.");return}

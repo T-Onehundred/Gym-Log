@@ -101,6 +101,17 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 - **Weekly check-in** compares food logged with the weight trend over the same days (`weekCheck`) and suggests a new calorie target. It needs ten full days of food and four weigh-ins over ten days or more, moves the target by 150 kcal at most, never goes under the lowest figure `energyPlan` allows, and changes nothing without a tap. Decisions are kept under `gl-checkin`.
 - **Ask Coach follow-ups**: `coachLog.follow` turns "what about tomorrow?" back into a whole question using the one before it, and the answer shows how it was read. The chat is kept in memory only. Crisis messages are checked first, on the person's own words, and nothing carries on past one.
 
+## The AI coach test
+
+Ask Coach answers from rules on the phone. `AIC` in `index.html` can pass on the questions those rules mark `unsure`, to a small Cloudflare Worker in `coach-ai/` that asks a Workers AI model.
+
+- **Off by default.** `COACH_AI`, at the top of `index.html`, holds the Worker's address, and also lets the page contact it. While it is empty nobody can turn the test on. After that a person types `ai code` and their code in the coach, reads what is sent, and agrees. `ai off` stops it.
+- **Crisis messages never go to the AI.** `CARE` runs first, on the phone. Nothing is sent after a crisis message in the same chat, and the AI can hand a message back to the same helplines.
+- **No made-up numbers.** An answer with a calorie figure, a weight in kg or a dose that is in neither the question nor the facts isn't shown (`AIC.honest`).
+- **Limits.** 20 AI questions a day on each phone, counted on the phone. The Worker only answers an app holding the right code. It stores and logs nothing.
+
+To put the Worker up, run `npx wrangler deploy` in `coach-ai/`, then `npx wrangler secret put CODE`. The code never goes in this repository.
+
 ## Report an issue
 
 **Settings → Help → Report an issue** takes a few words and an optional screenshot, shows what goes with them (version, phone, system, last screens and any error) and sends it from the person's own phone. Nothing from the log is included, and there is no server.

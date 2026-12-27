@@ -1,0 +1,12 @@
+name = "bothplates-coach"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[ai]
+binding = "AI"
+
+# Questions are never written to a log.
+[observability]
+enabled = false
