@@ -17,19 +17,18 @@ const src=[
 ].join("\n");
 const ST={week:1};
 const {P,planDay,workoutSlides,wireDays}=vm.runInNewContext(src,{ST,ic:()=>"",reduced:true,requestAnimationFrame:()=>{}});
-test("days start closed with all lifts, rest times and pairs intact",()=>{
+test("days start closed with all lifts, rest times and order intact",()=>{
  for(const [k,d] of P.entries()){
   const card=planDay(d,k);
   assert.match(card,/aria-expanded="false"/);
   assert(card.includes('id="plan-day-'+k+'" inert'));
   assert.doesNotMatch(card,/\b[A-Z][12]\b/);
-  assert.equal((card.match(/class="plan-pair"/g)||[]).length,d.b.filter(b=>b.length===2).length);
+  assert(d.b.every(block=>block.length===1));
   const slides=workoutSlides(d);
-  for(const block of d.b)for(const [i,[id,name,sets,lo,hi,rest]] of block.entries()){
+  for(const block of d.b)for(const [id,name,sets,lo,hi,rest] of block){
    const slide=slides.shift();
    assert.equal(slide.id,id);
-   assert.equal(slide.partner,block[1-i]?.[0]??null);
-   assert(!("tag" in slide||"ptag" in slide));
+   assert(!("tag" in slide||"partner" in slide));
    assert(card.includes(name)&&card.includes(sets+" × "+lo+"–"+hi)&&card.includes("Rest "+rest));
   }
   assert.equal(slides.length,0);

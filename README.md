@@ -2,7 +2,7 @@
 
 **One for the bar. One for the table.**
 
-BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, superset flipping, swaps, suggested weights, cardio sessions with a live timer, progress charts, personal bests, a food and water log, private progress photos, 360 scans you can spin and compare, and a plate calculator.
+BothPlates combines meal planning and workout tracking. Features include one exercise per screen, set logging, an automatic rest timer, swaps, suggested weights, cardio sessions with a live timer, progress charts, personal bests, a food and water log, private progress photos, 360 scans you can spin and compare, and a plate calculator.
 
 This folder is the standalone version. It runs as a normal website, installs to a phone's Home Screen with its own icon, and works offline after the first visit. The exercise pictures for each person's plan (about 1 to 2 MB) are saved in the background on that visit, unless the phone is set to save data.
 
@@ -29,7 +29,7 @@ The first time someone opens the app, a short questionnaire (age, height, weight
 
 ## Editing the plan and saved workouts
 
-- **Plan → Edit this plan** changes days, exercises, order, supersets, sets, reps and rest. **Build a new one** starts from blank. Nothing changes until you save, and unsaved changes are kept if the app closes.
+- **Plan → Edit this plan** changes days, exercises, order, sets, reps and rest. **Build a new one** starts from blank. Nothing changes until you save, and unsaved changes are kept if the app closes.
 - Any exercise in the app can be added, and so can your own: a name, a main muscle and what you lift. Own exercises get their own history, bests and suggested weights.
 - During a workout, **Add an exercise here** puts one after the exercise on screen, for today or for good.
 - **History → a workout → Edit workout** corrects the date, time, sets, effort and note. Personal bests are worked out again for the exercises that changed.

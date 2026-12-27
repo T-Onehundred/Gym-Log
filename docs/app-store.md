@@ -37,7 +37,7 @@
     LIFT
     • A plan built around your days, your time and your kit, or a ready-made five-day split
     • One lift on screen at a time, with last session's numbers waiting
-    • Suggested weights, supersets, swaps and warm-up sets
+    • Suggested weights, swaps and warm-up sets
     • A rest timer that carries on to your Lock Screen
     • Bests, charts and a map of what you've trained
 
