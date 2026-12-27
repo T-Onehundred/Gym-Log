@@ -105,12 +105,12 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 
 Ask Coach answers from rules on the phone. `AIC` in `index.html` can pass on the questions those rules mark `unsure`, to a small Cloudflare Worker in `coach-ai/` that asks a Workers AI model.
 
-- **Off by default.** `COACH_AI`, at the top of `index.html`, holds the Worker's address, and also lets the page contact it. While it is empty nobody can turn the test on. After that a person types `ai code` and their code in the coach, reads what is sent, and agrees. `ai off` stops it.
+- **Off by default.** `COACH_AI`, at the top of `index.html`, holds the Worker's address, and also lets the page contact it. If it is emptied nobody can turn the test on. A person types `ai code` and their code in the coach, reads what is sent, and agrees. `ai off` stops it.
 - **Crisis messages never go to the AI.** `CARE` runs first, on the phone. Nothing is sent after a crisis message in the same chat, and the AI can hand a message back to the same helplines.
 - **No made-up numbers.** An answer with a calorie figure, a weight in kg or a dose that is in neither the question nor the facts isn't shown (`AIC.honest`).
 - **Limits.** 20 AI questions a day on each phone, counted on the phone. The Worker only answers an app holding the right code. It stores and logs nothing.
 
-To put the Worker up, run `npx wrangler deploy` in `coach-ai/`, then `npx wrangler secret put CODE`. The code never goes in this repository.
+The Worker is up at the address in `COACH_AI`, on Cloudflare's free plan. When the free daily amount runs out, it stops until the next day. To update it, run `npx wrangler deploy` in `coach-ai/`. The code is the Worker's secret `CODE`. It never goes in this repository.
 
 ## Report an issue
 

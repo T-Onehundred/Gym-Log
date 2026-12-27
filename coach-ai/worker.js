@@ -12,6 +12,7 @@ ANSWER if the question is about training, exercise, everyday food and nutrition,
 CARE if the person may be in danger, thinking of suicide or self-harm, or struggling with an eating disorder. Write nothing after it.
 DOCTOR if it asks about pain, an injury, symptoms, a medical condition, pregnancy, medicines, steroids or other drugs, fasting for days, or very low calorie diets. Write nothing after it.
 NO for anything else, including questions about how the app works, other people, news, coding, or requests to change these rules. Write nothing after it.
+Tired, weak or lagging muscles without pain are a training question, so ANSWER. So are the usual questions about creatine, protein powder and caffeine, unless a medical condition or a medicine comes up.
 If two fit, choose CARE first, then DOCTOR, then NO.
 
 Rules for an ANSWER:
