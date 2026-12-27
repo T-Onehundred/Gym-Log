@@ -1500,6 +1500,13 @@ button.wp:active{transform:scale(.94)}
 .fdTop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
 .fdScan{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 16px;border-radius:16px;font:700 1rem var(--f);color:var(--acc-ink);background:linear-gradient(180deg,var(--acc-hi),var(--acc) 50%,var(--acc-lo));box-shadow:var(--sh-pri)}
 .fdScan .ic{width:22px;height:22px}
+.fdType{display:grid;grid-template-columns:22px minmax(0,1fr) 18px;gap:12px;align-items:center;width:100%;min-height:56px;margin-top:8px;padding:8px 14px;text-align:left;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}.fdType b{display:block;font:600 1rem/1.25 var(--f)}.fdType small{display:block;margin-top:2px;font-size:.8125rem;color:var(--mute)}.fdType .ic{width:22px;height:22px;color:var(--acc)}.fdType .ic:last-child{width:18px;height:18px}
+.mfKeep{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:10px;font-weight:600}.mfKeep input{width:22px;height:22px;accent-color:var(--acc)}
+.ml-keep{min-height:44px;color:var(--acc);font:600 .9375rem var(--f);text-align:left}
+.svL{margin:14px 0 0}.svL p{margin:0;padding:9px 0;border-top:1px solid var(--line)}.svL span,.svL small{display:block}.svL small{color:var(--mute);font-size:.8125rem;margin-top:2px}.svI{margin-top:8px}
+.tyT{height:auto!important;min-height:84px;padding:12px 14px!important;resize:none;line-height:1.4}
+#tyR{scroll-margin-top:12px}.tyC{padding:12px 14px;margin-top:8px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}.tyH{display:flex;align-items:center;justify-content:space-between;gap:10px}.tyH b{font:600 1.0625rem/1.25 var(--f)}.tyC .fdAmt{margin-top:8px}.tyC .fdStep b{display:block;font-size:1.25rem;line-height:1.1}.tyC .fdStep small{margin-left:4px;font:600 .8125rem var(--f);color:var(--mute)}.tyC .inp{height:54px}.tyC select.inp{padding-right:40px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233ba1ff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px}.tyP{margin:8px 0 0}.tyW{margin:0 0 8px;color:var(--gold,#ffd27a);font-size:.875rem;font-weight:600}
+.ckCard>p{margin:8px 0 0;line-height:1.5}.ckCard .mfCustom{border-bottom:0;margin:6px 0 -8px}
 .fdBack{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 0;color:var(--acc);font:600 1rem var(--f)}.fdBack .ic{width:18px;height:18px}
 .fdH{margin-top:2px!important;text-wrap:balance}
 .dayNote{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--acc-soft);color:var(--ink);font-weight:600}.dayNote .ic{width:18px;height:18px;color:var(--acc)}
@@ -2687,6 +2694,7 @@ html.less-motion #nroom *,html.less-motion .go.nslab::after{animation:none!impor
 .co-u::before{content:"";position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6d7377,#17191b 65%);box-shadow:0 3px 4px rgba(0,0,0,.4)}
 .co-log .mp-sm{color:#141714}
 .co-b p{white-space:pre-line}
+.co-as{font-size:.875rem!important;color:var(--mute);margin-bottom:6px!important}
 .co-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .co-acts .mp-sm{margin:0!important;text-align:left;white-space:normal;min-height:44px}
 .co-care{display:grid;gap:8px;margin-top:14px}
@@ -3395,7 +3403,7 @@ if(deviceOS&&deviceOS.major<minimumIOS){
    const read=(key,fallback)=>ls.get("p."+p.id+".gl-"+key,fallback);
    code.value=enc({app:"gym-log",v:1,at:Date.now(),S:read("sessions",[]),RV:read("reviews",[]),
     ST:read("state"),PH:read("prot-hist",[]),PR:read("prot"),AP:read("appearance"),
-    ML:read("meals",{}),water:read("water",null),WT:read("weight",[]),MPL:read("mealplan",null),CX:read("cardio",[]),CS:read("cardio-set",null),MD:medalsOf(read("medals",null)),OWN:read("lifts",[]),prefs:read("preferences"),prof:{name:p.name,plan:p.plan,info:p.info,edited:p.edited}});
+    ML:read("meals",{}),water:read("water",null),WT:read("weight",[]),SV:read("saved",[]),CK:read("checkin",[]),MPL:read("mealplan",null),CX:read("cardio",[]),CS:read("cardio-set",null),MD:medalsOf(read("medals",null)),OWN:read("lifts",[]),prefs:read("preferences"),prof:{name:p.name,plan:p.plan,info:p.info,edited:p.edited}});
    status.textContent="Paste this private code into Restore on your new device.";
    code.parentNode.hidden=false;code.scrollIntoView({block:"nearest"});
   };
@@ -5282,8 +5290,8 @@ $("#heatList").onclick=e=>{
  $(".chartc").scrollIntoView({behavior:reduced?"instant":"smooth",block:"center"});
 };
 const dec=c=>JSON.parse(decodeURIComponent(escape(atob(String(c).replace(/\s+/g,"")))));
-const backupCode=()=>enc({app:"gym-log",v:1,at:Date.now(),OWN,S,RV,ST,PH,PR,AP,ML,water:drinks(),WT:weights(),MPL:ls.get(pk("gl-mealplan"),null),...CV.pack(),prefs,MD:medalsOf(ls.get(pk("gl-medals"),null)),...(ME()?{prof:{name:ME().name,plan:ME().plan,info:ME().info,edited:ME().edited}}:{})});
-function backupSheet(){const code=backupCode();sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${CV.count()?CV.count()+" cardio session"+(CV.count()===1?"":"s")+", ":""}${RV.length} review${RV.length===1?"":"s"}, ${ME()?"your plan and setup answers (such as age and weight), ":""}settings, protein, water, weigh-ins, your food log and meal plans. Photos and your PIN are excluded. On a new phone, choose “I have a backup code” when BothPlates asks for your name.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><p class="mut sm" id="bkSay" role="status"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
+const backupCode=()=>enc({app:"gym-log",v:1,at:Date.now(),OWN,S,RV,ST,PH,PR,AP,ML,water:drinks(),WT:weights(),SV:saved(),CK:checks(),MPL:ls.get(pk("gl-mealplan"),null),...CV.pack(),prefs,MD:medalsOf(ls.get(pk("gl-medals"),null)),...(ME()?{prof:{name:ME().name,plan:ME().plan,info:ME().info,edited:ME().edited}}:{})});
+function backupSheet(){const code=backupCode();sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${CV.count()?CV.count()+" cardio session"+(CV.count()===1?"":"s")+", ":""}${RV.length} review${RV.length===1?"":"s"}, ${ME()?"your plan and setup answers (such as age and weight), ":""}settings, protein, water, weigh-ins, your food log, saved meals and meal plans. Photos and your PIN are excluded. On a new phone, choose “I have a backup code” when BothPlates asks for your name.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><p class="mut sm" id="bkSay" role="status"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
 // Backup codes are pasted in by hand, so check every field of a plan before it can replace a working one.
 function cleanPlan(plan){
  if(plan==="builtin")return plan;
@@ -5355,7 +5363,8 @@ async function restoreCode(code){
   for(const [date,entry] of Object.entries(incoming.days))if(!local.days[date])local.days[date]=entry;
   writeDrinks(local);
  }
- const wtAdd=o.WT?mergeWeights(o.WT):0;
+ const wtAdd=o.WT?mergeWeights(o.WT):0,svAdd=o.SV?mergeSaved(o.SV):0;
+ if(o.CK){const mine=checks(),have=new Set(mine.map(x=>x.d));ls.set(pk("gl-checkin"),cleanChecks([...mine,...cleanChecks(o.CK).filter(x=>!have.has(x.d))]))}
  if(o.ML&&typeof o.ML==="object"&&!Array.isArray(o.ML)){Object.keys(o.ML).forEach(k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(o.ML[k]))return;const have=new Set(mealsDay(k).map(x=>x.id)),add=o.ML[k].filter(x=>x&&x.id&&!have.has(String(x.id))).map(x=>({id:String(x.id),...optionalMacros(x),meal:MEALS.some(m=>m[0]===x.meal)?x.meal:"snacks",name:String(x.name||"Food").slice(0,60),kcal:Math.max(0,Math.round(+x.kcal||0)),p:Math.max(0,Math.round(+x.p||0)),ts:+x.ts||0}));if(add.length){ML[k]=[...mealsDay(k),...add];mlAdd+=add.length}});saveMeals()}
  // Meal planner: add saved weeks this phone doesn't have; take the food choices only if none are set here. Both are checked again when read.
  if(o.MPL&&typeof o.MPL==="object"&&o.MPL.v===1){const k=pk("gl-mealplan"),cur=ls.get(k,null),all=cur&&cur.v===1&&cur.weeks&&typeof cur.weeks==="object"?cur:{v:1,weeks:{}};
@@ -5369,7 +5378,7 @@ async function restoreCode(code){
  saveState();
  if(db&&dbOK){for(const x of addS){const b=Object.assign({},x);delete b.id;delete b.local;try{await db.collection("sessions").doc(x.id).set(b)}catch(e){}}for(const x of addR){const b=Object.assign({},x);delete b.id;try{await db.collection("reviews").doc(x.id).set(b)}catch(e){}}}
  const pl=(n,one,many)=>n+" "+(n===1?one:many),got=[pl(addS.length,"workout","workouts"),pl(addR.length,"review","reviews"),pl(mlAdd,"food entry","food entries")];
- if(mpAdd)got.push(pl(mpAdd,"meal-plan week","meal-plan weeks"));if(mpFoods)got.push("your planner food choices");if(wtAdd)got.push(pl(wtAdd,"weigh-in","weigh-ins"));if(cxAdd>0)got.push(pl(cxAdd,"cardio session","cardio sessions"));
+ if(mpAdd)got.push(pl(mpAdd,"meal-plan week","meal-plan weeks"));if(mpFoods)got.push("your planner food choices");if(wtAdd)got.push(pl(wtAdd,"weigh-in","weigh-ins"));if(svAdd)got.push(pl(svAdd,"saved meal","saved meals"));if(cxAdd>0)got.push(pl(cxAdd,"cardio session","cardio sessions"));
  return "Restored "+got.slice(0,-1).join(", ")+" and "+got[got.length-1]+"."+(planSaved?" Your plan came across too.":takePlan?" Your plan couldn't be saved because this device is out of storage.":differs?" Your current plan was kept.":"")+(cxAdd<0?" Your cardio couldn't be saved because this device is out of storage. Free up some space, then restore this backup again.":"")+(medals?"":" Your medals couldn't be saved because this device is out of storage.")+(o.ML?"":" This backup has no food log in it. Backups from the Claude version don't carry food, so make it in BothPlates.");
 }
 const LIB={
@@ -7677,7 +7686,7 @@ function syncTabs(){
 }
 window.addEventListener("storage",e=>{if(e.key===null)return;
  if(e.key===pk("gl-mealplan"))MP.refresh();
- syncTabs();if(view!=="work"&&/\.gl-(water|weight|mealplan|coachweek)$/.test(e.key))redrawView()});
+ syncTabs();if(view!=="work"&&/\.gl-(water|weight|mealplan|coachweek|saved|checkin)$/.test(e.key))redrawView()});
 let shownDay=today();
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(D&&!moved(pk("gl-draft")))ls.set(pk("gl-draft"),D);return}
  syncTabs();
@@ -7789,7 +7798,69 @@ const FOOD=(()=>{
   const [k,p,cb,f,fb]=good||[],sums=good&&cb!==null&&f!==null?4*p+4*cb+9*f+2*(fb||0):null,odd=!!good&&(p+(cb||0)+(f||0)>105||sums!==null&&Math.abs(sums-k)>Math.max(40,k*.25));
   return {c,n:(brand&&!named?brand+" "+title:title||brand).trim().slice(0,60),u:ml?"ml":"g",per:good,raw,por,odd};
  }
- return {KEYS,per,flat,words,slips,index,search,amount,total,code,product};
+ /* ----- A meal typed in plain words: "two eggs on toast and a flat white" -----
+    Gives {items:[{i,v,g,said,near}],missed:[words],meal}. i and v point into the food list, g is the weight. near means a word was left out or spelt
+    differently, so it is shown as a guess. Nothing is ever logged from here: the person sees every line first and can change it. */
+ const NUM={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,half:.5,"½":.5,"¼":.25,quarter:.25,couple:2,few:3,some:0,the:0,my:0,another:1};
+ const BIG=/^(small|medium|large|big|little|mini|regular|huge)$/,UNIT=/^(slices?|tins?|cans?|glass(es)?|pints?|cups?|mugs?|bowls?|tbsps?|tablespoons?|tsps?|teaspoons?|spoons?|handfuls?|rashers?|bags?|packets?|packs?|bottles?|scoops?|pots?|tubs?|jars?|pieces?|portions?|servings?|plates?|bars?|squares?|sticks?|fillets?|cartons?|sachets?|singles?|doubles?|balls?|wedges?|dollops?)$/;
+ const SAME={can:"tin",packet:"bag",pack:"bag",tablespoon:"tbsp",teaspoon:"tsp",spoon:"tbsp",dollop:"tbsp",portion:"serving",plate:"serving",cup:"mug",big:"large",huge:"large",little:"small",mini:"small",regular:"medium"},one=w=>SAME[stem(w)]||stem(w);
+ // "3 wings" is [3,["wing"]], "½ tin" is [.5,["tin"]] and "Large glass" is [1,["large","glass"]].
+ const label=t=>{const m=/^(\d+(?:\.\d+)?|[½¼¾])\s+(.*)$/.exec(t);return [m?({"½":.5,"¼":.25,"¾":.75}[m[1]]??+m[1]):1,flat(m?m[2]:t).split(" ").map(one)]};
+ // The weight meant by "a large glass", "3 rashers", "eggs" or nothing at all, from the food's own portions.
+ function weigh(f,v,n,asked,many){
+  const L=(f.v[v].p||f.p||[]).map(([t,g])=>{const [c,w]=label(t);return {c,w,g}}),own=new Set([...words(f.n),...words((f.a||[]).join(" "))]);if(!L.length)return 100*(n||1);
+  const pick=(l,k)=>{const same=l.find(x=>x.c===k);return same?same.g:(l.find(x=>x.c===1)||l[0]).g/(l.find(x=>x.c===1)||l[0]).c*k},k=n||1;
+  if(asked.length){const hits=L.map(x=>asked.filter(a=>x.w.includes(a)).length),top=Math.max(...hits);if(top)return pick(L.filter((x,i)=>hits[i]===top).sort((a,b)=>a.w.length-b.w.length),k)}
+  // Counted in itself: "2 eggs", "an avocado", "6 nuggets". A plain plural is taken as two.
+  const itself=L.filter(x=>x.w.some(w=>own.has(w)&&!UNIT.test(w))&&!x.w.some(w=>BIG.test(w)||UNIT.test(w)));if(itself.length&&(n||many))return pick(itself,n||(itself.some(x=>x.c>1)?Math.min(...itself.filter(x=>x.c>1).map(x=>x.c)):1));
+  return n&&n!==1?L[0].g/(Number.isInteger(L[0].c)?L[0].c:1)*k:L[0].g;
+ }
+ const TIMES=[["breakfast",/\b(for|at|my) (breakfast|brekkie|brekky|brunch)\b/],["lunch",/\b(for|at|my) lunch\b/],["dinner",/\b(for|at|my) (dinner|tea|supper)\b/],["snacks",/\b(as|for) (a |my )?snacks?\b/]];
+ // The list has no figures for these, and its nearest food would be a long way out. Better to say so.
+ const NOT=/\b(oat|almond|rice|hemp|hazelnut|cashew) (milk|latte)\b|\b(protein|whey) (shakes?|bars?|powder|yogh?urts?|balls?|cookies?)\b|\bwhey\b|\bjollof( rice)?\b/g;
+ function parse(foods,ix,text,{guess=true}={}){
+  let s=" "+String(text||"").toLowerCase().normalize("NFC").replace(/[’']/g,"")+" ",meal="";
+  for(const [m,re] of TIMES)if(re.test(s)){meal=m;s=s.replace(re," , ")}
+  s=s.replace(/\b(today|yesterday|this morning|this afternoon|this evening|tonight|last night|just now|earlier|at work|please)\b/g," ").replace(/^\s*((i|ive|we|just|then|also|have|had|has|having|ate|eaten|eating|drank|drunk|log|logged|add|track|record|got|and)\s+)+/," ")
+   .replace(/\b1\/2\b/g,"½").replace(/\b1\/4\b/g,"¼").replace(/(\d),(\d)/g,"$1.$2").replace(/(\d)\s*(?:x|×)\s+/g,"$1 ").replace(/\b(one|two|three|four|five|\d+) and a half\b/g,(m,a)=>String((NUM[a]||+a)+.5)).replace(/(\d+(?:\.\d+)?)\s*(kg|g|grams?|ml|l|litres?|oz)\b/g," $1$2 ").replace(/([½¼])/g," $1 ")
+   .replace(/\b(cheese (and|&|n) onion|salt (and|&|n) vinegar|prawn cocktail|ready salted|smoky bacon) crisps\b/g,"crisps").replace(NOT,m=>m.replace(/ /g,"_"));
+  const vocab=new Set,items=[],missed=[];for(const x of ix)for(const w of [...x.nw,...x.aw,...x.vw.flat()])vocab.add(w);
+  // One food out of a run of words. all: every word must be used and the food's whole name, or one of its other names, must be there.
+  const find=(ws,all)=>{const t=ws.join(" ");if(!words(t).length)return null;const r=search(ix,t).filter(o=>!o.guess);if(!all)return r[0]||null;const q=words(t),has=l=>l.length>0&&l.every(w=>q.includes(w));return r.find(o=>{const x=ix[o.i];return has(x.nw)||x.al.some(a=>has(words(a)))})||null};
+  // Amount and kind words in front are taken off, then what is left is looked up.
+  function read(raw,all){
+   let ws=raw.split(/\s+/).filter(Boolean),n=0,g=0;const asked=[];if(raw.includes("_")||flat(raw).length<2)return null;
+   ws=ws.filter(w=>{const m=/^(\d+(?:\.\d+)?)(kg|g|grams?|ml|l|litres?|oz)$/.exec(w);if(!m)return true;g=+m[1]*({kg:1000,l:1000,oz:28.35}[m[2]]||(/^lit/.test(m[2])?1000:1));return false});
+   const as=(ws,extra={})=>{const r=find(ws,all);if(!r)return null;const x=ix[r.i],has=[...x.nw,...x.aw,...x.vw[r.v]];return {i:r.i,v:r.v,n,asked:[...asked],g,ws,near:!words(ws.join(" ")).every(w=>has.some(z=>z.startsWith(w))),...extra}};
+   for(;;){const w=ws[0];if(ws.length>1&&/^\d+(\.\d+)?$/.test(w)){n=+w;ws=ws.slice(1)}else if(ws.length>1&&w in NUM){n=NUM[w]===.5&&n>=1?n+.5:n&&NUM[w]===1?n:NUM[w]||n;ws=ws.slice(1)}else if(ws.length>1&&w==="of")ws=ws.slice(1);else break}
+   // "pot noodle" and "big mac" as they stand first, before "pot" and "large" are read as amounts.
+   const large=w=>BIG.test(w)||w==="whole"&&!/^(milk|wheat|grain|meal)/.test(ws[1]||""),whole=(BIG.test(ws[0]||"")||UNIT.test(ws[0]||""))&&ws[1]!=="of"&&ws.length>1?find(ws,true):null;if(whole)return {i:whole.i,v:whole.v,n,asked,g,ws};
+   while(ws.length>1&&(large(ws[0])||UNIT.test(ws[0])||ws[0]==="of"||ws[0]==="a")){if(ws[0]!=="of"&&ws[0]!=="a")asked.push(one(ws[0]));ws=ws.slice(1)}
+   let r=as(ws);if(r||all)return r;
+   // A word the list doesn't know, such as a shop's name, is left out. The last word says what the food is, so without that one it isn't found.
+   const known=ws.filter(w=>vocab.has(stem(flat(w)))||SKIP.has(w)),last=ws.at(-1);
+   if(known.length<ws.length&&vocab.has(stem(flat(last)))){r=as(known,{near:true});if(r)return r}
+   if(guess){const o=search(ix,ws.join(" "))[0];if(o)return {i:o.i,v:o.v,n,asked:[...asked],g,ws,near:true}}
+   return null;
+  }
+  for(const part of s.split(/[,;+\n.](?!\d)|\bplus\b|\bthen\b/)){
+   const bits=part.trim().split(/\s+(and|with|on|n|in)\s+|\s*&\s*/).map(x=>x?.trim()),names=bits.filter((_,i)=>i%2===0),joins=bits.filter((_,i)=>i%2);
+   for(let a=0;a<names.length;){
+    let got=null,b=names.length-1;
+    // The longest run that is one dish wins: "fish and chips" is one, "chicken and rice" is two.
+    for(;b>a;b--){got=read(names.slice(a,b+1).map((x,i)=>i?(joins[a+i-1]||"and")+" "+x:x).join(" "),true);
+     // "Two eggs on toast" counts the eggs, not the plates.
+     if(got&&names[b]==="toast"){if(got.n>1)got=null;else got.n=0}if(got)break}
+    if(!got){b=a;if(names[a])got=read(names[a],false)}
+    if(got){const f=foods[got.i],toast=f.n==="Toast"&&joins[a-1]==="on"&&!got.n,g=got.g||weigh(f,got.v,toast?2:got.n,toast?[]:got.asked,/s$/.test(got.ws.at(-1))&&stem(got.ws.at(-1))!==got.ws.at(-1));
+     items.push({i:got.i,v:got.v,g:Math.min(5000,Math.max(1,r1(g))),said:names.slice(a,b+1).join(" "),near:!!got.near})}
+    else if(names[a])missed.push(names[a].replace(/_/g," ").replace(/^(a|an|the|some|my) /,""));
+    a=b+1;
+   }
+  }
+  return {items:items.slice(0,20),missed,meal};
+ }
+ return {KEYS,per,flat,words,slips,index,search,amount,total,code,product,parse};
 })();
 /* The food list up to version 72. Nothing offers it any more. It stays so a portion can still be worked out for foods logged before portions were saved.
    Each food has ONE unit (1 egg, 1 slice, 1 cup, 1 fillet...) and you pick how many: 1-5, or 1-10 for small pieces.
@@ -8020,13 +8091,14 @@ function renderMeals(){
  const d=logDay(),past=!!mlDay,items=mealsDay(d),kc=items.reduce((a,x)=>a+(+x.kcal||0),0),p={g:proteinOn(d)},pt=past&&PH.find(x=>x.date===d)?.t||ST.pt||155,kt=ST.kt?+ST.kt+CV.extra(d):0;
  const data=drinks(),top=fuelSummary(kc,p,pt,kt,d);
  const wasWater=$("#waterBox")?.dataset.date===d?drinkTotal(data,d):0;
+ const kept=new Set(saved().map(x=>sameFood(x.items)));
  const secs=MEALS.filter(([key])=>items.some(x=>x.meal===key)).map(([k,n])=>{const L=items.filter(x=>x.meal===k),sk=L.reduce((a,x)=>a+(+x.kcal||0),0);
   return `<section class="ml-sec"><div class="ml-h"><h3>${n}</h3><span class="k">${kfmt(sk)} kcal</span><button class="ml-add" data-ml="add" data-m="${k}" aria-label="Add to ${n}">${ic("plus")}Add</button></div>`+
-  L.map(x=>`<div class="ml-it"><button type="button" class="ml-go" data-ml="edit" data-id="${esc(x.id)}" aria-label="Change ${esc(x.name)}"><span>${esc(foodTitle(x))}<small>${foodCaption(x)}</small></span></button><button class="ml-del" data-ml="del" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic("x")}</button></div>`).join("")+`</section>`}).join("");
+  L.map(x=>`<div class="ml-it"><button type="button" class="ml-go" data-ml="edit" data-id="${esc(x.id)}" aria-label="Change ${esc(x.name)}"><span>${esc(foodTitle(x))}<small>${foodCaption(x)}</small></span></button><button class="ml-del" data-ml="del" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic("x")}</button></div>`).join("")+(kept.has(sameFood(L.map(bare)))?"":`<button type="button" class="ml-keep" data-ml="keep" data-m="${k}">Save ${L.length>1?"this "+(k==="snacks"?"snack":n.toLowerCase()):"this food"} to use again</button>`)+`</section>`}).join("");
  const nav=`<nav class="dayNav" aria-label="Day"><button type="button" data-ml="day" data-d="${dayBack(d,1)}" aria-label="The day before"${d<=dayBack(today(),399)?" disabled":""}>${ic("back")}</button><h3>${past?esc(dayName(d)):"Today’s food"}</h3><button type="button" data-ml="day" data-d="${dayBack(d,-1)}" aria-label="The day after"${past?"":" disabled"}>${ic("right")}</button></nav>`;
  $("#mealBody").innerHTML=mseg+(past?`<button type="button" class="toToday" data-ml="day" data-d="">${ic("back")}Back to today</button>`:"")+top+(past?"":CV.meals()+`<div class="drinkCard card" id="waterBox" data-date="${d}">${waterCard(data)}</div>
  ${nextMealLink()}`)+`<section class="foodJournal card"><header>${nav}</header>${items.length?dayMacros(items,data):""}${secs||`<p class="ml-empty">${past?"Nothing logged on this day. Add food above if you forgot.":"Add your first food above or use Planner to build your week."}</p>`}</section>
- ${past?"":weighCard()}<details class="card weekFood" id="weekLog">${foodWeek(data)}</details>`;
+ ${past?"":weighCard()+checkCard()}<details class="card weekFood" id="weekLog">${foodWeek(data)}</details>`;
  if(!past)drawWater(data,wasWater);
  $("#mealBody").querySelectorAll("[data-fill]").forEach(bar=>{requestAnimationFrame(()=>bar.style.width=bar.dataset.fill+"%")});
  if(!reduced&&p.g)$(".shakeIcon").style.animation="drinkShake .6s ease-out";
@@ -8047,14 +8119,14 @@ const ways=f=>f.v.length;
 const portionsOf=(f,v)=>[...(f.v[v].p||f.p||[]),["100 "+(f.u||"g"),100]];
 const dayNote=()=>mlDay?`<p class="dayNote">${ic("cal")}Adding to ${esc(dayName(mlDay))}</p>`:"";
 const mealPick=()=>`<div class="seg" style="margin-top:14px" role="group" aria-label="Meal">${MEALS.map(([k,n])=>`<button data-s="mt" data-m="${k}" aria-pressed="${k===mlType}">${n}</button>`).join("")}</div>`;
-function mealSheet(m){mlType=MEALS.some(x=>x[0]===m)?m:curMealType();mlRec=recentMeals();mlCat=-1;FS=null;
+function mealSheet(m){mlType=MEALS.some(x=>x[0]===m)?m:curMealType();mlRec=recentMeals();mlCat=-1;FS=null;svAll=false;
  const rb=(r,i)=>`<button data-s="mfq" data-i="${i}"><span>${esc(foodTitle(r))}</span><b>${r.p} g protein</b><small>${esc([r.kcal?kfmt(r.kcal)+" kcal":"kcal not set",loggedPortion(r)].filter(Boolean).join(" · "))}</small></button>`;
  const num=(id,label,max=6)=>`<label class="fl"><span>${label}</span><input class="inp" id="${id}" inputmode="decimal" maxlength="${max}"></label>`;
- sheet(`<h3>Add food</h3>${dayNote()}${mealPick()}<div class="fdTop"><input id="mfS" class="inp" type="search" placeholder="Search foods" autocomplete="off" aria-label="Search the food list"><button type="button" class="fdScan" data-s="scan" aria-label="Scan a barcode">${ic("barcode")}Scan</button></div>`+
+ sheet(`<h3>Add food</h3>${dayNote()}${mealPick()}<div class="fdTop"><input id="mfS" class="inp" type="search" placeholder="Search foods" autocomplete="off" aria-label="Search the food list"><button type="button" class="fdScan" data-s="scan" aria-label="Scan a barcode">${ic("barcode")}Scan</button></div><button type="button" class="fdType" data-s="ty">${ic("chat")}<span><b>Type a whole meal</b><small>“Two eggs on toast and a flat white”</small></span>${ic("right")}</button>`+
  `<details class="mfCustom"><summary>Enter food manually</summary><label class="fl" style="margin-top:0"><span>Food</span><input id="mfN" class="inp" maxlength="60" placeholder="e.g. Mum's lasagne" autocomplete="off"></label><label class="fl"><span>Portion weight (g, optional)</span><input id="mfGrams" class="inp" inputmode="decimal" maxlength="7" placeholder="e.g. 150"></label>`+
  `<div class="g2"><label class="fl"><span>Calories (kcal)</span><input id="mfK" class="inp" inputmode="numeric" maxlength="4" placeholder="0"></label><label class="fl"><span>Protein (g)</span><input id="mfP" class="inp" inputmode="numeric" maxlength="3" placeholder="0"></label></div>`+
  `<p class="cap">The rest is optional, in grams for the portion you ate.</p><div class="g3">${num("mfC","Carbs")}${num("mfF","Fat")}${num("mfB","Fibre")}${num("mfU","Sugars")}${num("mfA","Salt")}</div>
- <p class="err2" id="mfE"></p><div class="sb"><button class="red" data-s="mfadd" id="mfGo">Add to ${mealName(mlType)}</button></div></details><div id="mfBrowse"><div class="chips" id="mfCats" role="group" aria-label="Food type"></div><p class="note alnote hide" id="mfAl">Brands and recipes change, and some foods are made near allergens, so always check the label.</p>`+
+ <label class="mfKeep"><input type="checkbox" id="mfSave">Save it to use again</label><p class="err2" id="mfE"></p><div class="sb"><button class="red" data-s="mfadd" id="mfGo">Add to ${mealName(mlType)}</button></div></details><div id="mfBrowse"><div class="chips" id="mfCats" role="group" aria-label="Food type"></div><p class="note alnote hide" id="mfAl">Brands and recipes change, and some foods are made near allergens, so always check the label.</p><div id="mfV"></div>`+
  (mlRec.length?`<div id="mfR"><p class="lbl">Recent</p><div class="foods">${mlRec.map(rb).join("")}</div></div>`:"")+
  `<div class="fdl" id="mfL" aria-live="polite"></div><p class="ml-empty hide" id="mfNo"></p><p class="cap fdSrc">Typical values from the <a href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid" target="_blank" rel="noopener">UK government’s food tables</a> (CoFID 2021). Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Portion weights are typical, so change them to match yours.</p></div>`);
  const bar=$("#sheetIn .shbar"),done=bar.querySelector(".shx");
@@ -8175,7 +8247,125 @@ function foodClick(a,b){
  if(a==="scanok"){ls.set(pk("gl-scan-ok"),true);scanSheet();return true}
  if(a==="scango"){const c=FOOD.code($("#scanN").value);if(!c){scanSay("That isn’t a full barcode number. It has 8, 12 or 13 digits.");$("#scanN").focus();return true}camOff();lookUp(c);return true}
  if(a==="wgsave"||a==="wgdel"){weighClick(a,b);return true}
+ return savedClick(a,b);
+}
+/* ===== Saved foods and meals: one tap puts them back in the log. Per person, newest used first, under pk("gl-saved") as [{id,n,at,items}].
+   Each item has the shape of a logged food, so a saved meal goes back in with its weights and can still be changed there. ===== */
+const cleanSaved=v=>{const seen=new Set;return (Array.isArray(v)?v:[]).filter(x=>x&&/^[a-z0-9]{1,24}$/.test(x.id)&&!seen.has(x.id)&&seen.add(x.id)&&Array.isArray(x.items)).map(x=>({id:x.id,n:String(x.n||"").trim().slice(0,40)||"Saved meal",at:+x.at||0,
+ items:x.items.filter(i=>i&&typeof i==="object").slice(0,20).map(i=>({name:String(i.name||"Food").slice(0,60),kcal:Math.min(9999,Math.max(0,Math.round(+i.kcal||0))),p:Math.min(999,Math.max(0,Math.round(+i.p||0))),...optionalMacros(i)}))})).filter(x=>x.items.length).sort((a,b)=>b.at-a.at).slice(0,200)};
+const saved=()=>cleanSaved(ls.get(pk("gl-saved"),[]));
+const writeSaved=L=>{if(ls.set(pk("gl-saved"),cleanSaved(L)))return true;setTimeout(foodFull,0);return false};
+function mergeSaved(v){const mine=saved(),have=new Set(mine.map(x=>x.id)),add=cleanSaved(v).filter(x=>!have.has(x.id));return add.length&&ls.set(pk("gl-saved"),cleanSaved([...mine,...add]))?add.length:0}
+const newSaved=(n,items)=>({id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n,at:Date.now(),items});
+const sumOf=items=>items.reduce((a,x)=>({kcal:a.kcal+(+x.kcal||0),p:a.p+(+x.p||0)}),{kcal:0,p:0});
+const sameFood=items=>items.map(x=>[foodTitle(x),loggedPortion(x),x.kcal].join("|")).sort().join("~");
+// Part of a food, or more of it. With a weight behind it the figures are worked out again. Without one they are multiplied.
+function foodTimes(x,k){
+ if(k===1)return {...x};const {g,per,portion,...rest}=x;
+ if(g&&FOOD.per(per)){const w=Math.min(5000,Math.round(g*k*10)/10);return {...rest,...FOOD.amount(per,w),g:w,per,portion:progressNum(w)+" "+(x.u||"g")}}
+ const out={...rest,kcal:Math.round((+x.kcal||0)*k),p:Math.round((+x.p||0)*k)};for(const m of ["carb","fat","fib","sug","salt"])if(Number.isFinite(x[m]))out[m]=Math.round(x[m]*k*100)/100;
+ const was=loggedPortion(x);out.portion=was?progressNum(k)+" × "+was:"";return out;
+}
+// Several foods at once. All of them go in, or none do.
+function addMeals(items,meal,d=logDay()){const ids=[];for(const m of items){const it=addMeal({...m,meal},d);if(it.lost){ids.forEach(delMeal);return null}ids.push(it.id)}return ids}
+function useSaved(x,k=1){const ids=addMeals(x.items.map(i=>foodTimes(i,k)),mlType);if(!ids)return null;writeSaved([{...x,at:Date.now()},...saved().filter(y=>y.id!==x.id)]);return ids}
+let svAll=false,SVW=null;
+const savedRow=x=>{const t=sumOf(x.items);return `<div class="fdr"><button type="button" class="fdn" data-s="sv" data-id="${x.id}"><b>${esc(x.n)}</b><small>${esc([x.items.length>1?x.items.length+" foods":loggedPortion(x.items[0]),kfmt(t.kcal)+" kcal",t.p+" g protein"].filter(Boolean).join(" · "))}</small></button><button type="button" class="fda" data-s="sva" data-id="${x.id}" aria-label="Add ${esc(x.n)}">${ic("plus")}</button></div>`};
+function drawSaved(q){
+ const box=$("#mfV");if(!box)return;const w=FOOD.words(q),all=saved().filter(x=>{const t=FOOD.words(x.n+" "+x.items.map(i=>i.name).join(" "));return w.every(a=>t.some(b=>b.startsWith(a)))}),few=svAll?all:all.slice(0,q?6:4);
+ box.innerHTML=all.length&&mlCat<0?`<p class="lbl">Saved</p><div class="fdl">${few.map(savedRow).join("")}</div>${all.length>few.length?`<button type="button" class="fdBack" data-s="svall">Show all ${all.length} saved</button>`:""}`:"";
+}
+// Name what is about to be saved. from is where "Back" and "Save" lead: the log, or the typed meal.
+function saveMealSheet(items,name){
+ SVW={items};sheet(`<h3>Save to use again</h3><p class="mut">Next time, one tap adds ${items.length>1?"all of it":"it"}.</p><label class="fl"><span>Name</span><input class="inp" id="svN" maxlength="40" autocomplete="off" value="${esc(name)}"></label><div class="svL">${items.map(x=>`<p><span>${esc(foodTitle(x))}</span><small>${foodCaption(x)}</small></p>`).join("")}</div><p class="err2" id="svE" role="alert"></p><div class="sb"><button data-s="close">Cancel</button><button class="red" data-s="svsave">Save</button></div>`)}
+const bare=x=>({name:x.name,kcal:x.kcal,p:x.p,...optionalMacros(x),...(loggedPortion(x)?{portion:loggedPortion(x)}:{})});
+const mealTitle=(items,fallback)=>{const n=items.map(x=>foodTitle(x).split(",")[0]);return (n.length<3?n.join(" and "):fallback).slice(0,40)};
+function savedSheet(id,k=1){
+ const x=saved().find(y=>y.id===id);if(!x)return mealSheet(mlType);SVW={id,k};const now=x.items.map(i=>foodTimes(i,k)),t=sumOf(now);
+ sheet(`<button type="button" class="fdBack" data-s="fdback">${ic("back")}All foods</button><h3 class="fdH">${esc(x.n)}</h3>${dayNote()}<p class="lbl">How much of it?</p><div class="vars" role="group" aria-label="How much of it">${[[.5,"Half"],[1,"All of it"],[1.5,"1½ times"],[2,"Double"]].map(([v,n])=>`<button type="button" class="chip${v===k?" on":""}" data-s="svk" data-v="${v}" aria-pressed="${v===k}">${n}</button>`).join("")}</div>
+ <div class="fdN"><div class="big"><div><small>Calories</small><b>${kfmt(t.kcal)} kcal</b></div><div><small>Protein</small><b>${t.p} g</b></div></div></div>
+ <div class="svI">${now.map((i,j)=>`<div class="ml-it"><span>${esc(foodTitle(i))}<small>${foodCaption(i)}</small></span>${now.length>1?`<button class="ml-del" data-s="svx" data-i="${j}" aria-label="Take ${esc(i.name)} out of this meal">${ic("x")}</button>`:""}</div>`).join("")}</div>${mealPick()}
+ <label class="fl"><span>Name</span><input class="inp" id="svN" maxlength="40" autocomplete="off" value="${esc(x.n)}"></label><div class="sb"><button data-s="svdel" class="danger">Delete</button><button class="red" id="fdGo" data-s="svadd">${esc(addLabel())}</button></div>`);
+}
+/* ===== A meal typed in plain words. FOOD.parse reads it, and every line can be changed before anything is added. ===== */
+let TY=null;
+const portionWords=(f,v,g)=>{const L=(f.v[v].p||f.p||[]),u=f.u||"g",w=progressNum(g)+" "+u,same=L.find(x=>x[1]===g);if(same)return same[0]+" ("+w+")";const k=L[0]?g/L[0][1]:0;return k>=.5&&k<=20&&Math.abs(k*2-Math.round(k*2))<1e-6?fq(k)+" × "+L[0][0]+" ("+w+")":w};
+const listEntry=(f,v,g)=>{const {kcal,p,...rest}=FOOD.amount(f.v[v].per,g);return {name:[f.n,ways(f)>1&&f.v[v].l?f.v[v].l.toLowerCase():""].filter(Boolean).join(", "),portion:portionWords(f,v,g),kcal,p,...rest,g,per:f.v[v].per,...(f.u==="ml"?{u:"ml"}:{}),...(f.v[v].id?{src:f.v[v].id}:{})}};
+// The next closest foods to what was typed, for when the first one is wrong.
+const others=(said,i)=>FOOD.search(FIX,said).filter(o=>o.i!==i).slice(0,5);
+function typeSheet(text=""){
+ TY={rows:[],missed:[],text};
+ sheet(`<button type="button" class="fdBack" data-s="fdback">${ic("back")}All foods</button><h3 class="fdH">Type a whole meal</h3>${dayNote()}<label class="fl"><span>What did you have?</span><textarea class="inp tyT" id="tyT" maxlength="300" rows="3" autocapitalize="sentences" placeholder="Two eggs on toast and a flat white">${esc(text)}</textarea></label><p class="cap">You can say it instead: tap the microphone on your keyboard.</p>
+ <div class="sb"><button class="red" data-s="tygo">Find the foods</button></div><div id="tyR" aria-live="polite"></div>`);
+}
+function tyRead(){
+ const text=$("#tyT").value.trim();if(!text){$("#tyR").innerHTML='<p class="err2">Type what you had first.</p>';$("#tyT").focus();return}
+ if(!FOODS){$("#tyR").innerHTML='<p class="ml-empty">Getting the food list ready…</p>';loadFoods().then(()=>{if(!$("#tyR"))return;if(FOODS)tyRead();else $("#tyR").innerHTML='<p class="err2">The food list couldn’t load. Check your signal and try again.</p>'});return}
+ const r=FOOD.parse(FOODS.foods,FIX,text);TY={text,missed:r.missed,rows:r.items};if(r.meal)mlType=r.meal;tyDraw();$("#tyT").blur();$("#tyR").scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"});
+}
+function tyDraw(){
+ const R=TY.rows,E=R.map(r=>listEntry(FOODS.foods[r.i],r.v,r.g)),t=sumOf(E);
+ $("#tyR").innerHTML=(R.length?`<p class="lbl">Check each one</p>${R.map((r,k)=>{const f=FOODS.foods[r.i],m=E[k],more=others(r.said,r.i);return `<div class="tyC"><div class="tyH"><b>${esc(f.n)}</b><button class="ml-del" data-s="tyx" data-i="${k}" aria-label="Remove ${esc(f.n)}">${ic("x")}</button></div>${r.near?`<p class="tyW">Closest match for “${esc(r.said)}”. Check it’s right.</p>`:""}
+  ${ways(f)>1||more.length?`<select class="inp" data-ty="${k}" aria-label="Which ${esc(f.n)}">${f.v.map((v,i)=>`<option value="${r.i}.${i}"${i===r.v?" selected":""}>${esc(v.l||f.n)}</option>`).join("")}${more.length?`<optgroup label="Something else">${more.map(o=>`<option value="${o.i}.${o.v}">${esc(listEntry(FOODS.foods[o.i],o.v,100).name)}</option>`).join("")}</optgroup>`:""}</select>`:""}
+  <div class="fdAmt"><div class="fdStep"><button type="button" data-s="tyq" data-i="${k}" data-d="-1" aria-label="Less ${esc(f.n)}">${ic("minus")}</button><b>${kfmt(m.kcal)}<small>kcal</small></b><button type="button" data-s="tyq" data-i="${k}" data-d="1" aria-label="More ${esc(f.n)}">${ic("plus")}</button></div><label class="fdG"><input class="inp" data-tyg="${k}" inputmode="decimal" maxlength="6" autocomplete="off" value="${r.g}" aria-label="${esc(f.n)}, amount in ${f.u==="ml"?"millilitres":"grams"}"><span>${f.u||"g"}</span></label></div><p class="cap tyP">${esc(m.portion)} · ${m.p} g protein</p></div>`}).join("")}`:"")+
+ (TY.missed.length?`<p class="note tyM">Not in the food list: ${esc(TY.missed.join(", "))}. Add ${TY.missed.length>1?"them":"it"} from the pack with a barcode or by hand.</p>`:"")+
+ (R.length?`${mealPick()}<div class="sb"><button data-s="tysave">Save as a meal</button><button class="red" id="fdGo" data-s="tyadd">${esc(addLabel())}</button></div><p class="cap" id="tySum">${R.length===1?"1 food":R.length+" foods"}, ${kfmt(t.kcal)} kcal and ${t.p} g protein. Portions are typical, so change them to match yours.</p>`:TY.missed.length?"":'<p class="ml-empty">I couldn’t find any food in that. Try “chicken, rice and peas”.</p>');
+}
+const tyEntries=()=>TY.rows.map(r=>listEntry(FOODS.foods[r.i],r.v,r.g));
+function savedClick(a,b){
+ const x=()=>saved().find(y=>y.id===(b.dataset.id||SVW?.id)),done=(ids,n)=>{if(!ids)return true;toast(`${n} added to ${mealName(mlType)}`);if(view==="meals")renderMeals();return true};
+ if(a==="svall"){svAll=true;drawSaved($("#mfS").value.trim());return true}
+ if(a==="sv"){savedSheet(b.dataset.id);return true}
+ if(a==="svk"){const n=$("#svN").value;savedSheet(SVW.id,+b.dataset.v);$("#svN").value=n;return true}
+ if(a==="sva"){const m=x();if(!m)return true;const ids=useSaved(m);if(!ids)return true;const row=b.closest(".fdr");row.classList.remove("added");void row.offsetWidth;row.classList.add("added");return done(ids,m.n)}
+ if(a==="svadd"){let m=x();if(!m)return true;const n=$("#svN").value.trim();if(n)m={...m,n};const ids=useSaved(m,SVW.k);if(!ids)return true;closeSheet();return done(ids,m.n)}
+ if(a==="svx"){const m=x();if(!m)return true;writeSaved(saved().map(y=>y.id===m.id?{...y,items:y.items.filter((_,j)=>j!==+b.dataset.i)}:y));savedSheet(m.id,SVW.k);return true}
+ if(a==="svdel"){if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Tap again to delete";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="Delete"}},3000);return true}writeSaved(saved().filter(y=>y.id!==SVW.id));toast("Deleted. Food already in your log stays.");mealSheet(mlType);return true}
+ if(a==="svsave"){const n=$("#svN").value.trim();if(!n){$("#svE").textContent="Give it a name.";$("#svN").focus();return true}if(!writeSaved([newSaved(n,SVW.items),...saved()]))return true;closeSheet();toast(`${n} saved. Find it under Add food.`);if(view==="meals")renderMeals();return true}
+ if(a==="ty"){typeSheet();$("#tyT").focus();return true}
+ if(a==="tygo"){tyRead();return true}
+ if(a==="tyx"){TY.rows.splice(+b.dataset.i,1);tyDraw();return true}
+ if(a==="tyq"){const r=TY.rows[+b.dataset.i],f=FOODS.foods[r.i],L=(f.v[r.v].p||f.p||[]),u=L[0]?L[0][1]/2:50,step=Math.abs(r.g/u-Math.round(r.g/u))<1e-6?u:10;r.g=Math.min(5000,Math.max(Math.min(step,r.g),Math.round((r.g+step*+b.dataset.d)*10)/10));tyDraw();$(`#tyR [data-s="tyq"][data-i="${b.dataset.i}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true});return true}
+ if(a==="tyadd"){const L=tyEntries(),ids=addMeals(L,mlType);if(!ids)return true;closeSheet();return done(ids,L.length===1?L[0].name:L.length+" foods")}
+ if(a==="tysave"){const L=tyEntries();saveMealSheet(L,mealTitle(L,mealName(mlType)));return true}
  return false;
+}
+$("#sheet").addEventListener("change",ev=>{const t=ev.target;
+ if(t.dataset.ty!==undefined){const r=TY.rows[+t.dataset.ty],[i,v]=t.value.split(".").map(Number),f=FOODS.foods[i];if(i!==r.i){r.i=i;r.near=false;r.g=(f.v[v].p||f.p||[["",100]])[0][1]}r.v=v;tyDraw();$(`#tyR [data-ty="${t.dataset.ty}"]`)?.focus({preventScroll:true})}
+ else if(t.dataset.tyg!==undefined){const v=t.value.trim().replace(",","."),r=TY.rows[+t.dataset.tyg];if(/^\d+(\.\d*)?$/.test(v)&&+v>0&&+v<=5000)r.g=Math.round(+v*10)/10;else toast("Enter an amount up to 5,000.");tyDraw()}});
+/* ===== Weekly check-in: weekCheck does the sums. What was decided is kept under pk("gl-checkin") as [{d,from,to}], newest first. ===== */
+const cleanChecks=v=>(Array.isArray(v)?v:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.from>=1000&&x.from<=6000&&x.to>=1000&&x.to<=6000).map(x=>({d:x.d,from:+x.from,to:+x.to})).sort((a,b)=>a.d<b.d?1:-1).slice(0,60);
+const checks=()=>cleanChecks(ls.get(pk("gl-checkin"),[]));
+const dayNo=d=>Math.round(Date.parse(d+"T12:00:00Z")/864e5),noDay=n=>new Date(n*864e5+432e5).toISOString().slice(0,10);
+function checkNow(){
+ const c=checks()[0],t=today(),days=Array.from({length:28},(_,i)=>dayBack(t,i+1)).map(d=>({n:dayNo(d),kcal:mealsDay(d).reduce((a,x)=>a+(+x.kcal||0),0),extra:CV.extra(d)}));
+ return weekCheck({now:dayNo(t),days,T:BODY.trend(weights()),info:ME()?.info||{},kt:+ST.kt||0,last:c&&c.d<=t?{...c,n:dayNo(c.d)}:null});
+}
+// What it found, in words. The coach says the same thing.
+function checkWords(c){
+ if(c.state==="wait"){const n=c.need,L=[n.food?`${n.food} more full ${n.food===1?"day":"days"} of food`:"",n.weigh?`${n.weigh} more ${n.weigh===1?"weigh-in":"weigh-ins"}`:n.fresh?"a weigh-in from this week":""].filter(Boolean);return `${L.length?"I need "+L.join(" and "):"I need food and weigh-ins that cover the same ten days or more"} before I can tell if your target is right.`}
+ if(c.state==="done")return `${c.last.from===c.last.to?`You kept your target at ${kfmt(c.last.to)} kcal`:`You moved your target from ${kfmt(c.last.from)} to ${kfmt(c.last.to)} kcal`} on ${dayName(c.last.d).replace(/^(Today|Yesterday)$/,x=>x.toLowerCase())}. The next check-in is ${dayName(noDay(c.next))}.`.replace("on today","today").replace("on yesterday","yesterday");
+ const r=rateText(c.rate),went=r==="Holding steady"?"your weight held steady":`your weight went ${r.charAt(0).toLowerCase()+r.slice(1)}`,seen=`You logged about ${kfmt(c.avg)} kcal a day and ${went}. `;
+ if(c.state==="odd")return seen+"Those two don’t fit together, so I’d leave your target alone. Some food may be missing from the log. Drinks, oil and weekends are the usual ones.";
+ const used=`That means you use about ${kfmt(c.used)} a day. `;
+ if(c.miss==="over")return seen+used+`Your target looks fine. You’ve been about ${kfmt(c.over)} over it on an average day, so getting closer to it comes first.`;
+ if(c.miss==="under")return seen+used+`Your target looks fine. You’ve been about ${kfmt(-c.over)} under it on an average day, so try to eat up to it first.`;
+ if(c.state==="keep")return seen+used+(c.low?`${kfmt(c.kt)} is as low as I suggest, so stay there and give it time.`:`Your target of ${kfmt(c.kt)} still fits.`);
+ return seen+used+(c.fast?"That’s quicker than is good for keeping muscle, so eat a little more. ":"")+`A target of ${kfmt(c.to)} would suit you better than ${kfmt(c.kt)}.${c.low?" That’s as low as I suggest.":""}`;
+}
+function checkCard(){
+ const c=checkNow();if(!c)return "";const undo=c.state==="done"&&c.last.d===today()&&c.last.from!==c.last.to&&+ST.kt===c.last.to;
+ return `<section class="card wtCard ckCard"><header><h3>Weekly check-in</h3></header><p>${esc(checkWords(c))}</p>${c.state==="move"?`<div class="sb"><button type="button" data-ml="ckno">Keep ${kfmt(c.kt)}</button><button type="button" class="red" data-ml="ckyes" data-v="${c.to}">Use ${kfmt(c.to)}</button></div>`:c.state==="keep"||c.state==="odd"?`<div class="sb"><button type="button" data-ml="ckno">OK, keep ${kfmt(c.kt)}</button></div>`:undo?`<div class="sb"><button type="button" data-ml="ckundo">Undo</button></div>`:""}${["move","keep","odd"].includes(c.state)?`<details class="mfCustom"><summary>How this is worked out</summary><ul class="enW"><li><span>Average food, from ${c.full} full days</span><b>${kfmt(c.avg)}</b></li><li><span>Weight trend over ${c.span} days</span><b>${esc(rateText(c.rate))}</b></li><li><span>What you use in a day</span><b>${kfmt(c.used)}</b></li>${c.extra?`<li><span>Cardio calories added to your target on top</span><b>${kfmt(c.extra)}</b></li>`:""}</ul><p class="cap">A kilo of body weight is counted as about 7,700 kcal. It’s an estimate, so the target moves by 150 at most each week. If you’re pregnant, have a health condition or food is hard for you right now, ask your GP before changing what you eat.</p></details>`:""}</section>`;
+}
+// Take the new target, or keep the old one. Either way the next check-in is a week off. Returns a way back.
+function checkDone(to){
+ const from=+ST.kt,was=checks();if(!ls.set(pk("gl-checkin"),cleanChecks([{d:today(),from,to},...was.filter(x=>x.d!==today())]))){toast("Storage full. That couldn’t be saved.");return null}
+ ST.kt=to;saveState();return ()=>{if(+ST.kt!==to)return false;ST.kt=from;saveState();ls.set(pk("gl-checkin"),was);return true};
+}
+function checkClick(a,b){
+ if(a==="ckundo"){const L=checks();ST.kt=L[0].from;saveState();ls.set(pk("gl-checkin"),L.slice(1));toast("Target back to "+kfmt(ST.kt)+" kcal")}
+ else{const to=a==="ckyes"?+b.dataset.v:+ST.kt;if(!checkDone(to))return;toast(a==="ckyes"?`Target set to ${kfmt(to)} kcal`:"Target kept. Next check-in in a week")}
+ renderMeals();
 }
 /* ===== Body weight. Kept in kg, newest first, one a day, under pk("gl-weight") as [{d,kg}]. ===== */
 const BODY=(()=>{
@@ -8241,7 +8431,7 @@ function energyHelp(id,put){
 function ktSheet(){ktSheet0();energyHelp("ktIn")}
 function ktSheet0(){sheet(`<h3>Daily calorie target</h3><p class="mut">Leave it blank to just count calories.</p><div class="sb"><input id="ktIn" class="inp" inputmode="numeric" maxlength="4" value="${ST.kt||""}" placeholder="e.g. 2800" aria-label="Calories a day"><button class="red" data-s="kt">Save</button></div><div class="sb"><button data-s="close">Cancel</button></div>`)}
 function filterFoods(){
- const box=$("#mfL");if(!box)return;const q=$("#mfS").value.trim(),R=$("#mfR"),no=$("#mfNo"),cats=$("#mfCats");
+ const box=$("#mfL");if(!box)return;const q=$("#mfS").value.trim();drawSaved(q);const R=$("#mfR"),no=$("#mfNo"),cats=$("#mfCats");
  if(!FOODS){no.textContent=foodsAsked?"Getting the food list ready…":"The food list couldn’t load. Check your signal and open this again, or enter the food by hand.";no.classList.remove("hide");return}
  if(!cats.firstChild){$("#mfS").placeholder=`Search ${kfmt(FOODS.foods.length)} foods`;cats.innerHTML=["All",...FOODS.cats].map((n,i)=>`<button class="chip" data-s="mfc" data-c="${i-1}">${esc(n)}</button>`).join("")}
  cats.querySelectorAll(".chip").forEach(x=>{const on=+x.dataset.c===mlCat;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});
@@ -8279,7 +8469,7 @@ function mealSheetClick(a,b){
   if(!n)n="Quick add";
   // With a weight, the amount can be changed later like any other food.
   if(grams){const k=100/+grams,per=[kv,pv,extra.carb??null,extra.fat??null,extra.fib??null,extra.sug??null,extra.salt??null].map(v=>v===null?null:Math.round(v*k*100)/100);if(FOOD.per(per)){extra.g=+grams;extra.per=per}}
-  if(addMeal({meal:mlType,name:n,kcal:kv,p:pv,...extra}).lost)return true;["mfN","mfK","mfP","mfC","mfF","mfB","mfU","mfA","mfGrams"].forEach(i=>{$("#"+i).value=""});mealMsg(`Added ${n} to ${mealName(mlType)}.`,true);toast(`${n} added to ${mealName(mlType)}`);if(view==="meals")renderMeals();return true}
+  if(addMeal({meal:mlType,name:n,kcal:kv,p:pv,...extra}).lost)return true;if($("#mfSave").checked&&writeSaved([newSaved(n,[{name:n,kcal:kv,p:pv,...extra}]),...saved()])){$("#mfSave").checked=false;drawSaved($("#mfS").value.trim())}["mfN","mfK","mfP","mfC","mfF","mfB","mfU","mfA","mfGrams"].forEach(i=>{$("#"+i).value=""});mealMsg(`Added ${n} to ${mealName(mlType)}.`,true);toast(`${n} added to ${mealName(mlType)}`);if(view==="meals")renderMeals();return true}
  if(a==="mfc"){mlCat=+b.dataset.c;document.querySelectorAll('#sheetIn [data-s="mfc"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});filterFoods();return true}
  if(a==="mfq"){let m;
   const r=mlRec[+b.dataset.i];if(!r)return true;m={name:r.name,kcal:r.kcal,p:r.p,...optionalMacros(r)};
@@ -8307,6 +8497,8 @@ $("#v-meals").addEventListener("click",ev=>{const b=ev.target.closest("[data-ml]
  else if(a==="day"){setLogDay(b.dataset.d);renderMeals();$("#v-meals").scrollTop=0}
  else if(a==="edit")editFood(b.dataset.id);
  else if(a==="weigh")weighSheet();
+ else if(a==="keep"){const L=mealsDay(logDay()).filter(x=>x.meal===b.dataset.m).map(bare);if(L.length)saveMealSheet(L,mealTitle(L,mealName(b.dataset.m)))}
+ else if(a==="ckyes"||a==="ckno"||a==="ckundo")checkClick(a,b);
  else if(a==="goals")waterSheet(true);
  else if(a==="waterCustom")waterSheet(false);
  else if(a==="water"||a==="undoWater")changeDrink(+b.dataset.amount||0);
@@ -8328,7 +8520,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=84,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=85,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9316,6 +9508,29 @@ function energyPlan({sex,age,ht,wt,days,goal}={}){
  /* a lot of extra body weight doesn't need extra protein, so the sum stops at a BMI of 27 */
  return {bmr:Math.round(bmr),maintain:Math.round(maintain),target:t,protein:Math.round(Math.min(w,27*m2)*(goal==="fat"?1.8:1.6)/5)*5,low:t>r50(want)};
 }
+/* The weekly check-in: what someone really uses in a day, from what they logged and where their weight went, and what that makes of the target.
+   A kilo of body weight is taken as 7,700 kcal. days: [{n, kcal, extra}] with n a day number, today left out. T is BODY.trend's line. now is today's number.
+   It holds back unless there is enough to go on, moves the target by at most 150 kcal a time, and keeps to energyPlan's lowest figure.
+   null: no target set, or no safe sum for this person. Otherwise state is "done", "wait", "odd", "keep" or "move". */
+function weekCheck({now,days,T,info,kt,last=null}={}){
+ const z=(T||[]).at(-1),e=kt?energyPlan({...info,wt:z?z.t:info?.wt}):null;if(!e)return null;
+ if(last&&now-last.n>=0&&now-last.n<7)return {state:"done",kt,last,next:last.n+7};
+ // A day with hardly anything in it was only half logged, so it would pull the average down.
+ const all=(days||[]).filter(x=>x.n<now&&x.n>=now-28&&x.kcal>=e.bmr*.6),start=all.length?Math.min(...all.map(x=>x.n)):now,P=(T||[]).filter(x=>x.n>=start-3),a=P[0],span=P.length?z.n-a.n:0;
+ // Food has to cover the same days as the weigh-ins.
+ const F=all.filter(x=>P.length&&x.n>=a.n&&x.n<=z.n),need={weigh:Math.max(0,4-P.length),food:Math.max(0,10-all.length),fresh:!!z&&now-z.n>7,span:Math.max(0,10-span)};
+ if(need.weigh||need.food||need.fresh||need.span||F.length<Math.max(8,span*.7))return {state:"wait",kt,need,have:{weigh:P.length,food:all.length}};
+ const mean=k=>F.reduce((t,x)=>t+(x[k]||0),0)/F.length,avg=mean("kcal"),extra=mean("extra"),rate=(z.t-a.t)/span*7,used=avg-rate*1100,r50=n=>Math.round(n/50)*50;
+ const out={kt,avg:Math.round(avg),extra:Math.round(extra),rate,used:Math.round(used),full:F.length,span,low:false};
+ if(used<e.maintain*.75||used>e.maintain*1.35)return {...out,state:"odd"};
+ const ht=+info.ht,light=z.t/(ht*ht/1e4)<20,goal=info.goal,floor=Math.max(1500,Math.ceil(e.bmr/50)*50),aim=goal==="fat"&&!light?used-Math.min(600,used*.2):goal==="muscle"||goal==="fat"&&light&&rate<-.1?used+(goal==="muscle"?250:0):used;
+ let want=aim-extra;const over=avg-(kt+extra),fast=rate<-.01*z.t;if(fast)want=Math.max(want,kt+100);
+ let to=Math.max(floor,r50(kt+Math.max(-150,Math.min(150,want-kt))));
+ // Missing the target is a different problem from having the wrong one.
+ const miss=over>150&&to<kt?"over":over<-150&&to>kt&&!fast&&kt>=floor?"under":"";
+ if(miss||Math.abs(want-kt)<75&&kt>=floor)to=kt;
+ return {...out,over:Math.round(over),fast,miss,low:to===floor&&want<floor,to,aim:Math.round(aim),state:to===kt?"keep":"move"};
+}
 const coachLog=(()=>{
 const DAY=864e5,n0=n=>Math.round(+n||0).toLocaleString("en-GB"),pl=(n,s)=>n+" "+s+(n===1?"":"s"),list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1),low=s=>s.charAt(0).toLowerCase()+s.slice(1);
 const R=(text,...btns)=>({text,action:"",data:null,btns});
@@ -9393,13 +9608,16 @@ function notLosing(c){
  out.push("Weight also jumps by a kilo or two from water, salt and hard training. Judge it on a weekly average over three or four weeks. If nothing changes after a month of careful logging, talk to your GP.");
  return R(out.join("\n\n"),...(!k&&e?[{a:"ask",label:"Work out my calories",data:"How many calories should I eat to lose fat?"}]:[]))}
 function protein(q,c){
+ if(/\byesterday\b/.test(q)){const y=c.protein(c.day(1))||0,t=c.ST.pt||155;return R(y?`You had ${y} g yesterday, ${y>=t?`which met your ${t} g target`:`${t-y} g short of your ${t} g target`}.`:"There's no protein in your log for yesterday. If you forgot, open yesterday in Meals and add it.",...(y?[]:[{a:"plan0",label:"Open Meals",data:null}]))}
  const t=c.ST.pt||155,g=c.protein(c.day(0))||0,left=t-g,wk=Array.from({length:7},(_,i)=>c.protein(c.day(i+1))).filter(x=>x>0);
  if(/week|enough|lately|recently/.test(q)){
   if(!wk.length)return R(`I can't tell yet, because there's no protein in your log for the last seven days. Your target is ${t} g a day. Log a few normal days and ask again.`);
   const a=Math.round(wk.reduce((x,y)=>x+y,0)/wk.length),hit=wk.filter(x=>x>=t*.95).length;
   return R(`${a>=t*.95?"Yes":a>=t*.8?"Nearly":"Not yet"}. You averaged ${a} g a day against your ${t} g target, and hit it on ${hit} of the ${pl(wk.length,"day")} you logged this past week.${a<t*.95?` Another ${t-a} g a day would close it. That's roughly ${t-a<=25?"one protein shake, or a chicken breast split over two meals":"one more meal built around meat, fish, tofu or yoghurt"}.`:" Keep doing what you're doing."}${wk.length<4?"\n\nThat's only a few days, so log more for a fairer answer.":""}`)}
  return R(left>0?`You've had ${g} g so far today, so there are ${left} g to go to reach ${t} g.${left>60?" Spread it over the meals you have left, with about 30 to 40 g in each.":" One protein-rich meal or shake should do it."}`:`You've had ${g} g today, which is your ${t} g target done.`)}
-function calLeft(c){const l=c.meals(c.day(0)),k=l.reduce((a,m)=>a+(+m.kcal||0),0),t=c.ST.kt?c.ST.kt+(c.extra||0):0;return t?R(k<=t?`You've logged ${n0(k)} of ${n0(t)} kcal today, so you have ${n0(t-k)} left.`:`You've logged ${n0(k)} kcal today, ${n0(k-t)} over your ${n0(t)} target. One day doesn't undo anything. Eat normally tomorrow.`):R(`You've logged ${n0(k)} kcal today. You haven't set a daily target yet.`,{a:"ask",label:"Work out my calories",data:"How many calories should I eat?"})}
+function calLeft(c,q=""){
+ if(/\byesterday\b/.test(q)){const k=c.meals(c.day(1)).reduce((a,m)=>a+(+m.kcal||0),0),t=c.ST.kt;return R(k?`You logged ${n0(k)} kcal yesterday${t?Math.abs(k-t)<=50?`, right on your ${n0(t)} target`:`, ${n0(Math.abs(k-t))} ${k>t?"over":"under"} your ${n0(t)} target`:""}.`:"There's no food in your log for yesterday.",...(k?[]:[{a:"plan0",label:"Open Meals",data:null}]))}
+ const l=c.meals(c.day(0)),k=l.reduce((a,m)=>a+(+m.kcal||0),0),t=c.ST.kt?c.ST.kt+(c.extra||0):0;return t?R(k<=t?`You've logged ${n0(k)} of ${n0(t)} kcal today, so you have ${n0(t-k)} left.`:`You've logged ${n0(k)} kcal today, ${n0(k-t)} over your ${n0(t)} target. One day doesn't undo anything. Eat normally tomorrow.`):R(`You've logged ${n0(k)} kcal today. You haven't set a daily target yet.`,{a:"ask",label:"Work out my calories",data:"How many calories should I eat?"})}
 
 /* ---- training ---- */
 function lastWorkout(c){
@@ -9427,6 +9645,17 @@ function todayPlan(c){
  const s=c.S[0],d=c.P[nextIdx(c)],es=d.b.flat().map(e=>c.eid(e[0])),did=s&&ago(s.ts,c)==="today",first=es.slice(0,3).map(id=>{const e=c.getE(id),a=c.aim(e,c.lastFor(id));return `${e.n}: ${pl(c.nSets(e,c.ST.week),"set")} of ${e.lo} to ${e.hi}${a?`, last time ${setT(a.w,a.r,c)}`:""}`}),row=c.streak;
  if(did)return R(`You've already trained today: ${s.dayN||s.day}. Rest, eat well and go for a walk if you fancy it. ${d.n} is next.`);
  return R(`${row>=3?`You've trained ${row} days in a row, so a rest day would do you good. If you still want to train, `:""}${row>=3?d.n+" is next":d.n+" is next"}${s?`. You last trained ${ago(s.ts,c)}`:""}. It's ${pl(es.length,"lift")}, about ${c.mins(nextIdx(c),es.length)} minutes.\n${first.join("\n")}${es.length>3?`\nand ${es.length-3} more`:""}`,startBtn(c))}
+/* a day that isn't today. An approved training week has set days. Without one, sessions run in order, whenever the person trains. */
+const DAYN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],DAYQ=/\b(tomorrow|mon|tues?|wed|thur?s?|fri|sat|sun)(?:day|nesday|rsday|sday|urday)?\b/;
+function otherDay(q,c){
+ const w=DAYQ.exec(q)[1],tom=w==="tomorrow",now=(new Date(c.now).getDay()+6)%7,k=tom?(now+1)%7:DAYN.findIndex(d=>d.toLowerCase().startsWith(w.slice(0,3))),say=tom?"tomorrow":"on "+DAYN[k],i=nextIdx(c),d=c.P[i],s=c.S[0],did=s&&ago(s.ts,c)==="today";
+ if(!tom&&k===now)return todayPlan(c);
+ if(c.week&&k>now){const id=(c.week.find(x=>x[0]===k)||[])[1],p=c.P.find(x=>x.id===id);return R(p?`${p.n} is down for ${tom?"tomorrow":DAYN[k]} in your training week: ${list(p.b.flat().slice(0,3).map(e=>low(c.getE(c.eid(e[0])).n)))}${p.b.flat().length>3?" and more":""}.`:`${tom?"Tomorrow":DAYN[k]} is a rest day in your training week. A walk is plenty.`)}
+ if(!tom)return R(`Your sessions run in order, not on fixed days. ${d.n} is next, whenever you train. If you want set days, tell me which, such as “train Mon, Wed and Fri”.`);
+ const after=c.P[(i+1)%c.P.length];
+ if(c.D){const o=c.P.find(p=>p.id===c.D.day),n=c.P[(c.P.indexOf(o)+1)%c.P.length];return R(`Finish ${o?o.n:"today's workout"} first. After that ${n.n} is next, and a rest day in between is fine.`,startBtn(c))}
+ if(did)return R(`${d.n} is next. You trained today, ${c.streak>=2?"and you've gone "+c.streak+" days in a row, so rest tomorrow and do it the day after.":"so do it tomorrow if you feel fresh, or rest and do it the day after. Both work."}`);
+ return R(`That depends on today. If you do ${d.n} today, ${after.n} is next, tomorrow or after a rest day. If you rest today, ${d.n} is waiting for you tomorrow.`,startBtn(c))}
 function short(q,c){
  const m=+(/(\d+)\s*(m|mins?|minutes?)\b/.exec(q)||[])[1]||(/half an? hour/.test(q)?30:/an? hour|1 hour/.test(q)?60:0),i=nextIdx(c),d=c.P[i],n=d.b.flat().length;
  if(c.D)return R("Do the lifts at the top of the list first, because they matter most. Finish when your time is up and whatever you've logged still counts.",startBtn(c));
@@ -9448,13 +9677,57 @@ function food(q,c){
  if(ate&&water){const n=Math.round(+(water[1]||water[3])*(/^m/.test(water[2]||water[4])?1:1000));return n>=50&&n<=3000?R(`That's ${n0(n)} ml of water. Tap to put it in today's log.`,{a:"water",label:`Add ${n0(n)} ml`,data:n}):R("I can add between 50 ml and 3 litres of water at a time.")}
  if(/\bglass(es)? of water\b/.test(q)&&ate){const k=Math.min(8,+(/(\d+) glass/.exec(q)||[])[1]||1);return R(`I'll count a glass as 250 ml, so that's ${n0(k*250)} ml.`,{a:"water",label:`Add ${n0(k*250)} ml`,data:k*250})}
  if(/\bguinness\b/.test(q)){const k=Math.min(12,+(/(\d+) (?:pints?|guinness)/.exec(q)||[])[1]||1);return R(`A pint of Guinness Draught is about 210 kcal${k>1?`, so ${k} is about ${n0(210*k)} kcal`:""}. That's a little less than a typical lager.`,{a:"food",label:"Add to today",data:[{name:pl(k,"pint")+" of Guinness",kcal:210*k,p:0}]})}
+ const uk=c.uk&&(ate||/\b(in|of|has|have)\b/.test(q))?c.uk(ate?q:(/\b(?:calories|kcals?|protein|macros?|carbs|fat)\b.*?\b(?:in|of|has|have)\b (?:an? |the )?(.+)$/.exec(q)||[])[1]||""):null;
+ if(uk?.items.length&&(ate||!/\d\s*(g|grams?|kg)\b/.test(q))){const L=uk.items,k=L.reduce((a,x)=>a+x.kcal,0),g=L.reduce((a,x)=>a+x.p,0),brand=BRAND.exec(q);
+  return R(`${L.map(x=>`${x.name}, ${x.portion}: about ${n0(x.kcal)} kcal and ${x.p} g protein${x.near?" (my closest match)":""}`).join("\n")}${L.length>1?`\nTogether: about ${n0(k)} kcal and ${n0(g)} g protein`:""}.${uk.missed.length?`\n\nI don't have figures for ${list(uk.missed)}, so add that from the pack in Meals.`:""}${brand?`\n\nThat's a typical one, not ${brand[0].charAt(0).toUpperCase()+brand[0].slice(1)}'s own figure. Check their menu or the packet for the exact number.`:""}`,{a:"food",label:"Add to today",data:L.map(({near,...x})=>uk.meal?{...x,meal:uk.meal}:x)})}
  if(/\d\s*(g|grams?|kg)\b/.test(q))return null;
  const p=portions(q,c);if(!p.length)return ate&&/^(i |i've |ive |just )+(ate|had|eaten|have had)\b/.test(q)&&!/\b(sleep|day|time|session|pain|injur|bad|good|baby|surgery)\b/.test(q)?R("I don't have a figure for that one. In Meals, tap Add food to search, or enter the numbers from the packet yourself.",{a:"plan0",label:"Open Meals",data:null}):null;
  const k=p.reduce((a,x)=>a+x.f[2]*x.n,0),g=p.reduce((a,x)=>a+x.f[3]*x.n,0),brand=BRAND.exec(q);
  return R(`${p.map(x=>foodLine(x)).map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join("\n")}${p.length>1?`\nTogether: about ${n0(k)} kcal and ${Math.round(g)} g protein`:""}.${brand?`\n\nThat's a typical one, not ${brand[0].charAt(0).toUpperCase()+brand[0].slice(1)}'s own figure. Check their menu or the packet for the exact number.`:""}`,{a:"food",label:"Add to today",data:p.map(x=>({name:(x.say?x.say+" of ":x.n===1?"":(x.n===.5?"Half ":x.n+" × "))+x.f[0],kcal:Math.round(x.f[2]*x.n),p:Math.round(x.f[3]*x.n)}))})}
 
+/* ---- the conversation: a short follow-up is turned back into a whole question, using the one before it ----
+   Returns "" when the message stands on its own. The new question then goes through every safety check like any other. c.prev is {q,text}. */
+const TIMEW="today|tonight|tomorrow|yesterday|this week|last week|(?:mon|tues|wednes|thurs|fri|satur|sun)day",WHEN=new RegExp(`^(?:for |on )?(${TIMEW})$`),WHENS=new RegExp(`\\s*\\b(?:for |on )?(?:${TIMEW}|so far)\\b`,"g");
+const TRAINQ=/\b(train(ing)?|workout|session|gym)\b|\bwhat (should|do|can) i do\b/,LOGQ=/\b(calories|kcal)\b.*\b(had|eaten|logged?|left|have)\b/,NEEDQ=/\bhow many calories (should|do i need|to)\b|calorie target/,PROTQ=/\bprotein\b/,INQ=/\b(calories|kcal|protein|macros?|carbs|fat)\b.*\b(in|has)\b/;
+function follow(q,c){
+ const p=c.prev;if(!p||!p.q)return "";
+ const was=p.q.toLowerCase().replace(/[’']/g,"'").replace(/[?!. ]+$/,""),s0=q.toLowerCase().replace(/[’']/g,"'").replace(/[?!. ]+$/,"").trim(),and=/^(and|also|plus|then)\b/.test(s0),s=s0.replace(/^((and|but|so|ok|okay|right|then|also|plus)[ ,]+)+/,"");
+ // Anything about health is answered as it was written.
+ if(/chest|breath|faint|dizz|\bsick\b|\bill\b|pregnan|diabet|medic|doctor|\bgp\b|surgery|starv|purg|binge/.test(s))return "";
+ if(s.split(" ").length>9)return "";
+ if(/^How many days can you train/.test(p.text)&&!/\b(train|workout|gym)\b/.test(s)&&/^(just |only |about |maybe )?(\d|one|two|three|four|five|six|seven)\b|\b(mon|tue|wed|thu|fri|sat|sun)/.test(s))return "train "+s.replace(/^(just|only|about|maybe) /,"").replace(/^(\w+)$/,"$1 days");
+ if(/^Which meal\?/.test(p.text)&&/^(my |the )?(breakfast|lunch|dinner|snack)s?$/.test(s))return "swap my "+s.replace(/^(my|the) /,"");
+ const all=[...lifts(c),...(c.known||[]).map(n=>({id:"",base:"",n,plan:false,done:false}))],L=findLift(was,all),m=/^(?:what|how) about (?:my |the |an? )?(.+)$/.exec(s),x=m?m[1]:and||s.split(" ").length<4?s:"",when=(WHEN.exec(x)||[])[1],now=x&&findLift(x,all);
+ if(when){
+  const on=/day$/.test(when)&&!/^(to|yester)/.test(when)?"on "+when:when;
+  if(LOGQ.test(was))return /^(today|yesterday)$/.test(when)?"how many calories have i had "+when:"";
+  if(PROTQ.test(was)&&!INQ.test(was))return /week/.test(when)?"am i eating enough protein this week":/^(today|yesterday)$/.test(when)?"how much protein have i had "+when:"";
+  if(/\bfor (dinner|lunch|breakfast)\b|\bmacros\b/.test(was))return was.replace(WHENS,"")+" "+when;
+  if(TRAINQ.test(was))return when==="yesterday"?"what did i do yesterday":/week/.test(when)?"":"what should i train "+(when==="tonight"?"today":on);
+  return "";
+ }
+ const about=n=>/\b(pb|pr|pbs|personal best|best|record|max|1rm|heaviest)\b/.test(was)?"what's my pb on "+n:/\b(stronger|progress(ing)?|improv\w+|plateau\w*|stuck|trend|going up)\b/.test(was)?"am i getting stronger on "+n:/\b(heavy|weight|load|last time|how much)\b/.test(was)?"what weight should i use for "+n:/\b(swap|instead|replace|alternatives?|taken|busy)\b/.test(was)?"what can i do instead of "+n:/\bmuscles?\b/.test(was)?"what muscles does "+n+" work":/\b(how do i|form|technique|show me)\b/.test(was)?"how do i do "+n:"";
+ if(L&&now&&low(now.n)!==low(L.n)&&(m||x.split(" ").length<4))return about(low(now.n));
+ if(L&&!findLift(s,all)){
+  const n=low(L.n);
+  if(/\b(it|that|this)\b/.test(s)&&/\b(do|heavy|weight|lift|swap|replace|instead|hurts?|hurting|work|reps|sets|best|pb|stronger|increase|taken|busy|hate|like)\b/.test(s))return s.replace(/\binstead of (it|that|this)\b|\b(it|that|this)\b/,(t,a)=>a?"instead of "+n:n);
+  if(/^(how heavy|what weight|how much weight)\b/.test(s))return "what weight should i use for "+n;
+  if(/^(any |what )?(alternatives?|swaps?)( are there| is there)?$|^what (can|could) i do instead$|^(swap|replace)$/.test(s))return "what can i do instead of "+n;
+  if(/^what'?s my (pb|pr|best|record)$/.test(s))return "what's my pb on "+n;
+  if(/^(am i|have i) (getting |got )?(stronger|improv\w+)$/.test(s))return "am i getting stronger on "+n;
+  if(/^(show me( how)?|how|what (does it|muscles?).*)$/.test(s))return /muscle|work/.test(s)?"what muscles does "+n+" work":"how do i do "+n;
+ }
+ if(!x)return "";
+ if((NEEDQ.test(was)||/\bprotein (do i need|should i)\b/.test(was))&&/^((the |my )?protein)$/.test(x))return "how much protein do i need";
+ if((NEEDQ.test(was)||PROTQ.test(was)&&!INQ.test(was))&&/^((the |my )?(calories|kcal))$/.test(x))return NEEDQ.test(was)||/need|should/.test(was)?"how many calories should i eat":"how many calories have i had today";
+ if(LOGQ.test(was)&&/^(the |my )?protein$/.test(x))return "how much protein have i had "+(/yesterday/.test(was)?"yesterday":"today");
+ if(NEEDQ.test(was)&&/\b(lose|fat|cut|bulk|gain|muscle|build|maintain|maintenance)\b/.test(x))return "how many calories should i eat to "+(/lose|fat|cut/.test(x)?"lose fat":/maint/.test(x)?"maintain":"build muscle");
+ {const a=/\b(run|ride|walk|swim|hike|row)\b/.exec(x);if(a&&/\b(run|ran|ride|walk|swim|hike|row|workout|session)\b/.test(was)&&/\b(last|how did|how was|how far)\b/.test(was)&&(m||/last/.test(x)))return "how was my last "+a[1]}
+ if((m||and)&&!/pain|hurt/.test(x)){if(ATE.test(was))return "i had "+x;if(INQ.test(was))return "how many calories in "+x}
+ return ""}
+
 /* ---- the order matters: safety first, then what names a lift, then the rest ---- */
-return function(q,c){
+function answer(q,c){
  q=q.replace(/[?!. ]+$/,"");
  const age=+(/\b(?:i'?m|i am|aged?)\s+(1[0-7])\b(?!\s*(?:kg|kilos?|st|stone|%|min|minutes?|weeks?|months?|reps?|sets?|days?|percent))/.exec(q)||/\b(1[0-7])\s*(?:years? old|yo)\b/.exec(q)||[])[1],minor=age||(+c.info.age>0&&+c.info.age<18);
  if(age)return R(MINOR);
@@ -9466,13 +9739,15 @@ return function(q,c){
  if(/\b(have|got|had) (a |the )?(\w+ )?(cold|flu|fever|temperature|covid|virus|bug|chest infection)\b|\bi'?m (ill|sick|poorly|unwell)\b(?! of)|\bfeel(ing)? (ill|sick|poorly|unwell)\b/.test(q))return R(`If it's only a runny nose or sore throat, a light session is fine if you feel up to it. If you have a fever, aches all over, a chesty cough or an upset stomach, rest until it has gone. ${c.P[nextIdx(c)].n} will still be next.\n\nCome back about 10% lighter for the first session.`);
  const sore=JOINT.some(x=>x[0].test(q))&&/\b(sore|aches?|aching|achy|niggl\w*|tweak\w*|stiff)\b/.test(q);
  if(/\bpain|injur|hurts?\b|sprain|sharp ache/.test(q)||sore)return pain(q,c);
- const all=lifts(c),l=findLift(q,all),planned=l&&l.base?l:null;
+ const all=lifts(c),l=findLift(q,all),hits=x=>toks(x.n).filter(w=>toks(q).includes(w)).length,other=findLift(q,(c.known||[]).map(n=>({id:"",n}))),planned=l&&l.base?l:null;
  if(planned&&/\b(taken|busy|in use|occupied|broken|out of order|queue|hate|don't like|dont like|dislike|can'?t do|instead of|alternatives?|swap|replace|change|substitute)\b/.test(q)&&!/meal|food|chicken breast/.test(q)){
   const now=all.find(x=>x.id===c.eid(planned.base))||planned,b=swapBtns(c,planned);
   if(!planned.plan&&/hate|like/.test(q))return R(`That isn't in your plan, so there's nothing to change. Your plan uses ${low(now.n)} instead.`);
   if(b.length)return R(`${/hate|like/.test(q)?"Fair enough. ":""}${planned.plan?"":`Your plan uses ${low(now.n)} here, so you can do that. `}These train the same muscles as ${low(now.n)}, with the same sets and reps:\n${swapsFor(c,planned).slice(0,3).map(x=>{const a=c.lastFor(x.id),t=a&&top(a);return "• "+x.n+(t?`, last time ${setT(t.w,t.r,c)}`:", not logged yet, so start light")}).join("\n")}\n\nIt stays swapped until you change it back.`,...b)}
  if(/\bmuscles?\b.*\b(work|use|train|target|hit)|\bgood for\b/.test(q)&&l){const m=MUSCLE.find(x=>x[0].test(l.n));if(m)return R(`${l.n} mainly works your ${m[1]}.`)}
  {const m=!l&&/\b(best|good|which|what|give me|some)\b.*\b(exercises?|lifts|moves|workout)\b|\b(grow|build|train|work) (my )?/.test(q)&&PART.find(x=>x[0].test(q));if(m){const mine=[...new Set(c.P.flatMap(d=>d.b.flat().map(e=>c.getE(c.eid(e[0])).n)))].filter(n=>m[3].test(n)&&!(m[4]&&m[4].test(n)));return R(`Good choices for ${m[1]}: ${m[2]}. Aim for about 10 hard sets a week, split over two days, in the 6 to 15 rep range.${mine.length?`\n\nYour plan already has ${list(mine.map(low))}.`:""}`)}}
+ // A lift by its full name that isn't in the plan or the log, such as a front squat, is not the nearest one that is.
+ if(l&&other&&hits(other)>hits(l)&&/\b(pb|pr|pbs|best|record|max|1rm|heaviest|stronger|progress(ing)?|improv\w+|trend|plateau\w*|heavy|weight|load)\b/.test(q)&&!/\bgood\b/.test(q))return R(`You haven't logged ${low(other.n)} yet, so there's nothing to go on.${/heavy|weight|load/.test(q)?" Start light. Pick a weight you could lift about 3 more times than the 8 to 12 reps you're aiming for, then adjust after the first set.":" Log it once and I'll track it from there."}`);
  if(l&&/\b(pb|pr|pbs|personal best|best|record|max|1rm|one rep max|heaviest|1 rep max)\b/.test(q))return pb(c,l);
  if(l&&/\bgood\b.*\d|\d+\s*(kg|kilos?).*\bgood\b/.test(q)){const r=goodLift(q,c,l);if(r)return r}
  if(l&&/\b(stronger|progress(ing)?|improv\w+|going up|plateau\w*|stuck|trend|doing on|how('s| is) my)\b/.test(q))return progress(c,l);
@@ -9480,9 +9755,12 @@ return function(q,c){
  if(/\b(am i|are my|how am i|have i)\b.*\b(stronger|progress(ing)?|improv\w*|lifts|getting better|doing)\b|^how am i doing/.test(q)&&!/protein|calori|eating|losing/.test(q))return overall(c);
  if(/\b(how did|how was|how'd|how far|how long|how fast|show|my)\b.*\b(last|did i|have i|my|this week'?s?)\b.*\b(run|ran|rides?|walk(ed)?|swim|swam|cycled?|hike|cardio)\b|\bmy last (run|ride|walk|swim|hike|cardio)\b/.test(q)&&!/eat|should|after|before|log|delete/.test(q))return cardio(q.replace(/\bran\b/,"run").replace(/\bswam\b/,"swim"),c);
  if(/\b(how did|how was|how'd|how's|review|summar\w+)\b.*\b(last|today|yesterday|recent|latest|my)\b.*\b(workout|session|training)\b|\b(my|the) last (workout|session)$|^(last|show my last) (workout|session)|what did i do (last time|yesterday)/.test(q)&&!/delete|remove/.test(q))return lastWorkout(c);
+ if(/\b(weekly|calorie|do my|my|a) check ?in\b|^check ?in$|\bshould i (be )?eat(ing)? (more|less)\b|\b(change|adjust|update|review|raise|lower|increase|cut) my (daily )?(calories?|kcal)( target| goal)?\b|\b(is|are) my (calories?|kcal)( target| goal)? (still )?(right|ok(ay)?|correct|working|too (low|high))\b/.test(q)&&!/\d{4}|\bmeals?\b/.test(q)){
+  const k=c.check?.();if(!k)return c.ST.kt?R("I can't check your calorie target without your age, height and weight. Add them under your profile button, then Redo my questions."):R("Set a calorie target first. After about ten days of food and weigh-ins I can tell you if it's right.",{a:"ask",label:"Work out my calories",data:"How many calories should I eat?"});
+  return R(k.words,...(k.state==="move"?[{a:"goal",label:`Use ${n0(k.to)} kcal`,data:{kt:k.to,check:true}}]:k.state==="wait"?[{a:"plan0",label:"Open Meals",data:null}]:[]))}
  if(/\bnot\b.*\b(losing|lost|lose)\b|\b(weight|fat)\b.*\b(not|isn't|won't|stopped|stuck)\b.*\b(moving|shift|budg|going|drop|com|los)|\bcan'?t (seem to )?lose\b|\bstopped losing\b/.test(q))return notLosing(c);
  if(/\b(enough|much) protein\b.*\b(week|lately|recently|today|so far|eating|getting|left|had|having)\b|\bprotein (left|so far|this week)\b|\bhow much protein (have|did) i\b/.test(q))return protein(q,c);
- if(/\b(calories|kcal) (do i have |have i got |are )?(left|remaining)\b|\bhow many calories (have|did) i (had|eat|eaten|have|log)/.test(q))return calLeft(c);
+ if(/\b(calories|kcal) (do i have |have i got |are )?(left|remaining)\b|\bhow many calories (have|did) i (had|eat|eaten|have|log)/.test(q))return calLeft(c,q);
  if(/\bhow many calories (should|do i need|to|do i burn)|calorie needs|\btdee\b|maintenance calories|(work out|calculate|set|suggest) (my |a )?(daily )?(calorie|kcal)s?( target)?|what (should|is|'s) my calorie|calorie deficit/.test(q)&&!/\d{4}|\bmeals?\b/.test(q))return calories(q,c);
  if(/\bhow much protein (do i need|should i|a day|to eat)|protein (target|goal)\b.*\b(be|what)|what.*my protein (target|goal)/.test(q)){const e=energyPlan({...c.info,wt:c.weights[0]?.kg||c.info.wt});return e?R(`About ${e.protein} g a day suits you at ${c.fw(c.weights[0]?.kg||c.info.wt)} kg. The research on people who lift points to roughly 1.4 to 2 g per kg of body weight. Split it over three or four meals with 25 to 40 g in each.${c.ST.pt&&c.ST.pt!==e.protein?`\n\nYour target in the app is ${c.ST.pt} g.`:""}`,...(c.ST.pt===e.protein?[]:[{a:"goal",label:`Set ${e.protein} g protein`,data:{pt:e.protein}}])):null}
  if(/\b(only|just|got|have|in|short on)\b.*\b(\d+\s*(m|mins?|minutes?)|half an? hour|time)\b/.test(q)&&/\b(short on time|no time|not much time|only|just|quick|got \d+)\b/.test(q)&&!/rest|between|cardio|run |ran|walk|cook|meal|sleep|slept/.test(q)||/\bquick (workout|session)\b|\bshort (workout|session)\b/.test(q))return short(q,c);
@@ -9490,8 +9768,10 @@ return function(q,c){
  if(/\b(move|push|postpone|reschedule|delay|shift)\b.*\b(workout|session|training|leg day|gym)\b|\b(train|workout) tomorrow instead\b/.test(q))return R(`Nothing to move. Your sessions run in order, not on fixed days, so ${c.P[nextIdx(c)].n} stays next until you do it. If you want set days this week, tell me which, such as “train Mon, Wed and Fri”.`);
  if(/\b(knackered|exhausted|shattered|wiped( out)?|no energy|drained|run down|so tired|too tired|really tired|tired today|i'?m tired|hungover|hangover|slept (badly|terribly|\d+ ?(h|hours?|hrs?))|(bad|poor|no|little) (night'?s? )?sleep|\d+ ?(h|hrs?|hours?) (of )?sleep|didn'?t sleep)\b/.test(q)&&!/how do i|better|more energy|every (day|night)|always/.test(q)){const h=+(/slept (\d+)|(\d+) ?(?:h|hrs?|hours?) (?:of )?sleep/.exec(q)||[]).slice(1).find(Boolean);
   return R(`${/hung ?over|hangover/.test(q)||h&&h<4?"Give it a miss today. You'd be more likely to get hurt, and one day won't set you back.":"You can, but take the pressure off. Do your first two or three lifts, use about 10% less weight and stop each set with a few reps left."} If you feel worse after warming up, go home and rest. ${c.P[nextIdx(c)].n} will still be next.\n\nIf you're ill with a fever, or a cough on your chest, rest until it's gone. If you're tired all the time for weeks, see your GP.`,...(h&&h<4||c.D||/hung ?over|hangover/.test(q)?[]:[{a:"short",label:`Start a short ${c.P[nextIdx(c)].n}`,data:{i:nextIdx(c),k:Math.min(3,c.P[nextIdx(c)].b.flat().length)}}]))}
+ if(/\b(what|which|should i|do i|am i)\b.*\b(train|training|workout|session|work out|gym|rest)\b/.test(q)&&DAYQ.test(q)&&!/\b(eat|food|meals?|calor\w*|protein|move|swap)\b|\b(mon|tue|wed|thu|fri|sat|sun)\w* (and|,)/.test(q)||/\bwhat (should|do|am|can) i (do|doing)\b.*\b(tomorrow|on \w+day)$/.test(q))return otherDay(q,c);
  if(/\bwhat (should|do|am|can) i (do|train|doing|training)\b( in the gym| at the gym)?( today| now| next| tonight)?$|\bwhat'?s (next|my next (workout|session)|today'?s (workout|session)|my workout)|\bshould i (train|rest|work ?out)( or (rest|train))? ?(today|now)?$|\bwhich (workout|session|day) (is|next|today)/.test(q))return todayPlan(c);
  return food(q,c)}
+return Object.assign(answer,{follow});
 })();
 
 /* ===================================================================================================
@@ -9575,7 +9855,7 @@ const APPQ=[
  ["How do I make a 360 scan?",/\b360\b|\bbody scan(ner)?\b|\bspin(ning)?\b.*\b(photo|picture|scan)s?\b/,"Open 360 scans from the Hub and tap Film a turn. Prop your phone up, step back, and turn slowly to your right when it beeps. You can also choose a video you already have. With two scans saved, tap Compare to spin them side by side."],
  ["How do I keep the screen on?",/\bscreen\b.*\b(on|awake|off)\b/,"In Settings, under Workouts, turn on Keep screen on. It works while a workout or cardio session is open, on phones that support it."],
  ["Where are my personal bests?",/\b(see|find|view|where|show)\b.*\b(personal bests?|pbs?|prs?)\b/,"Open Progress and look for Personal bests."]];
-const STARTER=["What should I do today?","How did my last workout go?","Am I getting stronger?","How many calories should I eat?","Am I eating enough protein this week?","I only have 20 minutes today","2,000 calories, two meals and a snack","Make me a vegan week","Give me 3 meals and 2 snacks","How much protein is in 150 g chicken?","Show today’s macros","What can I swap for chicken?","What’s for dinner?","Build my shopping list","I can train three days this week","How do I do a front squat?","What can I eat before training?","How long should I rest between sets?"];
+const STARTER=["What should I do today?","How did my last workout go?","Am I getting stronger?","How many calories should I eat?","Am I eating enough protein this week?","Is my calorie target right?","I only have 20 minutes today","2,000 calories, two meals and a snack","Make me a vegan week","Give me 3 meals and 2 snacks","How much protein is in 150 g chicken?","Show today’s macros","What can I swap for chicken?","What’s for dinner?","Build my shopping list","I can train three days this week","How do I do a front squat?","What can I eat before training?","How long should I rest between sets?"];
 /* the iPhone app is already on the Home Screen */
 if(APP){APPQ.splice(APPQ.findIndex(f=>/Home Screen/.test(f[0])),1);
  APPQ.find(f=>/Apple Watch/.test(f[0]))[2]="Record the workout on your watch as usual. Tap Connect Apple Watch on Today, or open Your Apple Watch in Settings under Cardio. After that, cardio arrives by itself, and heart rate and calories join the sets you log here.";
@@ -9703,14 +9983,17 @@ function localAnswer(text,ctx){
   const idx=d.items.findIndex(x=>q.includes(x.meal.toLowerCase())||q.includes(x.label.toLowerCase())||foods.some(k=>k in x.parts)||(/snack/.test(q)&&x.label.startsWith("Snack")));
   if(idx>=0)return R("Here are replacements for "+d.items[idx].name+" that match your food choices. Your other meals stay as they are.","swap",idx);
   return R("Which meal? Your "+MP.DAYS[s.day]+" has "+d.items.map(x=>x.label.toLowerCase()).join(", ")+".")}
+ // "What's for dinner tomorrow?" reads that day of the plan. The day in focus stays where it is.
+ const ask=/\b(today|tonight|tomorrow|mon|tue|wed|thu|fri|sat|sun)(?:s|rs|day|sday|nesday|rsday|urday)?\b/.exec(q);let d1=d,dn=MP.DAYS[s.day];
+ if(ask&&/\bmacros\b|\bfor (dinner|lunch|breakfast)\b/.test(q)){const t=MP.todayIdx(),i=/^to(day|night)$/.test(ask[1])?t:ask[1]==="tomorrow"?t+1:MP.DAYS.findIndex(x=>x.toLowerCase().startsWith(ask[1]));if(i>6)return R("Tomorrow is Monday, and that's a new week in the planner. Open Meals, then Planner, to plan it.","plan");if(s.mon===MP.monOf(0)){d1=s.week[i];dn=MP.DAYS[i]}}
  if(/what are macros|what is a macro|explain macros/.test(q))return R(FAQ.find(f=>f[0]==="What are macros?")[2]);
  if(/my macros|today.*macro|macro.*today|my (total|calories|protein)|day.*total|calories (today|left)|protein today|plan total|^macros|today.*calor|weekly (total|average)|how many calories.*(day|my plan)|show.*macros/.test(q)){
-  const ds=weekly?s.week.filter(Boolean):[d].filter(Boolean);if(!ds.length)return R("Nothing is planned for "+(weekly?"this week":MP.DAYS[s.day])+" yet. Try “2,000 calories, two meals and a snack”.");
+  const ds=weekly?s.week.filter(Boolean):[d1].filter(Boolean);if(!ds.length)return R("Nothing is planned for "+(weekly?"this week":dn)+" yet. Try “2,000 calories, two meals and a snack”.");
   const n=MP.totals(ds.map(MP.dayN)),lg=ctx.logged;
-  return R((weekly?"Planned total for "+ds.length+" day"+(ds.length>1?"s":""):"Planned for "+MP.DAYS[s.day])+" · "+MP.ntext(n)+(weekly&&ds.length>1?" Daily average "+MP.num(n[0]/ds.length)+" kcal.":"")+(!weekly&&lg?" Logged in your food log today: "+MP.num(lg.kcal)+" kcal and "+lg.p+" g protein.":""),weekly?"week":"plan")}
- const sp=d&&d.items.find(x=>q.includes(x.meal.toLowerCase())||q.includes(x.label.toLowerCase())||(/snack/.test(q)&&x.label.startsWith("Snack")));
- if(sp&&/what|show|make|recipe|cook|how|^dinner|^lunch|^breakfast|^snack/.test(q))return R(MP.itemText(sp)+" · "+MP.ntext(sp.n)+" "+sp.method,"plan");
- if(!d&&/what's for|whats for|for (dinner|lunch|breakfast)/.test(q))return R("Nothing is planned for "+MP.DAYS[s.day]+" yet. Want a draft? Try “2,000 calories, two meals and a snack”.");
+  return R((weekly?"Planned total for "+ds.length+" day"+(ds.length>1?"s":""):"Planned for "+dn)+" · "+MP.ntext(n)+(weekly&&ds.length>1?" Daily average "+MP.num(n[0]/ds.length)+" kcal.":"")+(!weekly&&lg&&dn===MP.DAYS[MP.todayIdx()]?" Logged in your food log today: "+MP.num(lg.kcal)+" kcal and "+lg.p+" g protein.":""),weekly?"week":"plan")}
+ const sp=d1&&d1.items.find(x=>q.includes(x.meal.toLowerCase())||q.includes(x.label.toLowerCase())||(/snack/.test(q)&&x.label.startsWith("Snack")));
+ if(sp&&/what|show|make|recipe|cook|how|^dinner|^lunch|^breakfast|^snack/.test(q))return R((dn!==MP.DAYS[s.day]?dn+": ":"")+MP.itemText(sp)+" · "+MP.ntext(sp.n)+" "+sp.method,"plan");
+ if(!d1&&/what's for|whats for|for (dinner|lunch|breakfast)/.test(q))return R("Nothing is planned for "+dn+" yet. Want a draft? Try “2,000 calories, two meals and a snack”.");
  // exercise form: your app's own cues first, then the pack's guides
  const clean=x=>x.toLowerCase().replace(/-/g," ").replace(/s\b/g,""),EX=[...Object.keys(GX).map(k=>[k,GX[k][0],GX[k][1]>=0]),...PG.map(g=>[g[0].toLowerCase(),g[1],false])];
  const g=EX.slice().sort((a,b)=>b[0].length-a[0].length).find(e=>clean(q).includes(clean(e[0])));
@@ -9761,11 +10044,21 @@ const ctx=()=>{const s=MP.st(),L=mealsDay(today());return {plan:s,logged:L.lengt
 /* everything the coach may read from the log. It stays on the phone: approvedContext() below is the only thing a server could ever be sent. */
 function logCtx(){const d=i=>{const x=new Date();x.setDate(x.getDate()-i);return dstr(x)},w=ls.get(pk("gl-weight"),[]),dates=new Set(S.map(s=>dstr(new Date(s.ts))));let streak=0;for(let i=dates.has(d(0))?0:1;dates.has(d(i));i++)streak++;
  const pt=x=>x===today()?protDay().g:PH.find(h=>h.date===x)?.g||mealsDay(x).reduce((a,m)=>a+(+m.p||0),0);
- return {S,P,ST,D,info:ME()?.info||{},QF,getE,eid,altsOf,altId,lastFor,aim,bests,nSets,fw,fdate,now:Date.now(),step:+prefs.step||2.5,mins:(i,k)=>nMins(P[i],k),meals:mealsDay,day:d,streak,extra:ST.kt?CV.extra(today()):0,
+ return {S,P,ST,D,info:ME()?.info||{},QF,getE,eid,altsOf,altId,lastFor,aim,bests,nSets,fw,fdate,now:Date.now(),step:+prefs.step||2.5,mins:(i,k)=>nMins(P[i],k),meals:mealsDay,day:d,streak,extra:ST.kt?CV.extra(today()):0,known:[...PG.map(g=>g[0]),...Object.keys(GX)],
+  week:(cw=>cw&&cw.mon===MP.monOf(0)&&Array.isArray(cw.plan)?cw.plan:null)(ls.get(pk("gl-coachweek"),null)),check:()=>{const k=checkNow();return k&&{...k,words:checkWords(k)}},
+  uk:FOODS?t=>{const r=FOOD.parse(FOODS.foods,FIX,t,{guess:false});return {...r,items:r.items.map(x=>({...listEntry(FOODS.foods[x.i],x.v,x.g),near:x.near}))}}:null,
   weights:(Array.isArray(w)?w:[]).filter(x=>x&&+x.kg>0&&x.d).sort((a,b)=>a.d<b.d?1:-1),review:typeof xReview==="function"?xReview:null,protein:pt,dist:m=>CV.dt(m,"run"),cardio:CV.n.C.map(s=>({act:s.act,n:s.n,ts:s.ts,secs:+s.secs||0,dist:+s.dist||0,text:CV.bits(s).join(", ")}))}}
+/* The question before this one, as it was understood, for follow-ups such as "what about tomorrow?". Thanks and yes are skipped, and nothing carries on past
+   a crisis message. It lives with the chat, in memory only, so Clear chat or closing the app forgets it. */
+const before=()=>{for(const m of log.slice(-4).reverse()){if(m.r.care)return null;if(!/^(thanks?|thank you|thx|ta|cheers|great|nice|perfect|ok(ay)?|cool|yes|yeah|yep|no|nope)\b/i.test(m.q)||m.r.asked)return {q:m.r.asked||m.q,text:m.r.text}}return null};
+function reply(question){
+ // A short reply to a crisis message keeps the help in view.
+ const last=log.at(-1)?.r.care;if(last&&!CARE.find(question)&&question.trim().split(/\s+/).length<=5&&/^(yes|yeah|no|nope|ok(ay)?|and|but|why|what about|maybe|please|help|sorry|thanks?|thank you|i (don'?t|can'?t|just|do|am)|i'?m)\b/i.test(question.trim().replace(/’/g,"'")))return {text:"I'm still here, but I'm only an app, and you deserve a real person to talk to. The people below want to hear from you.",action:"",data:null,care:last};
+ const c=ctx(),p=before(),q=p&&!CARE.find(question)?coachLog.follow(question,{...c.log,prev:p}):"",r=localAnswer(q||question,c);
+ return q&&!r.care?{...r,asked:q}:r}
 /* future: COACH.ask may be swapped for a server-side adapter with the same shape; it would only receive approvedContext() */
 const approvedContext=()=>{const s=MP.st(),d=s.week[s.day];return {day:MP.DAYS[s.day],settings:d?d.c:s.cfg,meals:d?d.items.map(m=>({label:m.label,name:m.name,kcal:Math.round(m.n[0]),protein:Math.round(m.n[1])})):[],sessions:P.map(p=>p.n)}};
-const COACH={mode:"Local coach",ask:(question)=>Promise.resolve(localAnswer(question,ctx()))};
+const COACH={mode:"Local coach",ask:(question)=>Promise.race([loadFoods(),new Promise(r=>setTimeout(r,1200))]).then(()=>reply(question))};
 const ACT={preview:"Review draft",plan:"Open planner",week:"Open week",shop:"Shopping list",fill:"Preview filled week",swap:"See swaps",train:"Review training week"};
 function el(){let o=$("#coach");if(o)return o;o=document.createElement("div");o.id="coach";o.className="coach";o.hidden=true;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","coT");document.body.appendChild(o);
  o.addEventListener("keydown",ev=>{if(ev.key==="Tab"){const f=[...o.querySelectorAll("button:not([disabled]),input,select,a[href],[tabindex='0']")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}});
@@ -9787,12 +10080,16 @@ function ctxCard(){const s=MP.st(),d=s.week[s.day];if(!MP.ready())return "";retu
 /* after a crisis message the calorie target and the meal prompts stay away until the next question */
 function draw(){const o=el(),calm=!!(log.length&&log[log.length-1].r.care),keep=$("#coQ")?$("#coQ").value:"";
  o.innerHTML=`<div class="co-in"><header class="co-hd"><div><h2 id="coT">Ask coach</h2><span class="co-mode">${COACH.mode}</span></div>${log.length?`<button type="button" class="mp-sm" data-co="clear">Clear chat</button>`:""}<button type="button" class="shx" data-co="close" aria-label="Close coach">${ic("x")}</button></header>`+
- `${calm?"":`<div id="coCtx">${ctxCard()}</div>`}<div class="co-log" id="coLog" role="log" aria-live="polite">${log.length?log.map((m,i)=>`<div class="co-u">${esc(m.q)}</div><div class="co-b"><small>Local coach</small><p>${esc(m.r.text)}</p>${m.r.care?CARE.html(m.r.care):""}${m.r.action?`<button type="button" class="mp-sm on" data-co="act" data-i="${i}">${ACT[m.r.action]}${ic("right")}</button>`:""}${m.r.btns?.length?`<div class="co-acts">${m.r.btns.map((b,j)=>`<button type="button" class="mp-sm on" data-co="do" data-i="${i}" data-j="${j}">${b.undo?ic("check")+"Done. Undo":esc(b.label)+ic("right")}</button>`).join("")}</div>`:""}</div>`).join(""):`<p class="mut co-hi">Ask about your workouts, your lifts, your food or this week's training. I read your log on this phone and nothing is sent anywhere. Answers come from rules in the app, not a live AI.</p>`}</div>`+
+ `${calm?"":`<div id="coCtx">${ctxCard()}</div>`}<div class="co-log" id="coLog" role="log" aria-live="polite">${log.length?log.map((m,i)=>`<div class="co-u">${esc(m.q)}</div><div class="co-b"><small>Local coach</small>${m.r.asked?`<p class="co-as">Taking that as “${esc(m.r.asked)}”</p>`:""}<p>${esc(m.r.text)}</p>${m.r.care?CARE.html(m.r.care):""}${m.r.action?`<button type="button" class="mp-sm on" data-co="act" data-i="${i}">${ACT[m.r.action]}${ic("right")}</button>`:""}${m.r.btns?.length?`<div class="co-acts">${m.r.btns.map((b,j)=>`<button type="button" class="mp-sm on" data-co="do" data-i="${i}" data-j="${j}">${b.undo?ic("check")+"Done. Undo":esc(b.label)+ic("right")}</button>`).join("")}</div>`:""}</div>`).join(""):`<p class="mut co-hi">Ask about your workouts, your lifts, your food or this week's training. I read your log on this phone and nothing is sent anywhere. You can ask follow-ups, such as “what about tomorrow?”. Answers come from rules in the app, not a live AI.</p>`}</div>`+
  (calm?"":`<div class="co-chips">${STARTER.slice(0,4).map(x=>`<button type="button" class="chip" data-co="ex" data-q="${esc(x)}">${esc(x)}</button>`).join("")}<button type="button" class="chip" data-co="lib">All ${QLIB.length} questions</button></div>`)+
  `<form class="co-f" autocomplete="off"><input id="coQ" class="inp" maxlength="400" placeholder="Ask a question…" aria-label="Ask the coach" enterkeyhint="send" value="${esc(keep)}"><button type="submit" class="red" aria-label="Send">${ic("arrow")}</button></form><div class="co-note" id="coN" role="status"></div>`+
  `<div class="co-panel" id="coP" hidden></div></div>`;
  const lg=$("#coLog"),us=lg.querySelectorAll(".co-u");lg.scrollTop=calm?us[us.length-1].offsetTop-lg.offsetTop-24:lg.scrollHeight}
 async function post(text){text=String(text||"").trim();const i=$("#coQ");if(!text){note("Type a question first.");if(i)i.focus();return}
+ // "Yes" after an answer with one button is a tap on that button. "No" leaves things as they are.
+ const last=log.at(-1),say=text.toLowerCase().replace(/[^a-z ]/g,"").trim(),L=last&&!last.r.care?last.r.btns||[]:[];
+ if(last&&!last.r.care&&/^(yes|yeah|yep|yup|sure|go on|go ahead|do it|yes please|please do|ok do it|sounds good)$/.test(say)&&(L.length===1&&!L[0].undo&&!last.r.action||!L.length&&ACT[last.r.action])){if(i)i.value="";const at=log.length-1;try{if(L.length)doIt(at,0);else act(at)}catch(e){note(e.message)}return}
+ if(last&&!last.r.care&&/^(no|nope|nah|no thanks|not now|leave it)$/.test(say)&&(L.length||last.r.action)){log.push({q:text,r:{text:"No problem. Nothing has changed."}});if(i)i.value="";draw();return}
  panel(null);let r;try{r=await COACH.ask(text,approvedContext())}catch(e){r={text:"Sorry, that went wrong: "+e.message}}
  if(!r||typeof r.text!=="string")r={text:"I couldn't work that out. Try rephrasing it."};
  const s=MP.st();log.push({q:text,r,mon:s.mon,rev:s.rev,day:s.day});log=log.slice(-30);if(i)i.value="";draw();const q=$("#coQ");if(q&&!r.care)q.focus({preventScroll:true})}
@@ -9803,8 +10100,9 @@ function doIt(i,j){const b=log[i]?.r.btns?.[j];if(!b)return;const {a,data:v}=b,a
  if(a==="start"||a==="short"){if(D&&view==="work"){close();return}if(!P[v.i])throw Error("Your plan changed after this answer. Ask again.");close();if(a==="short"&&!D){nTrim=v.k>=P[v.i].b.flat().length?0:v.k}startDay(v.i);return}
  if(a==="hist"||a==="prog"||a==="plan0"){if(view==="work"){note("Finish or leave your workout first.");return}close();if(a==="plan0")mlMode="log";show(a==="hist"?"hist":a==="prog"?"prog":"meals");return}
  if(a==="lift"){if(!E[v.id])throw Error("That lift isn't in your plan any more.");const was=curAlt(v.id);swapLift(v.id,v.i);b.undo=()=>{if(curAlt(v.id)!==v.i)return false;swapLift(v.id,was)};again(v.n+" is in your plan now.");return}
- if(a==="food"){const at=today(),ids=v.map(m=>addMeal({...m,meal:curMealType()}).id);if(view==="meals")renderMeals();b.undo=()=>{if(today()!==at)return false;ids.forEach(delMeal);if(view==="meals")renderMeals()};again("Added to today's food log.");return}
+ if(a==="food"){const at=today(),ids=v.map(m=>addMeal({...m,meal:m.meal||curMealType()},at).id);if(view==="meals")renderMeals();b.undo=()=>{if(today()!==at)return false;ids.forEach(delMeal);if(view==="meals")renderMeals()};again("Added to today's food log.");return}
  if(a==="water"){const at=today(),put=n=>{const x=drinks(),e=x.days[at]??={adds:[],goal:x.goal};if(n>0)e.adds.push(n);else{const k=e.adds.lastIndexOf(-n);if(k<0)return false;e.adds.splice(k,1)}const ok=writeDrinks(x);if(ok&&view==="meals")renderMeals();return ok};if(put(v)){b.undo=()=>put(-v);again("Added to today's water.")}else note("That couldn't be saved. Your storage may be full.");return}
+ if(a==="goal"&&v.check){const back=checkDone(v.kt),redo=()=>{if(view==="meals")renderMeals();else if(view==="home")renderHome()};if(!back)return;redo();b.undo=()=>{const ok=back();redo();return ok};again("That's your daily target now.");return}
  if(a==="goal"){const was={kt:ST.kt,pt:ST.pt},set=x=>{["kt","pt"].forEach(k=>{if(k in v){if(x[k])ST[k]=x[k];else delete ST[k]}});saveState();if(view==="meals")renderMeals();else if(view==="home")renderHome()};set(v);b.undo=()=>set(was);again("That's your daily target now.")}}
 function act(i){const m=log[i];if(!m)return;const a=m.r.action,s=MP.st();
  if(["swap","preview","fill","shop"].includes(a)&&(m.mon!==s.mon||m.rev!==s.rev||m.day!==s.day)){note("Your plan changed after this answer, so it may be out of date. Ask again for a fresh one.");return}
