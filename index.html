@@ -3088,6 +3088,23 @@ html[data-text=large] #nStart{white-space:nowrap;font-size:min(2.15rem,7vw);padd
 @media (max-width:374px){.rkind{grid-template-columns:1fr 1fr}}html[data-text=large] .rkind{grid-template-columns:1fr 1fr}
 /* an exercise with no picture gets a plain dumbbell */
 .nfig:empty{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d868e' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 12h8M6 7v10M18 7v10M3 9.500v5M21 9.500v5'/%3E%3C/svg%3E") center/34px no-repeat}
+/* ---- version 89: the film of a first workout, and the way in to it on Today ---- */
+.tour{position:fixed;inset:0;z-index:31;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 56%,#0c1828,#05070a 72%);color:#fff;overscroll-behavior:contain;touch-action:manipulation;-webkit-user-select:none;user-select:none;animation:trIn .26s var(--ease-out) both}.tour[hidden]{display:none}.tour:focus{outline:none}.tour.bye,.tour.fresh.bye{animation:trOut .18s ease-in both}
+@keyframes trIn{from{opacity:0;transform:translateY(26px) scale(.985)}}@keyframes trOut{to{opacity:0;transform:translateY(20px) scale(.985)}}
+.tour header{flex:none;width:100%;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 4px) 16px 0}
+.trB{display:flex;gap:5px;height:28px;align-items:center;touch-action:none;cursor:pointer;border-radius:8px}.trB i{position:relative;height:5px;min-width:5px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;transition:height .16s var(--ease-out)}.trB.drag i{height:9px}.trB b{position:absolute;inset:0;border-radius:3px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}.trB i.on b{background:#8fe3ff}
+.trH{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;gap:8px}.trH h2{margin:0;text-align:center;font:italic 800 1.6rem/1 var(--fh);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trH button,.trF .trN{width:46px;height:46px;min-height:46px;padding:0;display:grid;place-items:center;border-radius:50%;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07);transition:transform .12s,background .12s}.trH button:active,.trF .trN:active{transform:scale(.9);background:rgba(255,255,255,.18)}.trH .ic{width:21px;height:21px}.trH [aria-pressed=true]{background:rgba(59,161,255,.26);color:#aee6ff}
+.trV{position:relative;flex:1;min-height:0;display:grid;place-items:center}.trV video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 22px),transparent);mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 22px),transparent)}
+.trP{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;background:none;border-radius:0}.trP:focus-visible{outline-offset:-4px}.trP span{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:rgba(6,14,24,.72);box-shadow:inset 0 0 0 2px #8fe3ff,0 0 46px rgba(59,161,255,.45);color:#dff6ff;opacity:0;transform:scale(.72);transition:opacity .16s,transform .22s cubic-bezier(.3,1.6,.5,1)}.trP .ic{width:40px;height:40px;margin-left:5px}.tour.held .trP span{opacity:1;transform:none}.tour.load .trP,.tour.words .trP{visibility:hidden}
+.tour.load video{opacity:.34}.tour.words video{visibility:hidden}.trL{position:absolute;display:none;place-items:center;gap:10px;width:172px;padding:22px 10px 18px;border-radius:26px;background:rgba(5,11,19,.82);box-shadow:inset 0 0 0 1px rgba(143,227,255,.28),0 18px 50px -12px #000;font-weight:600;color:#e3f1fa}.tour.load .trL{display:grid}.trL svg{width:84px;height:84px;transform:rotate(-90deg)}.trL circle{fill:none;stroke-width:6;stroke:rgba(255,255,255,.14)}.trL circle+circle{stroke:#8fe3ff;stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset .2s linear;filter:drop-shadow(0 0 7px rgba(59,161,255,.9))}
+.tour.fresh{animation:none}.tour.fresh .trH{grid-template-columns:68px minmax(0,1fr) 68px}.tour.fresh .trH [data-tr=close]{justify-self:end}.tour.fresh:not(.over) .trH [data-tr=close]{width:68px;border-radius:23px;font:600 1rem var(--f)}.tour.fresh:not(.over) .trH [data-tr=close] .ic,.tour.over .trH [data-tr=close] span{display:none}.trF{flex:none;display:grid;grid-template-columns:54px minmax(0,1fr) 54px 54px;gap:10px;align-items:center;width:100%;max-width:560px;margin:0 auto;padding:10px 16px calc(max(14px,env(safe-area-inset-bottom,0px)) + 4px)}.trF .trN{width:54px;height:54px;border-radius:16px}.trF .trN .ic{width:24px;height:24px}.trF .trN:disabled{opacity:.32}.trF .go{height:56px;min-height:56px;margin:0;font-size:1.7rem}.trF .go:disabled{opacity:.55}.trF [aria-pressed=true]{background:rgba(59,161,255,.26);color:#aee6ff}
+.trR{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:text;user-select:text;padding:6px 18px 26px;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 26px),transparent);mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 26px),transparent)}.trR[hidden]{display:none}.trR>div{max-width:524px;margin:0 auto}.trR>div>p{margin:10px 0 14px;color:#cfdae3;line-height:1.4}.trR .again{margin-bottom:14px}
+.trR button.trC{display:grid;grid-template-columns:46px minmax(0,1fr);width:100%;gap:0 4px;padding:13px 14px 14px 4px;margin-bottom:9px;text-align:left;border-radius:18px;color:#fff;background:linear-gradient(180deg,rgba(30,38,46,.9),rgba(13,18,23,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 0 1px rgba(255,255,255,.06)}.trC:active{transform:scale(.985)}.trC:disabled{opacity:1;transform:none}.trC>em{grid-row:span 9;text-align:center;font:italic 800 1.9rem/1 var(--fh);color:var(--acc)}.trC.on{box-shadow:inset 0 0 0 2px var(--acc)}.trC b{display:block;font:italic 800 1.35rem/1.05 var(--fh);text-transform:uppercase}.trC span{display:block;margin:3px 0 9px;color:#cfdae3;font-size:1rem;line-height:1.35;font-weight:500}.trC span:last-child{margin-bottom:0}
+html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short .trF{padding-top:6px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}html.d-short .trF .go{height:50px;min-height:50px}html.d-short .trF .trN{height:50px;min-height:50px}
+@media (min-width:600px) and (min-height:760px){.trV{max-height:none}}
+@media (prefers-reduced-motion:reduce){.tour,.tour.bye,.tour.fresh.bye{animation:none}.trP span,.trB i{transition:none}}
+/* on Today, before the first workout */
+.xnag.tcard{grid-template-columns:minmax(0,1fr) 44px;padding:7px 4px 7px 7px}.tcard .tgo{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;align-items:center;min-height:58px;padding:0;text-align:left;color:#fff;border-radius:14px}.tcard .tpl{position:relative;width:58px;height:58px;border-radius:14px;overflow:hidden;background:#06101c url(tutorial/thumb.webp?v=1) center/cover;box-shadow:inset 0 0 0 1px rgba(143,227,255,.5)}.tcard .tpl::after{content:"";position:absolute;inset:0;background:rgba(3,10,18,.38);box-shadow:inset 0 0 0 1.5px rgba(143,227,255,.55);border-radius:14px}.tcard .tpl .ic{position:absolute;z-index:1;left:18px;top:16px;width:26px;height:26px;color:#e8faff;filter:drop-shadow(0 0 6px rgba(59,161,255,.95))}.tcard .tgo:active .tpl{transform:scale(.94)}.tcard .tpl{transition:transform .12s}.tcard .tbar{position:absolute;z-index:1;left:7px;right:7px;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.tcard .tbar i{display:block;height:100%;background:#8fe3ff}
 </style>
 </head>
 <body>
@@ -5506,6 +5523,8 @@ async function saveProfile(plan){const redo=!!(A._redo&&ME()),id=redo?PID:"p"+Da
  const sk=`p.${id}.gl-state`;ls.set(sk,Object.assign({week:1,block:1,next:0,sw:{}},ls.get(sk,null)||{},{pt,next:0},redo?{sw:swapsFor(plan)}:{}));
  const fk=`p.${id}.gl-preferences`;ls.set(fk,{...ls.get(fk,null),body:A.units==="st"?"st":"kg"});
  if(redo)ls.set(`p.${id}.gl-draft`,null);
+ // Someone new sees the video first, as soon as the app opens again.
+ else ls.set(`p.${id}.gl-tour`,{due:1});
  ls.set("gym.active",id);reloadProfile()}
 // Carry each chosen swap over to the new plan by exercise name, and drop any the new plan doesn't offer.
 function swapsFor(plan){
@@ -8579,7 +8598,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=88,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=89,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9892,6 +9911,7 @@ const FAQ=[
 // Questions about the app come before food and training ones, which share words such as "swap", "water" and "target".
 const APPQ=[
  ["How do I back up my log?",/\bback(ing)? ?up\b|(new|different|another|change|switch) (phone|device)|lose my (log|data|workouts)/,"In Settings, under Your data, tap Back up and save the file somewhere private. On a new phone, choose “I have a backup” when BothPlates asks for your name. Photos and your PIN aren't included."],
+ ["How do I use BothPlates?",/\b(tutorial|walk ?through|how to use|user guide|instructions)\b|\bhow (do|can|does) (i |you |we |this |the |it )*(use |work )?(both ?plates|this app|the app)( work)?\b|\bnew to (this|the) app\b/,"Open Settings, scroll to Help and tap How to use BothPlates. It’s a two-minute video of a first workout, and you can read the steps instead."],
  ["How do I report an issue?",/\b(report|send|flag)\b.*\b(issue|problem|bug|fault|feedback|idea)\b|\b(bug|glitch|crash(es|ed|ing)?|contact|support)\b|\bnot working\b/,"Open Settings, scroll to Help and tap Report an issue. Say what happened in your own words. You see everything before it’s sent, and nothing from your log goes with it."],
  ["How do I put BothPlates on my Home Screen?",/\bhome ?screen\b|\binstall\b/,"Open Settings, scroll to App and tap Add to Home Screen. It shows the steps for the browser you’re in. If you already have workouts in Safari, copy your backup first, because the Home Screen app starts empty."],
  ["How do I swap an exercise?",/\b(swap|change|replace|switch) (an? |my |the |this )?(exercise|lift|movement)s?\b/,"Open the workout, tap Swap on the exercise and pick an alternative. The app remembers your choice next time."],
@@ -13353,8 +13373,8 @@ const REPORT=(()=>{
 const r0=renderSettings;renderSettings=(...a)=>{const r=r0(...a),B=$("#settingsBody"),row=(id,i,n,s)=>`<button type="button" class="pref-row" data-help="${id}">${ic(i)}<span class="pref-name">${n}<small>${s}</small></span>${ic("right")}</button>`;
  const up=B.querySelector("[data-pref=update]"),w=HOMEWARD.way(),end=up?up.closest(".pref-group"):B.querySelector("[data-pref=csvCopy]").closest(".pref-group");
  if(w&&up)up.insertAdjacentHTML("beforebegin",row("home","addHome",S.length+CV.count()&&w!=="android"?"Move to your Home Screen":"Add to Home Screen",w==="android"?"Opens full screen, like any other app":"So your browser can’t clear your log"));
- end.insertAdjacentHTML("afterend",`<p class="lbl">Help</p><div class="pref-group card">${row("report","flagIt","Report an issue","Something broken, confusing or missing")}${row("privacy","file","Privacy","What stays on your phone")}${row("credits","info","Credits and licences","Who made the food tables and maps")}</div>`);return r};
-$("#v-settings").addEventListener("click",e=>{const b=e.target.closest("[data-help]");if(!b)return;if(b.dataset.help==="home")HOMEWARD.open();else if(b.dataset.help==="credits")CREDITS.open();else if(b.dataset.help==="report")REPORT.open();else if(b.dataset.help==="privacy"){const u="https://t-onehundred.github.io/Gym-Log/privacy.html";if(APP)BPApp.tell("open",{url:u});else window.open(u,"_blank","noopener")}});
+ end.insertAdjacentHTML("afterend",`<p class="lbl">Help</p><div class="pref-group card">${TOUR.can?row("tour","play","How to use BothPlates","Watch a first workout, 2 minutes"):""}${row("report","flagIt","Report an issue","Something broken, confusing or missing")}${row("privacy","file","Privacy","What stays on your phone")}${row("credits","info","Credits and licences","Who made the food tables and maps")}</div>`);return r};
+$("#v-settings").addEventListener("click",e=>{const b=e.target.closest("[data-help]");if(!b)return;if(b.dataset.help==="home")HOMEWARD.open();else if(b.dataset.help==="tour")TOUR.open(0);else if(b.dataset.help==="credits")CREDITS.open();else if(b.dataset.help==="report")REPORT.open();else if(b.dataset.help==="privacy"){const u="https://t-onehundred.github.io/Gym-Log/privacy.html";if(APP)BPApp.tell("open",{url:u});else window.open(u,"_blank","noopener")}});
 }
 
 /* ---- Credits and licences. The words live in credits.html, which is also the public page, so there is one copy to keep right.
@@ -13560,7 +13580,7 @@ const xp0=plateSheet;plateSheet=(w,bar)=>{let from="";if(!w){for(const s of S){c
 /* Search your settings */
 {
 let xQ="";const xg0=renderSettings;renderSettings=(...a)=>{const had=document.activeElement?.id==="xSearch";xg0(...a);const B=$("#settingsBody"),d=document.createElement("div");d.className="xfind";d.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input id="xSearch" class="inp" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off" value="${esc(xQ)}"><button type="button" aria-label="Clear search" hidden>${ic("x")}</button>`;const pb=B.querySelector(".lbl");(pb||B.firstChild).before(d);const i=d.querySelector("input"),x=d.querySelector("button"),none=document.createElement("p");none.className="xnone";none.hidden=true;none.textContent="Nothing matches that.";B.append(none);
- const also={report:"bug problem broken fault feedback help contact support idea wrong",home:"install app safari phone",backup:"backup copy save file code",restore:"backup restore import",csvSave:"export spreadsheet excel",csvCopy:"export spreadsheet excel"},tidy=t=>String(t||"").toLowerCase().replace(/[\s-]+/g,""),fits=(q,name,id)=>!q||tidy(name).includes(q)||(also[id]||"").split(" ").some(k=>k.startsWith(q)),go=()=>{xQ=i.value;const q=tidy(xQ);x.hidden=!q;let any=0;B.querySelectorAll(".pref-group").forEach(g=>{const t=tidy(g.previousElementSibling?.textContent);let n=0;g.querySelectorAll(".pref-row").forEach(r=>{const m=t.includes(q)||fits(q,r.querySelector(".pref-name")?.textContent,r.dataset.pref||r.dataset.help);r.style.display=m?"":"none";n+=m?1:0});g.style.display=n?"":"none";if(g.previousElementSibling?.classList.contains("lbl"))g.previousElementSibling.style.display=n?"":"none";any+=n});none.hidden=!!any;const bn=d.previousElementSibling;if(bn)bn.style.display=q?"none":"";B.querySelectorAll(".photo-info").forEach(p=>p.style.display=q?"none":"")};i.oninput=go;x.onclick=()=>{i.value="";go();i.focus()};if(xQ)go();if(had)i.focus({preventScroll:true})};
+ const also={report:"bug problem broken fault feedback help contact support idea wrong",tour:"tutorial video film guide help how learn beginner start watch steps",home:"install app safari phone",backup:"backup copy save file code",restore:"backup restore import",csvSave:"export spreadsheet excel",csvCopy:"export spreadsheet excel"},tidy=t=>String(t||"").toLowerCase().replace(/[\s-]+/g,""),fits=(q,name,id)=>!q||tidy(name).includes(q)||(also[id]||"").split(" ").some(k=>k.startsWith(q)),go=()=>{xQ=i.value;const q=tidy(xQ);x.hidden=!q;let any=0;B.querySelectorAll(".pref-group").forEach(g=>{const t=tidy(g.previousElementSibling?.textContent);let n=0;g.querySelectorAll(".pref-row").forEach(r=>{const m=t.includes(q)||fits(q,r.querySelector(".pref-name")?.textContent,r.dataset.pref||r.dataset.help);r.style.display=m?"":"none";n+=m?1:0});g.style.display=n?"":"none";if(g.previousElementSibling?.classList.contains("lbl"))g.previousElementSibling.style.display=n?"":"none";any+=n});none.hidden=!!any;const bn=d.previousElementSibling;if(bn)bn.style.display=q?"none":"";B.querySelectorAll(".photo-info").forEach(p=>p.style.display=q?"none":"")};i.oninput=go;x.onclick=()=>{i.value="";go();i.focus()};if(xQ)go();if(had)i.focus({preventScroll:true})};
 {const f1=show;show=function(v,...a){if(v!=="settings")xQ="";return f1.call(this,v,...a)}}
 }
 /* An empty locker to add someone */
@@ -13879,7 +13899,7 @@ const BUILDER=(()=>{
 /* Setup ends on the plan it made. From there the person can take over. */
 {const b0=renderSetup;renderSetup=()=>{b0();if(stp!==STEPS-1)return;const own=A._redo&&ME()?.edited;$("#suBody").insertAdjacentHTML("beforeend",`${own?'<p class="note">This replaces the plan you edited yourself.</p>':""}<button type="button" class="lnk" id="suOwn" style="margin-top:12px;text-align:left">Save it, then change the exercises myself</button>`);$("#suOwn").onclick=()=>{if($("#suNext").disabled)return;try{sessionStorage.setItem("gym.build","1")}catch(e){}$("#suNext").click()}}}
 
-try{if(sessionStorage.getItem("gym.build")){sessionStorage.removeItem("gym.build");setTimeout(()=>BUILDER.plan(0))}}catch(e){}
+try{if(sessionStorage.getItem("gym.build")){sessionStorage.removeItem("gym.build");setTimeout(()=>TOUR.after(()=>BUILDER.plan(0)))}}catch(e){}
 
 /* ---- adding an exercise to the open workout ---- */
 {
@@ -13903,8 +13923,93 @@ $("#track").addEventListener("click",e=>{const b=e.target.closest("[data-wk]");i
 const sheet1=sheet;sheet=h=>{sheet1(h);const l=document.querySelectorAll('#sheetIn [data-s="swpick"]');if(l.length!==1)return;$("#sheetIn .mut").textContent="There are no ready-made swaps for this one. You can add a different exercise after it instead.";const id=l[0].dataset.id,b=document.createElement("button");b.type="button";b.className="cv-add";b.innerHTML=ic("plus")+"Add an exercise";b.onclick=()=>{closeSheet();$(`#track [data-wk="add"][data-id="${CSS.escape(id)}"]`)?.click()};l[0].parentElement.after(b)};
 }
 
+/* ---- version 89: a film of a first workout, for anyone who has never used the app. It is made from the app itself by tools/tutorial/, so when the look
+   changes, film it again. The words in it live in tutorial/steps.json and can be read instead, with no signal. ---- */
+ICP.play='<path fill="currentColor" stroke-linejoin="round" d="M7 4.500v15l12.500-7.500z"/>';ICP.steps='<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.1M4 12h.1M4 18h.1" stroke-width="3"/>';
+ICP.chapB='<path fill="currentColor" stroke-linejoin="round" d="M18 5v14l-9-7z"/><path d="M6 5v14"/>';ICP.chapN='<path fill="currentColor" stroke-linejoin="round" d="M6 5v14l9-7z"/><path d="M18 5v14"/>';
+ICP.loud='<path fill="currentColor" stroke-linejoin="round" d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/>';ICP.hush='<path fill="currentColor" stroke-linejoin="round" d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path d="m16 9.800 4.500 4.500M20.500 9.800 16 14.300"/>';
+const TOUR=(()=>{
+ const V="?v=1",FILM="tutorial/first-workout.mp4"+V,can=!inClaude&&(APP||location.protocol.startsWith("http"));
+ /* how far this person got: at (seconds), and when they finished or closed the card for good */
+ const st=()=>{const v=ls.get(pk("gl-tour"),null);return isObj(v)?v:{}},put=x=>{if(ME())ls.set(pk("gl-tour"),{...st(),...x})};
+ let film="",W=null,box=null,v=null,stop=null,back=null,then=null,kept=0,run=0,early=false;
+ const words=async()=>{if(W)return W;let r=await fetch("tutorial/steps.json").catch(()=>null);if(!r?.ok)r=await window.caches?.match("tutorial/steps.json").catch(()=>null);if(!r?.ok)throw 0;return W=await r.json()};
+ /* The whole film is fetched before it plays, so it never stalls half way in a basement gym, and it is kept for next time. */
+ async function load(on,signal){
+  if(film)return film;const r=await fetch(FILM,{signal});if(!r.ok)throw 0;const all=+r.headers.get("content-length")||0,bits=[];let n=0;
+  if(r.body?.getReader){const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;if(all)on(Math.min(1,n/all))}}else bits.push(await r.arrayBuffer());
+  return film=URL.createObjectURL(new Blob(bits,{type:"video/mp4"}))}
+ const chap=t=>{let k=0;W.chapters.forEach((c,i)=>{if(t>=c.t-.05)k=i});return k},end=i=>W.chapters[i+1]?.t??W.secs,q=s=>box.querySelector(s);
+ function paint(){
+  if(!box||!W||!v)return;const t=v.currentTime||0,k=chap(t);box.querySelectorAll(".trB i").forEach((e,i)=>{const a=W.chapters[i].t;e.classList.toggle("on",i===k);e.firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,(t-a)/(end(i)-a))).toFixed(4)})`});
+  const n=W.chapters[k].name,h=q("#trT");if(h.textContent!==n){h.textContent=n;q(".trB").setAttribute("aria-valuetext",n);box.querySelectorAll(".trC").forEach((e,i)=>e.classList.toggle("on",i===k))}
+  q(".trB").setAttribute("aria-valuenow",Math.round(t));q("[data-tr=prev]").disabled=t<.6;q("[data-tr=next]").disabled=k>=W.chapters.length-1;
+  if(Math.abs(t-kept)>2){kept=t;if(t>W.secs*.92)put({done:Date.now(),at:0});else if(!st().done)put({at:Math.round(t)})}}
+ const loop=()=>{cancelAnimationFrame(run);const f=()=>{if(!box||!v||v.paused)return;paint();run=requestAnimationFrame(f)};f()};
+ function face(){if(!box||!v)return;const over=v.ended||W&&v.currentTime>=W.secs-.05,b=q("[data-tr=main]");box.classList.toggle("over",!!over);box.classList.toggle("held",!!v.src&&v.paused&&!over&&!box.classList.contains("load"));const wait=box.classList.contains("load"),none=!wait&&!v.src;b.textContent=wait?"Loading":none?"Try again":over?"Got it":v.paused?"Play":"Pause";b.disabled=wait;if(wait||none)q("[data-tr=prev]").disabled=q("[data-tr=next]").disabled=true;b.dataset.do=none?"again":over?"done":"toggle";q(".trP").setAttribute("aria-label",over?"Watch again":v.paused?"Play":"Pause");
+  const p=q("[data-tr=prev]");if(p.classList.contains("re")!==!!over){p.classList.toggle("re",!!over);p.innerHTML=ic(over?"reset":"chapB");p.setAttribute("aria-label",over?"Watch again":"Previous part")}
+  const s=q("[data-tr=sound]");s.innerHTML=ic(v.muted?"hush":"loud");s.setAttribute("aria-pressed",String(!v.muted))}
+ /* a phone can refuse to start with sound, so it starts without */
+ const play=()=>v.play().catch(()=>{if(v.muted)return face();v.muted=true;return v.play().catch(face)});
+ const seek=t=>{v.currentTime=Math.max(0,Math.min(W.secs-.02,t));paint();face()};
+ const toggle=()=>{if(!v?.src)return;if(v.ended||v.currentTime>=W.secs-.05)seek(0);v.paused?play():v.pause();nS.tick();nBuzz(6)};
+ function read(on=!box.classList.contains("words"),why=""){
+  if(!W)return;box.classList.toggle("words",on);const r=q(".trR"),b=q("[data-tr=words]");r.hidden=!on;b.setAttribute("aria-pressed",String(on));if(!on)return;v.pause();
+  r.innerHTML=`<div><p>${why||"Every step from the video. Tap one to watch it."}</p>${why?'<button type="button" class="tb again" data-tr="again">Try the video again</button>':""}${W.chapters.map((c,i)=>`<button type="button" class="trC${i===chap(v.currentTime||0)?" on":""}" data-t="${c.t}"${why?" disabled":""}><em>${i+1}</em>${c.lines.map(l=>`<b>${esc(l[0])}</b><span>${esc(l[1])}</span>`).join("")}</button>`).join("")}</div>`;r.scrollTop=0;if(!why)r.querySelector(".on")?.scrollIntoView({block:"center"})}
+ async function start(at){
+  box.classList.add("load");face();const ring=q(".trL circle+circle"),ctl=stop=new AbortController();let hung=setTimeout(()=>ctl.abort(),25e3);
+  try{const u=await load(x=>{ring.style.strokeDashoffset=226*(1-x);clearTimeout(hung);hung=setTimeout(()=>ctl.abort(),25e3)},ctl.signal);clearTimeout(hung);if(!box||ctl!==stop)return;
+   /* An iPhone saving power says nothing until it is told to play, so this only waits so long. If the kept copy won't open, the plain address gets a go. */
+   const x=v,opens=src=>new Promise((ok,no)=>{x.onloadedmetadata=x.onplaying=ok;x.onerror=no;setTimeout(ok,5e3);x.src=src;x.load()});
+   await opens(u).catch(()=>box&&ctl===stop&&opens(FILM));if(!box||ctl!==stop)return;box.classList.remove("load");seek(at);if(reduced)face();else await play()}
+  catch(e){clearTimeout(hung);if(!box||ctl!==stop)return;box.classList.remove("load");v.onerror=null;v.removeAttribute("src");if(film){URL.revokeObjectURL(film);film=""}if(W){face();read(true,"The video didn’t load. It needs a signal the first time. Here are the same steps to read.")}else{close();toast("Connect to the internet to watch this")}}}
+ /* While someone new answers the questions the video comes down in the background, so it is there when they finish. */
+ function ready(){if(early||!can||APP||navigator.connection?.saveData)return;early=true;words().catch(()=>{});new Image().src="tutorial/poster.webp"+V;fetch(FILM,{priority:"low"}).then(r=>r.ok&&r.blob()).catch(()=>{early=false})}
+ /* The questions are done: this is the first thing they see, already in place before Today is drawn. */
+ function first(){if(!st().due)return;put({due:0});if(can&&!D&&!S.length&&!document.querySelector("#nstart"))return open(0,true)}
+ const after=f=>{if(box)then=f;else f()};
+ async function open(from,fresh=false){
+  if(box||!can)return;back=document.activeElement;kept=0;const s=st(),o=box=document.createElement("div");o.id="tour";o.className="tour load"+(fresh?" fresh":"");o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","trT");
+  o.innerHTML=`<header><div class="trB" role="slider" tabindex="0" aria-label="Place in the video" aria-valuemin="0"></div><div class="trH"><button type="button" data-tr="sound" aria-label="Sound" aria-pressed="false">${ic("hush")}</button><h2 id="trT">Your first workout</h2><button type="button" data-tr="close" aria-label="${fresh?"Skip the video":"Close"}">${fresh?"<span>Skip</span>":""}${ic("x")}</button></div></header>
+   <div class="trV"><video playsinline disablepictureinpicture preload="auto" poster="tutorial/poster.webp${V}" aria-label="A first workout, start to finish"></video><button type="button" class="trP" data-tr="toggle" aria-label="Play"><span>${ic("play")}</span></button><div class="trL" role="status"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36"/><circle cx="42" cy="42" r="36"/></svg><span>Getting the video</span></div><div class="trR" hidden></div></div>
+   <div class="trF"><button type="button" class="trN" data-tr="prev" aria-label="Previous part">${ic("chapB")}</button><button type="button" class="go nslab" data-tr="main">Play</button><button type="button" class="trN" data-tr="next" aria-label="Next part">${ic("chapN")}</button><button type="button" class="trN" data-tr="words" aria-label="Read the steps instead" aria-pressed="false">${ic("steps")}</button></div>`;
+  document.body.append(o);v=o.querySelector("video");v.muted=!prefs.effects;v.onplay=()=>{face();loop()};v.onpause=()=>{paint();face()};v.onended=()=>{put({done:Date.now(),at:0});paint();face();nS.clank(20,.5);nBuzz([12,40,18])};
+  o.addEventListener("click",click);o.addEventListener("keydown",keys);scrub(o.querySelector(".trB"));o.tabIndex=-1;o.focus({preventScroll:true});
+  try{await words()}catch(e){if(box===o){close();toast("Connect to the internet to watch this")}return}
+  if(box!==o)return;const B=q(".trB");B.setAttribute("aria-valuemax",Math.round(W.secs));B.innerHTML=W.chapters.map((c,i)=>`<i style="flex:${(end(i)-c.t).toFixed(1)} 1 0"><b></b></i>`).join("");
+  const at=from??(s.at>8&&!s.done?W.chapters[chap(s.at)].t:0);q("#trT").textContent=W.chapters[chap(at)].name;start(at)}
+ function close(){if(!box)return;const o=box,x=v;stop?.abort();stop=null;cancelAnimationFrame(run);x.onplay=x.onpause=x.onended=x.onerror=x.onloadedmetadata=x.onplaying=null;x.pause();box=v=null;const off=()=>{x.removeAttribute("src");x.load();o.remove()};if(reduced)off();else{o.classList.add("bye");setTimeout(off,180)}if(back?.isConnected)back.focus({preventScroll:true});if(view==="home")renderHome();else if(view==="settings")back=null;const f=then;then=null;if(f)setTimeout(f,reduced?0:190)}
+ function click(e){
+  const c=e.target.closest(".trC");if(c&&!c.disabled){read(false);seek(+c.dataset.t);play();return}
+  const b=e.target.closest("[data-tr]");if(!b||!v)return;const a=b.dataset.tr;
+  if(a==="close")return close();if(!W)return;
+  if(a==="again"||b.dataset.do==="again"){if(box.classList.contains("words"))read(false);start(0)}else if(a==="words"){if(v.src)read()}else if(!v.src)return;
+  else if(a==="main"&&b.dataset.do==="done")close();
+  else if(a==="main"||a==="toggle"){if(box.classList.contains("words"))read(false);toggle()}
+  else if(a==="sound"){v.muted=!v.muted;face();if(!v.muted&&v.paused&&!v.ended&&!box.classList.contains("words"))play()}
+  else{if(box.classList.contains("words"))read(false);const k=chap(v.currentTime),i=b.classList.contains("re")?0:a==="next"?k+1:v.currentTime-W.chapters[k].t>2?k:Math.max(0,k-1);nS.clip();nBuzz(8);seek(W.chapters[i].t);play()}}
+ function keys(e){
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();if(box.classList.contains("words")&&v.src)read(false);else close();return}
+  if(e.key==="Tab"){const f=[...box.querySelectorAll("button:not([disabled]),[tabindex='0']")].filter(x=>x.offsetParent!==null&&getComputedStyle(x).visibility!=="hidden"),a=f[0],z=f.at(-1);if(e.shiftKey&&(document.activeElement===a||document.activeElement===box)){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}return}
+  if(e.target.closest(".trB")&&W&&v.src&&/^Arrow|^Home$|^End$/.test(e.key)){e.preventDefault();const s={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];seek(e.key==="Home"?0:e.key==="End"?W.secs:v.currentTime+s)}}
+ /* slide along the bar at the top to look for something */
+ function scrub(B){let was=false,id=null;const to=e=>{const L=[...B.children],r=L.map(x=>x.getBoundingClientRect()),x=e.clientX;let i=r.findIndex(q=>x<=q.right+2.5);if(i<0)i=L.length-1;const a=W.chapters[i].t;seek(a+(end(i)-a)*Math.max(0,Math.min(1,(x-r[i].left)/r[i].width)))};
+  B.addEventListener("pointerdown",e=>{if(!W||!v?.src||e.button||id!==null)return;if(box.classList.contains("words"))read(false);id=e.pointerId;was=!v.paused;v.pause();B.classList.add("drag");try{B.setPointerCapture(id)}catch(x){}to(e)});
+  B.addEventListener("pointermove",e=>{if(e.pointerId===id)to(e)});for(const k of ["pointerup","pointercancel"])B.addEventListener(k,e=>{if(e.pointerId!==id)return;id=null;B.classList.remove("drag");if(was&&v&&v.currentTime<W.secs-.1)play()})}
+ /* The card on Today, for someone with nothing logged yet. */
+ function card(){
+  document.querySelector(".tcard")?.remove();const s=st();if(!can||!ME()||s.done||D||S.length||CV.count()||document.querySelector(".xnag"))return;
+  const d=document.createElement("div"),on=s.at>8,c=on&&W?W.chapters[chap(s.at)].name:"";d.className="xnag tcard";
+  d.innerHTML=`<button type="button" class="tgo"><span class="tpl">${ic("play")}${on?`<span class="tbar"><i style="width:${Math.min(96,s.at/(W?.secs||110)*100).toFixed(0)}%"></i></span>`:""}</span><span><b>${on?"Carry on watching":"New here?"}</b><p>${on?(c?`From “${esc(c)}”`:"Pick up where you left off"):"Watch how it works, 2 minutes"}</p></span></button><button type="button" class="x2" aria-label="Close. It stays in Settings, under Help">${ic("x")}</button>`;
+  d.querySelector(".tgo").onclick=()=>open();d.querySelector(".x2").onclick=()=>{put({done:Date.now()});d.remove();toast("It’s in Settings, under Help")};xPut(d)}
+ return {open,close,card,can,ready,first,after,get on(){return !!box}};
+})();
+{const rh=renderHome;renderHome=(...a)=>{const r=rh(...a);TOUR.card();return r}}
+{const b0=renderSetup;renderSetup=()=>{b0();if(stp>1&&!A._redo)TOUR.ready()}}
+
 saveStale();
 startLaunch();
+TOUR.first();
 // A restore that needed a reload finishes here, before the first screen is drawn.
 let restored=Promise.resolve("");
 try{

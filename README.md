@@ -123,6 +123,16 @@ Ask Coach answers from rules on the phone. `AIC` in `index.html` can pass on the
 
 The Worker is up at the address in `COACH_AI`, on Cloudflare's free plan. When the free daily amount runs out, it stops until the next day. To update it, run `npx wrangler deploy` in `coach-ai/`. The code is the Worker's secret `CODE`. It never goes in this repository.
 
+## The tutorial video
+
+A two-minute video of a first workout. It opens by itself as soon as someone new finishes the questionnaire, before they see Today, and it is fetched in the background while they answer. Anyone who skips it sees **New here?** on Today, which goes once they have watched it, closed it or logged something. Everyone can find it under **Settings → Help → How to use BothPlates**.
+
+- The bar at the top is split into parts. Slide along it, or use the arrows, to jump. The list button shows every step as words, which also work with no signal.
+- It starts silent unless app sounds are on. The speaker button turns on the app's own sounds.
+- The whole video is fetched before it plays and is kept on the phone after that.
+
+`TOUR` in `index.html` is the player. `tutorial/` holds the video, its words (`steps.json`), a poster and the small picture on the card. All four are made from the app itself by the scripts in [tools/tutorial](tools/tutorial/README.md), so **when the look of the app changes, run them again** and raise `V` in `TOUR`.
+
 ## Report an issue
 
 **Settings → Help → Report an issue** takes a few words and an optional screenshot, shows what goes with them (version, phone, system, last screens and any error) and sends it from the person's own phone. Nothing from the log is included, and there is no server.

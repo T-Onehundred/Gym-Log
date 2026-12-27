@@ -1,0 +1,159 @@
+{
+ "secs": 102.73,
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Start",
+   "lines": [
+    [
+     "Your first workout",
+     "How BothPlates works, start to finish."
+    ],
+    [
+     "Ready and waiting",
+     "Open the app and today’s workout is there. Tap Start."
+    ]
+   ]
+  },
+  {
+   "t": 7.13,
+   "name": "See the move",
+   "lines": [
+    [
+     "Never done it?",
+     "Tap the little picture to see the move."
+    ],
+    [
+     "Copy the figure",
+     "It loops. The muscles it works are below."
+    ]
+   ]
+  },
+  {
+   "t": 16.93,
+   "name": "Warm up and weight",
+   "lines": [
+    [
+     "Warm up first",
+     "25 × 8 means lift 25 kg, 8 times. Keep these easy."
+    ],
+    [
+     "Set the weight",
+     "Start with the one it suggests. Too easy? Tap plus."
+    ],
+    [
+     "Load both ends",
+     "This is how much goes on each side."
+    ]
+   ]
+  },
+  {
+   "t": 29.67,
+   "name": "Reps and sets",
+   "lines": [
+    [
+     "Count your reps",
+     "One rep is one full push and back. Aim for 8 to 12."
+    ],
+    [
+     "Keep a little back",
+     "Stop when you could only do about three more."
+    ],
+    [
+     "Log it",
+     "One go of those reps is called a set. Tap to save it."
+    ]
+   ]
+  },
+  {
+   "t": 40.63,
+   "name": "Rest",
+   "lines": [
+    [
+     "Now rest",
+     "The lights run down as you rest. When it says Go, start set 2."
+    ],
+    [
+     "Do every set",
+     "Then it takes you to the next lift."
+    ]
+   ]
+  },
+  {
+   "t": 56.97,
+   "name": "Supersets",
+   "lines": [
+    [
+     "Superset?",
+     "Two lifts, taking turns. It flips between them for you."
+    ]
+   ]
+  },
+  {
+   "t": 61.17,
+   "name": "Swap a lift",
+   "lines": [
+    [
+     "Machine taken?",
+     "Tap Swap and pick another for the same muscles."
+    ],
+    [
+     "Start light",
+     "A new lift has no number yet. Tap plus to set one."
+    ]
+   ]
+  },
+  {
+   "t": 70.17,
+   "name": "Finish",
+   "lines": [
+    [
+     "Last set done?",
+     "Tap Finish. It’s saved on your phone."
+    ],
+    [
+     "That’s a workout",
+     "Everything you lifted, added up."
+    ],
+    [
+     "It remembers",
+     "Next time, it tells you what to beat."
+    ]
+   ]
+  },
+  {
+   "t": 80.17,
+   "name": "Look around",
+   "lines": [
+    [
+     "Look around",
+     "The rest is along the bottom."
+    ],
+    [
+     "Progress",
+     "Your bests, and how far you’ve come."
+    ],
+    [
+     "Plan",
+     "Change your days or your exercises."
+    ],
+    [
+     "Meals",
+     "Food, water and protein."
+    ],
+    [
+     "Hub",
+     "Cardio, photos, settings and the rest."
+    ],
+    [
+     "Stuck? Ask Coach",
+     "It’s always up here."
+    ],
+    [
+     "That’s all of it",
+     "Now go and lift something."
+    ]
+   ]
+  }
+ ]
+}
