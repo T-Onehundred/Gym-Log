@@ -97,15 +97,16 @@ jobs:
       - name: Pictures
         if: always() && !inputs.page_only
         run: |
-          mkdir -p shots && xcrun xcresulttool export attachments --path build/flow.xcresult --output-path shots || true
+          mkdir -p shots; for r in flow page; do xcrun xcresulttool export attachments --path build/$r.xcresult --output-path from-$r || true; done
           python3 - <<'P'
           import json,os
-          p='shots/manifest.json'
-          if os.path.exists(p):
-              for t in json.load(open(p)):
-                  for a in t.get('attachments',[]):
-                      n=a['suggestedHumanReadableName'].rsplit('_',2)[0].replace(' ','-');e=os.path.splitext(a['exportedFileName'])[1]
-                      os.rename('shots/'+a['exportedFileName'],f'shots/{n}{e}')
+          for d in ('from-flow','from-page'):
+              p=d+'/manifest.json'
+              if os.path.exists(p):
+                  for t in json.load(open(p)):
+                      for a in t.get('attachments',[]):
+                          n=a['suggestedHumanReadableName'].rsplit('_',2)[0].replace(' ','-');e=os.path.splitext(a['exportedFileName'])[1]
+                          os.rename(d+'/'+a['exportedFileName'],f'shots/{n}{e}')
           P
           cd shots; for f in *.png; do [ -e "$f" ] && sips -s format jpeg -s formatOptions 88 "$f" --out "${f%.png}.jpg" >/dev/null && rm "$f"; done; rm -f manifest.json *.mp4; ls -la
       - name: Keep the pictures on their own branch
