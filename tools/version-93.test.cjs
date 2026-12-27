@@ -1,4 +1,4 @@
-/* Version 91: no supersets. Every exercise stands alone, in new plans and in plans saved before, and the page stays still after a set. */
+/* Version 93: no supersets. Every exercise stands alone, in new plans and in plans saved before, and the page stays still after a set. */
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const vm = require("node:vm"), fs = require("node:fs"), path = require("node:path");
