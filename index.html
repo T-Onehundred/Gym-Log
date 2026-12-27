@@ -8,7 +8,7 @@
    loading more code or posting the log to another server. COACH_AI is the small server behind the AI coach (coach-ai/). While it is empty the AI coach can't be turned on. Claude's own viewer has its own rules, so it is left alone there. A new outside address has to be added here. */
 const COACH_AI="https://bothplates-coach.bothplates.workers.dev";
 if(!window.claude&&/^https?:$/.test(location.protocol)&&!/(^|\.)claude/.test(location.hostname)){const m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";
- m.content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://tiles.openfreemap.org https://world.openfoodfacts.org"+(COACH_AI&&" "+COACH_AI)+"; manifest-src 'self'; base-uri 'none'; form-action 'none'";
+ m.content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://tiles.openfreemap.org https://world.openfoodfacts.org"+(COACH_AI&&" "+COACH_AI)+"; manifest-src 'self'; base-uri 'none'; form-action 'none'";
  document.head.append(m)}
 </script>
 <script>
@@ -1293,7 +1293,9 @@ button.wp:active{transform:scale(.94)}
 #photoBody .phActions.spOne{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
 #photoBody .phActions .phBtn{margin:0}
 #photoBody .spDates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#photoBody .spDates small{display:block;color:var(--acc);font:700 .84rem var(--fh);margin:0 0 4px 3px}
+#photoBody .spDates small{display:block;width:max-content;color:#fff;font:700 .95rem var(--fh);margin:0 0 5px;padding:4px 9px;border-radius:8px;background:#0b0f14e6}
+#photoBody .phThree{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#photoBody .phThree img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+#photoBody .bodyBack{margin:0 0 8px}
 #photoBody .spDates select{width:100%;min-width:0;min-height:46px;padding-inline:10px;font-size:16px}
 #photoBody .spNudge{margin-top:12px}
 #photoBody .spNudge>div{display:flex;align-items:center;gap:4px}
@@ -4376,7 +4378,7 @@ function show(v){
 // Keep the screen on while a workout is open. The browser drops the lock whenever the app is hidden, so this runs again on return.
 let awakeLock=null,awakeAsking=false;
 async function keepAwake(){
- const want=()=>(view==="work"&&!!D||view==="clive"&&CV.busy()||view==="scans"&&progressPhotos.filming())&&prefs.awake&&!document.hidden,drop=()=>{const l=awakeLock;awakeLock=null;if(l)l.release().catch(()=>{})};
+ const want=()=>(view==="work"&&!!D||view==="clive"&&CV.busy()||(view==="scans"||view==="photos")&&progressPhotos.filming())&&prefs.awake&&!document.hidden,drop=()=>{const l=awakeLock;awakeLock=null;if(l)l.release().catch(()=>{})};
  if(!want()){drop();return}
  if(!navigator.wakeLock||awakeAsking||(awakeLock&&!awakeLock.released))return;
  awakeAsking=true;
@@ -6216,6 +6218,12 @@ function buttonBusy(button,on){
 function loadingBP(label){
  return `<div class="bpWait" role="status">${bpMark()}${esc(label)}</div>`;
 }
+/* Fetches body/, the app's own code for the turntable, the booth and the mirror. It sits out here because nothing in progressPhotos may use the network.
+   The version in the address stops a phone mixing this page with last week's files. */
+const bodyFiles=async()=>{
+ const code=f=>new Promise((ok,no)=>{const s=document.createElement("script");s.src="body/"+f+"?v="+BUILD;s.onload=ok;s.onerror=()=>{s.remove();no(Error(f))};document.head.append(s)});
+ const [css]=await Promise.all([fetch("body/body.css?v="+BUILD).then(r=>{if(!r.ok)throw Error("css");return r.text()}),...["matte.js","solid.js","body.js"].map(code)]),st=document.createElement("style");st.textContent=css;document.head.append(st);
+};
 const progressPhotos=(()=>{
  const root=$("#photoBody"),camera=$("#photoCamera"),library=$("#photoLibrary");
  const name="gym-log.photos:"+location.pathname.replace(/[^/]*$/,"")+":"+pk("gallery");
@@ -6259,7 +6267,7 @@ const progressPhotos=(()=>{
    };
   });
  }
- const erase=()=>drop(spinName).then(()=>drop(name));
+ const cutsName=name.replace("photos","cuts"),erase=()=>drop(cutsName).then(()=>drop(spinName)).then(()=>drop(name));
  function drop(base){
   return new Promise((resolve,reject)=>{
    const gone=indexedDB.deleteDatabase(base);
@@ -6267,11 +6275,13 @@ const progressPhotos=(()=>{
   });
  }
  // Add the thumbnail and full-size image in the same transaction, even on Safari.
- function savePhoto(shot,date){
-  return store("readwrite",(timeline,images)=>{
-   const add=timeline.add({date,thumb:shot.thumb});
+ // pose: 0 front, 1 side, 2 back. Photos saved before poses were kept have none.
+ function savePhoto(shot,date){return savePhotos([shot],date)}
+ function savePhotos(shots,date){
+  return store("readwrite",(timeline,images)=>{for(const shot of shots){
+   const add=timeline.add({date,thumb:shot.thumb,...(shot.pose>=0?{pose:shot.pose}:{})});
    add.onsuccess=()=>images.add(shot.full,add.result);
-  });
+  }});
  }
  function readFile(file){
   return new Promise((resolve,reject)=>{
@@ -6293,6 +6303,8 @@ const progressPhotos=(()=>{
    return await new Promise((ok,fail)=>canvas.toBlob(blob=>blob?ok(blob):fail(new Error("Image too large")),"image/jpeg",quality));
   }finally{canvas.width=canvas.height=1}
  }
+ // the cut-out may have been made on an earlier visit, so it goes even if the module was never loaded this time
+ const forgetCut=(kind,id)=>{body?.then(b=>b.forget(kind,id)).catch(()=>{});if(!body)try{const o=indexedDB.open(cutsName,1);o.onupgradeneeded=()=>o.result.createObjectStore("cuts");o.onsuccess=()=>{const d=o.result;try{const t=d.transaction("cuts","readwrite");t.objectStore("cuts").delete((kind==="scan"?"s":"p")+id);t.oncomplete=t.onabort=()=>d.close()}catch(e){d.close()}}}catch(e){}};
  const dateLabel=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
  function release(){stopStudio();urls.forEach(url=>URL.revokeObjectURL(url));urls=[]}
  function imageURL(blob){const url=URL.createObjectURL(blob);urls.push(url);return url}
@@ -6541,6 +6553,37 @@ const progressPhotos=(()=>{
  const newest=rows=>rows.map(scanRow).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
  const covered=()=>prefs.hidePhotos&&!revealed&&!!scans?.length; // the same switch that hides photos
  const readScans=()=>spins("readonly",(rows,_,done)=>{const all=rows.getAll();all.onsuccess=()=>done(newest(all.result))}).catch(()=>null);
+ /* The turntable, the stack, the booth and the mirror live in body/. They load the first time a gallery opens and draw inside this one, so the PIN,
+    Hide, the cover when the app is left and deleting all work on them as they do here. Any trouble and the plain screens below take over. */
+ let body=null,plain=false,standing=null,boothOn=false,boothFacing="environment";
+ const loadBody=()=>body||=(async()=>{
+  await bodyFiles();
+  return window.BODY({TWEEN,SPIN,nDrag,NSpring,nDialDraw,nS,nBuzz,NI,nClamp,nMix,nCalm,toast,fw,get k(){return nK}},{base:name.slice("gym-log.photos:".length),today,
+   height:()=>{const h=+(ME()?.info?.ht);return h>=120&&h<=230?h:null},
+   scans:()=>scans||[],photos:()=>items,
+   frames:id=>spins("readonly",(_,images,done)=>{const q=images.get(id);q.onsuccess=()=>done(q.result?.map(jpeg))}).then(l=>{if(!l?.length)throw Error("frames");return l}),
+   full:id=>store("readonly",(_,images,done)=>{const q=images.get(id);q.onsuccess=()=>done(q.result)}).then(b=>{if(!b)throw Error("photo");return b}),
+   tag:(id,pose)=>store("readwrite",timeline=>{const q=timeline.get(id);q.onsuccess=()=>q.result&&timeline.put({...q.result,pose})}).then(()=>{const r=items.find(x=>x.id===id);if(r)r.pose=pose}),
+   save:async shots=>{const active=cycle;await savePhotos(shots,today());standing=null;if(active===cycle)loadGallery(true)},
+   // three shots nobody has kept yet: they outlast the cover and the PIN, as one photo does
+   pending:shots=>{standing=shots&&{shots,date:today()}},
+   shrink:async c=>{const as=async(limit,q)=>{const k=Math.min(1,limit/Math.max(c.width,c.height)),o=document.createElement("canvas");o.width=Math.round(c.width*k);o.height=Math.round(c.height*k);o.getContext("2d").drawImage(c,0,0,o.width,o.height);const b=await new Promise(ok=>o.toBlob(ok,"image/jpeg",q));o.width=o.height=1;if(!b)throw Error("photo");return b};return {full:await as(1600,.88),thumb:await as(400,.80)}},
+   camera:(facing,long,short,live)=>uprightCamera(facing,long,short,live),quit,facing:f=>f?boothFacing=f:boothFacing,cue:spinCue,
+   hold:on=>{boothOn=on;if(on)initAudio();keepAwake()},home:()=>gallery(),
+   go:a=>{const b=root.querySelector(`[data-photo="${a}"]`);if(a==="spinFilm")spinCamera();else if(a==="library")library.click();else b?.click()},
+   plain:why=>{plain=true;at(gallery,spinHome)();if(why)error(why)},
+   draw:(v,label)=>{++cycle;release();busy=false;draw(`<section id="up" data-v="${v}" aria-label="${label}"></section>`);const el=$("#up");
+    const mo=new MutationObserver(()=>{if(!el.isConnected){mo.disconnect();el.dispatchEvent(new Event("gone"));if(!$("#up"))$("#app").removeAttribute("data-up")}});mo.observe(root,{childList:true});$("#app").dataset.up=v;
+    // from under the title to the top of the bar at the bottom, whatever this phone makes of them
+    const box=()=>{if(!el.isConnected)return ro.disconnect();const f=$("#app").getBoundingClientRect(),t=$("#v-photos").getBoundingClientRect(),d=$("#dock").getBoundingClientRect();el.style.top=Math.max(0,t.top-f.top-2)+"px";el.style.bottom=Math.max(0,f.bottom-(d.height?d.top:f.bottom)-5)+"px"},ro=new ResizeObserver(box);ro.observe($("#app"));box();return el}});
+ })().catch(e=>{body=null;throw e});
+ // the new screen for this section, if it can be had
+ async function bodyHome(){
+  if(plain||matchMedia("(min-aspect-ratio:1/1)").matches)return false;const active=cycle;
+  let b;try{b=await loadBody()}catch(e){return false}if(active!==cycle)return true;
+  try{return await at(b.photos,b.scans)()}catch(e){console.error(e);plain=true;at(gallery,spinHome)();return true}
+ }
+ const bodyLink=()=>plain&&matchMedia("(max-aspect-ratio:1/1)").matches?`<button type="button" class="photo-link bodyBack" data-photo="body">${ic("left")}${at("Your strips","Turntable")}</button>`:"";
  let scans=null,spinDraft=null,spinHeld=null,spinTimer=0,spinFrame=0,spinOn=false,spinWait=10,stage=null;
  function stopSpin(){
   clearInterval(spinTimer);cancelAnimationFrame(spinFrame);spinTimer=spinFrame=0;stage?.stop();stage=null;
@@ -6561,8 +6604,9 @@ const progressPhotos=(()=>{
   if(covered())return draw(`<div class="photo-intro photo-mask card">${spinArt}<h2>Scans hidden</h2><p>Your scans stay covered until you tap below.</p><button class="btn-p" data-photo="reveal">Show scans</button></div>${privacy}${spinNote}`);
   if(!scans.length)return draw(`<div class="photo-intro card">${spinArt}<h2>See every side of your progress</h2><p>Film one slow turn. It becomes a picture you can spin, ready to line up with the next one.</p></div>
    ${spinActions()}<ul class="spTips"><li>Prop your phone at waist height, 2 to 3 metres away.</li><li>Use the same spot, light and clothes each time.</li><li>Once a month is enough to see a change.</li></ul>${privacy}${spinNote}`);
+  if(!plain&&await bodyHome())return;if(active!==cycle)return;
   const first=scans.at(-1),latest=scans[0];
-  draw(`${scans.length>1?`<button type="button" class="spBoth" data-photo="spinBoth"><span class="spDuo"><img src="${imageURL(first.thumb)}" alt=""><img src="${imageURL(latest.thumb)}" alt=""></span><span><b>Compare</b><small>${dateLabel(first.date)} and ${dateLabel(latest.date)}, side by side</small></span>${ic("right")}</button>`:""}
+  draw(`${bodyLink()}${scans.length>1?`<button type="button" class="spBoth" data-photo="spinBoth"><span class="spDuo"><img src="${imageURL(first.thumb)}" alt=""><img src="${imageURL(latest.thumb)}" alt=""></span><span><b>Compare</b><small>${dateLabel(first.date)} and ${dateLabel(latest.date)}, side by side</small></span>${ic("right")}</button>`:""}
    ${spinActions()}<div class="photo-heading"><h2>${scans.length===1?"1 scan":scans.length+" scans"}</h2>${prefs.hidePhotos?'<button class="photo-link" data-photo="hide">Hide</button>':""}</div>
    <div class="photo-grid spGrid">${scans.map((s,i)=>`<button type="button" data-photo="spinOpen" data-i="${i}" aria-label="Open scan ${i+1}, ${dateLabel(s.date)}"><img src="${imageURL(s.thumb)}" alt="" loading="lazy"><time datetime="${s.date}">${dateLabel(s.date)}</time></button>`).join("")}</div>
    ${scans.length===1?'<p class="cap">Film another in about a month to compare them.</p>':""}${privacy}${spinNote}`);
@@ -6917,7 +6961,7 @@ const progressPhotos=(()=>{
   if(!confirm("Delete this 360 scan from this profile? This cannot be undone."))return;
   const active=cycle;stage.halt();busy=true;button.disabled=true;buttonBusy(button,true);
   try{
-   await spins("readwrite",(rows,images)=>{rows.delete(+button.dataset.id);images.delete(+button.dataset.id)});
+   await spins("readwrite",(rows,images)=>{rows.delete(+button.dataset.id);images.delete(+button.dataset.id)});forgetCut("scan",+button.dataset.id);
    if(active!==cycle)return;
    toast("360 scan deleted");spinHome(true);
   }catch(e){
@@ -6927,7 +6971,7 @@ const progressPhotos=(()=>{
  }
  function leave(){
   unlocked=false;pendingFile=preparing=held=spinHeld=spinDraft=scans=null;
-  ++cycle;release();revealed=false;items=[];loaded=false;draft=null;picks=null;busy=false;
+  ++cycle;release();revealed=false;items=[];loaded=false;draft=null;picks=null;busy=false;plain=false;
   root.replaceChildren();camera.value="";library.value="";film.value="";
  }
  function draw(html){
@@ -6955,7 +6999,7 @@ const progressPhotos=(()=>{
    draw(`<div class="photo-intro card">
     ${pairArt}
     <h2>Add your first photo</h2><p>Use the same angle and lighting each time to compare your progress side by side.</p>
-   </div>${actions(true)}${privacy}${localNote}`);
+   </div><div class="photo-actions"><button type="button" class="btn-p" data-photo="booth">${cameraIcon}Step into the booth</button></div>${actions(true)}${privacy}${localNote}`);
    return;
   }
   if(prefs.hidePhotos&&!revealed){
@@ -6965,8 +7009,9 @@ const progressPhotos=(()=>{
    </div>${actions(false)}${privacy}${localNote}`);
    return;
   }
+  if(!plain){bodyHome().then(done=>{if(!done){plain=true;gallery()}});return}
   const tiles=items.map((row,i)=>`<button type="button" data-shot="${i}" aria-label="View photo ${i+1}, ${dateLabel(row.date)}"><img src="${imageURL(row.thumb)}" alt="" loading="lazy"><time datetime="${row.date}">${dateLabel(row.date)}</time></button>`).join("");
-  draw(`<div class="photo-heading">
+  draw(`${bodyLink()}<div class="photo-heading">
    <div class="photo-mini">${pairArt}<h2 id="photoCount" aria-live="polite">${items.length===1?"1 photo":items.length+" photos"}</h2></div>
    <div class="photo-options">${prefs.hidePhotos?'<button class="photo-link" data-photo="hide">Hide</button>':""}
     ${items.length>1?'<button class="photo-link" data-photo="compare">Compare</button>':""}</div></div>
@@ -6979,7 +7024,7 @@ const progressPhotos=(()=>{
  }
  function enter(where){
   const file=pendingFile,shot=held,turn=spinHeld;
-  leave();pendingFile=file;held=shot;spinHeld=turn;
+  leave();pendingFile=file;held=shot;spinHeld=turn;if(where&&where!==place)standing=null;
   if(where){place=where;$("#v-photos").setAttribute("aria-label",at("Progress photos","360 scans"))}
   if(gated())return lockPanel();
   return loadGallery(false);
@@ -7001,6 +7046,7 @@ const progressPhotos=(()=>{
    });
    if(active!==cycle)return;
    items=rows.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);loaded=true;
+   if(standing)return standingScreen();
    if(held){const {date,...shot}=held;held=null;draft=shot;return saveScreen(date)}
    if(pendingFile){const {file,field}=pendingFile;pendingFile=null;return prepareFile(file,field)}
    gallery();
@@ -7013,6 +7059,13 @@ const progressPhotos=(()=>{
   if(!file||busy||!here())return;
   if(gated()){pendingFile={file,field};return lockPanel()}
   return prepareFile(file,field);
+ }
+ /* The booth was left before its three shots were kept: show them again and ask. */
+ function standingScreen(){
+  release();busy=false;const {shots,date}=standing;
+  draw(`<div class="photo-heading"><h2>Three shots from the booth</h2></div><div class="phThree">${shots.map(s=>`<img src="${imageURL(s.thumb)}" alt="">`).join("")}</div>
+   <div class="photo-actions pair"><button type="button" class="btn-s" data-photo="boothDrop">Throw away</button><button type="button" class="btn-p" data-photo="boothKeep">Keep these</button></div>${localNote}`);
+  void date;
  }
  function saveScreen(date){
   release();busy=false;
@@ -7088,6 +7141,10 @@ const progressPhotos=(()=>{
    root.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
    return;
   }
+  if(action==="boothDrop"){standing=null;return gallery()}
+  if(action==="boothKeep"){const s=standing,active=cycle;busy=true;b.disabled=true;try{await savePhotos(s.shots,s.date);standing=null;if(active===cycle){toast("Photos saved");loadGallery(true)}}catch(e){if(active===cycle){busy=false;b.disabled=false;error("Photos not saved. Check the free space on this device and try again.")}}return}
+  if(action==="body"){plain=false;return at(gallery,spinHome)()}
+  if(action==="booth"){const active=cycle;b.disabled=true;try{const m=await loadBody();if(active===cycle)m.booth()}catch(e){if(active===cycle){b.disabled=false;error("The booth couldn’t be loaded. Check the connection and try again.")}}return}
   if(action==="timeline")return timeline();
   if(action==="ghost")return ghostCamera(selectedPair?.[0]??0);
   if(action==="capture")return capturePhoto();
@@ -7120,7 +7177,7 @@ const progressPhotos=(()=>{
     const shot=draft;await savePhoto(shot,date.value);
     if(held?.full===shot.full)held=null; // Covered while saving: it's stored, so don't offer it again.
    }
-   else await store("readwrite",(timeline,images)=>{timeline.delete(+b.dataset.id);images.delete(+b.dataset.id)});
+   else{await store("readwrite",(timeline,images)=>{timeline.delete(+b.dataset.id);images.delete(+b.dataset.id)});forgetCut("photo",+b.dataset.id)}
    if(active!==cycle)return;
    toast(action==="save"?"Photo saved":"Photo deleted");loadGallery(revealed);
   }catch(e){
@@ -7133,7 +7190,7 @@ const progressPhotos=(()=>{
  function coverGallery(){
   if(!here())return;
   const pin=!!pinRecord();
-  if(!pin&&!(prefs.hidePhotos||stream||$("#phLive")||playback||cardBlob||busy||$("#phMoment")||root.querySelector(".bpWait")))return;
+  if(!pin&&!(prefs.hidePhotos||stream||boothOn||standing||$("#phLive")||playback||cardBlob||busy||$("#phMoment")||root.querySelector(".bpWait")))return;
   const file=pendingFile||preparing,shot=draft?{...draft,date:$("#photoDate")?.value}:held,turn=spinDraft?{...spinDraft,date:$("#photoDate")?.value||spinDraft.date}:spinHeld;
   leave();pendingFile=file;held=shot;spinHeld=turn;
   if(pin)lockPanel();else draw(phButton("retry",at("Return to photos","Return to 360 scans"),at("camera","spin")));
@@ -7141,7 +7198,7 @@ const progressPhotos=(()=>{
  window.addEventListener("storage",e=>{if(e.key===lockKey&&here())enter()});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)coverGallery()});
  window.addEventListener("pagehide",coverGallery);
- return {enter,leave,erase,filming:()=>spinOn};
+ return {enter,leave,erase,filming:()=>spinOn||boothOn};
 })();
 
 function dayCard(scope,k,title,summary,state,contents,badge=""){
@@ -8522,7 +8579,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=86,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=87,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);

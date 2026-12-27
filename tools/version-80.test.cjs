@@ -14,7 +14,7 @@ test("every server the page may contact is credited", () => {
   assert.ok(hosts.length); for (const h of hosts) assert.ok(part.includes(h), h);
 });
 test("the licence texts are in the app, kept for offline, and packed for the iPhone", () => {
-  const files = [...part.matchAll(/href="(?!https:)([^"]+)"/g)].map(m => m[1]); assert.equal(files.length, 3);
+  const files = [...part.matchAll(/href="(?!https:)([^"]+)"/g)].map(m => m[1]); assert.equal(files.length, 4);
   const sw = read("sw.js"), yml = read("ios/project.yml");
   for (const f of files) { assert.ok(read(f).length > 1000, f); if (!f.startsWith("map/")) assert.ok(sw.includes(`'${f}'`), f); assert.match(yml, new RegExp(`for d in [^;]*\\b${f.split("/")[0]}\\b`)); }
   assert.ok(sw.includes("'credits.html'")); assert.match(yml, /cp [^\n]*"\$FROM\/credits\.html"/);

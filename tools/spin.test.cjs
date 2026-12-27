@@ -79,7 +79,7 @@ test("pictures are cropped to the person and never enlarged",()=>{
  assert.deepEqual(SPIN.fit(1080,1920),{sx:0,sw:1080,w:540,h:960});assert.deepEqual(SPIN.fit(1920,1080),{sx:555,sw:810,w:720,h:960});assert.deepEqual(SPIN.fit(360,640),{sx:0,sw:360,w:360,h:640});
 });
 test("scans stay on the phone, apart from the photos, and go when the profile goes",()=>{
- assert.match(photos,/spinName=name\.replace\("photos","spins"\)/);assert.match(photos,/const erase=\(\)=>drop\(spinName\)\.then\(\(\)=>drop\(name\)\)/);
+ assert.match(photos,/spinName=name\.replace\("photos","spins"\)/);assert.match(photos,/erase=\(\)=>drop\(cutsName\)\.then\(\(\)=>drop\(spinName\)\)\.then\(\(\)=>drop\(name\)\)/);
  assert.match(photos,/indexedDB\.open\(base,1\)/,"the photo store keeps its version, so an older copy of the app can still open it");
  assert.doesNotMatch(photos.slice(photos.indexOf("360 scans ----")),/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage/,"nothing about a scan is sent or logged");
  assert.match(photos,/audio:false/);

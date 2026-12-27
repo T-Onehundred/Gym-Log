@@ -1,6 +1,6 @@
 # 360 scans
 
-A 360 scan is a set of up to 72 still pictures from one slow turn. Dragging shows the view at that angle, and the app draws the views in between so the turn is one smooth motion. It is not a 3D model and it measures nothing.
+A 360 scan is a set of up to 72 still pictures from one slow turn. Dragging shows the view at that angle, and the app draws the views in between so the turn is one smooth motion. On top of that, the turntable takes the room away and the stack estimates the shape and size of a body. Both live in `body/`, and the plain screens in `index.html` still work without them.
 
 ## How it works
 
@@ -29,6 +29,33 @@ The small figure that turns with you while filming is drawn ahead of time, durin
 
 Both scans follow one angle, measured from each scan's own front, so they always show the same side. People turn at slightly different speeds, so **Line up After** nudges the later scan by 5 degrees at a time. The nudge is not saved.
 
+## Taking the room away
+
+`body/` is loaded the first time either section opens. A small model (`body/cut/`, MediaPipe Selfie Segmentation) says roughly where the person is. Its edges are several pixels out, so `MATTE` settles each edge pixel from the picture's own colours. A film also shows the wall behind someone bit by bit as they turn, so most edge pixels can be checked against the empty room. The model is weakest at feet, so below the shins `feet` decides by colour: the shoe and shin against the floor and wall to either side, with a darker floor still counting as floor. Nothing is sent anywhere.
+
+The first look at a scan takes a few seconds on a phone and longer on an old one. After that the cut-outs are kept in `gym-log.cuts:<path>:<profile>`. They can always be made again, and they go when the scan, the photo or the profile goes.
+
+## Measuring
+
+`SOLID` crosses the outlines from every side and slices the result into 70 plates. The tape round a plate bridges the hollows, as a real one does. Four things made the first version read up to 12 cm small, and each has its own step:
+
+1. **Toes point at the phone,** so the lowest sole is seen lower than the floor under the body, and everyone seemed 4% taller than they are. `stood` works out how far away and how high the phone was.
+2. **Nobody turns evenly.** `settle` finds the turn and the drift that let one shape fit every picture. `align` then lines each picture up with the shape, limbs included.
+3. **Phones lean.** Seen from the wrong height, near and far parts of a body slide past each other the wrong way. `solve` keeps the lean that leaves the least over. No sensor is used.
+4. **Crossing outlines keeps the smallest answer,** so noise only ever shaves. `field` uses the third smallest, and `fit` then grows or shrinks each part until it fits its edges on average.
+
+Checked on a computer-drawn figure whose true shape is known, filmed 2.5 m away in a cluttered room, turning unevenly and swaying up to 2 cm. Five months apart, in centimetres:
+
+| | Read | True |
+|---|---|---|
+| Chest | 86.7 to 92.7 | 86.0 to 90.8 |
+| Upper arm | 24.8 to 27.0 | 24.7 to 26.4 |
+| Waist | 80.9 to 74.8 | 81.1 to 74.8 |
+| Thigh | 42.5 to 46.0 | 42.1 to 45.2 |
+| Calf | 32.0 to 33.3 | 32.2 to 33.6 |
+
+The same figure filmed four messier ways, with the phone leaning up to 6 degrees, read up to 2.6 cm apart at the chest, 1.9 at the waist, 1.3 at the arm and 0.6 at the thigh and calf. Over 14 films with known leans up to 12 degrees, the lean came out within 1.6 degrees. So a small change is called "about the same" (`LEAST`). It has not been checked on a real person with a real tape.
+
 ## Storage and privacy
 
 - Scans have their own IndexedDB database, `gym-log.spins:<path>:<profile>`, next to the photo database. The photo database is unchanged, so going back to an older version of the app loses nothing.
@@ -46,4 +73,4 @@ Both scans follow one angle, measured from each scan's own front, so they always
 
 ## Tests
 
-`tools/spin.test.cjs` covers the angles, picking the pictures, finding the turn, cropping, the upright check, storage rules and styles.
+`tools/body.test.cjs` covers the edges, the lean, the uneven turn, the tape, the booth's directions and what happens to cut-outs. `tools/spin.test.cjs` covers the angles, picking the pictures, finding the turn, cropping, the upright check, storage rules and styles.
