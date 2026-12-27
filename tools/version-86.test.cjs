@@ -56,9 +56,15 @@ test("made-up figures are not shown", () => {
 });
 test("anything but a good answer leaves the coach's own reply in place", async () => {
   const run = async answer => plain(await phone({answer}).turnOn().AIC.ask("q", [], person));
-  for (const a of [[200, {kind: "no"}], [200, {kind: "answer", text: ""}], [200, {kind: "answer", text: "It has 450 kcal"}], [200, {kind: "answer", text: "x".repeat(901)}], [200, null], [200, {kind: "answer", text: 5}]]) assert.ok((await run(a)).why, JSON.stringify(a));
+  assert.deepEqual(await run([200, {kind: "no"}]), {no: true}); assert.match((await run([200, {kind: "answer", text: "It has 450 kcal"}])).why, /figure/);
+  for (const a of [[200, {kind: "answer", text: ""}], [200, {kind: "answer", text: "It has 450 kcal"}], [200, {kind: "answer", text: "x".repeat(901)}], [200, null], [200, {kind: "answer", text: 5}]]) assert.ok((await run(a)).why, JSON.stringify(a));
   assert.match((await run([429, {error: "used"}])).why, /today's free amount/); assert.match((await run([429, {error: "slow"}])).why, /minute/); assert.match((await run([401, {error: "code"}])).why, /usual coach/); assert.match((await run(new Error("offline"))).why, /reached/);
   const care = await run([200, {kind: "care"}]); assert.equal(care.care, "crisis"); assert.match(care.text, /talk to a person now/); assert.match((await run([200, {kind: "doctor"}])).text, /pharmacist/);
+});
+test("a dropped connection gets one more go, and only one", async () => {
+  const p = phone({answer: [200, {kind: "answer", text: "Yes."}]}).turnOn(), real = p.fetch; let n = 0; p.fetch = (...a) => ++n === 1 ? Promise.reject(new Error("dropped")) : real(...a);
+  assert.equal((await p.AIC.ask("q", [], person)).text, "Yes."); assert.equal(n, 2); assert.equal(p.AIC.left(), p.AIC.DAILY - 1, "it counts once");
+  const q = phone({answer: new Error("offline")}).turnOn(); await q.AIC.ask("q", [], person); assert.equal(q.sent.length, 2);
 });
 test("there is a daily limit, and it starts again the next day", async () => {
   const p = phone({answer: [200, {kind: "no"}]}).turnOn(); for (let i = 0; i < p.AIC.DAILY; i++) await p.AIC.ask("q", [], person);

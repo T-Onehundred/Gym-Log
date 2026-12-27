@@ -114,7 +114,7 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 
 ## The AI coach
 
-Ask Coach answers from rules on the phone. `AIC` in `index.html` can pass on the questions those rules mark `unsure`, to a small Cloudflare Worker in `coach-ai/` that asks a Workers AI model.
+Ask Coach answers from rules on the phone. `AIC` in `index.html` can pass on the questions those rules mark `unsure` or answer only loosely (`covers`), and any general answer the person taps **Ask the AI instead** on, to a small Cloudflare Worker in `coach-ai/` that asks a Workers AI model.
 
 - **Off by default.** `COACH_AI`, at the top of `index.html`, holds the Worker's address, and also lets the page contact it. If it is emptied nobody can turn the AI on. A person taps **AI coach** in Ask Coach, or **Ask the AI coach** under a reply that didn't know, reads what is sent, and turns it on. The same button turns it off.
 - **Crisis messages never go to the AI.** `CARE` runs first, on the phone. Nothing is sent after a crisis message in the same chat, and the AI can hand a message back to the same helplines.
