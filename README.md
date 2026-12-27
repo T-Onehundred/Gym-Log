@@ -86,13 +86,24 @@ To add or change a food, edit `tools/food/list.txt` and run the script again. Le
 
 ## 360 scans
 
-Open **360 scans** from the Hub to turn a short film into a picture you can spin, and compare two dates side by side.
+Open **360 scans** from the Hub to turn a short film into a picture you can spin. The room is taken away and you stand on a turntable: slide across to turn, slide up and down to move through the months.
 
 - **Film a turn**: prop the phone up, tap **Start countdown**, step back, then turn slowly to your right. Each beep is a quarter turn, 16 seconds in all. **Use a video** takes one you already have, up to 90 seconds.
-- **Compare** shows two scans together. One drag spins both, always from the same side.
+- **Side by side** stands the first scan next to the latest, always at the same angle. **Play** runs through every date.
+- **Measure** builds you from the turn as a stack of plates. Pull one out to see its shape then and now, with an estimate of the tape there.
+- **All scans** has the plain list, with Compare, Adjust and Delete.
 - Scans stay on the phone and follow the photo PIN and **Hide saved photos**. Backup codes leave them out, so clearing site data removes them.
 
 [docs/360-scans.md](docs/360-scans.md) has the details.
+
+## Progress photos
+
+- **Step in** is a hands-free booth. It says which way to move, lines you up with last month, counts you in and takes the front, side and back.
+- Photos hang as strips, every pose at the same height. Tap one to slide through the months.
+- **Compare** is a steamed-up mirror: you now, and wherever you wipe, you then.
+- **All photos** has the plain gallery, with Match pose, Timeline, the monthly card and the PIN.
+
+[docs/photo-booth.md](docs/photo-booth.md) has the details.
 
 ## Food typed in words, saved meals and the weekly check-in
 

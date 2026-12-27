@@ -20,7 +20,7 @@ final class BundleFiles: NSObject, WKURLSchemeHandler {
     }()
 
     /// What the page may load. If hostile code ever got in, this stops it loading more or sending the log anywhere.
-    private static let policy = "default-src 'none'; script-src 'unsafe-inline' bothplates:; worker-src bothplates: blob:; style-src 'unsafe-inline'; font-src bothplates:; img-src bothplates: data: blob:; media-src bothplates: blob:; connect-src bothplates: blob: data:; base-uri 'none'; form-action 'none'"
+    private static let policy = "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' bothplates:; worker-src bothplates: blob:; style-src 'unsafe-inline'; font-src bothplates:; img-src bothplates: data: blob:; media-src bothplates: blob:; connect-src bothplates: blob: data:; base-uri 'none'; form-action 'none'"
 
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         guard let url = task.request.url else { return }
@@ -98,6 +98,7 @@ final class BundleFiles: NSObject, WKURLSchemeHandler {
         case "txt": return "text/plain; charset=utf-8"
         case "woff2": return "font/woff2"
         case "webp": return "image/webp"
+        case "wasm": return "application/wasm"
         default: return UTType(filenameExtension: ending)?.preferredMIMEType ?? "application/octet-stream"
         }
     }

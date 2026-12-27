@@ -34,6 +34,6 @@ test("what draws the maps is in the app and on the website, and its version is i
   for (const f of ["maplibre-gl-csp.js", "maplibre-gl-csp-worker.js"]) { const js = fs.readFileSync(path.join(dir, f), "utf8"); assert.ok(js.includes(`/v${lib[2]}/LICENSE.txt`) , f); assert.doesNotMatch(js, /sourceMappingURL/); }
   assert.ok(fs.existsSync(path.join(dir, "LICENSE.txt")));
   assert.match(fs.readFileSync(path.join(__dirname, "../ios/project.yml"), "utf8"), /for d in [^;]*\bmap\b[^;]*;/);
-  const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8"); assert.match(sw, /k!==MAP\)/); assert.match(sw, /guide\(r,MAP\)/);
+  const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8"); assert.match(sw, /k!==MAP\b/); assert.match(sw, /guide\(r,MAP\)/);
 });
 test("the credit the map data asks for is always there", () => { assert.match(html, /openmaptiles\.org/); assert.match(html, /openstreetmap\.org\/copyright/); assert.equal(html.split('<span class="cv-osm" hidden>${MAPS.by}</span>').length, 3); });
