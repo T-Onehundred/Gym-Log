@@ -9954,7 +9954,9 @@ const WHY={used:"The AI has used up today's free amount, so this is the usual co
 /* resolves to a reply, or to {why} when the coach's own reply should stand */
 async function ask(q,log,c){const x=get(),f=facts(c),prev=log.filter(m=>m.r.ai).slice(-2).map(m=>({q:m.q,a:m.r.text.slice(0,900)}));ls.set(key(),{...x,d:today(),n:(x.d===today()?+x.n||0:0)+1});
  const halt=new AbortController(),t=setTimeout(()=>halt.abort(),25000);
- try{const r=await fetch(COACH_AI+"/",{method:"POST",signal:halt.signal,referrerPolicy:"no-referrer",credentials:"omit",headers:{"content-type":"application/json","x-coach-code":x.code},body:JSON.stringify({q:q.slice(0,400),prev,facts:f})}),a=await r.json();
+ const send=()=>fetch(COACH_AI+"/",{method:"POST",signal:halt.signal,referrerPolicy:"no-referrer",credentials:"omit",headers:{"content-type":"application/json","x-coach-code":x.code},body:JSON.stringify({q:q.slice(0,400),prev,facts:f})});
+ try{// a dropped connection gets one more go, as phones lose signal for a moment
+  const r=await send().catch(e=>{if(halt.signal.aborted)throw e;return new Promise(k=>setTimeout(k,700)).then(send)}),a=await r.json();
   return r.ok?take(a,[q,f,...prev.map(p=>p.q+" "+p.a)].join(" "))||{why:"The AI's reply didn't make sense, so this is the usual coach. You can ask it another way."}:{why:WHY[a.error]||"The AI didn't answer, so this is the usual coach."}}
  catch(e){return {why:"The AI couldn't be reached, so this is the usual coach."}}finally{clearTimeout(t)}}
 const sends=()=>`<p><b>What is sent, only for those questions:</b> your question, the last two questions the AI answered for you, your goal, your next session, the best sets from your last workout, your calorie and protein targets, and today's food totals.</p><p><b>What is never sent:</b> your name, age, height, weight, photos, routes, or anything that sounds like a crisis.</p><p>BothPlates doesn't keep any of it, and Cloudflare says it doesn't train AI on it. The AI can be wrong, so don't use it for medical advice.</p>`;
