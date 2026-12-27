@@ -63,6 +63,11 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "print": if let web { sharing.print(web) }
         case "health.connect": return ["ok": await Health.shared.connect()]
         case "health.workouts": return ["list": await Health.shared.workouts(since: data.number("since"))]
+        case "health.more": return await Health.shared.more(data["uuid"] as? String ?? "", route: data["route"] as? Bool ?? false)
+        #if DEBUG
+        case "health.pretend": return ["ok": await Health.shared.pretend(data)]
+        case "health.ours": return ["count": await Health.shared.ours()]
+        #endif
         case "health.save": return ["ok": await Health.shared.save(data)]
         case "health.delete": await Health.shared.delete(data["id"] as? String ?? "")
         case "vault.put": vault.put(data["log"] as? String ?? "")
