@@ -117,9 +117,11 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 Ask Coach answers from rules on the phone. `AIC` in `index.html` can pass on the questions those rules mark `unsure` or answer only loosely (`covers`), and any general answer the person taps **Ask the AI instead** on, to a small Cloudflare Worker in `coach-ai/` that asks a Workers AI model.
 
 - **Off by default.** `COACH_AI`, at the top of `index.html`, holds the Worker's address, and also lets the page contact it. If it is emptied nobody can turn the AI on. A person taps **AI coach** in Ask Coach, or **Ask the AI coach** under a reply that didn't know, reads what is sent, and turns it on. The same button turns it off.
+- **Ask AI.** Typing "Ask AI", or tapping the button, makes the AI the only one who replies (`aiChat`) until the person taps **Back to local coach** or types it. If the AI can't be reached or the day's questions run out, the chat says so and never swaps in a local answer. Health questions and crisis messages still get the app's own safety replies. `localAnswer` marks those `safety`.
+- **Units.** `convert` works out weights, lengths, volumes and energy on the phone.
 - **Crisis messages never go to the AI.** `CARE` runs first, on the phone. Nothing is sent after a crisis message in the same chat, and the AI can hand a message back to the same helplines.
 - **No made-up numbers.** An answer with a calorie figure, a weight in kg or a dose that is in neither the question nor the facts isn't shown (`AIC.honest`).
-- **Limits.** 20 AI questions a day on each phone, counted on the phone. The Worker answers any copy of the app while its `OPEN` setting is `1`, up to 8 questions a minute from one internet address. Without `OPEN` it needs a code, typed in the coach as `ai code` and the code. It stores and logs nothing.
+- **Limits.** 50 AI questions a day on each phone, counted on the phone. The Worker answers any copy of the app while its `OPEN` setting is `1`, up to 8 questions a minute from one internet address. Without `OPEN` it needs a code, typed in the coach as `ai code` and the code. It stores and logs nothing.
 
 The Worker is up at the address in `COACH_AI`, on Cloudflare's free plan. When the free daily amount runs out, it stops until the next day. To update it, run `npx wrangler deploy` in `coach-ai/`. The code is the Worker's secret `CODE`. It never goes in this repository.
 
