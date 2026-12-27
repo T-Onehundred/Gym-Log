@@ -67,6 +67,43 @@ final class PageTests: XCTestCase {
         _ = try await js("const k=Object.keys(localStorage).find(k=>k.endsWith('gl-cardio-set')),v=JSON.parse(localStorage[k]);v.map=false;localStorage[k]=JSON.stringify(v)")
     }
 
+    /// Someone new answers every question, and the video of a first workout is the next thing on the screen, already playing.
+    func testTheVideoComesStraightAfterTheQuestions() async throws {
+        // Whatever happens here, the tests after this one get the sample person back.
+        addTeardownBlock { @MainActor in
+            _ = try? await self.js("""
+            const was=sessionStorage.getItem('was');if(!was)return;sessionStorage.removeItem('was');
+            const all=JSON.parse(localStorage.getItem('gym.profiles')),mine=all.filter(p=>p.name==='Robin').map(p=>p.id);
+            for(const k of Object.keys(localStorage))if(mine.some(id=>k.startsWith('p.'+id+'.')))localStorage.removeItem(k);
+            localStorage.setItem('gym.profiles',JSON.stringify(all.filter(p=>!mine.includes(p.id))));localStorage.setItem('gym.active',was);
+            sessionStorage.setItem('gym.profileReload','1');window.__old=1;setTimeout(()=>location.reload(),50)
+            """)
+            try? await self.until("the sample person is back") { try await self.yes("return !window.__old&&!!document.querySelector('#nStart')?.offsetParent") }
+        }
+        _ = try await js("sessionStorage.setItem('was',localStorage.getItem('gym.active'));window.__old=1;startSetup()")
+        try await until("the last question") { try await self.yes("""
+        const q=s=>document.querySelector(s),put=(s,v)=>{const e=q(s);if(e&&!e.value){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}};
+        put('#su-name','Robin');put('#su-age','24');put('#su-ht','172');put('#su-wt','70');
+        const next=q('#suNext');if(next.textContent==='Start training')return true;next.click();return false;
+        """) }
+        _ = try? await js("setTimeout(()=>document.querySelector('#suNext').click(),50)")
+        try await until("the video is playing", 40) { try await self.yes("const v=document.querySelector('#tour.fresh video');return !window.__old&&!!v&&v.videoWidth===1080&&!v.paused&&v.currentTime>1") }
+        // In the log either way, so a failure says how far it got
+        let state = try await js("const t=document.querySelector('#tour'),v=t?.querySelector('video');return JSON.stringify({view:document.querySelector('#app').dataset.view,open:t?.className,at:v?.currentTime,wide:v?.videoWidth,paused:v?.paused,from:v?.src.slice(0,5),error:v?.error?.message,errors:window.nErr})") as? String
+        print("Test Case video state \(state ?? "none")")
+        let seen = try await js("""
+        const t=document.querySelector('#tour'),v=t.querySelector('video'),top=document.elementFromPoint(innerWidth/2,innerHeight*.45);
+        return {covers:!!top.closest('#tour'),silent:v.muted,inPlace:!v.webkitDisplayingFullscreen,parts:t.querySelectorAll('.trB i').length===9,skip:t.querySelector('[data-tr=close]').innerText.trim()==='Skip'};
+        """) as? [String: Any]
+        for (name, value) in try XCTUnwrap(seen) { XCTAssertEqual(value as? Bool, true, name) }
+        let shot = XCTAttachment(image: try await web.takeSnapshot(configuration: nil)); shot.name = "tutorial"; shot.lifetime = .keepAlways; add(shot)
+        // jumping to another part, then skipping, leaves Today with the card on it
+        _ = try await js("document.querySelector('#tour [data-tr=next]').click()")
+        try await until("the next part is playing") { try await self.yes("const v=document.querySelector('#tour video');return !v.paused&&v.currentTime>6&&document.querySelector('#trT').textContent==='See the move'") }
+        _ = try await js("document.querySelector('#tour [data-tr=close]').click()")
+        try await until("Today is there, with the card") { try await self.yes("return !document.querySelector('#tour')&&document.querySelector('#app').dataset.view==='home'&&!!document.querySelector('.tcard')") }
+    }
+
     func testNothingOutsideTheAppCanBeLoaded() async throws {
         let blocked = try await yes("return await fetch('https://example.com/').then(()=>false,()=>true)")
         XCTAssertTrue(blocked)

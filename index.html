@@ -8293,7 +8293,7 @@ async function startCam(said){
 async function lookUp(c){
  const kept=scans().find(x=>x.c===c);if(kept&&(Date.now()-kept.at<90*864e5||navigator.onLine===false)){openFood(scanFood(kept));return}
  scanSay("Looking it up…");const mark=$("#scanSay"),stop=new AbortController,t=setTimeout(()=>stop.abort(),12000);
- let r=null,o=null;try{r=await fetch(offURL(c),{signal:halt.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(r.ok||r.status===404)o=await r.json().catch(()=>({}))}catch(e){}clearTimeout(t);
+ let r=null,o=null;try{r=await fetch(offURL(c),{signal:stop.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(r.ok||r.status===404)o=await r.json().catch(()=>({}))}catch(e){}clearTimeout(t);
  if(!mark?.isConnected||$("#sheet").classList.contains("hide"))return; // they went somewhere else
  if(!o){if(kept){openFood(scanFood(kept));return}scanSheet(navigator.onLine===false?"You’re offline, so that one can’t be looked up yet. Enter it from the pack instead.":"Open Food Facts didn’t answer. Try again in a moment.");return}
  const x=FOOD.product(o,c);
@@ -8598,7 +8598,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=89,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=90,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -10928,7 +10928,7 @@ const mapLib=()=>libOn||=new Promise(done=>{
  const s=document.createElement("script");s.src=MAPS.lib+"maplibre-gl-csp.js";s.onerror=()=>{libOn=null;s.remove();done(false)};
  s.onload=()=>{try{maplibregl.setWorkerUrl(new URL(MAPS.lib+"maplibre-gl-csp-worker.js",document.baseURI).href);
   // In the iPhone app the page fetches the streets, not MapLibre's worker: only the page can count on the app answering on every iOS
-  if(APP)maplibregl.addProtocol("streets",async(q,stop)=>{const r=await fetch(new URL("tiles/"+q.url.slice(10),document.baseURI),{signal:halt.signal});if(!r.ok)throw new Error("streets "+r.status);return {data:q.type==="json"?await r.json():await r.arrayBuffer()}});
+  if(APP)maplibregl.addProtocol("streets",async(q,stop)=>{const r=await fetch(new URL("tiles/"+q.url.slice(10),document.baseURI),{signal:stop.signal});if(!r.ok)throw new Error("streets "+r.status);return {data:q.type==="json"?await r.json():await r.arrayBuffer()}});
   done(true)}catch{done(false)}};document.head.append(s)});
 const maps=new Set,mapEnd=b=>{const m=b.map;if(!m)return;b.map=null;maps.delete(m);m.remove();b.querySelector(".cv-tiles").classList.remove("on");b.querySelector(".cv-osm").hidden=true};
 /* The streets behind a route. The only place that asks the map server for anything, and only while route maps are on. Gives the map, or null when it
