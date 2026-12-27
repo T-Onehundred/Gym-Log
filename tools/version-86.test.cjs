@@ -1,4 +1,4 @@
-/* Version 86: the AI coach test. The phone decides what may be asked, what is sent and what is shown; the Worker only passes a question on. */
+/* Version 86: the AI coach. The phone decides what may be asked, what is sent and what is shown; the Worker only passes a question on. */
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const vm = require("node:vm"), fs = require("node:fs"), path = require("node:path");
@@ -17,12 +17,18 @@ const unsure = {text: "I don't know that one", unsure: true}, NOW = Date.parse("
 const person = {now: NOW, info: {goal: "fat", name: "Sam Secret", age: 41, ht: 183, wt: 97.5}, ST: {next: 0, kt: 2200, pt: 150}, P: [{n: "Push", b: [[["bench"]], [["dip"]]]}], S: [{ts: NOW - 2 * 864e5, n: "Pull", log: [{ex: "bench", w: 80, r: 8}, {ex: "bench", w: 60, r: 12}, {ex: "dip", w: 0, r: 9}]}],
   weights: [{d: "2026-12-26", kg: 97.5}], getE: k => ({bench: {n: "Bench press"}, dip: {n: "Dip"}})[k], eid: k => k, day: () => "2026-12-27", meals: () => [{name: "Private pie", kcal: 501, p: 21}]};
 
-test("it is off until a code is typed and agreed to, and can't be turned on without a server", () => {
-  const p = phone(); assert.equal(p.AIC.on(), false); assert.equal(p.AIC.want("how do glaciers move", unsure, []), false);
-  assert.equal(p.AIC.command("ai code " + CODE), "consent"); assert.equal(p.AIC.on(), false, "the code alone is not a yes"); p.AIC.start(); assert.equal(p.AIC.on(), true);
-  assert.equal(p.AIC.command("AI off"), "off"); assert.equal(p.AIC.on(), false); assert.deepEqual(p.store, {});
-  for (const t of ["ai code", "ai code short", "is ai off limits", "what is an ai code"]) assert.equal(p.AIC.command(t), "", t);
-  for (const o of [{url: ""}, {app: true}]) { const q = phone(o); assert.equal(q.AIC.command("ai code " + CODE), ""); q.store["gl-ai"] = {code: CODE}; assert.equal(q.AIC.on(), false); }
+test("it is off until the person agrees, and can't be turned on without a server", () => {
+  const p = phone(); assert.equal(p.AIC.on(), false); assert.equal(p.AIC.want("how do glaciers move", unsure, []), false); assert.ok(p.AIC.offer("how do glaciers move", unsure, []));
+  assert.equal(p.AIC.command("ai on"), "consent"); assert.equal(p.AIC.on(), false, "asking for it is not a yes"); p.AIC.start(); assert.equal(p.AIC.on(), true); assert.equal(p.AIC.command("Ai on"), "manage"); assert.ok(!p.AIC.offer("x", unsure, []));
+  assert.equal(p.AIC.command("AI off"), "off"); assert.equal(p.AIC.on(), false);
+  for (const t of ["ai code", "ai code short", "is ai off limits", "what is an ai code", "ai on my phone"]) assert.equal(p.AIC.command(t), "", t);
+  for (const o of [{url: ""}, {app: true}]) { const q = phone(o); assert.equal(q.AIC.command("ai on"), ""); assert.equal(q.AIC.usable(), false); q.store["gl-ai"] = {on: true}; assert.equal(q.AIC.on(), false); }
+});
+test("the button that offers the AI stays away after a crisis message and on medical questions", () => {
+  const p = phone(); assert.ok(!p.AIC.offer("i want to end it all", unsure, [])); assert.ok(!p.AIC.offer("which steroids work", unsure, [])); assert.ok(!p.AIC.offer("music", unsure, [{q: "x", r: {text: "", care: "crisis"}}]));
+});
+test("the consent text names what is sent, and both panels show it", () => {
+  const a = phone().AIC, b = a.consent(); for (const w of ["your goal", "your next session", "last workout", "calorie and protein targets", "food totals", "last two questions", "never sent", "can be wrong"]) { assert.ok(b.includes(w), w); assert.ok(a.manage().includes(w), w); }
 });
 test("only a question the coach is unsure of is sent, and never a crisis or a medical one", () => {
   const p = phone().turnOn(), want = (q, r = unsure, log = []) => p.AIC.want(q, r, log);
@@ -51,16 +57,16 @@ test("made-up figures are not shown", () => {
 test("anything but a good answer leaves the coach's own reply in place", async () => {
   const run = async answer => plain(await phone({answer}).turnOn().AIC.ask("q", [], person));
   for (const a of [[200, {kind: "no"}], [200, {kind: "answer", text: ""}], [200, {kind: "answer", text: "It has 450 kcal"}], [200, {kind: "answer", text: "x".repeat(901)}], [200, null], [200, {kind: "answer", text: 5}]]) assert.ok((await run(a)).why, JSON.stringify(a));
-  assert.match((await run([429, {error: "used"}])).why, /today's free amount/); assert.match((await run([401, {error: "code"}])).why, /code/); assert.match((await run(new Error("offline"))).why, /reached/);
+  assert.match((await run([429, {error: "used"}])).why, /today's free amount/); assert.match((await run([429, {error: "slow"}])).why, /minute/); assert.match((await run([401, {error: "code"}])).why, /usual coach/); assert.match((await run(new Error("offline"))).why, /reached/);
   const care = await run([200, {kind: "care"}]); assert.equal(care.care, "crisis"); assert.match(care.text, /talk to a person now/); assert.match((await run([200, {kind: "doctor"}])).text, /pharmacist/);
 });
 test("there is a daily limit, and it starts again the next day", async () => {
   const p = phone({answer: [200, {kind: "no"}]}).turnOn(); for (let i = 0; i < p.AIC.DAILY; i++) await p.AIC.ask("q", [], person);
-  assert.equal(p.AIC.left(), 0); assert.equal(p.AIC.want("q", unsure, []), false); p.day = "2026-12-28"; assert.equal(p.AIC.left(), p.AIC.DAILY);
+  assert.equal(p.AIC.left(), 0); assert.equal(p.AIC.want("q", unsure, []), false); assert.ok(p.AIC.spent("q", unsure, [])); p.AIC.stop(); p.AIC.start(); assert.equal(p.AIC.left(), 0, "off and on again does not reset it"); p.day = "2026-12-28"; assert.equal(p.AIC.left(), p.AIC.DAILY);
 });
 test("the page may only contact the coach's server when it has an address", () => {
   const head = cut('const COACH_AI="', "</script>"), url = /const COACH_AI="([^"]*)"/.exec(head)[1]; assert.ok(url === "" || /^https:\/\/bothplates-coach\.[a-z0-9-]+\.workers\.dev$/.test(url), url); assert.match(head, /openfoodfacts\.org"\+\(COACH_AI&&" "\+COACH_AI\)\+"; manifest-src/);
-  assert.match(read("privacy.html"), /The AI coach test\./);
+  assert.match(read("privacy.html"), /The AI coach\./);
 });
 
 /* ---------- the Worker ---------- */
@@ -74,6 +80,11 @@ test("the Worker answers only this site, with the right code", async () => {
   const ok = await call({q: "hi"}); assert.deepEqual([ok.status, ok.body], [200, {kind: "answer", text: "Yes."}]);
   for (const [o, status] of [[{origin: "https://evil.test"}, 403], [{code: "wrong"}, 401], [{code: ""}, 401], [{env: {CODE: ""}, code: ""}, 401], [{method: "GET"}, 405]]) { const x = await call({q: "hi"}, o); assert.equal(x.status, status); assert.equal(x.seen.length, 0, "the AI is not asked"); }
   const pre = await call(null, {method: "OPTIONS", code: ""}); assert.equal(pre.status, 204); assert.match(pre.r.headers.get("access-control-allow-headers"), /x-coach-code/);
+});
+test("an open Worker needs no code, still needs the right site, and slows a flood", async () => {
+  const open = {CODE: undefined, OPEN: "1"}; assert.equal((await call({q: "hi"}, {code: "", env: open})).status, 200); assert.equal((await call({q: "hi"}, {code: "", env: open, origin: "https://evil.test"})).status, 403);
+  const x = await call({q: "hi"}, {code: "", env: {...open, LIMIT: {limit: async () => ({success: false})}}}); assert.deepEqual([x.status, x.body, x.seen.length], [429, {error: "slow"}, 0]);
+  assert.equal((await call({q: "hi"}, {code: "", env: {...open, LIMIT: {limit: async () => ({success: true})}}})).status, 200);
 });
 test("the Worker turns away nonsense and keeps questions short", async () => {
   for (const [b, s] of [["{", 400], ["null", 400], [{}, 400], [{q: 5}, 400], [{q: "x".repeat(7000)}, 413]]) assert.equal((await call(b)).status, s);

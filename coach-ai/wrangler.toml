@@ -4,6 +4,16 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = false
 
+# "1" lets anyone using the app ask. Take it out and only an app holding the secret CODE can.
+[vars]
+OPEN = "1"
+
+# One internet address can ask 8 times a minute.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "8601"
+simple = {limit = 8, period = 60}
+
 [ai]
 binding = "AI"
 

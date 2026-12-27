@@ -101,14 +101,14 @@ Open **360 scans** from the Hub to turn a short film into a picture you can spin
 - **Weekly check-in** compares food logged with the weight trend over the same days (`weekCheck`) and suggests a new calorie target. It needs ten full days of food and four weigh-ins over ten days or more, moves the target by 150 kcal at most, never goes under the lowest figure `energyPlan` allows, and changes nothing without a tap. Decisions are kept under `gl-checkin`.
 - **Ask Coach follow-ups**: `coachLog.follow` turns "what about tomorrow?" back into a whole question using the one before it, and the answer shows how it was read. The chat is kept in memory only. Crisis messages are checked first, on the person's own words, and nothing carries on past one.
 
-## The AI coach test
+## The AI coach
 
 Ask Coach answers from rules on the phone. `AIC` in `index.html` can pass on the questions those rules mark `unsure`, to a small Cloudflare Worker in `coach-ai/` that asks a Workers AI model.
 
-- **Off by default.** `COACH_AI`, at the top of `index.html`, holds the Worker's address, and also lets the page contact it. If it is emptied nobody can turn the test on. A person types `ai code` and their code in the coach, reads what is sent, and agrees. `ai off` stops it.
+- **Off by default.** `COACH_AI`, at the top of `index.html`, holds the Worker's address, and also lets the page contact it. If it is emptied nobody can turn the AI on. A person taps **AI coach** in Ask Coach, or **Ask the AI coach** under a reply that didn't know, reads what is sent, and turns it on. The same button turns it off.
 - **Crisis messages never go to the AI.** `CARE` runs first, on the phone. Nothing is sent after a crisis message in the same chat, and the AI can hand a message back to the same helplines.
 - **No made-up numbers.** An answer with a calorie figure, a weight in kg or a dose that is in neither the question nor the facts isn't shown (`AIC.honest`).
-- **Limits.** 20 AI questions a day on each phone, counted on the phone. The Worker only answers an app holding the right code. It stores and logs nothing.
+- **Limits.** 20 AI questions a day on each phone, counted on the phone. The Worker answers any copy of the app while its `OPEN` setting is `1`, up to 8 questions a minute from one internet address. Without `OPEN` it needs a code, typed in the coach as `ai code` and the code. It stores and logs nothing.
 
 The Worker is up at the address in `COACH_AI`, on Cloudflare's free plan. When the free daily amount runs out, it stops until the next day. To update it, run `npx wrangler deploy` in `coach-ai/`. The code is the Worker's secret `CODE`. It never goes in this repository.
 

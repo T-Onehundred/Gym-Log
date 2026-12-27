@@ -1,6 +1,7 @@
-/* The AI behind Ask Coach's test. It runs on Cloudflare Workers with Workers AI, and keeps nothing: no database, no logs.
+/* The AI behind Ask Coach. It runs on Cloudflare Workers with Workers AI, and keeps nothing: no database, no logs.
    The phone answers first and only sends a question it can't answer. Crisis messages are caught on the phone and never get here.
-   Setting: CODE, a secret. Only an app that holds the same code gets an answer. */
+   Settings: OPEN is "1" when anyone using the app may ask. Without it only an app that holds the secret CODE gets an answer.
+   LIMIT caps how fast one internet address can ask. The free plan's daily amount caps the rest, and nothing is ever charged. */
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const FROM = "https://t-onehundred.github.io";
 const MAX = {body: 6000, q: 400, a: 900, facts: 2000};
@@ -54,7 +55,8 @@ export default {
     if (req.headers.get("origin") !== FROM) return say({error: "origin"}, 403);
     if (req.method === "OPTIONS") return new Response(null, {status: 204, headers: {...head, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type, x-coach-code", "access-control-max-age": "86400"}});
     if (req.method !== "POST") return say({error: "method"}, 405);
-    if (!env.CODE || !await same(req.headers.get("x-coach-code") || "", env.CODE)) return say({error: "code"}, 401);
+    if (env.OPEN !== "1" && (!env.CODE || !await same(req.headers.get("x-coach-code") || "", env.CODE))) return say({error: "code"}, 401);
+    if (env.LIMIT && !(await env.LIMIT.limit({key: req.headers.get("cf-connecting-ip") || "none"})).success) return say({error: "slow"}, 429);
     const raw = await req.text();
     if (raw.length > MAX.body) return say({error: "long"}, 413);
     let b; try { b = JSON.parse(raw); } catch { return say({error: "json"}, 400); }
