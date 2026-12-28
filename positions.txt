@@ -1,0 +1,1 @@
+iOS 18: MADE-UP positions, not GPS. Check GPS on a real iPhone.
