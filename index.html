@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="dark">
+<html lang="en" data-mode="dark" style="background:#030404">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
 /* What this page may load and contact: its own files, OpenFreeMap's streets for route maps, and Open Food Facts for a scanned barcode. If hostile code ever got in, this stops it
@@ -120,6 +121,12 @@ apply(ap);
 <link rel="preload" href="fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<!-- The first thing anyone sees: the logo, lit, exactly where and how the start screen (nSplit) opens on it, and how the pictures in launch/ show it.
+     It stands before the styles and the script on purpose, so a phone can put it up at once and has something to show while it reads the rest.
+     The start screen takes it away when its own first picture is up. The glow is the sum the start screen's shader does. -->
+<div id="first" aria-hidden="true" style="position:fixed;z-index:79;left:0;top:0;width:100%;height:var(--nvh,100%);margin:0;pointer-events:none;background:#000 radial-gradient(calc(min(100vw,max(340px,64vh))*1.18182) calc(min(100vw,max(340px,64vh))*1.47727) at 50% 50%,#3268a8 0%,#2d5e97 1.5%,#295487 3.1%,#244a78 4.8%,#204169 6.7%,#1b385b 9%,#17304d 11.5%,#132841 14.4%,#0f2033 18.3%,#0c1827 23.1%,#09121d 28.8%,#060d15 36.5%,#04090e 46.2%,#030609 59.6%,#020305 76.9%,#010203 100%)"><svg viewBox="0 0 491 532" width="95.35" height="103.3" style="position:absolute;left:50%;top:50%;width:95.35px;height:103.3px;margin:-51.65px 0 0 -47.67px;display:block;overflow:visible"><path fill="#7eedff" fill-rule="evenodd" d="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z"/></svg></div>
 <style>
 /* ===== Fonts (stored in the repo so they work offline). Barlow Condensed: SIL Open Font License. ===== */
 @font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow-condensed-600.woff2) format("woff2");font-display:swap}
@@ -3120,8 +3127,6 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
 /* on Today, before the first workout */
 .xnag.tcard{grid-template-columns:minmax(0,1fr) 44px;padding:7px 4px 7px 7px}.tcard .tgo{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;align-items:center;min-height:58px;padding:0;text-align:left;color:#fff;border-radius:14px}.tcard .tpl{position:relative;width:58px;height:58px;border-radius:14px;overflow:hidden;background:#06101c url(tutorial/thumb.webp?v=1) center/cover;box-shadow:inset 0 0 0 1px rgba(143,227,255,.5)}.tcard .tpl::after{content:"";position:absolute;inset:0;background:rgba(3,10,18,.38);box-shadow:inset 0 0 0 1.5px rgba(143,227,255,.55);border-radius:14px}.tcard .tpl .ic{position:absolute;z-index:1;left:18px;top:16px;width:26px;height:26px;color:#e8faff;filter:drop-shadow(0 0 6px rgba(59,161,255,.95))}.tcard .tgo:active .tpl{transform:scale(.94)}.tcard .tpl{transition:transform .12s}.tcard .tbar{position:absolute;z-index:1;left:7px;right:7px;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.tcard .tbar i{display:block;height:100%;background:#8fe3ff}
 </style>
-</head>
-<body>
 <div id="splash">
 <div class="gl-phone" role="dialog" aria-modal="true" aria-label="BothPlates">
  <div class="gl-stage">
@@ -8613,7 +8618,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=90,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=91,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12394,7 +12399,7 @@ const nSwing=new Map(),nGAP=88;
    x slides along it, a swings from it, t turns on the swivel. A press only pushes the tool (p), never the hook. */
 function nSway(key,el,k,parts){const o=nSwing.get(key)||{a:nCalm()?0:(nSwing.size%2?9:-11),v:0,l:1+(nSwing.size*7%5)*.05,p:new NSpring(1,420,17),t:0,tv:nCalm()?0:nSwing.size%2?-90:80,s:nSwing.size%2?1:-1,x:0,xv:0};nSwing.set(key,o);if(o.el!==el||!o.cv?.isConnected)o.cv=el.querySelector(".nhkt");o.el=el;if(parts)o.parts=parts;if(k){o.v+=k;o.tv+=k*.55*o.s}
  nLoop("sway",nSwayStep)}
-function nSwayStep(dt){let live=false;const calm=nCalm(),rows=new Map(),shut=document.getElementById("hubLayer").hidden;
+function nSwayStep(dt){let live=false;const calm=nCalm(),rows=new Map(),shut=nSwayStep.shut?.();
  /* those in a Hub that is shut, or on a page that was left or scrolled past, hang still */
  for(const [q,o] of nSwing){const v=q==="page"&&o.el?.closest(".view");o.off=q==="page"?!v||v.classList.contains("hide")||v.scrollTop>190*nK:shut;if(o.off){o.x=o.xv=o.a=o.v=o.t=o.tv=0;o.hot=false}}
  for(const [q,o] of nSwing){if(!o.el||!o.el.isConnected){nSwing.delete(q);continue}if(calm){o.x=o.xv=o.a=o.v=o.t=0;continue}o.x0=o.x;o.v0=o.xv;if(o.hot){const L=rows.get(o.row)||[];L.push(o);rows.set(o.row,L)}}
@@ -12414,6 +12419,7 @@ function nBump(L){for(let r=0;r<2;r++)for(let i=0;i<L.length-1;i++){const A=L[i]
   const rel=A.xv-B.xv;if(rel>0){if(ha)B.xv=A.xv+rel*.18;else if(hb)A.xv=B.xv-rel*.18;else{const j=rel*.68;A.xv-=j;B.xv+=j}if(rel>60&&performance.now()-(nBump.t||0)>110){nBump.t=performance.now();nS.ring(3+i*2);nBuzz(7)}}}
  for(const o of L){const lo=46-o.home,hi=394-o.home;if(o.tx!=null)continue;if(o.x<lo){o.x=lo;o.xv=Math.abs(o.xv)*.3}else if(o.x>hi){o.x=hi;o.xv=-Math.abs(o.xv)*.3}}}
 /* no need to redraw a tool that is scrolled out of sight */
+nSwayStep.shut=()=>document.getElementById("hubLayer").hidden;
 const nSeen=o=>{const s=nSeen.e||(nSeen.e=document.querySelector(".hub-scroll")),y=(78+222*o.row)*nK-s.scrollTop;return y>-240*nK&&y<nVH()};
 /* when the hook speeds up or stops, what hangs from it lags behind */
 const nPush=(o,dv)=>{dv=nClamp(dv,-700,700);o.v+=dv*.21;o.tv+=dv*.17*o.s};
@@ -12731,8 +12737,8 @@ const nCurrent=(d,n=10,f0=100,f1=290)=>{for(let i=0;i<n;i++){const u=i/(n-1),t=.
    The welcome, your finger, the sparks, the two halves of the name on their way home, and handing over to Today. What the logo does is up to nSplit. */
 const nBaseLaunch7=startLaunch;
 startLaunch=()=>{
- const root=$("#splash"),app=$("#app"),html=document.documentElement;if(!root)return;let skip=inClaude;try{skip=skip||sessionStorage.getItem("gym.profileReload")==="1"}catch(e){}
- if(skip){html.classList.add("nold");nBaseLaunch7();return}
+ const root=$("#splash"),app=$("#app"),html=document.documentElement,lit=()=>document.getElementById("first")?.remove();if(!root){lit();return}let skip=inClaude;try{skip=skip||sessionStorage.getItem("gym.profileReload")==="1"}catch(e){}
+ if(skip){html.classList.add("nold");lit();nBaseLaunch7();return}
  nFit();root.remove();const me=ME();
  /* Half way through a workout: straight back to the set you were on. */
  if(me&&D&&doneCount(D)&&Date.now()-D.start<4*36e5){openWork();return}
@@ -12773,7 +12779,7 @@ startLaunch=()=>{
   hi.style.top=(Math.max(X.top/k,12)+8).toFixed(1)+"px";nb.style.whiteSpace=own?"":"normal";const most=own?128:78;nb.style.fontSize=most+"px";if(own){const n=[...nb.children].reduce((a,e)=>a+e.offsetWidth,0);if(n>392)nb.style.fontSize=Math.max(44,most*392/n)+"px"}
   X.low=X.top+(Math.max(0,12-X.top/k)+8+hi.offsetHeight)*k;act.fit();hang();seen=[VH,X.sb,X.W,X.top,X.rt,X.rs,k].join();if(up)act.draw()};
  const stop=()=>{removeEventListener("resize",fit);for(const [n,h] of ON)removeEventListener(n,h,{capture:true})};
- const done=ms=>{if(out)return;out=true;app.inert=false;el.style.pointerEvents="none";setTimeout(()=>{nStop("start");pl?.end();el.remove();html.classList.remove("nlogo","nson");stop()},ms)};
+ const done=ms=>{if(out)return;out=true;app.inert=false;el.style.pointerEvents="none";setTimeout(()=>{nStop("start");pl?.end();el.remove();lit();html.classList.remove("nlogo","nson");stop()},ms)};
  const leave=()=>{if(gone)return;gone=performance.now();nLightsOn();nArrive();done(260);el.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"})};
  /* a phone can take the drawing away, say while the app is in the background: then it is the plain logo, still waiting for you */
  cv.addEventListener("webglcontextlost",()=>{if(gone||flat)return;flat=calm=X.calm=true;pl=X.pl=null;cv.remove();wall.hidden=true;el.classList.add("calm","flat");sc.insertAdjacentHTML("beforebegin",logo);fit()});
@@ -12806,7 +12812,7 @@ startLaunch=()=>{
  const ON=[["pointerdown",touch],["touchstart",touch],["mousedown",touch],["click",touch],["pointerup",lift],["touchend",lift],["pointercancel",lift],["touchcancel",lift],["mouseup",lift]];for(const [n,h] of ON)addEventListener(n,h,{capture:true,passive:false});
  skb.addEventListener("click",()=>begin(performance.now()));el.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key===" "||e.key==="Enter")begin(performance.now())});
  fit();addEventListener("resize",fit);skb.focus({preventScroll:true});skb.blur();
- const show=()=>{if(up||!el.isConnected)return;fit();up=performance.now()||1;X.up=up;el.classList.add("up");if(calm)act.still()};
+ const show=()=>{if(up||!el.isConnected)return;fit();up=performance.now()||1;X.up=up;el.classList.add("up");if(calm){act.still();requestAnimationFrame(lit)}};
  Promise.race([Promise.all([document.fonts.load('italic 800 44px "Barlow Condensed"'),document.fonts.load("600 19px Barlow")]),new Promise(r=>setTimeout(r,700))]).then(show,show);
  const frame=(dt,t)=>{
   if(!el.isConnected){stop();return false}
@@ -12817,7 +12823,7 @@ startLaunch=()=>{
   /* if the phone cannot keep up here, everything after this is drawn a little lighter */
   if(++count>10&&count<=50){slow+=dt;if(count===50&&slow/40>.037){nDevice.ease();fit()}}
   X.t+=dt;X.L.length=0;const u=t-up;
-  act.rest(dt,u,press?t-press:-1,held);flow(dt);act.draw();return true};
+  act.rest(dt,u,press?t-press:-1,held);flow(dt);act.draw();/* the same picture is up now, so the one the page opened with can go */if(count===1)requestAnimationFrame(lit);return true};
  X.need=()=>Math.max(0,READ-(press-up));
  nLoop("start",frame);
  /* and if not even this can be drawn, nobody is kept out */
@@ -14090,6 +14096,8 @@ if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.r
 })();
 }
 </script>
-<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{});const f=()=>setTimeout(()=>window.nKeepPics?.(),2500);navigator.serviceWorker.ready.then(f);navigator.serviceWorker.addEventListener("controllerchange",f)}</script>
+<script>/* no start screen this time (straight back into a workout, say), or it could not be made: the picture the page opened with must never stay in the way */
+if(!document.getElementById("nstart"))document.getElementById("first")?.remove();
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{});const f=()=>setTimeout(()=>window.nKeepPics?.(),2500);navigator.serviceWorker.ready.then(f);navigator.serviceWorker.addEventListener("controllerchange",f)}</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-/* BothPlates offline support. Pages load from the network when online (so updates arrive) and from the cache when offline. */
-const CACHE='gym-log-v90';
+/* BothPlates offline support. The app opens from the copy on the phone, so it is there at once, with or without signal. GitHub is asked for a newer one on the side. */
+const CACHE='gym-log-v91';
 // Exercise pictures have a cache of their own, so an app update doesn't download them all again.
 // They are served from it first. If a picture ever changes under the same file name, raise this number.
 const GUIDES='gym-log-guides-v2';
@@ -31,7 +31,7 @@ async function keep(){
 self.addEventListener('message',e=>{if(e.data&&e.data.pics)e.waitUntil(keep().catch(()=>{}))});
 // Other apps on this GitHub Pages host share the same Cache Storage.
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^gym-log-(guides-|night-|medals-|tour-|map-|cut-)?v\d+$/.test(k)&&k!==CACHE&&k!==GUIDES&&k!==NIGHT&&k!==MEDALS&&k!==MAP&&k!==TOUR&&k!==CUT).map(k=>caches.delete(k)))).then(()=>caches.keys()).then(async ks=>{if(!ks.includes(NIGHT))return;const c=await caches.open(NIGHT);for(const r of await c.keys())if(!ROOM.includes(decodeURIComponent(r.url.split('/').pop().split('?')[0])))await c.delete(r)}).catch(()=>{}).then(()=>self.clients.claim()))});
-// Network first, so updates arrive. On weak gym signal a request can hang for a long time without failing,
+// Everything else: network first, so updates arrive. On weak gym signal a request can hang for a long time without failing,
 // so after a few seconds the cached copy is served while the network keeps going and refreshes the cache.
 const WAIT=4000;
 // A full phone can refuse the cache: the picture still shows, it just isn't kept.
@@ -49,6 +49,14 @@ async function film(r){
  const b=await kept.blob(),from=+m[1],to=Math.min(m[2]?+m[2]:b.size-1,b.size-1);if(from>to)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+b.size}});
  return new Response(b.slice(from,to+1),{status:206,headers:{'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':String(to-from+1),'Content-Range':`bytes ${from}-${to}/${b.size}`}});
 }
+async function here(e,r){
+ const page=r.mode==='navigate',c=await caches.open(CACHE).catch(()=>null),kept=c&&await c.match(r,{ignoreSearch:true}).catch(()=>null);
+ if(kept&&!page)return kept;
+ // GitHub lets a phone keep the page for ten minutes. Always ask whether it changed, or an update only shows one start later. Kept under its plain address, whatever was behind the question mark.
+ const net=(r.mode==='navigate'?fetch(r.url,{cache:'no-cache',credentials:'same-origin',redirect:'manual'}):fetch(r)).then(res=>{if(res.ok&&c){const cp=res.clone();return c.put(r.url.split(/[?#]/)[0],cp).catch(()=>{}).then(()=>res)}return res});
+ if(kept){e.waitUntil(net.catch(()=>{}));return kept}
+ return net.catch(async()=>page&&c&&await c.match('index.html').catch(()=>null)||Response.error());
+}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||r.cache==='no-store'||new URL(r.url).origin!==location.origin)return;
  if(r.url.startsWith(new URL('guides-ice/',self.registration.scope).href)){e.respondWith(guide(r));return}
  if([SET,'night/'].some(d=>r.url.startsWith(new URL(d,self.registration.scope).href))){e.respondWith(guide(r,NIGHT));return}
@@ -56,9 +64,11 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||r.cache
  if(r.url.startsWith(new URL('map/',self.registration.scope).href)){e.respondWith(guide(r,MAP));return}
  if(r.url.startsWith(new URL('body/cut/',self.registration.scope).href)){e.respondWith(guide(r,CUT));return}
  if(/\/tutorial\/[\w-]+\.(mp4|webp)$/.test(new URL(r.url).pathname)){e.respondWith(film(r));return}
- const cached=()=>caches.open(CACHE).then(async c=>await c.match(r,{ignoreSearch:true})||(r.mode==='navigate'?c.match('index.html'):undefined));
- // GitHub lets a phone keep the page for ten minutes. Always ask whether it changed, or an update only shows on the second start.
- const net=(r.mode==='navigate'?fetch(r.url,{cache:'no-cache',credentials:'same-origin',redirect:'manual'}):fetch(r)).then(res=>{if(res.ok){const cp=res.clone();return caches.open(CACHE).then(c=>c.put(r,cp)).catch(()=>{}).then(()=>res)}return res});
+ // The page and its lettering come straight from the phone. Waiting for GitHub first meant a white screen each time the app was opened: a second on good signal, more than four on bad.
+ // A newer page is fetched behind it and is there the next time, and the app itself offers it straight away (fresh, in index.html).
+ if(r.mode==='navigate'||/\/fonts\/[\w-]+\.woff2$/.test(new URL(r.url).pathname)){e.respondWith(here(e,r));return}
+ const cached=()=>caches.open(CACHE).then(async c=>c.match(r,{ignoreSearch:true}));
+ const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();return caches.open(CACHE).then(c=>c.put(r,cp)).catch(()=>{}).then(()=>res)}return res});
  e.waitUntil(net.catch(()=>{}));
  e.respondWith(new Promise(done=>{let sent=false,t=0;const send=x=>{if(!sent&&x){sent=true;clearTimeout(t);done(x)}};
   t=setTimeout(()=>cached().then(send,()=>{}),WAIT);
