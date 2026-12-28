@@ -117,6 +117,20 @@ apply(ap);
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=3395323961">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=3395323961">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3395323961">
+<!-- What an iPhone shows from the tap on the Home Screen until the page is there. Without one it is white. Made by tools/launch/make.cjs, one for each size of iPhone. -->
+<link rel="apple-touch-startup-image" href="launch/320x568-2.png" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/375x667-2.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/375x812-3.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/390x844-3.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/393x852-3.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/402x874-3.png" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/414x736-3.png" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/414x896-2.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/414x896-3.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/420x912-3.png" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/428x926-3.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/430x932-3.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="launch/440x956-3.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
 <link rel="manifest" href="manifest.webmanifest?v=3395323961">
 <link rel="preload" href="fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -126,7 +140,7 @@ apply(ap);
 <!-- The first thing anyone sees: the logo, lit, exactly where and how the start screen (nSplit) opens on it, and how the pictures in launch/ show it.
      It stands before the styles and the script on purpose, so a phone can put it up at once and has something to show while it reads the rest.
      The start screen takes it away when its own first picture is up. The glow is the sum the start screen's shader does. -->
-<div id="first" aria-hidden="true" style="position:fixed;z-index:79;left:0;top:0;width:100%;height:var(--nvh,100%);margin:0;pointer-events:none;background:#000 radial-gradient(calc(min(100vw,max(340px,64vh))*1.18182) calc(min(100vw,max(340px,64vh))*1.47727) at 50% 50%,#3268a8 0%,#2d5e97 1.5%,#295487 3.1%,#244a78 4.8%,#204169 6.7%,#1b385b 9%,#17304d 11.5%,#132841 14.4%,#0f2033 18.3%,#0c1827 23.1%,#09121d 28.8%,#060d15 36.5%,#04090e 46.2%,#030609 59.6%,#020305 76.9%,#010203 100%)"><svg viewBox="0 0 491 532" width="95.35" height="103.3" style="position:absolute;left:50%;top:50%;width:95.35px;height:103.3px;margin:-51.65px 0 0 -47.67px;display:block;overflow:visible"><path fill="#7eedff" fill-rule="evenodd" d="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z"/></svg></div>
+<div id="first" aria-hidden="true" style="position:fixed;z-index:79;left:0;top:0;width:100%;height:var(--nvh,100%);margin:0;pointer-events:none;background:#000 radial-gradient(calc(min(100vw,max(340px,64vh))*1.18182) calc(min(100vw,max(340px,64vh))*1.47727) at 50% 50%,#3268a8 0%,#2d5e97 1.5%,#295487 3.1%,#244a78 4.8%,#204169 6.7%,#1b385b 9%,#17304d 11.5%,#132841 14.4%,#0f2033 18.3%,#0c1827 23.1%,#09121d 28.8%,#060d15 36.5%,#04090e 46.2%,#030609 59.6%,#020305 76.9%,#010203 100%)"><svg viewBox="0 0 491 532" width="95.7" height="103.7" style="position:absolute;left:50%;top:50%;width:95.7px;height:103.7px;margin:-52px 0 0 -47.9px;display:block;overflow:visible"><path fill="#7eedff" fill-rule="evenodd" d="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z"/></svg></div>
 <style>
 /* ===== Fonts (stored in the repo so they work offline). Barlow Condensed: SIL Open Font License. ===== */
 @font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow-condensed-600.woff2) format("woff2");font-display:swap}
@@ -2792,6 +2806,8 @@ html.nlogo #ttl svg{opacity:0}
 #nstart.flat{background:rgba(5,6,6,.74)}
 .ns-flat{position:absolute;left:50%;top:56%;width:min(46vw,210px);transform:translate(-50%,-50%);color:#7eedff;filter:drop-shadow(0 0 18px rgb(var(--ng)));pointer-events:none}
 .ns-skip{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:9;min-height:44px;padding:10px 20px;border-radius:14px;background:var(--acc);color:#0b0d07;font:700 17px/1.2 var(--f);opacity:0;pointer-events:none}
+/* every button moves when pressed, which would throw away the half step that centres this one: it jumped aside and the tap missed */
+#nstart .ns-skip:active:not(:disabled){transform:translateX(-50%) scale(.97)}
 .ns-skip:focus-visible{opacity:1;pointer-events:auto;outline:3px solid #fff}
 #nstart.calm .ns-skip{opacity:1;pointer-events:auto}
 
@@ -2802,7 +2818,7 @@ html.nlogo #ttl svg{opacity:0}
 .nmint .badgeSlot:nth-child(1n)::after{content:"";position:absolute;z-index:-1;inset:0;background:url(night-ice/cabinet.webp) 0 0/300% 100%;filter:none}
 .nmint .badgeGrid{isolation:isolate}
 /* the shadow each medal leaves on the back of its shelf: a painted disc. Asking for a shadow of the picture itself means a blur each time the light on the medal moves */
-.nmint .badgeSlot.card:not(.nwait)::before{content:"";display:block;position:absolute;z-index:0;left:50%;bottom:calc(-1px*var(--k) - 9px);width:calc(120px*var(--k));height:calc(120px*var(--k));margin-left:calc(-60px*var(--k));border-radius:0;background:radial-gradient(closest-side,rgba(0,0,0,.8) 50%,rgba(0,0,0,.67) 60%,rgba(0,0,0,.4) 71%,rgba(0,0,0,.15) 81%,rgba(0,0,0,.03) 90%,transparent 96%);pointer-events:none}
+.nmint .badgeSlot.card:not(.nwait)::before{content:"";display:block;position:absolute;z-index:0;inset:auto auto calc(-1px*var(--k) - 5px) 50%;opacity:1;transform:none;filter:none;box-shadow:none;animation:none;width:calc(120px*var(--k));height:calc(120px*var(--k));margin-left:calc(-60px*var(--k));border-radius:0;--e:calc(42px*var(--k));background:radial-gradient(circle,rgba(0,0,0,.8) calc(var(--e) - 7px),rgba(0,0,0,.67) calc(var(--e) - 3px),rgba(0,0,0,.4) var(--e),rgba(0,0,0,.13) calc(var(--e) + 3px),rgba(0,0,0,.02) calc(var(--e) + 6px),transparent calc(var(--e) + 8px));pointer-events:none}
 .nmint .badgeSlot .nmed{position:relative;z-index:1}.nmint .badgeSlot:not(.nwait) .nmed{filter:none}
 .nmed{order:3;margin-top:auto;margin-bottom:calc(11px*var(--k));width:calc(96px*var(--k));height:calc(96px*var(--k));filter:drop-shadow(0 9px 6px rgba(0,0,0,.8))}
 .nshn{grid-column:1/-1;margin:0;padding:calc(16px*var(--k)) 14px calc(8px*var(--k));font:italic 800 calc(24px*var(--k))/1 var(--fh);text-transform:uppercase;color:#fff;background:linear-gradient(#0a0c0b,#050605)}
@@ -13010,7 +13026,7 @@ const nBaseCab=renderCabinet;renderCabinet=()=>{
  box.querySelector(".cap").textContent="Tap a medal to take it out and turn it over.";nCabPaint(true);nMedDots()};
 document.addEventListener("nmint",()=>nCabPaint(true));
 /* light runs across the medals as the cabinet scrolls. Three a frame, the ones whose light has moved the most, so the page itself never waits for them */
-function nCabPaint(all){if(view!=="awards"&&!all)return false;const d=Math.min(2,(devicePixelRatio||1)*nK),px=Math.round(96*d),H=nVH(),due=[];document.querySelectorAll("#cabinet .nmed").forEach((c,i)=>{const r=c.getBoundingClientRect();if(!r.width&&!all||r.bottom<-60||r.top>H+60)return;const u=(r.top+r.height/2)/H-.5,far=all||c._u==null?9:Math.abs(u-c._u);if(far>.003)due.push({c,i,u,far})});
+function nCabPaint(all){if(view!=="awards"&&!all)return false;const d=Math.min(2,(devicePixelRatio||1)*nK),px=Math.round(96*d),H=nVH(),due=[];document.querySelectorAll("#cabinet .nmed").forEach((c,i)=>{const r=c.getBoundingClientRect();const m=c._u==null?240:60;/* one that has not been drawn yet is done before it comes into sight */if(!r.width&&!all||r.bottom<-m||r.top>H+m)return;const u=(r.top+r.height/2)/H-.5,far=all||c._u==null?9:Math.abs(u-c._u);if(far>.003)due.push({c,i,u,far})});
  due.sort((a,b)=>b.far-a.far);const now=all===true?due:due.slice(0,3);for(const {c,i,u} of now){if(c.width!==px)c.width=c.height=px;if(nMint.draw(c,c._b,{rx:nCalm()?-.12:-.10-u*.55,ry:nCalm()?.12:.16+Math.sin(u*5+i)*.22,fill:c._n?1:undefined,iron:c._n?1:undefined,heat:c._n?.42:0}))c._u=u}return due.length>now.length}
 {const v=document.getElementById("v-awards");let q=0;const step=()=>{q=0;if(nCabPaint())q=requestAnimationFrame(step)};v.addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(step)},{passive:true});addEventListener("resize",()=>nCabPaint(true))}
 {const w=show;show=v=>{w(v);if(v==="awards"){nCabPaint(true);if(!nCalm()){const t0=performance.now();document.querySelectorAll("#cabinet .badgeSlot").forEach((s,i)=>s.animate([{filter:"brightness(.12)"},{filter:"brightness(1.5)",offset:.5},{filter:"brightness(.6)",offset:.7},{filter:"none"}],{duration:300,delay:120+Math.floor(i/3)*110,fill:"backwards"}));nS.buzz(.5)}}if(v==="hub"||v==="home")nMedDots()}}
