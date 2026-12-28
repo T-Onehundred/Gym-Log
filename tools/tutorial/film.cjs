@@ -79,8 +79,7 @@ async function story({p, roll, skip, tap, quiet, btn, cap, cam, spot, unspot, ch
   chapter("rest", "Rest"); cap("Now rest", "The lights run down as you rest. When it says Go, start set 2."); cam(1.95, 470); await roll(1.8); await roll(4.2, 27.4); await roll(1.3); await tap(btn(/^go/i), 1.2, .75);
   cap("Do every set", "Then it takes you to the next lift."); cam(2.2, 480); await roll(1); await tap(".tick.nslab", .9); await skip(20e3, 100); await quiet(btn(/^go/i), 1200); cut(); await roll(.5); await tap(".tick.nslab", .9); await tap(btn(/^go/i), 1.6, .5);
 
-  chapter("super", "Supersets"); cap("Superset?", "Two lifts, taking turns. It flips between them for you."); cam(2.45, 270); await roll(.8); const here = "#track .slide:nth-child(2) "; await spot(here + ".nx-t i", 6, true); await roll(3.4); unspot();
-
+  const here = "#track .slide:nth-child(2) ";
   chapter("swap", "Swap a lift"); cap("Machine taken?", "Tap Swap and pick another for the same muscles."); cam(ALL, 426); await roll(1.2); await tap('[aria-label="Swap this lift"]', 1.5); await tap(p.locator(".nswp").nth(1), .9, .5);
   cap("Start light", "A new lift has no number yet. Tap plus to set one."); cam(2.4, 380); await roll(1); for (let i = 0; i < 3; i++) await tap(here + '[aria-label="More weight"]', i < 2 ? .12 : 1.5, i ? .2 : .5);
 

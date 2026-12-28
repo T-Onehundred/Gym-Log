@@ -1,4 +1,4 @@
-/* Version 91: it opens at once, and it runs smoother. */
+/* Version 94: it opens at once, and it runs smoother. */
 const {test} = require("node:test"), assert = require("node:assert/strict"), vm = require("node:vm");
 const {readFileSync, existsSync} = require("node:fs"), {join} = require("node:path");
 const root = join(__dirname, ".."), html = readFileSync(join(root, "index.html"), "utf8"), sw = readFileSync(join(root, "sw.js"), "utf8");

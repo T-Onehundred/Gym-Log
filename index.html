@@ -65,7 +65,7 @@ window.nErr=[];
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The BothPlates name over a loaded bar, in a dark gym lit icy blue">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="BothPlates is a phone-friendly gym workout logger for a five-day Upper, Arms, Legs, Push, Pull muscle-building program. Pick the day, step through one exercise or superset at a time, log weight and reps for each set, and a rest timer starts on its own. It shows last session's numbers with add-weight hints, tracks a 6-week block with a deload, keeps a workout history with CSV export, charts strength per lift, tracks personal bests and daily protein, and has a barbell plate calculator. Each person can set up their own profile and plan from a short questionnaire. Premium dark sport design: matte black and charcoal, one electric-blue accent, bold italic condensed type with a 3D workout title, animated rings and rest timer and a meal tracker; a training log or workout tracker app.">
+<meta name="claude:search" content="BothPlates is a phone-friendly gym workout logger for a five-day Upper, Arms, Legs, Push, Pull muscle-building program. Pick the day, step through one exercise at a time, log weight and reps for each set, and a rest timer starts on its own. It shows last session's numbers with add-weight hints, tracks a 6-week block with a deload, keeps a workout history with CSV export, charts strength per lift, tracks personal bests and daily protein, and has a barbell plate calculator. Each person can set up their own profile and plan from a short questionnaire. Premium dark sport design: matte black and charcoal, one electric-blue accent, bold italic condensed type with a 3D workout title, animated rings and rest timer and a meal tracker; a training log or workout tracker app.">
 <meta name="theme-color" content="#101214">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -229,6 +229,8 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .clock::after,.cv-bar::after{content:"";position:absolute;z-index:-1;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--glow);opacity:0}
 .clock small{font-size:.875rem;color:var(--mute);margin-left:-3px}
 .clock.over{color:var(--danger)}
+/* every digit takes the same room, so the title beside the clock stays still */
+.clock{gap:0}.clock::before{margin-right:7px}.clock i{font-style:inherit;width:.52em;text-align:center}.clock small{margin-left:4px;white-space:pre}
 .dots{display:flex;gap:4px;max-width:640px;margin:8px auto 0}
 .dots i{flex:1;height:4px;border-radius:2px;background:var(--s3);transition:background-color var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
 .dots i.on{background:var(--silver)}.dots i.cur{background:var(--acc);box-shadow:0 0 10px var(--glow)}
@@ -419,10 +421,7 @@ button.wp:active{transform:scale(.94)}
 .plan-hint .ic{width:16px;height:16px;color:var(--acc)}
 .plan-list{margin:0 15px;padding:0 0 6px;list-style:none}
 .plan-list>li{padding:12px 0;border-top:1px solid var(--line)}
-.plan-pair{border-left:2px solid var(--acc-line);padding-left:11px}
-.plan-pair>strong{display:block;font:700 .75rem/1.2 var(--fh);letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
 .plan-lift{display:flex;align-items:baseline;gap:10px;justify-content:space-between;font-size:.91rem;line-height:1.3}
-.plan-lift+.plan-lift{margin-top:10px}
 .plan-lift b{overflow-wrap:anywhere}
 .plan-lift span{flex:none;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .plan-lift small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
@@ -2448,8 +2447,6 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nplan-b{color:#fff}
 #planBody .nfocus{color:#fff;display:block;font-size:1.19rem;font-weight:700;margin:2px 0 12px}
 .nset{position:relative;display:flex;border-radius:18px;overflow:hidden}
-.nset>i{position:absolute;left:50%;top:14px;bottom:14px;width:1px;background:rgba(255,255,255,.16)}
-.nset>em{position:absolute;left:50%;top:8px;transform:translateX(-50%);padding:4px 10px;border-radius:11px;background:var(--acc);color:var(--acc-ink);font:700 .78rem/1.1 var(--f);z-index:2}
 .nset button{position:relative;width:134px;height:190px;min-height:0;text-align:left;color:#fff}
 .nset .nfig{position:absolute;left:15px;top:8px;width:104px;height:100px}
 .nset .nn1{position:absolute;left:12px;right:8px;top:113px;font:700 .94rem/1.1 var(--f)}
@@ -2752,7 +2749,7 @@ html.less-motion #nroom *{animation:none!important}
 /* ---------- Colours: the preview is the room itself ---------- */
 
 /* ---------- Labels: plain words, big enough to read mid-set ---------- */
-.lbl,.resume .rgo,.nmeta span,.wkchip b,.wp small,.pnum .left,.ring-c small,.plan-pair>strong,.rev .fig span,.rev th,.tgt span,.timer .tl b,.new,.fl>span,.foods small,.phDates small,.phTag,.fuelLine small,.drinkHead small,.mealLabel,.ml-h .k,.ml-hr b small,.gd-pair figcaption,.mp-strip small,.mp-lb,.mp-nut small,.mp-met small,.member-name small,#weeklyTarget b,.fp-line span,.fp-top b,.cv-in>span,.cv-stats span,.cv-l,.cv-k,.cv-m small,.cv-tb th,.lnk,.rx{text-transform:none!important;letter-spacing:0!important;font-family:var(--f)!important;font-weight:600!important;font-size:max(1em,.875rem)}
+.lbl,.resume .rgo,.nmeta span,.wkchip b,.wp small,.pnum .left,.ring-c small,.rev .fig span,.rev th,.tgt span,.timer .tl b,.new,.fl>span,.foods small,.phDates small,.phTag,.fuelLine small,.drinkHead small,.mealLabel,.ml-h .k,.ml-hr b small,.gd-pair figcaption,.mp-strip small,.mp-lb,.mp-nut small,.mp-met small,.member-name small,#weeklyTarget b,.fp-line span,.fp-top b,.cv-in>span,.cv-stats span,.cv-l,.cv-k,.cv-m small,.cv-tb th,.lnk,.rx{text-transform:none!important;letter-spacing:0!important;font-family:var(--f)!important;font-weight:600!important;font-size:max(1em,.875rem)}
 .ring-c small,.wp small,.mp-strip small,.mp-nut small,.mp-met small,.cv-m small,.cv-stats span,.foods small,.rev .fig span,.nmeta span{font-size:.8125rem!important;line-height:1.25!important}
 .lbl,.fl>span,.cv-in>span,.lnk,.rx,.fp-top b,.mealLabel,.phDates small,.phTag,.member-name small,.timer .tl b,.gd-pair figcaption{font-size:.9375rem!important}
 .pp-badge{letter-spacing:0!important}
@@ -3100,7 +3097,7 @@ html[data-text=large] #nStart{white-space:nowrap;font-size:min(2.15rem,7vw);padd
 .bdT{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bdT .tb{flex:1 1 calc(50% - 4px);min-height:46px;height:auto;padding:6px 12px;white-space:normal}.bdT .wide{flex-basis:100%}.bdT .danger{color:var(--danger)}.bdT .tb:disabled{opacity:.4}
 .bdOpen{margin-top:14px}.bdSum{margin:20px 0 10px;font-weight:600;color:var(--silver)}
 .bdL{list-style:none;margin:0;padding:0;display:grid;gap:10px}.bdB{position:relative;border-radius:18px;background:var(--pane);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.bdB.pair{box-shadow:inset 0 0 0 1.5px var(--acc-line)}.bdB>em{display:inline-block;margin:10px 0 0 14px;padding:4px 10px;border-radius:11px;background:var(--acc);color:var(--acc-ink);font:700 .8125rem/1.1 var(--f)}
+
 .bdR+.bdR{border-top:1px solid var(--line)}.bdH{display:flex;align-items:stretch}.bdH>button{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:78px;padding:8px 14px 8px 0;text-align:left;color:var(--ink)}
 .bdH .nfig,.pkR .nfig{width:60px;height:60px;flex:none}.bdH button>span:not(.nfig),.pkR button>span:not(.nfig){flex:1;min-width:0}.bdH b,.pkR b{display:block;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.bdH small,.pkR small{display:block;margin-top:4px;color:var(--mute);font-size:.9rem;line-height:1.25}
 .bdH button>.ic{flex:none;width:20px;height:20px;color:var(--mute);transition:rotate .2s}.bdR.on .bdH button>.ic{rotate:180deg}
@@ -3141,7 +3138,7 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
 @media (min-width:600px) and (min-height:760px){.trV{max-height:none}}
 @media (prefers-reduced-motion:reduce){.tour,.tour.bye,.tour.fresh.bye{animation:none}.trP span,.trB i{transition:none}}
 /* on Today, before the first workout */
-.xnag.tcard{grid-template-columns:minmax(0,1fr) 44px;padding:7px 4px 7px 7px}.tcard .tgo{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;align-items:center;min-height:58px;padding:0;text-align:left;color:#fff;border-radius:14px}.tcard .tpl{position:relative;width:58px;height:58px;border-radius:14px;overflow:hidden;background:#06101c url(tutorial/thumb.webp?v=1) center/cover;box-shadow:inset 0 0 0 1px rgba(143,227,255,.5)}.tcard .tpl::after{content:"";position:absolute;inset:0;background:rgba(3,10,18,.38);box-shadow:inset 0 0 0 1.5px rgba(143,227,255,.55);border-radius:14px}.tcard .tpl .ic{position:absolute;z-index:1;left:18px;top:16px;width:26px;height:26px;color:#e8faff;filter:drop-shadow(0 0 6px rgba(59,161,255,.95))}.tcard .tgo:active .tpl{transform:scale(.94)}.tcard .tpl{transition:transform .12s}.tcard .tbar{position:absolute;z-index:1;left:7px;right:7px;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.tcard .tbar i{display:block;height:100%;background:#8fe3ff}
+.xnag.tcard{grid-template-columns:minmax(0,1fr) 44px;padding:7px 4px 7px 7px}.tcard .tgo{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;align-items:center;min-height:58px;padding:0;text-align:left;color:#fff;border-radius:14px}.tcard .tpl{position:relative;width:58px;height:58px;border-radius:14px;overflow:hidden;background:#06101c url(tutorial/thumb.webp?v=2) center/cover;box-shadow:inset 0 0 0 1px rgba(143,227,255,.5)}.tcard .tpl::after{content:"";position:absolute;inset:0;background:rgba(3,10,18,.38);box-shadow:inset 0 0 0 1.5px rgba(143,227,255,.55);border-radius:14px}.tcard .tpl .ic{position:absolute;z-index:1;left:18px;top:16px;width:26px;height:26px;color:#e8faff;filter:drop-shadow(0 0 6px rgba(59,161,255,.95))}.tcard .tgo:active .tpl{transform:scale(.94)}.tcard .tpl{transition:transform .12s}.tcard .tbar{position:absolute;z-index:1;left:7px;right:7px;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.tcard .tbar i{display:block;height:100%;background:#8fe3ff}
 </style>
 <div id="splash">
 <div class="gl-phone" role="dialog" aria-modal="true" aria-label="BothPlates">
@@ -3378,7 +3375,9 @@ const SEEN={},ls={get(k,d){try{const v=localStorage.getItem(k);SEEN[k]=v;return 
 const moved=k=>{try{const v=localStorage.getItem(k);return v!==null&&v!==(SEEN[k]??null)}catch(e){return false}};
 // Saved data can be damaged. Keep what can still be read, so one bad entry never stops the app from opening.
 const isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v),rowsOf=v=>(Array.isArray(v)?v:[]).filter(isObj);
-const peopleOf=v=>rowsOf(v).filter(q=>typeof q.id==="string"&&q.id).map(q=>typeof q.name==="string"&&q.name.trim()?q:Object.assign({},q,{name:"Me"}));
+/* One exercise at a time. Plans saved before version 93 could hold supersets: two exercises in one block. Every plan is read through this, so each gets a place of its own, in the same order. */
+const solo=plan=>planOK(plan)?plan.map(d=>({...d,b:d.b.flat().map(e=>[e])})):plan;
+const peopleOf=v=>rowsOf(v).filter(q=>typeof q.id==="string"&&q.id).map(q=>({...q,name:typeof q.name==="string"&&q.name.trim()?q.name:"Me",...(Array.isArray(q.plan)?{plan:solo(q.plan)}:{})}));
 const planOK=p=>Array.isArray(p)&&p.length>0&&p.every(d=>isObj(d)&&typeof d.id==="string"&&typeof d.n==="string"&&Array.isArray(d.b)&&d.b.length>0&&d.b.every(b=>Array.isArray(b)&&b.length>0&&b.every(e=>Array.isArray(e)&&typeof e[0]==="string"&&typeof e[1]==="string")));
 const protOf=v=>isObj(v)?Object.assign({},v,{g:+v.g||0,adds:Array.isArray(v.adds)?v.adds:[]}):{date:"",g:0,adds:[]},protDays=v=>rowsOf(v).filter(x=>typeof x.date==="string");
 function mealsOf(v){const o=isObj(v)?v:{};for(const k of Object.keys(o))o[k]=rowsOf(o[k]);return o}
@@ -3474,30 +3473,43 @@ if(deviceOS&&deviceOS.major<minimumIOS){
 if(!document.getElementById("iosUpdate")){
 const JOE=[
 {id:"upper",n:"Upper",f:"Heavier compounds, 6 to 10 reps",b:[
- [["inc-db","Incline dumbbell press",3,6,8,"90 s","Incline barbell press"],["cs-row","Chest-supported row",3,8,10,"90 s","T-bar row"]],
- [["db-ohp","Machine shoulder press",3,8,10,"90 s","Seated dumbbell shoulder press"],["ng-pd","Neutral-grip lat pulldown",3,8,12,"90 s","Assisted pull-up"]],
- [["ez-curl","EZ-bar curl",3,10,12,"60 s","Cable curl"],["oh-ext","Overhead cable triceps extension",3,10,12,"60 s","Dumbbell overhead extension"]],
+ [["inc-db","Incline dumbbell press",3,6,8,"90 s","Incline barbell press"]],
+ [["cs-row","Chest-supported row",3,8,10,"90 s","T-bar row"]],
+ [["db-ohp","Machine shoulder press",3,8,10,"90 s","Seated dumbbell shoulder press"]],
+ [["ng-pd","Neutral-grip lat pulldown",3,8,12,"90 s","Assisted pull-up"]],
+ [["ez-curl","EZ-bar curl",3,10,12,"60 s","Cable curl"]],
+ [["oh-ext","Overhead cable triceps extension",3,10,12,"60 s","Dumbbell overhead extension"]],
  [["c-crunch","Cable crunch",3,10,15,"45 s","Machine crunch"]]]},
 {id:"arms",n:"Arms",f:"Biceps, triceps and forearms",b:[
- [["pc-curl","Machine preacher curl",3,8,12,"75 s","EZ-bar preacher curl"],["dip-m","Seated dip machine",3,8,12,"75 s","Close-grip bench press"]],
- [["bayes","Bayesian cable curl",3,10,12,"60 s","Dumbbell curl"],["tri-m","Machine triceps extension",3,10,15,"60 s","EZ-bar skull crusher"]],
- [["cab-curl","Straight-bar cable curl",2,12,15,"60 s","EZ-bar curl"],["sa-pd","Single-arm cable pushdown",2,12,15,"60 s","Rope triceps pushdown"]],
- [["hammer","Hammer curl",3,10,12,"60 s","Rope cable hammer curl"],["c-crunch","Cable crunch",3,10,15,"45 s","Machine crunch"]]]},
+ [["pc-curl","Machine preacher curl",3,8,12,"75 s","EZ-bar preacher curl"]],
+ [["dip-m","Seated dip machine",3,8,12,"75 s","Close-grip bench press"]],
+ [["bayes","Bayesian cable curl",3,10,12,"60 s","Dumbbell curl"]],
+ [["tri-m","Machine triceps extension",3,10,15,"60 s","EZ-bar skull crusher"]],
+ [["cab-curl","Straight-bar cable curl",2,12,15,"60 s","EZ-bar curl"]],
+ [["sa-pd","Single-arm cable pushdown",2,12,15,"60 s","Rope triceps pushdown"]],
+ [["hammer","Hammer curl",3,10,12,"60 s","Rope cable hammer curl"]],
+ [["c-crunch","Cable crunch",3,10,15,"45 s","Machine crunch"]]]},
 {id:"legs",n:"Legs",f:"Quads, hamstrings, glutes and calves",b:[
  [["hack","Hack squat",3,6,10,"2–2.5 min","Leg press"]],
  [["rdl","Romanian deadlift",3,8,10,"2 min","Dumbbell RDL"]],
- [["leg-ext","Leg extension",3,12,15,"60 s","Sissy squat"],["sl-curl","Seated leg curl",3,10,12,"60 s","Standing single-leg curl"]],
- [["ht-machine","Hip thrust machine",3,8,12,"75 s","Smith machine hip thrust"],["seat-calf","Seated calf raise",3,12,20,"75 s","Standing calf raise"]]]},
+ [["leg-ext","Leg extension",3,12,15,"60 s","Sissy squat"]],
+ [["sl-curl","Seated leg curl",3,10,12,"60 s","Standing single-leg curl"]],
+ [["ht-machine","Hip thrust machine",3,8,12,"75 s","Smith machine hip thrust"]],
+ [["seat-calf","Seated calf raise",3,12,20,"75 s","Standing calf raise"]]]},
 {id:"push",n:"Push",f:"Chest, shoulders and triceps, plus leg press",b:[
  [["bench","Flat barbell bench press",3,6,10,"2–2.5 min","Dumbbell bench press"]],
  [["m-chest","Machine chest press",3,8,12,"2 min","Incline machine press"]],
- [["c-lat","Cable lateral raise",4,12,20,"60 s","Dumbbell lateral raise"],["pec-deck","Pec deck",3,12,15,"60 s","Cable fly"]],
- [["rope-pd","Rope triceps pushdown",3,10,15,"60 s","Straight-bar pushdown"],["lp","Leg press",3,10,15,"90 s","Hack squat"]]]},
+ [["c-lat","Cable lateral raise",4,12,20,"60 s","Dumbbell lateral raise"]],
+ [["pec-deck","Pec deck",3,12,15,"60 s","Cable fly"]],
+ [["rope-pd","Rope triceps pushdown",3,10,15,"60 s","Straight-bar pushdown"]],
+ [["lp","Leg press",3,10,15,"90 s","Hack squat"]]]},
 {id:"pull",n:"Pull",f:"Back, rear delts, biceps and hamstrings",b:[
  [["wg-pd","Wide-grip lat pulldown",3,8,12,"2 min","Assisted pull-up machine"]],
  [["cable-row","Seated cable row",3,8,12,"2 min","Machine row"]],
- [["rev-pec","Reverse pec deck",3,12,20,"60 s","Rear-delt cable fly"],["db-lat","Dumbbell lateral raise",4,12,20,"60 s","Machine lateral raise"]],
- [["inc-curl","Incline dumbbell curl",3,10,12,"60 s","Bayesian cable curl"],["sl-curl","Seated leg curl",3,10,12,"60 s","Standing single-leg curl"]]]}
+ [["rev-pec","Reverse pec deck",3,12,20,"60 s","Rear-delt cable fly"]],
+ [["db-lat","Dumbbell lateral raise",4,12,20,"60 s","Machine lateral raise"]],
+ [["inc-curl","Incline dumbbell curl",3,10,12,"60 s","Bayesian cable curl"]],
+ [["sl-curl","Seated leg curl",3,10,12,"60 s","Standing single-leg curl"]]]}
 
 ];
 let P=JOE;
@@ -4556,8 +4568,8 @@ function renderHome(){
 }
 
 function exCard(sl){
- const base=getE(sl.id),e=getE(eid(sl.id)),last=lastFor(e.id),h=hint(e,last,D.week),pn=sl.partner?getE(eid(sl.partner)).n:"";
- return `<div class="ex"><p class="lbl exl">${sl.partner?"Superset":"Straight sets"}</p><h2>${esc(e.n)}</h2><button type="button" hidden class="liftToggle" data-fold="${e.id}" aria-controls="lift-${e.id}" aria-expanded="true"></button><div class="liftBody" id="lift-${e.id}"><div><p class="tgt"><span>${nSets(e,D.week)} × ${e.lo}–${e.hi} reps</span><span>${esc(restLabel(e.rest))}</span></p>${sl.partner?`<p class="ss">Pairs with <b>${esc(pn)}</b>${prefs.advance?" · flips after each set":" · swipe to switch"}</p>`:""}<div class="info"><div><p class="lbl">Last time</p><b>${last?esc(last.map(x=>fw(x.w)+"×"+x.r).join(" · ")):"No log yet"}</b></div><div><p class="lbl">Today</p><b class="v">${h?esc(h):"Match or beat last time"}</b></div></div><div class="sets" id="sets-${e.id}"></div><div class="acts"><button data-swap="${sl.id}">${ic("swap")}${e.alt?"Undo swap":"Swap"}</button>${pbFor(e)!==undefined?`<button data-plates="${e.id}">${ic("disc")}Plates</button>`:""}<button data-rm="${e.id}" aria-label="Remove a set">${ic("minus")}Set</button><button data-add="${e.id}" aria-label="Add a set">${ic("plus")}Set</button></div>${gdHTML(e)}<p class="exmeta">${e.alt?`Swapped from ${esc(base.n)}`:(n=>n?`Equipment taken? ${n} swap${n===1?"":"s"} available`:"")(altsOf(sl.id).length)}</p></div></div></div>`;
+ const base=getE(sl.id),e=getE(eid(sl.id)),last=lastFor(e.id),h=hint(e,last,D.week);
+ return `<div class="ex"><p class="lbl exl">Straight sets</p><h2>${esc(e.n)}</h2><button type="button" hidden class="liftToggle" data-fold="${e.id}" aria-controls="lift-${e.id}" aria-expanded="true"></button><div class="liftBody" id="lift-${e.id}"><div><p class="tgt"><span>${nSets(e,D.week)} × ${e.lo}–${e.hi} reps</span><span>${esc(restLabel(e.rest))}</span></p><div class="info"><div><p class="lbl">Last time</p><b>${last?esc(last.map(x=>fw(x.w)+"×"+x.r).join(" · ")):"No log yet"}</b></div><div><p class="lbl">Today</p><b class="v">${h?esc(h):"Match or beat last time"}</b></div></div><div class="sets" id="sets-${e.id}"></div><div class="acts"><button data-swap="${sl.id}">${ic("swap")}${e.alt?"Undo swap":"Swap"}</button>${pbFor(e)!==undefined?`<button data-plates="${e.id}">${ic("disc")}Plates</button>`:""}<button data-rm="${e.id}" aria-label="Remove a set">${ic("minus")}Set</button><button data-add="${e.id}" aria-label="Add a set">${ic("plus")}Set</button></div>${gdHTML(e)}<p class="exmeta">${e.alt?`Swapped from ${esc(base.n)}`:(n=>n?`Equipment taken? ${n} swap${n===1?"":"s"} available`:"")(altsOf(sl.id).length)}</p></div></div></div>`;
 }
 function renderSlide(k){const sec=$("#track").children[k];if(!sec||k<0)return;sec.innerHTML=(k===SL.findIndex(s=>!s.cx)?WN:"")+exCard(SL[k])+(k===SL.findLastIndex(s=>!s.cx)?CV.addButton():"");renderSets(eid(SL[k].id))}
 // Use the same Epley score and margin as the saved workout.
@@ -4659,13 +4671,13 @@ function renderSets(id,prior){
 }
 
 function workoutSlides(day){
- return day.b.flatMap(block=>block.map(([id],i)=>({id,partner:block.length===2?block[1-i][0]:null})));
+ return day.b.flat().map(([id])=>({id}));
 }
 let SL=[],WN="";
 /* Choose which version of an exercise the plan uses. The lifting screen and the coach both come through here. */
 function swapLift(id,n){ST.sw=ST.sw||{};if(!n)delete ST.sw[id];else ST.sw[id]=n===1?true:n;saveState();
  if(view!=="work"){if(view==="home")renderHome();return}
- const k=SL.findIndex(z=>z.id===id);if(k>=0){renderSlide(k);if(SL[k].partner)renderSlide(SL.findIndex(z=>z.id===SL[k].partner))}updNav()}
+ const k=SL.findIndex(z=>z.id===id);if(k>=0)renderSlide(k);updNav()}
 function openWork(){
  if(undo.of!==D.start)undoHide();
  const di=dayIdx(D.day),d=P[di],wk=D.week;SL=CV.slides(workoutSlides(d));const lead=SL.findIndex(s=>!s.cx),end=SL.findLastIndex(s=>!s.cx);
@@ -4681,7 +4693,7 @@ function openWork(){
  requestAnimationFrame(()=>{$("#track").scrollLeft=cur*$("#track").clientWidth;updNav()});
  clearInterval(clk);clk=setInterval(updClock,1000);updClock();
 }
-function updClock(){if(!D)return;const s=Math.floor((Date.now()-D.start)/1000);const c=$("#clock");const L=dayMins(P[dayIdx(D.day)])+CV.extraMins();c.innerHTML=esc(mmss(s))+"<small> / "+L+"</small>";c.classList.toggle("over",s>L*60)}
+function updClock(){if(!D)return;const s=Math.floor((Date.now()-D.start)/1000);const c=$("#clock");const L=dayMins(P[dayIdx(D.day)])+CV.extraMins();c.innerHTML=mmss(s).replace(/\d/g,"<i>$&</i>")+"<small> / "+L+"</small>";c.classList.toggle("over",s>L*60)}
 const exDone=id=>{const x=getEx(id);return x.s.slice(0,x.n).filter(s=>s&&s.done).length>=x.n};
 function updNav(){
  if(!D)return;gdSync();const n=SL.length;
@@ -4690,7 +4702,9 @@ function updNav(){
  const nb=$("#nextB"),last=cur===n-1;nb.innerHTML=last?"Finish"+ic("check"):"Next"+ic("arrow");nb.className=last?"fin":"pri";
  $("#dots").innerHTML=SL.map((sl,i)=>`<i class="${i===cur?"cur":(sl.cx?CV.cxGot(sl.cx):exDone(eid(sl.id)))?"on":""}"></i>`).join("");
 }
-function go(i){const t=$("#track"),n=t.children.length;i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:i*t.clientWidth,behavior:reduced?"auto":"smooth"})}
+/* When a finger was last put on the workout. Nothing slides by itself under it. */
+let handAt=0;$("#track").addEventListener("pointerdown",()=>{handAt=performance.now()},{passive:true});
+function go(i,now){const t=$("#track"),n=t.children.length;i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:i*t.clientWidth,behavior:now||reduced?"instant":"smooth"})}
 
 function tick(id,i,btn){
  const x=getEx(id),s=x.s[i]||{},row=btn.closest(".row");
@@ -4710,15 +4724,14 @@ function tick(id,i,btn){
  const gain=setGain(logged,lastFor(id)?.[i]);
  $("#setStatus").textContent=getE(id).n+", set "+(i+1)+" logged"+(gain?", "+gain+" vs last time":"")+(exDone(id)?", all sets complete":"");
  try{if(prefs.vibration&&navigator.vibrate)navigator.vibrate(exDone(id)?[14,45,18]:12)}catch(e){}if(!ls.set(pk("gl-draft"),D))toast("Storage is full. Keep the app open until you finish");updNav();if(prefs.rest!==-1)startTimer(prefs.rest||secs(getE(id).rest));
- const k=SL.findIndex(z=>z.id===baseId(id)),sl=SL[k];let to=-1;
- if(sl.partner&&!exDone(eid(sl.partner)))to=SL.findIndex(z=>z.id===sl.partner);
- else if(exDone(id)&&(!sl.partner||exDone(eid(sl.partner)))){const j=Math.max(k,sl.partner?SL.findIndex(z=>z.id===sl.partner):k)+1;if(j<SL.length)to=j}
- if(prefs.advance&&to>=0)setTimeout(()=>{
-  if(view!=="work"||!prefs.advance||cur!==k||D?.ex[id]!==x||x.s[i]!==logged||!logged.done||eid(sl.id)!==id)return;
+ /* Every set of this one is done, so on to the next, unless they have moved, or put a finger on the page, since. */
+ const k=SL.findIndex(z=>z.id===baseId(id)),sl=SL[k],at=performance.now();
+ if(prefs.advance&&exDone(id)&&k+1<SL.length)setTimeout(()=>{
+  if(view!=="work"||!prefs.advance||cur!==k||handAt>at||D?.ex[id]!==x||x.s[i]!==logged||!logged.done||!exDone(id)||eid(sl.id)!==id)return;
   const summary=document.getElementById("sets-"+id)?.closest(".ex").querySelector(".liftToggle");
   if(summary&&!summary.hidden&&summary.getAttribute("aria-expanded")==="true")return;
-  if(sl.partner===SL[to]?.id||exDone(id))go(to);
- },exDone(id)?1500:500);
+  go(k+1);
+ },1500);
 }
 
 /* Remove a set takes one tap. If the set was logged, Undo stays up for 6 seconds and puts back everything taken off in that time. */
@@ -5357,7 +5370,7 @@ function cleanPlan(plan){
  const lift=e=>Array.isArray(e)&&id(e[0])&&txt(e[1],80)&&num(e[2],1,10)&&num(e[3],1,99)&&num(e[4],e[3],99)&&txt(e[5],20)&&txt(e[6],80)&&start(e[7])&&start(e[8]);
  const day=d=>d&&id(d.id)&&txt(d.n,40)&&txt(d.f,80)&&Array.isArray(d.b)&&d.b.length>0&&d.b.every(b=>Array.isArray(b)&&b.length>0&&b.every(lift));
  if(!Array.isArray(plan)||!plan.length||plan.length>7||!plan.every(day)||new Set(plan.map(d=>d.id)).size!==plan.length)return null;
- return plan.map(d=>{const was=(Array.isArray(d.was)?d.was:[]).filter(n=>txt(n,40)).slice(-12);return {id:d.id,n:d.n,f:d.f,b:d.b.map(b=>b.map(e=>e.slice(0,10))),...(was.length?{was}:{})}});
+ return plan.map(d=>{const was=(Array.isArray(d.was)?d.was:[]).filter(n=>txt(n,40)).slice(-12);return {id:d.id,n:d.n,f:d.f,b:d.b.flat().map(e=>[e.slice(0,10)]),...(was.length?{was}:{})}});
 }
 // An age under 18 from an older backup is kept, not blanked: it is what holds back calorie targets for that person.
 function cleanProfile(o){
@@ -5493,7 +5506,7 @@ function buildPlan(A){
   for(const b of order){if(out.length>=nB)break;const ex=b.map(x=>pickSlot(x,A,used)).filter((v,i,a)=>v&&a.indexOf(v)===i);if(!ex.length)continue;ex.forEach(id=>used.add(id));const pair=ex.length>1;
    out.push(ex.map(id=>{const L=LIB[id],c=L[4]==="c",r=id==="dead-bug"?[8,12]:c?comp:iso;return [id,L[0],A.exp===0&&!c?2:3,r[0],r[1],pair?(c?rp:ri):(c?rc:ri),L[1],startW(id,A),undefined,L[5]===1?1:0]}))}
   if(core&&!["c-crunch","dead-bug"].some(x=>used.has(x))){const id=pickSlot("CO",A,used);const tgt=[...out].reverse().find(b=>b.length===1);if(id&&tgt){const L=LIB[id];tgt.push([id,L[0],A.exp===0?2:3,id==="dead-bug"?8:iso[0],id==="dead-bug"?12:iso[1],ri,L[1],startW(id,A),undefined,L[5]===1?1:0]);tgt[0][5]=LIB[tgt[0][0]][4]==="c"?rp:ri}}
-  seen[t[0]]=(seen[t[0]]||0)+1;return {id:"d"+(di+1),n:seen[t[0]]>1?t[0]+" 2":t[0],f:t[1],b:out}})}
+  seen[t[0]]=(seen[t[0]]||0)+1;return {id:"d"+(di+1),n:seen[t[0]]>1?t[0]+" 2":t[0],f:t[1],b:out.flat().map(e=>[e])}})}
 const protFor=A=>Math.max(90,Math.round((+A.wt||65)*1.8/5)*5);
 const goalName=g=>(GOALS.find(x=>x[0]===g)||GOALS[4])[1];
 const planLine=q=>q.plan==="builtin"?"5-day muscle program":`${Array.isArray(q.plan)?q.plan.length:3} day${Array.isArray(q.plan)&&q.plan.length===1?"":"s"} a week · ${goalName(q.info&&q.info.goal)}`;
@@ -5659,7 +5672,7 @@ function editIdentity(){
    try{if(previous)localStorage.setItem(key,JSON.stringify(previous));else localStorage.removeItem(key)}catch(e){}
    error.textContent="Couldn’t save the profile. Check the storage available on this device.";return;
   }
-  PROFILES=updated;$("#meBtn").innerHTML=portraitHTML(ME());
+  PROFILES=peopleOf(updated);$("#meBtn").innerHTML=portraitHTML(ME());
   if(view==="settings")renderSettings();if(view==="home")renderHome();if(view==="plan")renderPlan();
   closeSheet();toast("Profile updated");
  };
@@ -7372,12 +7385,9 @@ wireDays($("#prList"));
 function planDay(d,k){
  const count=d.b.flat().length;
  const summary=`<small>${count} exercise${count===1?"":"s"} · ${daySets(d,ST.week)} sets</small>`;
- const lifts=d.b.map(block=>{
-  const rows=block.map(([id])=>{
-   const e=getE(eid(id),d);
-   return `<div class="plan-lift"><b>${esc(e.n)}</b><span>${nSets(e,ST.week)} × ${e.lo}–${e.hi}<small>Rest ${esc(e.rest)}</small></span></div>`;
-  }).join("");
-  return "<li>"+(block.length>1?'<div class="plan-pair"><strong>Superset</strong>'+rows+'</div>':rows)+"</li>";
+ const lifts=d.b.flat().map(([id])=>{
+  const e=getE(eid(id),d);
+  return `<li><div class="plan-lift"><b>${esc(e.n)}</b><span>${nSets(e,ST.week)} × ${e.lo}–${e.hi}<small>Rest ${esc(e.rest)}</small></span></div></li>`;
  }).join("");
  return dayCard("plan",k,d.n,summary,"",`<p class="mut sm" style="margin:0 15px 12px">${esc(d.f)}</p><ol class="plan-list">${lifts}</ol>`);
 }
@@ -7385,7 +7395,7 @@ function renderPlan(){const me=ME(),i=me&&me.info||{};
  $("#planBody").innerHTML=`<p class="lbl" style="margin-top:0">${me?esc(me.name)+"'s plan":"Your plan"}</p><h2 class="sec first">${P.length} days a week, ${LEN} min</h2><p class="mut">${me&&me.plan!=="builtin"?esc(goalName(i.goal)):"5-day muscle program"} · protein target ${ST.pt||155} g a day · this week: ${esc((W[ST.week-1]||W[0]).r.toLowerCase())}</p>`+
  `<p class="plan-hint">${ic("dn")}Pull down to open, slide up to close or tap a day.</p>
  <div class="days plan-days">${P.map(planDay).join("")}</div>
- <p class="mut sm plan-notes">Use the same weight across sets. Once every set reaches the top of the rep range, increase the weight next time. ${P.some(day=>day.b.some(block=>block.length>1))?"For supersets, alternate the two exercises and rest after each set. ":""}Week 6 is a lighter week.</p>`;
+ <p class="mut sm plan-notes">Use the same weight across sets. Once every set reaches the top of the rep range, increase the weight next time. Week 6 is a lighter week.</p>`;
  CV.planExtras();
 }
 function revHTML(r){
@@ -8634,7 +8644,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=91,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=94,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9908,7 +9918,7 @@ const FAQ=[
  ["Why are my muscles sore?",/\bdoms\b|\bsore\b|\bsoreness\b|\baching\b/,"That's normal after new or harder work. It's usually worst a day or two later and gone within about four days. You can still train: work other muscles, or do the same ones lighter. A walk, sleep and enough food help.\n\nIt isn't normal if it's sharp, in a joint, or on one side with swelling. If you're in severe pain with very dark urine, get urgent medical help."],
  ["Can I drink alcohol?",/alcohol|\bbooze\b|\bdrinking\b(?!.*water)/,"A drink now and then won't undo your training. A lot will hurt your sleep and recovery, and it adds up: a pint of lager is over 200 kcal. The NHS advice is no more than 14 units a week, spread over three days or more. Avoid drinking just before training or straight after a hard session."],
  ["Should I stretch?",/\bstretch|flexib|mobility/,"Before lifting, move rather than hold: do a light set of the lift you're about to do. Save long, still stretches for afterwards, or another time of day. Lifting through a full range already helps flexibility, so stretch the bits that feel tight and don't worry about the rest."],
- ["What's a superset?",/super ?sets?/,"Two exercises done back to back, with your rest after the second one. It saves time. Pair lifts that don't tire each other, such as a press and a row. In your plan, paired lifts are already set up this way."],
+ ["What's a superset?",/super ?sets?/,"Two exercises done back to back, with your rest after the second one. It saves time. Pair lifts that don't tire each other, such as a press and a row. BothPlates takes you through one exercise at a time, so finish all your sets of one lift before you start the next."],
  ["What's a drop set?",/drop ?sets?/,"You finish a set, take about 20% off the weight straight away and carry on. It's a tiring way to finish the last set of a small exercise, such as curls or lateral raises. Don't do it on every set, or on heavy squats and deadlifts."],
  ["How long until I see results?",/how long.*(results?|see (a )?(change|difference)|notice|build muscle|get (strong|fit|big))|when will i (see|notice|look)/,"You'll usually feel stronger in 3 to 4 weeks. You might see a change yourself at around 8 weeks, and other people at about 12. That's with two or more sessions most weeks and enough protein.\n\nTake a progress photo now and another each month. You won't notice day to day."],
  ["Can I train on my period?",/\bperiod\b(?!s? of)|menstrua|\bpms\b/,"Yes, if you feel up to it. It's safe, and moving helps some people with cramps. If you're tired or sore, go lighter or take the day off. Your next session waits for you.\n\nIf your periods stop, get much heavier or are too painful to get on with your day, see your GP. Missed periods can also mean you aren't eating enough for your training."],
@@ -9985,11 +9995,13 @@ const SPREAD={1:[0],2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5],
    Off until the person taps AI coach, reads what is sent, and turns it on. The coach above always answers first. Only a question it marks
    as unsure, or answers loosely, goes to the AI, or one the person taps Ask the AI on. Never one that sounds like a crisis, one about pain or medicines, or anything after a crisis message in the same chat. If the AI can't help, the coach's own reply stands. */
 const AIC=(()=>{
-const DAILY=20,key=()=>pk("gl-ai"),get=()=>{const x=ls.get(key(),null);return x&&typeof x==="object"&&!Array.isArray(x)?x:null};
-const on=()=>!!(COACH_AI&&!APP&&get()?.on),stop=()=>{const x=get();if(x)ls.set(key(),{...x,on:false});code=""},left=()=>{const x=get();return x?x.d===today()?Math.max(0,DAILY-(+x.n||0)):DAILY:0};
+const DAILY=50,key=()=>pk("gl-ai"),get=()=>{const x=ls.get(key(),null);return x&&typeof x==="object"&&!Array.isArray(x)?x:null};
+const on=()=>!!(COACH_AI&&!APP&&get()?.on),stop=()=>{const x=get();if(x)ls.set(key(),{...x,on:false,chat:false});code=""},left=()=>{const x=get();return x?x.d===today()?Math.max(0,DAILY-(+x.n||0)):DAILY:0};
 const MED=/\b(medic\w*|meds|tablets?|pills?|dos(e|es|age|ing)|mg|inject\w*|steroids?|sarms?|anavar|trt|testosterone|hgh|clen\w*|ozempic|wegovy|mounjaro|insulin|antidepressants?|doctor|gp|symptoms?|surgery|operation|blood pressure|heart condition|asthma|epilep\w*|pains?|painful|injur\w*|hurts?|hurting|sprain\w*|dizz\w*|faint\w*|pregnan\w*|breastfe\w*|diabet\w*|kidneys?|allerg\w*|coeliac|celiac|intoleran\w*)\b/i;
 const safe=(q,log)=>!CARE.find(q)&&!MED.test(q)&&!log.some(m=>m.r.care);
 const fit=(q,r,log)=>!!(r.unsure||r.loose)&&!r.care&&safe(q,log),want=(q,r,log)=>on()&&fit(q,r,log)&&left()>0;
+/* Typing "Ask AI" makes the AI the one who replies, until the person goes back to the local coach. It is kept on this phone. */
+const chat=()=>on()&&!!get()?.chat,setChat=v=>{const x=get();return !!x&&ls.set(key(),{...x,chat:!!v})};
 /* whether to show "Ask the AI coach" under a reply that didn't know */
 const offer=(q,r,log)=>usable()&&!on()&&fit(q,r,log),spent=(q,r,log)=>on()&&fit(q,r,log)&&!left();
 /* Everything the AI is told about the person. No name, age, height, weight, photos or routes. sends() below lists the same things. */
@@ -10003,28 +10015,33 @@ function facts(c){const day=c.P[c.ST.next]||c.P[0],L=c.S.reduce((a,s)=>!a||s.ts>
 const nums=t=>[...String(t).replace(/(\d),(?=\d{3}\b)/g,"$1").matchAll(/(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?\s*(?:kcals?|cals?|calories|kilos?|kgs?|mg)\b/gi)].flatMap(m=>[m[1],m[2]].filter(Boolean).map(Number));
 const honest=(text,known)=>{const k=new Set((String(known).replace(/(\d),(?=\d{3}\b)/g,"$1").match(/\d+(?:\.\d+)?/g)||[]).map(Number));return nums(text).every(n=>k.has(n))};
 const DOC={text:"That's one for a pharmacist, your GP or a physio, because the right answer depends on you. In the UK you can call NHS 111 at any time if it can't wait.\n\nIf it's an emergency, call 999, or your local emergency number.",action:"",data:null};
-function take(a,known){if(!a||typeof a!=="object")return null;if(a.kind==="care")return {text:CARE.HELP.crisis.text,action:"",data:null,care:"crisis"};if(a.kind==="doctor")return DOC;
+function take(a,known,only){if(!a||typeof a!=="object")return null;if(a.kind==="care")return {text:CARE.HELP.crisis.text,action:"",data:null,care:"crisis"};if(a.kind==="doctor")return DOC;
  if(a.kind==="no")return {no:true};if(a.kind!=="answer"||typeof a.text!=="string"||!a.text.trim()||a.text.length>900)return null;
- return honest(a.text,known)?{text:a.text.trim(),action:"",data:null,ai:true}:{why:"The AI's answer had a figure I couldn't check, so I left it out. You can look foods up in Meals."}}
+ const ok=honest(a.text,known);if(ok||only&&!/\d\s*(mg|mcg|iu)\b/i.test(a.text))return {text:a.text.trim(),action:"",data:null,ai:true,...(ok?{}:{check:true})};
+ return {why:"The AI's answer had a figure I couldn't check, so I left it out. You can look foods up in Meals."}}
 const WHY={used:"The AI has used up today's free amount, so this is the usual coach.",slow:"That was a lot of questions at once, so this is the usual coach. Try again in a minute."};
 /* resolves to a reply, or to {why} when the coach's own reply should stand */
-async function ask(q,log,c){const x=get(),f=facts(c),prev=log.filter(m=>m.r.ai).slice(-2).map(m=>({q:m.q,a:m.r.text.slice(0,900)}));ls.set(key(),{...x,d:today(),n:(x.d===today()?+x.n||0:0)+1});
+async function ask(q,log,c,own,only){const x=get(),f=facts(c)+(own?"\nThe app's own answer to this question: "+own.slice(0,700):""),prev=log.filter(m=>m.r.ai).slice(-2).map(m=>({q:m.q,a:m.r.text.slice(0,900)}));ls.set(key(),{...x,d:today(),n:(x.d===today()?+x.n||0:0)+1});
  const halt=new AbortController(),t=setTimeout(()=>halt.abort(),25000);
  const send=()=>fetch(COACH_AI+"/",{method:"POST",signal:halt.signal,referrerPolicy:"no-referrer",credentials:"omit",headers:{"content-type":"application/json","x-coach-code":x.code},body:JSON.stringify({q:q.slice(0,400),prev,facts:f})});
  try{// a dropped connection gets one more go, as phones lose signal for a moment
   const r=await send().catch(e=>{if(halt.signal.aborted)throw e;return new Promise(k=>setTimeout(k,700)).then(send)}),a=await r.json();
-  return r.ok?take(a,[q,f,...prev.map(p=>p.q+" "+p.a)].join(" "))||{why:"The AI's reply didn't make sense, so this is the usual coach. You can ask it another way."}:{why:WHY[a.error]||"The AI didn't answer, so this is the usual coach."}}
+  return r.ok?take(a,[q,f,...prev.map(p=>p.q+" "+p.a)].join(" "),only)||{why:"The AI's reply didn't make sense, so this is the usual coach. You can ask it another way."}:{why:WHY[a.error]||"The AI didn't answer, so this is the usual coach."}}
  catch(e){return {why:"The AI couldn't be reached, so this is the usual coach."}}finally{clearTimeout(t)}}
-const sends=()=>`<p><b>What is sent, only for those questions:</b> your question, the last two questions the AI answered for you, your goal, your next session, the best sets from your last workout, your calorie and protein targets, and today's food totals.</p><p><b>What is never sent:</b> your name, age, height, weight, photos, routes, or anything that sounds like a crisis.</p><p>BothPlates doesn't keep any of it, and Cloudflare says it doesn't train AI on it. The AI can be wrong, so don't use it for medical advice.</p>`;
-const consent=()=>`<h3>Turn on the AI coach</h3><p>The usual coach still answers first. When it doesn't know, or you tap Ask the AI, your question goes to an AI that runs on Cloudflare.</p>${sends()}<div class="sb"><button type="button" class="mp-sm" data-co="back">Not now</button><button type="button" class="mp-sm on" data-co="aion">Turn it on</button></div>`;
+const sends=()=>`<p><b>What is sent, only for those questions:</b> your question, the last two questions the AI answered for you, your goal, your next session, the best sets from your last workout, your calorie and protein targets, today's food totals, and the app's own general answer if it has one.</p><p><b>What is never sent:</b> your name, age, height, weight, photos, routes, or anything that sounds like a crisis.</p><p>BothPlates doesn't keep any of it, and Cloudflare says it doesn't train AI on it. The AI can be wrong, so don't use it for medical advice.</p>`;
+const consent=()=>`<h3>Turn on the AI coach</h3><p>The usual coach still answers first. When it doesn't know, or you tap Ask the AI, your question goes to an AI that runs on Cloudflare. If you type “Ask AI”, only the AI replies until you go back to the local coach.</p>${sends()}<div class="sb"><button type="button" class="mp-sm" data-co="back">Not now</button><button type="button" class="mp-sm on" data-co="aion">Turn it on</button></div>`;
 let code="";
-const manage=()=>`<h3>AI coach is on</h3><p>The usual coach answers first. If it doesn't know, or you tap Ask the AI, your question goes to the AI. You have ${left()} of ${DAILY} AI questions left today.</p>${sends()}<div class="sb"><button type="button" class="mp-sm" data-co="back">Keep it on</button><button type="button" class="mp-sm" data-co="aioff">Turn it off</button></div>`;
+const manage=()=>`<h3>AI coach is on</h3><p>The usual coach answers first. If it doesn't know, or you tap Ask the AI, your question goes to the AI. If you type “Ask AI”, only the AI replies. You have ${left()} of ${DAILY} AI questions left today.</p>${sends()}<div class="sb"><button type="button" class="mp-sm" data-co="back">Keep it on</button><button type="button" class="mp-sm" data-co="aioff">Turn it off</button></div>`;
 /* Typing "ai on" or "ai off" does the same as the button. "ai code …" is for a server that asks for one. These are never treated as a question. */
-function command(t){if(!COACH_AI||APP)return "";const m=/^ai code ([\w-]{16,64})$/i.exec(t);if(m){code=m[1];return "consent"}if(/^ai on$/i.test(t))return on()?"manage":"consent";if(/^ai off$/i.test(t)){stop();return "off"}return ""}
-const start=()=>{const x=get();return ls.set(key(),{on:true,code:code||x?.code||"",d:today(),n:x?.d===today()?+x.n||0:0})};
+function command(t){if(!COACH_AI||APP)return "";const m=/^ai code ([\w-]{16,64})$/i.exec(t);if(m){code=m[1];return "consent"}if(/^ai on$/i.test(t))return on()?"manage":"consent";if(/^ai off$/i.test(t)){stop();return "off"}
+ if(chat()&&/^(ask |use |switch to |go |back to |go back to |talk to )?(the )?(local|usual|normal) coach[.!]?$/i.test(t))return "local";
+ if(/^((can|could) i )?(please )?(ask|use|switch to|(talk|speak|chat) (to|with)) (the )?(ai|chat ?bot)( coach| chat ?bot| bot)?( please)?[.!?]?$/i.test(t))return "chat";return ""}
+/* "Ask AI how many pounds in a kg" starts the AI and asks it in one go */
+const asked=t=>{if(!usable())return "";const m=/^ask (?:the )?ai(?: coach)?(?:\s*[,:-]\s*|\s+)(\S.*\S)$/i.exec(t);return m&&!/^(please|coach)[.!?]?$/i.test(m[1])?m[1]:""};
+const start=()=>{const x=get();return ls.set(key(),{...x,on:true,code:code||x?.code||"",d:today(),n:x?.d===today()?+x.n||0:0})};
 /* The count stays, so switching off and on again doesn't reset the day. */
 const usable=()=>!!COACH_AI&&!APP;
-return {on,left,want,facts,honest,take,ask,consent,manage,command,start,stop,usable,offer,spent,safe,DAILY}})();
+return {on,left,chat,setChat,asked,want,facts,honest,take,ask,consent,manage,command,start,stop,usable,offer,spent,safe,DOC,DAILY}})();
 
 /* ---- a message that sounds like a crisis is answered before any other matching, on the phone, with no gym or food advice ----
    When a message could be read either way it leans towards care: a kind reply to a joke costs little, a missed one could cost a life.
@@ -10080,12 +10097,26 @@ return {find,HELP,reply:t=>{const k=find(t);return k?{text:HELP[k].text,action:"
 /* ---- local answers ---- */
 /* Whether a general answer is really about the question. "What's a good warm up song" matches the warm-up answer, but nothing in it is about songs, so with the AI coach on, the AI gets that one. */
 const covers=(q,f)=>{const t=" "+(f[0]+" "+f[2]).toLowerCase().replace(/[^a-z0-9]+/g," ");return q.split(/[^a-z0-9]+/).filter(w=>w.length>3&&!/^(what|when|where|which|that|this|with|have|should|could|would|does|from|about|much|many|your|need|want|they|there|them|then|than|been|being|will|just|really|good|best|make|take|some|more|most|help|tell|give|know|think|like|mean|please|workouts?|training|trained|train|exercises?)$/.test(w)).every(w=>t.includes(" "+w.slice(0,Math.max(4,w.length-3))))};
+/* Questions the log, plan and form answers match on a word but can't be about, such as "what shoes are best for squats" or "how many days a week should I train". */
+const STRAY=/\b(shoes?|trainers|straps?|gloves|chalk|sleeves|what time|time of day|how many days|how often|vs|versus|who (is|was|invented|holds)|history of)\b|\bbetter\b.*\bor\b|\b(at|over|after|aged?) [3-9]\d\b(?! ?(kg|kilos?|lbs?|%|reps?|g|secs?|mins?|min))/;
+/* "How many pounds in a kg", "100 kg in stone": worked out here, so it is right with or without the AI. UK pints. */
+const UNITS=[["kg","kilograms?|kilos?|kgs?","w",1000],["g","grams?|g","w",1],["lb","pounds?|lbs?","w",453.59237],["oz","ounces?|oz","w",28.349523125],["stone","stones?|st","w",6350.29318],
+ ["km","kilomet(?:re|er)s?|kms?|k","l",1000],["miles","miles?|mi","l",1609.344],["m","met(?:re|er)s?|m","l",1],["cm","centimet(?:re|er)s?|cms?","l",.01],["mm","millimet(?:re|er)s?|mm","l",.001],["ft","feet|foot|ft","l",.3048],["in","inch(?:es)?|ins?","l",.0254],["yards","yards?|yds?","l",.9144],
+ ["litres","lit(?:re|er)s?|l","v",1000],["ml","millilit(?:re|er)s?|mls?","v",1],["pints","pints?","v",568.26125],["kcal","kcals?|calories|cals?","e",4.184],["kJ","kilojoules?|kjs?","e",1]];
+function convert(q){const U="("+UNITS.map(u=>u[1]).join("|")+")",N="(\\d+(?:\\.\\d+)?|an?|half an?)?",t=q.replace(/[?!.]+$/,"").replace(/^(so|and|ok|hi|hey|please) /,"").trim(),get=s=>UNITS.find(u=>new RegExp("^(?:"+u[1]+")$").test(s));
+ let n,a,b,m=new RegExp("^(?:how many|how much|what(?:'s| is| are)?(?: the)?) "+U+" (?:are |is |there )*(?:in|to|per|make|makes) (?:(?:one|1) )?"+N+" ?"+U+"$").exec(t);
+ if(m){b=m[1];n=m[2];a=m[3]}else if(m=new RegExp("^(?:what(?:'s| is| are)? |how much is |how many is |convert |change )?"+N+" ?"+U+" (?:in|to|into|as) "+U+"$").exec(t)){n=m[1];a=m[2];b=m[3]}else return "";
+ a=get(a);b=get(b);if(!a||!b||a===b||a[2]!==b[2])return "";
+ const v=n===undefined||/^an?$/.test(n)?1:/^half/.test(n)?.5:+n,x=v*a[3]/b[3],num=y=>y.toLocaleString("en-GB",{maximumFractionDigits:y>=100?1:y>=1?2:4}),one=(y,u)=>y===1?u.replace(/s$/,""):u;
+ let more="";if(b[0]==="stone"&&x>1){let s=Math.floor(x),l=Math.round((x-s)*14);if(l===14){s++;l=0}more=", or "+s+" stone "+l+" lb"}if(b[0]==="ft"&&x>=1){let f=Math.floor(x),i=Math.round((x-f)*12);if(i===12){f++;i=0}more=", or "+f+" ft "+i+" in"}
+ return num(v)+" "+one(v,a[0])+" is "+(Math.abs(+num(x).replace(/,/g,"")-x)<1e-9?"":"about ")+num(x)+" "+one(+num(x).replace(/,/g,""),b[0])+more+"."}
 function localAnswer(text,ctx){
  const care=CARE.reply(text);if(care)return care;
  let q=text.toLowerCase().replace(/[’']/g,"'").replace(/pescetarian/g,"pescatarian").replace(/vegeterian/g,"vegetarian").replace(/\bno snacks?\b/g,"0 snacks").replace(/\bcals?\s*per day/g,"calories").replace(/without any /g,"without ").replace(/per week/g,"a week").replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/[-–]/g," ").replace(/\b(zero|one|two|three|four|five|six|seven)\b/g,w=>String(["zero","one","two","three","four","five","six","seven"].indexOf(w))).replace(/\s+/g," ").trim();
- const R=(text,action="",data=null)=>({text,action,data});
+ const R=(text,action="",data=null,safety)=>({text,action,data,...(safety?{safety}:{})}); // safety: never handed to the AI
  if(!q)return R("Type a question first.");
- if(/chest pain|(pain|ache|pressure|tightness)\b.* in my chest|\bchest (is |feels )?(hurts|hurting|tight)|tight chest|heart attack|faint(ed|ing)?\b|severe shortness of breath|can.?t breathe/.test(q))return R("Stop exercising. If these symptoms are happening now, call 999, or your local emergency number, straight away.");
+ if(/chest pain|(pain|ache|pressure|tightness)\b.* in my chest|\bchest (is |feels )?(hurts|hurting|tight)|tight chest|heart attack|faint(ed|ing)?\b|severe shortness of breath|can.?t breathe/.test(q))return R("Stop exercising. If these symptoms are happening now, call 999, or your local emergency number, straight away.","",null,true);
+ const unit=convert(q);if(unit)return {...R(unit),gen:true};
  const own=ctx.log&&coachLog(q,ctx.log);if(own)return own;
  const out=FAQ.find(f=>f[0]==="What can I eat at a restaurant?");if(out[1].test(q)&&!/calor|kcal|protein in/.test(q))return R(out[2]);
  if(/gluten|\bketo|halal|kosher|fodmap|paleo|carnivore/.test(q)&&/meal|week|\bday\b|plan|diet|menu|recipe|cook/.test(q))return R("I can't promise a "+/gluten|keto|halal|kosher|fodmap|paleo|carnivore/.exec(q)[0]+(/gluten/.test(q)?" free":"")+" plan, because my recipes don't record that and I can't see labels. You can still get close: in Meals → Planner, tick only the foods you buy and trust, and every meal will use just those. "+(/gluten/.test(q)?"Oats, sauces and stock can hide gluten, so check every packet, above all if you have coeliac disease.":"Then check each packet yourself."),"plan");
@@ -10093,10 +10124,10 @@ function localAnswer(text,ctx){
   if(have.length>1||have.length&&/what can i (make|cook)/.test(q)){const c0=clonePlan(ctx.plan.cfg);let hit=null;if(MP.ready())try{hit=MP.choices({type:"main"},c0).filter(r=>have.every(k=>r.parts[k])).slice(0,3)}catch(e){}
    const big=/^(chicken|thigh|turkey|turkeymince|beef|salmon|cod|tuna|prawns|tofu|sirloin|rump|fillet|lamb|porkchop)$/,starch=/^(rice|brown|white|pasta|fusilli|potato|newpot|sweet)$/,g=k=>big.test(k)?150:starch.test(k)?200:k==="oil"?10:/^(peanut|almonds|darkchoc)$/.test(k)?20:80,parts=Object.fromEntries(have.map(k=>[k,g(k)]));
    return R((hit?.length?"Your planner has "+hit.map(x=>x.name).join(", ")+". Or keep it simple":"Make a simple bowl")+": "+have.map(k=>g(k)+" g "+FD[k][0].toLowerCase()).join(", ")+". That's cooked weight. "+MP.ntext(MP.calc(parts))+"\n\nCook the main part through, soften any veg in a hot pan for 5 minutes, then season with garlic, lemon or chilli."+(have.some(k=>big.test(k))?"":" Add eggs, beans or yoghurt if you want more protein."))}}
- if(/\bpain|injur|hurts?\b|dizz|sprain|sharp ache/.test(q))return R("Stop the painful exercise and avoid loading the area. A physio or doctor can assess the cause and advise when to return. Get urgent care for severe or worsening symptoms.");
- if(/under 18|\b(1[0-7]|[5-9])\s*(years? old|yo\b)|pregnan|breastfeed|diabet|kidney disease|eating disorder|starv|purge|anorex|crash diet|lose .*fast|rapid weight|\b(500|600|700|800|900|1000|1100|1200)\s*(kcal|cal)/.test(q))return R("I can help with general food and training questions. For this situation, a doctor or registered dietitian should set personal targets. The planner starts at "+MP.num(MP.KMIN)+" kcal and isn't designed for very low-calorie or clinical diets.");
- if(/allerg|coeliac|celiac|anaphyla|intoleran/.test(q))return R("The Leave out filters are ingredient filters. They can't verify product labels, traces or cross-contact. Check every label and get individual advice before relying on a meal for an allergy or intolerance.");
- for(const [,re,a] of APPQ)if(re.test(q))return R(a);
+ if(/\bpain|injur|hurts?\b|dizz|sprain|sharp ache/.test(q))return R("Stop the painful exercise and avoid loading the area. A physio or doctor can assess the cause and advise when to return. Get urgent care for severe or worsening symptoms.","",null,true);
+ if(/under 18|\b(1[0-7]|[5-9])\s*(years? old|yo\b)|pregnan|breastfeed|diabet|kidney disease|eating disorder|starv|purge|anorex|crash diet|lose .*fast|rapid weight|\b(500|600|700|800|900|1000|1100|1200)\s*(kcal|cal)/.test(q))return R("I can help with general food and training questions. For this situation, a doctor or registered dietitian should set personal targets. The planner starts at "+MP.num(MP.KMIN)+" kcal and isn't designed for very low-calorie or clinical diets.","",null,!/\bburn/.test(q));
+ if(/allerg|coeliac|celiac|anaphyla|intoleran/.test(q))return R("The Leave out filters are ingredient filters. They can't verify product labels, traces or cross-contact. Check every label and get individual advice before relying on a meal for an allergy or intolerance.","",null,true);
+ for(const [,re,a] of APPQ)if(re.test(q))return {...R(a),gen:true};
  // training week
  if(/(train|gym|workout|session|lift)/.test(q)&&(/\b([0-7])\s*(days?|times?|x|sessions?|workouts?)\b/.test(q)||/adjust my (training|workout)|change (my )?(training|workout)|plan my (training )?week/.test(q))&&!/meal|food|calorie|snack/.test(q)){
   const m=q.match(/\b([0-7])\s*(days?|times?|x|sessions?|workouts?)\b/);const n=m?+m[1]:null,named=[...new Set((q.match(/\b(mon(day)?|tue(s|sday)?|wed(s|nesday)?|thu(r|rs|rsday)?|fri(day)?|sat(urday)?|sun(day)?)\b/g)||[]).map(x=>DOW[x]))];
@@ -10164,7 +10195,7 @@ function localAnswer(text,ctx){
  if(/form|technique|squat|curl|press|lunge|deadlift|\brow\b|raise|exercises?|how do i do/.test(q)){
   const ms=EX.filter(e=>q.split(" ").some(w=>w.length>3&&clean(e[0]).includes(clean(w))));
   if(ms.length===1)return R(ms[0][0]+" · "+ms[0][1]);
-  return {...R("Which movement? Try one of these names: "+(ms.length?ms:EX).slice(0,7).map(e=>e[0]).join(", ")+"."),unsure:!ms.length,loose:!/\bhow (do|to|should|can)\b|\bform\b|technique/.test(q)}}
+  return {...R("Which movement? Try one of these names: "+(ms.length?ms:EX).slice(0,7).map(e=>e[0]).join(", ")+"."),unsure:!ms.length,loose:true}}
  if(/\b(meals?|menu|calories?|food|eat|snacks?|lunch|dinner|breakfast)\b/.test(q))return {...R("I can make meal drafts, check food portions and show your day's nutrients. Try “2,000 calories, 2 meals and 1 snack” or “Make a vegetarian week”.","plan"),unsure:true};
  if(/^(thanks?|thank you|thx|ta|cheers|great|nice|perfect|ok(ay)?|cool|brilliant)\b/.test(q))return R("You're welcome. Good luck with "+P[P[ST.next]?ST.next:0].n+".");
  if(/^(hi|hello|hey|help|start|what can you do)\b/.test(q))return R("Hello. I can tell you what to train today, how your lifts are going, what to load next and how your food is looking. I can also draft meals, give exercise cues and rearrange your training week.");
@@ -10216,14 +10247,30 @@ const before=()=>{for(const m of log.slice(-4).reverse()){if(m.r.care)return nul
 function reply(question){
  // A short reply to a crisis message keeps the help in view.
  const last=log.at(-1)?.r.care;if(last&&!CARE.find(question)&&question.trim().split(/\s+/).length<=5&&/^(yes|yeah|no|nope|ok(ay)?|and|but|why|what about|maybe|please|help|sorry|thanks?|thank you|i (don'?t|can'?t|just|do|am)|i'?m)\b/i.test(question.trim().replace(/’/g,"'")))return {text:"I'm still here, but I'm only an app, and you deserve a real person to talk to. The people below want to hear from you.",action:"",data:null,care:last};
- const c=ctx(),p=before(),q=p&&!CARE.find(question)?coachLog.follow(question,{...c.log,prev:p}):"",r=localAnswer(q||question,c);
+ const c=ctx(),p=before(),q=p&&!CARE.find(question)?coachLog.follow(question,{...c.log,prev:p}):"",r0=localAnswer(q||question,c),r=!r0.care&&!r0.safety&&!r0.gen&&STRAY.test(question.toLowerCase())?{...r0,loose:true}:r0;
  return q&&!r.care?{...r,asked:q}:r}
 /* future: COACH.ask may be swapped for a server-side adapter with the same shape; it would only receive approvedContext() */
 const approvedContext=()=>{const s=MP.st(),d=s.week[s.day];return {day:MP.DAYS[s.day],settings:d?d.c:s.cfg,meals:d?d.items.map(m=>({label:m.label,name:m.name,kcal:Math.round(m.n[0]),protein:Math.round(m.n[1])})):[],sessions:P.map(p=>p.n)}};
-/* "No" from the AI means the question isn't about training or food. The usual answer stays if there was one. */
-const OUT={text:"That's outside what I can help with. Ask me about training, food, sleep, recovery or staying motivated.",action:"",data:null};
-const COACH={mode:"Local coach",ask:(question,ctx,force)=>Promise.race([loadFoods(),new Promise(r=>setTimeout(r,1200))]).then(async()=>{const r=reply(question);if(!(force&&!r.care&&AIC.on()&&AIC.left()>0&&AIC.safe(question,log))&&!AIC.want(question,r,log))return AIC.spent(question,r,log)?{...r,why:"You've used today's "+AIC.DAILY+" AI questions, so this is the usual coach."}:r;note("Asking the AI…");const a=await AIC.ask(r.asked||question,log,logCtx());return a.no?r.unsure?{...OUT,btns:r.btns}:{...r,why:force?"The AI couldn't add to this one.":""}:a.why?{...r,why:a.why}:r.asked?{...a,asked:r.asked}:a})};
+const loadSoon=()=>Promise.race([loadFoods(),new Promise(r=>setTimeout(r,1200))]);
+/* The AI's "no". It is said as the AI, so nobody thinks the question never got there. If the local coach had an answer, that stands instead. */
+const NOPE={text:"I can't help with that one. I don't have live news, weather or scores, and I leave out politics, money, legal and coding questions. Ask me anything else.",by:"AI coach"};
+/* Once the person has asked for the AI, every reply comes from it. The local coach only steps in for safety messages, which are never sent.
+   When the AI can't answer, the chat says so. It never passes a local answer off as the AI's. */
+async function aiChat(question){const r=reply(question);if(r.care)return {...r,by:"Safety reply"};
+ if(log.some(m=>m.r.care))return {text:"The AI stays off after a message like that one, so nothing here is sent. If you need someone now, call Samaritans free on 116 123, any time. Clear the chat to start again.",by:"Safety reply"};
+ if(r.safety)return {...r,by:"Safety reply",why:"Health questions like this aren't sent to the AI."};
+ if(!AIC.safe(question,[]))return {...AIC.DOC,by:"Safety reply",why:"Health questions like this aren't sent to the AI."};
+ const own=r.unsure||r.loose?"":r.soft||r.gen||r.btns?.some(b=>b.a==="food")&&!/my closest match/.test(r.text)?r.text:"",local=!!(own||!r.unsure&&!r.loose);
+ if(!AIC.left())return {text:"You've used today's "+AIC.DAILY+" AI questions. You get more tomorrow.",by:"AI coach",local};
+ note("Asking the AI…");const a=await AIC.ask(question,log,logCtx(),own,true);
+ if(a.no)return {...NOPE,local};
+ if(a.why)return {text:a.why.replace(/,? so this is the usual coach\./,".").replace(/ You can ask it another way\./,""),by:"AI coach",local,retry:true};
+ return a.ai?{...a,local:local&&!own}:{...a,by:"Safety reply"}}
+const COACH={mode:"Local coach",ask:(question,ctx,force)=>AIC.chat()&&force!=="local"?loadSoon().then(()=>aiChat(question)):loadSoon().then(async()=>{const r=reply(question);if(force==="local")return r;if(!(force&&!r.care&&AIC.on()&&AIC.left()>0&&AIC.safe(question,log))&&!AIC.want(question,r,log))return AIC.spent(question,r,log)?{...r,why:"You've used today's "+AIC.DAILY+" AI questions, so this is the usual coach."}:r;note("Asking the AI…");const a=await AIC.ask(r.asked||question,log,logCtx(),"",!!r.unsure);return a.no?r.unsure?NOPE:{...r,why:force?"The AI couldn't add to this one.":""}:a.why?{...r,why:a.why}:r.asked?{...a,asked:r.asked}:a})};
 let turn=0,wait="";
+const TOAI="ask ai";
+function toChat(v){if(v&&!AIC.on()){wait=TOAI;panel(AIC.consent());return}if(!AIC.setChat(v)){note("That couldn't be saved.");return}panel(null);
+ log.push(v?{q:"Ask AI",r:{text:"You're talking to the AI now. What would you like to know?",by:"AI coach"}}:{q:"Local coach",r:{text:"You're back with the local coach. Type “Ask AI” any time to switch."}});log=log.slice(-30);draw();const q=$("#coQ");if(q)q.focus({preventScroll:true})}
 const ACT={preview:"Review draft",plan:"Open planner",week:"Open week",shop:"Shopping list",fill:"Preview filled week",swap:"See swaps",train:"Review training week"};
 function el(){let o=$("#coach");if(o)return o;o=document.createElement("div");o.id="coach";o.className="coach";o.hidden=true;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","coT");document.body.appendChild(o);
  o.addEventListener("keydown",ev=>{if(ev.key==="Tab"){const f=[...o.querySelectorAll("button:not([disabled]),input,select,a[href],[tabindex='0']")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}});
@@ -10231,8 +10278,10 @@ function el(){let o=$("#coach");if(o)return o;o=document.createElement("div");o.
  o.addEventListener("input",ev=>{if(ev.target.id==="coF")drawLib()});
  o.addEventListener("click",ev=>{const b=ev.target.closest("[data-co]");if(!b)return;const a=b.dataset.co;try{
   if(a==="close")close();else if(a==="back")panel(null);else if(a==="ex")post(b.dataset.q);else if(a==="lib")panel(`<h3>Question library</h3><input id="coF" class="inp" type="search" placeholder="Search ${QLIB.length} questions" aria-label="Search questions" autocomplete="off"><div id="coL" class="co-lib"></div>`),drawLib();
-  else if(a==="aion"){panel(null);const ok=AIC.start();draw();if(ok&&wait){const q=wait;wait="";return post(q)}note(ok?"The AI coach is on.":"That couldn't be saved.")}
+  else if(a==="aion"){panel(null);const ok=AIC.start();draw();if(ok&&wait){const q=wait;wait="";if(q===TOAI)return toChat(true);return post(q)}note(ok?"The AI coach is on.":"That couldn't be saved.")}
   else if(a==="aiq")post(b.dataset.q,true);
+  else if(a==="loc")post(b.dataset.q,"local");
+  else if(a==="chat"||a==="local")toChat(a==="chat");
   else if(a==="ai"){wait=b.dataset.q||"";panel(AIC.on()?AIC.manage():AIC.consent())}
   else if(a==="aioff"){AIC.stop();panel(null);draw();note("The AI coach is off.")}
   else if(a==="clear"){log=[];turn++;draw();const q=$("#coQ");if(q)q.focus({preventScroll:true})}else if(a==="act")act(+b.dataset.i);else if(a==="do")doIt(+b.dataset.i,+b.dataset.j);
@@ -10248,9 +10297,9 @@ function drawLib(){const f=(($("#coF")||{}).value||"").toLowerCase(),L=QLIB.filt
 function ctxCard(){const s=MP.st(),d=s.week[s.day];if(!MP.ready())return "";return `<div class="co-ctx"><p class="lbl">Plan in focus</p><b>${MP.DAYS[s.day]}${s.dirty?" · draft":""}</b><small>${d?esc(MP.describe(d.c).replace(/ · [\d,]+ kcal$/,""))+" · target "+MP.num(d.c.target)+" · planned "+MP.num(MP.dayN(d)[0])+" kcal":"Nothing planned yet"}</small></div>`}
 /* after a crisis message the calorie target and the meal prompts stay away until the next question */
 function draw(){const o=el(),calm=!!(log.length&&log[log.length-1].r.care),keep=$("#coQ")?$("#coQ").value:"";
- o.innerHTML=`<div class="co-in"><header class="co-hd"><div><h2 id="coT">Ask coach</h2><span class="co-mode">${COACH.mode}${AIC.on()?" + AI":""}</span></div>${log.length?`<button type="button" class="mp-sm" data-co="clear">Clear chat</button>`:""}<button type="button" class="shx" data-co="close" aria-label="Close coach">${ic("x")}</button></header>`+
- `${calm?"":`<div id="coCtx">${ctxCard()}</div>`}<div class="co-log" id="coLog" role="log" aria-live="polite">${log.length?log.map((m,i)=>`<div class="co-u">${esc(m.q)}</div><div class="co-b"><small>${m.r.ai?"AI coach":"Local coach"}</small>${m.r.asked?`<p class="co-as">Taking that as “${esc(m.r.asked)}”</p>`:""}<p>${esc(m.r.text)}</p>${m.r.ai?`<p class="co-as">Written by AI, so it can be wrong.</p>`:m.r.why?`<p class="co-as">${esc(m.r.why)}</p>`:""}${m.r.care?CARE.html(m.r.care):""}${m.r.unsure&&!m.r.why&&AIC.offer(m.q,m.r,log)?`<button type="button" class="mp-sm on" data-co="ai" data-q="${esc(m.q)}">Ask the AI coach${ic("right")}</button>`:""}${m.r.soft&&!m.r.why&&AIC.on()&&AIC.left()>0&&AIC.safe(m.q,log)?`<button type="button" class="mp-sm on" data-co="aiq" data-q="${esc(m.q)}">Ask the AI instead${ic("right")}</button>`:""}${m.r.action?`<button type="button" class="mp-sm on" data-co="act" data-i="${i}">${ACT[m.r.action]}${ic("right")}</button>`:""}${m.r.btns?.length?`<div class="co-acts">${m.r.btns.map((b,j)=>`<button type="button" class="mp-sm on" data-co="do" data-i="${i}" data-j="${j}">${b.undo?ic("check")+"Done. Undo":esc(b.label)+ic("right")}</button>`).join("")}</div>`:""}</div>`).join(""):`<p class="mut co-hi">Ask about your workouts, your lifts, your food or this week's training. ${AIC.on()?"I read your log on this phone. If I don't know, I ask the AI you turned on.":"I read your log on this phone and nothing is sent anywhere."} You can ask follow-ups, such as “what about tomorrow?”. Answers come from rules in the app, not a live AI.</p>`}</div>`+
- (calm?"":`<div class="co-chips">${AIC.usable()?`<button type="button" class="chip" data-co="ai">AI coach: ${AIC.on()?"on":"off"}</button>`:""}${STARTER.slice(0,4).map(x=>`<button type="button" class="chip" data-co="ex" data-q="${esc(x)}">${esc(x)}</button>`).join("")}<button type="button" class="chip" data-co="lib">All ${QLIB.length} questions</button></div>`)+
+ o.innerHTML=`<div class="co-in"><header class="co-hd"><div><h2 id="coT">Ask coach</h2><span class="co-mode">${AIC.chat()?"AI coach":COACH.mode+(AIC.on()?" + AI":"")}</span></div>${log.length?`<button type="button" class="mp-sm" data-co="clear">Clear chat</button>`:""}<button type="button" class="shx" data-co="close" aria-label="Close coach">${ic("x")}</button></header>`+
+ `${calm?"":`<div id="coCtx">${ctxCard()}</div>`}<div class="co-log" id="coLog" role="log" aria-live="polite">${log.length?log.map((m,i)=>`<div class="co-u">${esc(m.q)}</div><div class="co-b"><small>${m.r.by||(m.r.ai?"AI coach":"Local coach")}</small>${m.r.asked?`<p class="co-as">Taking that as “${esc(m.r.asked)}”</p>`:""}<p>${esc(m.r.text)}</p>${m.r.ai?`<p class="co-as">Written by AI, so it can be wrong.${m.r.check?" I couldn't check its figures.":""}</p>`:m.r.why?`<p class="co-as">${esc(m.r.why)}</p>`:""}${m.r.care?CARE.html(m.r.care):""}${(m.r.unsure||m.r.loose)&&!m.r.why&&AIC.offer(m.q,m.r,log)?`<button type="button" class="mp-sm on" data-co="ai" data-q="${esc(m.q)}">Ask the AI coach${ic("right")}</button>`:""}${m.r.soft&&!m.r.why&&AIC.on()&&AIC.left()>0&&AIC.safe(m.q,log)?`<button type="button" class="mp-sm on" data-co="aiq" data-q="${esc(m.q)}">Ask the AI instead${ic("right")}</button>`:""}${m.r.retry&&AIC.chat()?`<button type="button" class="mp-sm on" data-co="ex" data-q="${esc(m.q)}">Try again${ic("right")}</button>`:""}${m.r.local&&AIC.chat()?`<button type="button" class="mp-sm on" data-co="loc" data-q="${esc(m.q)}">See the local coach's answer${ic("right")}</button>`:""}${m.r.action?`<button type="button" class="mp-sm on" data-co="act" data-i="${i}">${ACT[m.r.action]}${ic("right")}</button>`:""}${m.r.btns?.length?`<div class="co-acts">${m.r.btns.map((b,j)=>`<button type="button" class="mp-sm on" data-co="do" data-i="${i}" data-j="${j}">${b.undo?ic("check")+"Done. Undo":esc(b.label)+ic("right")}</button>`).join("")}</div>`:""}</div>`).join(""):`<p class="mut co-hi">${AIC.chat()?"You're talking to the AI. Its answers can be wrong. Tap Back to local coach for answers from your full log on this phone.</p>":`Ask about your workouts, your lifts, your food or this week's training. ${AIC.on()?"I read your log on this phone. If I don't know, I ask the AI you turned on.":"I read your log on this phone and nothing is sent anywhere."} You can ask follow-ups, such as “what about tomorrow?”. Answers come from rules in the app${AIC.on()?" unless they say AI coach":", not a live AI"}.</p>`}`}</div>`+
+ (calm?"":`<div class="co-chips">${AIC.usable()?`<button type="button" class="chip" data-co="ai">AI coach: ${AIC.on()?"on":"off"}</button>`:""}${AIC.usable()?`<button type="button" class="chip" data-co="${AIC.chat()?"local":"chat"}">${AIC.chat()?"Back to local coach":"Ask AI"}</button>`:""}${AIC.chat()?"":STARTER.slice(0,4).map(x=>`<button type="button" class="chip" data-co="ex" data-q="${esc(x)}">${esc(x)}</button>`).join("")}<button type="button" class="chip" data-co="lib">All ${QLIB.length} questions</button></div>`)+
  `<form class="co-f" autocomplete="off"><input id="coQ" class="inp" maxlength="400" placeholder="Ask a question…" aria-label="Ask the coach" enterkeyhint="send" value="${esc(keep)}"><button type="submit" class="red" aria-label="Send">${ic("arrow")}</button></form><div class="co-note" id="coN" role="status"></div>`+
  `<div class="co-panel" id="coP" hidden></div></div>`;
  const lg=$("#coLog"),us=lg.querySelectorAll(".co-u");lg.scrollTop=calm?us[us.length-1].offsetTop-lg.offsetTop-24:lg.scrollHeight}
@@ -10259,7 +10308,8 @@ async function post(text,force){text=String(text||"").trim();const i=$("#coQ");i
  const last=log.at(-1),say=text.toLowerCase().replace(/[^a-z ]/g,"").trim(),L=last&&!last.r.care?last.r.btns||[]:[];
  if(last&&!last.r.care&&/^(yes|yeah|yep|yup|sure|go on|go ahead|do it|yes please|please do|ok do it|sounds good)$/.test(say)&&(L.length===1&&!L[0].undo&&!last.r.action||!L.length&&ACT[last.r.action])){if(i)i.value="";const at=log.length-1;try{if(L.length)doIt(at,0);else act(at)}catch(e){note(e.message)}return}
  if(last&&!last.r.care&&/^(no|nope|nah|no thanks|not now|leave it)$/.test(say)&&(L.length||last.r.action)){log.push({q:text,r:{text:"No problem. Nothing has changed."}});if(i)i.value="";draw();return}
- const cmd=AIC.command(text);if(cmd){if(i)i.value="";wait="";if(cmd==="off"){panel(null);draw();note("The AI coach is off.")}else panel(cmd==="manage"?AIC.manage():AIC.consent());return}
+ const cmd=AIC.command(text);if(cmd){if(i)i.value="";wait="";if(cmd==="chat"||cmd==="local")toChat(cmd==="chat");else if(cmd==="off"){panel(null);draw();note("The AI coach is off.")}else panel(cmd==="manage"?AIC.manage():AIC.consent());return}
+ {const q=AIC.asked(text);if(q&&!CARE.find(text)){if(!AIC.on()){if(i)i.value="";wait=text;panel(AIC.consent());return}AIC.setChat(true);if(i)i.value=q;text=q}}
  // A slow AI answer must not land after Clear chat, or push a crisis reply out of view.
  if(CARE.find(text))turn++;const now=turn;
  panel(null);let r;try{r=await COACH.ask(text,approvedContext(),force)}catch(e){r={text:"Sorry, that went wrong: "+e.message}}
@@ -12207,9 +12257,11 @@ function nSheets(){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lamp]");if(!b)return;const i=+b.dataset.lamp,d=P[i],s=S.find(s=>sameDay(s,d)&&s.week===ST.week&&s.block===ST.block);nS.tick(i);toast(s?`${d.n}, ${fdate(s.ts)}: ${Math.round(recapVolume(s)).toLocaleString("en-AU")} kg in ${s.mins} min`:i===ST.next?`${d.n} is next`:`${d.n} is still to come`)});
 /* a sheet, the Hub, the coach or the film over the page */
 const nCovered=(()=>{const a=document.getElementById("sheet"),b=document.getElementById("hubLayer");let at=0,on=false;return ()=>{const t=performance.now();if(t-at>400){at=t;on=!!document.querySelector("body>#coach:not([hidden]),#tour,#gdBig,#stackRise")}return on||!a.classList.contains("hide")||!b.hidden}})();
+const nHubL=document.getElementById("hubLayer");
 function nHomeLoop(){
  let lastS=-1;clearTimeout(nHome.nap);nLoop("home",(dt,t)=>{
   if(view!=="home"||document.hidden||!nHome.L)return false;const R=nRoom,lit=nHome.lit,sx=nHome.spx,calm=nCalm();
+  /* the Hub hides all of it, so it waits */if(!nHubL.hidden&&t-lit.t0>900){nHome.nap=setTimeout(nHomeLoop,350);return false}
   /* It moves at the full speed of the phone while you are here. Left alone for half a minute, or out of sight under the list, the sway dies away
      and only the clock goes on: a moment of drawing each second, then nothing until the next. */
   const quiet=t-Math.max(nHome.idle||0,nHome.seen||(nHome.seen=t)),here=!calm&&(nHome.held||quiet<30000&&!nHome.low&&!nCovered());let am=nMix(nHome.am??1,here?1:0,1-Math.exp(-dt*(here?2.5:1.3)));if(calm||!here&&am<.004)am=0;nHome.am=am;
@@ -12236,7 +12288,7 @@ function nCutSheet(){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ncut]");if(!b)return;const n=P[P[ST.next]?ST.next:0].b.flat().length,k=+b.dataset.ncut;nTrim=k>=n?0:k;nS.clank(10,.4);closeSheet();if(view==="home")nHome()});
 const nBaseHome=renderHome;renderHome=()=>{nBaseHome();nHome()};
 launchWorkout=i=>{const cut=i===(P[ST.next]?ST.next:0)?nTrim:0;nTrim=0;nGoIn(()=>{newDraft(i);if(cut)D.trim=cut;ls.set(pk("gl-draft"),D);openWork()})};
-const nBaseSlides=workoutSlides;workoutSlides=day=>{const all=nBaseSlides(day),k=D&&D.day===day.id&&+D.trim>0?+D.trim:0;if(!k)return all;const keep=all.slice(0,k),ids=new Set(keep.map(s=>s.id));return keep.map(s=>ids.has(s.partner)?s:{...s,partner:null})};
+const nBaseSlides=workoutSlides;workoutSlides=day=>{const all=nBaseSlides(day),k=D&&D.day===day.id&&+D.trim>0?+D.trim:0;if(!k)return all;return all.slice(0,k)};
 
 /* ---------- Lifting ---------- */
 const nSW={25:36,20:32,15:28.5,10:24.5,5:20.5,2.5:16,1.25:13},nDisc=PLATES.map(p=>p[0]).filter(k=>nSW[k]);
@@ -12263,8 +12315,8 @@ function nTally(el,n,from){
  n=nClamp(n||0,0,40);const g=Math.ceil(n/5),w=Math.min(56,246/Math.max(1,g)),x0=124-(g*w-12)/2,s=(w-14)/3.4;el.innerHTML="";
  for(let i=0;i<n;i++){const b=i%5,q=x0+Math.floor(i/5)*w,j=i*7%5-2,m=document.createElement("i");m.style.cssText=b<4?`left:${((q+b*s)/248*100).toFixed(1)}%;top:${3+j*.6}px;height:${36-j*.6}px;transform-origin:50% 0;rotate:${6+j*1.6}deg`:`left:${((q+1.5*s)/248*100).toFixed(1)}%;top:${22-s*2.1}px;height:${s*4.2}px;rotate:62deg`;el.append(m);if(i>=from&&!nCalm())m.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:130,easing:"ease-out"})}}
 exCard=sl=>{
- const base=getE(sl.id),e=getE(eid(sl.id)),last=lastFor(e.id),h=hint(e,last,D.week),pn=sl.partner?getE(eid(sl.partner)).n:"",fig=nFig(e.n);
- return `<div class="ex nex"><div class="nx-h">${CV.hrChip()}<div><h2${e.n.length>18?` style="font-size:${e.n.length>26?1.5:1.8}rem"`:""}>${esc(e.n).replace(/-/g,"-\u2060")}</h2><p class="nx-t"><b>${nSetsOf_(e)} × ${e.lo}–${e.hi}</b> &nbsp;${esc(restLabel(e.rest))}${sl.partner?`<br><i>Superset with ${esc(pn)}</i>`:""}</p></div>${fig?`<button type="button" class="nx-f" data-nbig="${gx(e.n)[1]}" aria-label="See how to do ${esc(e.n)}">${nFigHTML(e.n)}</button>`:""}</div>
+ const base=getE(sl.id),e=getE(eid(sl.id)),last=lastFor(e.id),h=hint(e,last,D.week),fig=nFig(e.n);
+ return `<div class="ex nex"><div class="nx-h">${CV.hrChip()}<div><h2${e.n.length>18?` style="font-size:${e.n.length>26?1.5:1.8}rem"`:""}>${esc(e.n).replace(/-/g,"-\u2060")}</h2><p class="nx-t"><b>${nSetsOf_(e)} × ${e.lo}–${e.hi}</b> &nbsp;${esc(restLabel(e.rest))}</p></div>${fig?`<button type="button" class="nx-f" data-nbig="${gx(e.n)[1]}" aria-label="See how to do ${esc(e.n)}">${nFigHTML(e.n)}</button>`:""}</div>
  <button type="button" hidden class="liftToggle" data-fold="${e.id}" aria-controls="lift-${e.id}" aria-expanded="true"></button><div class="liftBody" id="lift-${e.id}"><div><div class="sets" id="sets-${e.id}"></div><p class="nx-why">${h?esc(h):"Match or beat last time"}<span>${last?"Last time: "+esc(last.map(x=>fw(x.w)+" × "+x.r).join(", ")):"No log yet"}</span></p>
  <div class="acts"><button data-swap="${sl.id}">${ic("swap")}${e.alt?"Undo swap":"Swap"}</button>${pbFor(e)!==undefined?`<button data-plates="${e.id}">${ic("disc")}Plates</button>`:""}<button data-rm="${e.id}" aria-label="Remove a set">${ic("minus")}Set</button><button data-add="${e.id}" aria-label="Add a set">${ic("plus")}Set</button></div>${gdHTML(e)}<p class="exmeta">${e.alt?`Swapped from ${esc(base.n)}`:(n=>n?`Equipment taken? ${n} swap${n===1?"":"s"} available`:"")(altsOf(sl.id).length)}</p></div></div></div>`};
 const nSetsOf_=e=>nSets(e,D?D.week:ST.week);
@@ -12314,11 +12366,17 @@ const nBaseOpen=openWork;openWork=()=>{nBaseOpen();nTrial=null;nWarmed=[];const 
 const nBaseSlide=renderSlide;renderSlide=k=>{nBaseSlide(k);nWarmMark()};
 function nLift(){
  nRoom.set("mirror",{gl:true,shift:218,min:218,kind:"mirror",dark:!nCalm()&&nRoom.name!=="mirror"});if(!nRestEl.hidden){nRoom.min=nLift.rs??62;nRoom.fit()}nLift.t0=performance.now();nLift.lv=nLift.lv||new NSpring(-.1,60,14);if(!T){nLift.lv.x=nLift.lv.to=-.1}nS.buzz(.4);
- nLoop("lift",(dt,t)=>{if(view!=="work"||document.hidden)return false;const R=nRoom,lv=nLift.lv;if(T){const ms=Math.max(0,T.end-Date.now()),u=1-ms/(1000*T.total);lv.to=nMix(-.08,.80,nClamp(u,0,1))}else lv.to=-.1;/* one point at a time: finer steps than that cannot be seen, and most frames of a rest then have nothing to draw */lv.step(dt);R.lv=Math.round(lv.x*956)/956;R.k=nFlick(t-nLift.t0);R.paint();if(!T&&t-nLift.t0>900&&Math.abs(lv.x-lv.to)<.002)return false;
-  const j=nLift.jolt;if(j){const y=j.step(dt);document.querySelectorAll("#v-work .rig").forEach(r=>{r.style.translate=`0 ${y.toFixed(2)}px`});if(!j.v&&j.x===j.to)nLift.jolt=null}})}
+ nLoop("lift",(dt,t)=>{if(view!=="work"||document.hidden)return false;const R=nRoom,lv=nLift.lv;if(T){const ms=Math.max(0,T.end-Date.now()),u=1-ms/(1000*T.total);lv.to=nMix(-.08,.80,nClamp(u,0,1))}else lv.to=-.1;/* the room is only drawn again when the light has moved far enough to see */R.lv=Math.round(lv.step(dt)*500)/500;R.k=nLift.up(t-nLift.t0);R.paint();if(!T&&t-nLift.t0>900&&Math.abs(lv.x-lv.to)<.002)return false;
+})}
+/* The lights come up once and stay up: coming back to a lift from a rest shouldn't stutter. */
+nLift.up=ms=>{if(nCalm())return 1;const u=nClamp(ms/420,0,1);return u*(2-u)};
+/* The bar takes the knock of the set just logged, once. The browser runs it, so it ends on time however busy the phone is, and no other lift moves. */
+nLift.knock=()=>{for(const r of [nRestEl.querySelector(".rig"),$("#track").children[cur]?.querySelector(".row.cur .rig")])r?.animate([{translate:"0 0"},{translate:"0 7px",offset:.3,easing:"ease-out"},{translate:"0 -1.5px",offset:.7},{translate:"0 0"}],{duration:260,easing:"ease-out"})};
 const nBaseTick=tick;tick=(id,i,btn)=>{
  const was=D?.ex[id]?.s[i]?.done,r=btn.getBoundingClientRect();nTrial=null;nBaseTick(id,i,btn);const s=D?.ex[id]?.s[i];if(was||!s?.done)return;
- nLift.last={id,i};nS.clank(26,1);nS.thud(.8);const a=nPhone.getBoundingClientRect().left;nFX.puff(r.left-a+r.width*.25,r.top+8,16,{sx:r.width*.45,r:13,s:150,o:.2});nFX.puff(r.left-a+r.width*.75,r.top+8,16,{sx:r.width*.45,r:13,s:150,o:.2});if(!nCalm()){nLift.jolt=new NSpring(0,900,22);nLift.jolt.v=420}nRestShow()};
+ nLift.last={id,i};nS.clank(26,1);nS.thud(.8);const a=nPhone.getBoundingClientRect().left;nFX.puff(r.left-a+r.width*.25,r.top+8,16,{sx:r.width*.45,r:13,s:150,o:.2});nFX.puff(r.left-a+r.width*.75,r.top+8,16,{sx:r.width*.45,r:13,s:150,o:.2});nRestShow();if(!nCalm())nLift.knock();
+ /* behind the rest screen the next lift is put in place at once, so nothing is still sliding when the rest screen goes */
+ const k=SL.findIndex(z=>!z.cx&&eid(z.id)===id);if(prefs.advance&&!nRestEl.hidden&&k===cur&&exDone(id)&&k+1<SL.length)go(k+1,true)};
 
 /* A finished lift: what you moved, and whether the weight goes up next time. */
 const nBaseUpd=updateLift;updateLift=(el,x,last,reset)=>{nBaseUpd(el,x,last,reset);const ex=el.closest(".ex");let f=ex.querySelector(".nfinl");const s=x.s.slice(0,x.n).filter(q=>q?.done);
@@ -12333,9 +12391,7 @@ const nBaseSheet=sheet;sheet=h=>{nBaseSheet(h);document.querySelectorAll('#sheet
 /* ---------- Resting ---------- */
 const nRestEl=document.createElement("div");nRestEl.id="nRest";nRestEl.hidden=true;nRestEl.setAttribute("role","timer");$("#v-work").append(nRestEl);let nMini=false;
 function nNext(){
- for(let q=0;q<SL.length;q++){const k=[cur,...SL.keys()][q===0?0:q],sl=SL[k];if(!sl||sl.cx)continue;const l=nLift.last,me=l&&SL.find(z=>eid(z.id)===l.id);
-  if(q===0&&me&&me.partner&&!exDone(eid(me.partner))){const e=getE(eid(me.partner));return {e,n:getEx(e.id).s.filter(s=>s?.done).length+1}}
-  if(!exDone(eid(sl.id))){const e=getE(eid(sl.id));return {e,n:getEx(e.id).s.slice(0,getEx(e.id).n).filter(s=>s?.done).length+1}}}
+ for(let q=0;q<SL.length;q++){const sl=SL[(cur+q)%SL.length];if(sl.cx||exDone(eid(sl.id)))continue;const e=getE(eid(sl.id)),x=getEx(e.id);return {e,n:x.s.slice(0,x.n).filter(s=>s?.done).length+1}}
  return null}
 function nRule(id){const e=getE(id),x=getEx(id),s=x.s.slice(0,x.n);if(!exDone(id)||!s.length)return "";const w=Math.max(...s.map(q=>+numW(q.w)||0)),top=s.every(q=>+q.r>=e.hi);return !w?"":top?`Every set hit ${e.hi}. Go up next time.`:""}
 function nRestShow(){
@@ -12354,11 +12410,11 @@ function nRestTick(){if(nRestEl.hidden)return;const left=T?Math.max(0,Math.ceil(
 nRestEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("nmini")){nMini=true;nRestHide();return}
  const a=b.dataset.nr;if(a==="more"&&T){T.end+=30000;T.total+=30;tickT();nRestEl.dataset.sec="";nRestTick()}
  else if(a==="drink"){if($("#waterBox")){changeDrink(250)}else{const d=drinks(),en=d.days[today()]??={adds:[],goal:d.goal};en.adds.push(250);if(!writeDrinks(d))return}const d=drinks(),n=drinkTotal(d,today());b.style.setProperty("--lv",Math.min(100,n/(d.goal||2000)*100)+"%");nS.pour(.5);toast(`${kfmt(n)} ml today`)}
- else if(a==="undo"){const {id,i}=nLift.last||{},x=id&&D?.ex[id];if(x?.s[i]){clearAward();x.s[i].done=false;ls.set(pk("gl-draft"),D);stopTimer();const k=SL.findIndex(z=>eid(z.id)===id);renderSets(id);if(k>=0&&k!==cur)go(k);updNav();toast("Set taken back")}}
- else if(a==="go"){nS.slab();const nx=nNext();stopTimer();nLift.t0=performance.now();nLift.lv.x=-.1;nLoopLift();nS.buzz(.5);if(!nx){askFinish();return}const k=SL.findIndex(z=>!z.cx&&eid(z.id)===nx.e.id);if(k>=0&&k!==cur)go(k)}});
+ else if(a==="undo"){const {id,i}=nLift.last||{},x=id&&D?.ex[id];if(x?.s[i]){clearAward();x.s[i].done=false;ls.set(pk("gl-draft"),D);stopTimer();const k=SL.findIndex(z=>eid(z.id)===id);renderSets(id);if(k>=0&&k!==cur)go(k,true);updNav();toast("Set taken back")}}
+ else if(a==="go"){nS.slab();const nx=nNext();stopTimer();nLoopLift();nS.buzz(.5);if(!nx){askFinish();return}const k=SL.findIndex(z=>!z.cx&&eid(z.id)===nx.e.id);if(k>=0&&k!==cur)go(k,true)}});
 $("#timer").addEventListener("click",e=>{if(view==="work"&&nMini&&!e.target.closest("button")){e.stopImmediatePropagation();nMini=false;nRestShow()}},true);
 const nBaseStop=stopTimer;stopTimer=()=>{nBaseStop();nRestHide()};
-const nBaseTickT=tickT;tickT=()=>{const had=!!T;nBaseTickT();nRestTick();if(had&&!T&&!nRestEl.hidden){nLift.t0=performance.now();nLift.lv.x=-.1;nLoopLift();nS.clank(30,.7);setTimeout(()=>{if(!T)nRestHide()},2600)}};
+const nBaseTickT=tickT;tickT=()=>{const had=!!T;nBaseTickT();nRestTick();if(had&&!T&&!nRestEl.hidden){nLoopLift();nS.clank(30,.7);setTimeout(()=>{if(!T)nRestHide()},2600)}};
 /* the plate that counts down, from the real thing */
 restPlate=big=>`<svg class="restDisc" viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke-linecap="round"><image href="${NI}plate.webp" x="9" y="9" width="222" height="222" style="filter:none"/><circle cx="120" cy="120" r="112" stroke="#000" stroke-opacity=".6" stroke-width="13"/><circle class="rp" cx="120" cy="120" r="108" stroke-width="${big?8:13}" stroke-dasharray="${216*Math.PI}" transform="rotate(-90 120 120)"/>${big?'<circle cx="120" cy="120" r="70" fill="#070807" stroke="#2c302c" stroke-width="3"/>':'<circle cx="120" cy="120" r="44" fill="#070807"/><path fill="var(--acc)" d="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z" fill-rule="evenodd" transform="translate(94 90) scale(.108)"/>'}</svg>`;
 
@@ -12378,7 +12434,7 @@ renderPlan=()=>{
  nRoom.set(stock?"plan-off":"plan-blank",{follow:true,kind:"plan",shift:78,min:78});nRoom.over.innerHTML=stock?P.map(d=>`<img src="${NI}plan-${d.id}.webp" alt="" style="opacity:0">`).join(""):"";const lits=[...nRoom.over.children],neon=[...hero.querySelectorAll("[data-nneon]")],pin=hero.querySelector("#npin"),L=P.map(d=>({k:dn.has(d.id)?.34:0,rest:dn.has(d.id)?.34:0,t:-1e9})),y=new NSpring(y0+nSel*rh+rh/2-30,420,22),pop=new NSpring(0,500,16);let held=false;
  const paint=(q,loud)=>{nSel=q;const d=P[q];L[q].t=loud?performance.now():-1e9;hero.querySelectorAll("[data-nday]").forEach((b,i)=>b.setAttribute("aria-pressed",i===q));neon.forEach((e,i)=>{e.classList.toggle("lit",i===q);e.classList.toggle("done",i!==q&&L[i].rest>0)});pin.setAttribute("aria-valuenow",q+1);pin.setAttribute("aria-valuetext",d.n);
   body.querySelector(".nfocus").textContent=d.f||"";body.querySelector("#nPGo").textContent=(D&&D.day===d.id?"Resume ":"Start ")+d.n;const lane=body.querySelector("#nPL");lane.parentElement.scrollLeft=0;
-  lane.innerHTML=d.b.map(b=>`<div class="nset nglass">${b.length>1?'<i aria-hidden="true"></i>':""}${b.map(([id])=>{const e=getE(eid(id),d);return `<button type="button" data-nfig aria-label="${esc(e.n)}">${nFigHTML(e.n)}<span class="nn1">${esc(e.n)}</span><span class="nn2">${nSets(e,ST.week)} × ${e.lo}–${e.hi}</span><span class="nn3">${esc(e.rest)}</span></button>`}).join("")}${b.length>1?"<em>Superset</em>":""}</div>`).join("");
+  lane.innerHTML=d.b.flat().map(([id])=>{const e=getE(eid(id),d);return `<div class="nset nglass"><button type="button" data-nfig aria-label="${esc(e.n)}">${nFigHTML(e.n)}<span class="nn1">${esc(e.n)}</span><span class="nn2">${nSets(e,ST.week)} × ${e.lo}–${e.hi}</span><span class="nn3">${esc(e.rest)}</span></button></div>`}).join("");
   if(loud&&!nCalm())[...lane.children].forEach((c,k)=>c.animate([{transform:"translateX(90px) rotate(1.5deg)",opacity:0},{transform:"none",opacity:1}],{duration:380,delay:60+k*55,fill:"backwards",easing:"cubic-bezier(.2,1.15,.35,1)"}));
   box.querySelectorAll(".plan-days .dcard").forEach((c,i)=>{c.classList.toggle("nsel",i===q);const b=c.querySelector(".dbody");if(b)b.inert=i!==q});if(loud){nS.clip();nS.buzz(.5);nBuzz(14)}run()};
  const run=()=>nLoop("plan",(dt,t)=>{if(view!=="plan"||!hero.isConnected||document.hidden)return false;let busy=held;L.forEach((l,i)=>{const on=i===nSel;l.k=on?nFlick(t-l.t):l.k+(l.rest-l.k)*Math.min(1,dt*12);if(on?t-l.t<900:Math.abs(l.k-l.rest)>.004)busy=true;if(lits[i])lits[i].style.opacity=nClamp(l.k,0,1).toFixed(3)});if(!held)y.to=y0+nSel*rh+rh/2-30;const Y=y.step(dt),p=pop.step(dt);pin.style.transform=`translate(${(p*13).toFixed(1)}px,${Y.toFixed(1)}px) rotate(${(y.v*.02).toFixed(1)}deg) scale(${(1+p*.12).toFixed(3)})`;return busy||y.v!==0||pop.v!==0||p>.01});
@@ -13833,8 +13889,10 @@ const BUILDER=(()=>{
  function plan(cur=0,blank=false){
   if(!ME())return;const days=planNow();B={mode:"plan",days,cur:Math.min(cur,days.length-1),open:-1,was:JSON.stringify(days)};
   const d=ls.get(DK(),null);let back=false;
+  /* changes left unsaved before version 93 may still hold supersets, and so may the plan they began from */
+  const same=t=>{try{return JSON.stringify(solo(JSON.parse(t)))===B.was}catch(e){return false}};
   if(blank){B.days=[];B.days=[{id:newId(),n:"Day 1",f:"Your own mix",b:[]}];B.cur=0}
-  else if(isObj(d)&&d.base===B.was&&Array.isArray(d.days)&&d.days.length&&d.days.every(x=>isObj(x)&&typeof x.n==="string"&&Array.isArray(x.b)&&x.b.every(b=>Array.isArray(b)&&b.length&&b.every(e=>Array.isArray(e)&&e.length>6)))){B.days=d.days;B.cur=Math.min(+d.cur||0,d.days.length-1);back=dirty()}
+  else if(isObj(d)&&same(d.base)&&Array.isArray(d.days)&&d.days.length&&d.days.every(x=>isObj(x)&&typeof x.n==="string"&&Array.isArray(x.b)&&x.b.every(b=>Array.isArray(b)&&b.length&&b.every(e=>Array.isArray(e)&&e.length>6)))){B.days=d.days.map(x=>({...x,b:x.b.flat().map(e=>[e])}));B.cur=Math.min(+d.cur||0,d.days.length-1);back=dirty()}
   show("build");draw();$("#v-build").scrollTop=0;if(back)toast("Your unsaved changes are still here");
  }
  function past(id){
@@ -13853,7 +13911,7 @@ const BUILDER=(()=>{
   <label class="fl"><span>Name of this day</span><input id="bdN" class="inp" maxlength="18" autocomplete="off" value="${esc(d.n)}"></label>
   <div class="bdT"><button type="button" class="tb" data-bd="mvDay" data-by="-1"${B.cur?"":" disabled"}>${ic("left")}Earlier</button><button type="button" class="tb" data-bd="mvDay" data-by="1"${B.cur<B.days.length-1?"":" disabled"}>Later${ic("right")}</button><button type="button" class="tb" data-bd="cpDay"${B.days.length<7?"":" disabled"}>${ic("copy")}Copy</button><button type="button" class="tb danger" data-bd="rmDay"${B.days.length>1?"":" disabled"}>${ic("bin")}Delete</button></div>
   <p class="bdSum">${n?`${n} exercise${n===1?"":"s"}, ${flat.reduce((a,e)=>a+e[2],0)} sets, about ${minsOf(d)} min`:"Nothing in this day yet."}</p>
-  <ol class="bdL">${d.b.map((b,k)=>`<li class="bdB${b.length>1?" pair":""}" data-block="${k}">${b.length>1?"<em>Superset</em>":""}${b.map((r,j)=>{i++;const on=B.open===i;return `<div class="bdR${on?" on":""}"><div class="bdH"><span class="bdG" data-grip="${k}" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" data-bd="open" data-i="${i}" aria-expanded="${on}">${nFigHTML(r[1])}<span><b>${esc(r[1])}</b><small>${esc(line(r))}</small></span>${ic("dn")}</button></div>${on?`<div class="bdP" data-row="${i}"><div class="bdSs">${stepsHTML(r)}</div><div class="bdT"><button type="button" class="tb" data-bd="mv" data-by="-1"${i?"":" disabled"}>${ic("up")}Up</button><button type="button" class="tb" data-bd="mv" data-by="1"${i<n-1?"":" disabled"}>${ic("dn")}Down</button><button type="button" class="tb" data-bd="alt">${ic("swap")}Swap</button><button type="button" class="tb danger" data-bd="rm">${ic("bin")}Remove</button>${b.length>1?`<button type="button" class="tb wide" data-bd="split">Split the superset</button>`:d.b[k+1]?.length===1?`<button type="button" class="tb wide" data-bd="join">Superset with ${esc(d.b[k+1][0][1])}</button>`:""}</div></div>`:""}</div>`}).join("")}</li>`).join("")}</ol>
+  <ol class="bdL">${d.b.map((b,k)=>`<li class="bdB" data-block="${k}">${b.map(r=>{i++;const on=B.open===i;return `<div class="bdR${on?" on":""}"><div class="bdH"><span class="bdG" data-grip="${k}" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" data-bd="open" data-i="${i}" aria-expanded="${on}">${nFigHTML(r[1])}<span><b>${esc(r[1])}</b><small>${esc(line(r))}</small></span>${ic("dn")}</button></div>${on?`<div class="bdP" data-row="${i}"><div class="bdSs">${stepsHTML(r)}</div><div class="bdT"><button type="button" class="tb" data-bd="mv" data-by="-1"${i?"":" disabled"}>${ic("up")}Up</button><button type="button" class="tb" data-bd="mv" data-by="1"${i<n-1?"":" disabled"}>${ic("dn")}Down</button><button type="button" class="tb" data-bd="alt">${ic("swap")}Swap</button><button type="button" class="tb danger" data-bd="rm">${ic("bin")}Remove</button></div></div>`:""}</div>`}).join("")}</li>`).join("")}</ol>
   <button type="button" class="cv-add" data-bd="add">${ic("plus")}Add exercises</button>
   <button type="button" class="lnk bdBlank" data-bd="blank">Clear it all and start from blank</button>
   <p class="mut sm">Your history, bests and medals stay as they are, whatever you change here.</p>
@@ -13928,8 +13986,6 @@ const BUILDER=(()=>{
   step(b){const [k,j]=at(B.open);stepRow(day().b[k][j],b.dataset.k,+b.dataset.by)},
   mv(b){const by=+b.dataset.by,L=day().b,[k,j]=at(B.open),x=L[k];if(x[j+by]){[x[j],x[j+by]]=[x[j+by],x[j]];B.open+=by;return}if(!L[k+by])return;[L[k],L[k+by]]=[L[k+by],x];B.open=flatAt(k+by,j)},
   rm(){const [k,j]=at(B.open),x=day().b[k];x.splice(j,1);if(!x.length)day().b.splice(k,1);B.open=-1},
-  split(){const [k]=at(B.open);day().b.splice(k,1,...day().b[k].map(e=>[e]))},
-  join(){const [k]=at(B.open),L=day().b;L.splice(k,2,[...L[k],...L[k+1]])},
   alt(){const [k,j]=at(B.open),r=day().b[k][j];PICK.open({title:"Swap "+r[1],has:n=>n===r[1],done:n=>{const x=newRow(n);if(x[0]===r[0])return;if(day().b.flat().some(e=>e[0]===x[0])){toast(n+" is already in this day");return}for(let q=2;q<6;q++)x[q]=r[q];day().b[k][j]=x;keep();draw()}});return true},
   add(){PICK.open({title:"Add to "+(day().n||"this day"),many:true,has:n=>day().b.flat().some(e=>e[0]===liftIn(n)),done:n=>{
    const id=liftIn(n),L=day().b,k=L.findIndex(b=>b.some(e=>e[0]===id));if(k>=0){L[k]=L[k].filter(e=>e[0]!==id);if(!L[k].length)L.splice(k,1)}
@@ -13943,7 +13999,7 @@ const BUILDER=(()=>{
  /* An exercise already used on another day of this draft keeps the ID it has there. */
  const liftIn=n=>B.days.flatMap(d=>d.b.flat()).find(e=>e[1]===n)?.[0]||liftId(n);
  box.addEventListener("click",e=>{const b=e.target.closest("[data-bd]");if(!b||!B||b.disabled)return;nBuzz(6);if(ACT[b.dataset.bd]?.(b)===true)return;keep();draw()});
- /* Drag the grip to move an exercise, or a whole superset. The others make room as it passes. */
+ /* Drag the grip to move an exercise. The others make room as it passes. */
  let g=null;
  const slide=()=>{if(!g)return;const v=$("#v-build"),r=v.getBoundingClientRect(),edge=g.y<r.top+70?-9:g.y>r.bottom-150?9:0;if(edge)v.scrollTop+=edge;
   const dy=g.y-g.y0+v.scrollTop-g.s0,mid=g.H[g.k].top+g.H[g.k].h/2+dy;let to=0;g.H.forEach((h,i)=>{if(i!==g.k&&mid>h.top+h.h/2)to++});if(to!==g.to){g.to=to;nBuzz(6)}
@@ -13970,7 +14026,7 @@ try{if(sessionStorage.getItem("gym.build")){sessionStorage.removeItem("gym.build
 
 /* ---- adding an exercise to the open workout ---- */
 {
-const slides0=workoutSlides;workoutSlides=d=>{const L=slides0(d);if(!D||D.day!==d.id)return L;for(const x of D.extra||[]){const id=x.r[0];if(L.some(s=>s.id===id))continue;let k=L.findIndex(s=>s.id===x.after);if(k<0)k=L.length-1;else if(L[k].partner&&L[k+1]?.id===L[k].partner)k++;L.splice(k+1,0,{id,partner:null,extra:true})}return L};
+const slides0=workoutSlides;workoutSlides=d=>{const L=slides0(d);if(!D||D.day!==d.id)return L;for(const x of D.extra||[]){const id=x.r[0];if(L.some(s=>s.id===id))continue;let k=L.findIndex(s=>s.id===x.after);if(k<0)k=L.length-1;L.splice(k+1,0,{id,extra:true})}return L};
 const card0=exCard;exCard=sl=>card0(sl)+`<div class="wkAdd"><button type="button" class="cv-add" data-wk="add" data-id="${esc(sl.id)}">${ic("plus")}Add an exercise here</button>${sl.extra&&!getEx(eid(sl.id)).s.some(s=>s?.done)?`<button type="button" class="cv-add dim" data-wk="out" data-id="${esc(sl.id)}">${ic("minus")}Take this one out</button>`:""}</div>`;
 const jump=id=>{const k=workoutSlides(P[dayIdx(D.day)]).findIndex(s=>s.id===id);D.idx=Math.max(0,CV.slides(workoutSlides(P[dayIdx(D.day)])).findIndex(s=>s.id===id));ls.set(pk("gl-draft"),D);openWork();return k};
 function put(after,n){
@@ -13996,7 +14052,7 @@ ICP.play='<path fill="currentColor" stroke-linejoin="round" d="M7 4.500v15l12.50
 ICP.chapB='<path fill="currentColor" stroke-linejoin="round" d="M18 5v14l-9-7z"/><path d="M6 5v14"/>';ICP.chapN='<path fill="currentColor" stroke-linejoin="round" d="M6 5v14l9-7z"/><path d="M18 5v14"/>';
 ICP.loud='<path fill="currentColor" stroke-linejoin="round" d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/>';ICP.hush='<path fill="currentColor" stroke-linejoin="round" d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path d="m16 9.800 4.500 4.500M20.500 9.800 16 14.300"/>';
 const TOUR=(()=>{
- const V="?v=1",FILM="tutorial/first-workout.mp4"+V,can=!inClaude&&(APP||location.protocol.startsWith("http"));
+ const V="?v=2",FILM="tutorial/first-workout.mp4"+V,can=!inClaude&&(APP||location.protocol.startsWith("http"));
  /* how far this person got: at (seconds), and when they finished or closed the card for good */
  const st=()=>{const v=ls.get(pk("gl-tour"),null);return isObj(v)?v:{}},put=x=>{if(ME())ls.set(pk("gl-tour"),{...st(),...x})};
  let film="",W=null,box=null,v=null,stop=null,back=null,then=null,kept=0,run=0,early=false;
