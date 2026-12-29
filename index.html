@@ -5413,7 +5413,7 @@ async function restoreCode(code){
  if(db&&dbOK){for(const x of addS){const b=Object.assign({},x);delete b.id;delete b.local;try{await db.collection("sessions").doc(x.id).set(b)}catch(e){}}for(const x of addR){const b=Object.assign({},x);delete b.id;try{await db.collection("reviews").doc(x.id).set(b)}catch(e){}}}
  const pl=(n,one,many)=>n+" "+(n===1?one:many),got=[pl(addS.length,"workout","workouts"),pl(addR.length,"review","reviews"),pl(mlAdd,"food entry","food entries")];
  if(mpAdd)got.push(pl(mpAdd,"meal-plan week","meal-plan weeks"));if(mpFoods)got.push("your planner food choices");if(wtAdd)got.push(pl(wtAdd,"weigh-in","weigh-ins"));if(svAdd)got.push(pl(svAdd,"saved meal","saved meals"));if(cxAdd>0)got.push(pl(cxAdd,"cardio session","cardio sessions"));
- return "Restored "+got.slice(0,-1).join(", ")+" and "+got[got.length-1]+"."+(planSaved?" Your plan came across too.":takePlan?" Your plan couldn't be saved because this device is out of storage.":differs?" Your current plan was kept.":"")+(cxAdd<0?" Your cardio couldn't be saved because this device is out of storage. Free up some space, then restore this backup again.":"")+(medals?"":" Your medals couldn't be saved because this device is out of storage.")+(o.ML?"":" This backup has no food log in it. Backups from the Claude version don't carry food, so make it in BothPlates.");
+ return "Restored "+got.slice(0,-1).join(", ")+" and "+got[got.length-1]+"."+(planSaved?" Your plan came across too.":takePlan?" Your plan couldn't be saved because this device is out of storage.":differs?" Your current plan was kept.":"")+(cxAdd<0?" Your cardio couldn't be saved because this device is out of storage. Free up some space, then restore this backup again.":"")+(medals?"":" Your medals couldn't be saved because this device is out of storage.")+(o.ML?"":" This backup didn't include a food log.");
 }
 const LIB={
 "leg-press":["Leg press","Goblet squat",40,"L","c"],"hack":["Hack squat","Leg press",20,"L","c"],"goblet-sq":["Goblet squat","Bodyweight squat",10,"L","c"],
@@ -7368,7 +7368,7 @@ function revHTML(r){
  const nx=Array.isArray(r.next)&&r.next.length?`<h4>Targets for next ${esc(r.day||"session")}</h4><div class="scroll"><table><thead><tr><th>Exercise</th><th>Target</th></tr></thead><tbody>${r.next.map(x=>`<tr><td>${esc(x.ex)}</td><td>${esc(x.t)}</td></tr>`).join("")}</tbody></table></div>`:"";
  return `<article class="rev"><p class="lbl">${esc(r.when||"")}</p><h3>${esc(r.title||"Workout review")}</h3>${st}${L(r.pos)?"<h4>Positives</h4>"+L(r.pos):""}${L(r.neg)?"<h4>Negatives</h4>"+L(r.neg):""}${L(r.change)?"<h4>What to change</h4>"+L(r.change):""}${nx}</article>`;
 }
-function renderRev(){$("#rList").innerHTML=RV.length?RV.map(revHTML).join(""):`<div class="empty"><span class="emi">${ic("clip")}</span><h3>No reviews yet</h3><p class="mut">After a workout, come back to Claude and ask for a review. It shows up here.</p></div>`}
+function renderRev(){$("#rList").innerHTML=RV.length?RV.map(revHTML).join(""):`<div class="empty"><span class="emi">${ic("clip")}</span><h3>No reviews yet</h3><p class="mut">Your workout reviews will show up here.</p></div>`}
 // Share artwork is composed on-device. Only approved workout fields enter the renderer.
 function cardData(session){
  const lifts=new Map(),prs=new Set(Array.isArray(session.prs)?session.prs:[]);
@@ -8608,7 +8608,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=93,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=94,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -13506,7 +13506,7 @@ function storyTo(copy,get){
  const same=()=>{b.disabled=copy.disabled};same();new MutationObserver(same).observe(copy,{attributes:true,attributeFilter:["disabled"]});
  b.onclick=async()=>{const f=get();if(!f)return;const r=await BPApp.story(f).catch(()=>"failed");if(r==="failed"||r==="none")toast("Couldn’t open Instagram. Use Copy instead")}}
 if(APP){const r0=renderSettings;renderSettings=(...a)=>{const r=r0(...a),n=$("#settingsBody .ndev span");if(n)n.lastChild.textContent=n.lastChild.textContent.replace(", from the Home Screen","");
- const p=document.createElement("p");p.className="photo-info";p.innerHTML=`${ic("check")}<span><b>BothPlates ${esc(BPApp.version)}</b><br>Build ${esc(BPApp.build)}, page ${BUILD}</span>`;$("#settingsBody").append(p);return r}}
+ const p=document.createElement("p");p.className="photo-info";p.innerHTML=`${ic("check")}<span><b>BothPlates ${esc(BPApp.version)}</b><br>Build ${esc(BPApp.build)}</span>`;$("#settingsBody").append(p);return r}}
 
 /* ==========================================================================
    VERSION 66: THE ONE AGAINST ONE ROUND
