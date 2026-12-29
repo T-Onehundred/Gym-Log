@@ -305,7 +305,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .wk{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:0}
 .wk .lbl{margin:0}
 .wkchip b{font:700 .875rem var(--fh);letter-spacing:.06em;text-transform:uppercase}.wkchip b span{color:var(--mute)}
-.wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 4px}
+.wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 18px}
 .wd{display:flex;flex-direction:column;align-items:center;gap:6px}
 .wd small{font:700 .6875rem var(--fh);letter-spacing:.12em;color:var(--mute)}
 .wd i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:700 .9375rem var(--fh);font-style:normal;color:var(--mute);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
@@ -314,10 +314,6 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .wd.tr.td i{color:var(--acc-ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .wd.fu i{opacity:.5}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
-.wseg{display:flex;gap:4px;margin:14px 0 12px}
-.wseg i{flex:1;height:5px;border-radius:3px;background:var(--s3);overflow:hidden;position:relative}
-.wseg i.on{background:var(--silver)}
-.wseg i.cur::after{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--p,40%);border-radius:3px;background:var(--acc);box-shadow:0 0 10px var(--glow);animation:grow .9s var(--ease-out) both}
 @keyframes grow{from{width:0}}
 .wplates{display:grid;gap:8px 5px;align-items:start}
 .wp{display:grid;align-content:start;justify-items:center;min-width:0;gap:6px;padding:0;color:#555c64;text-align:center}
@@ -3157,10 +3153,9 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
     </div>
     <div class="card cv-card" id="cvToday" data-card="cardio" hidden></div>
     <div class="wkc card" data-card="week">
-      <div class="wk"><p class="lbl">This week</p><button id="weekBtn" class="wkchip" aria-label="Change the week of the block"><b id="wkTxt">Block 1 · Week 1<span>/6</span></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div class="wk"><p class="lbl">This week</p><button id="weekBtn" class="wkchip" aria-label="Change the week of the block"><b id="wkTxt">Week 1<span> of 6</span></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
       <div class="wstrip" id="wStrip"></div>
       <div id="weeklyTarget" hidden></div>
-      <div class="wseg" id="wkSeg"></div>
       <div class="wplates" id="wPlates"></div>
       <p class="cap" id="wNote"></p><span id="rirTxt" class="hide"></span>
     </div>
@@ -4489,10 +4484,9 @@ function renderHome(){
  layoutHome();
  const wk=W[ST.week-1]||W[0],nx=P[ST.next]?ST.next:0,d=P[nx],nd=x=>String(x).replace(/^[A-Za-z]+,?\s+/,""),exl=p=>p.b.flat().map(x=>{const e=getE(eid(x[0]),p);return `<li><span>${esc(e.n)}</span><b>${nSets(e,ST.week)} × ${e.lo}–${e.hi}</b></li>`});
  {const h=new Date().getHours(),me=ME(),nm=me&&me.name?String(me.name).trim().split(/\s+/)[0]:"";$("#hDate").textContent=new Date().toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"});$("#hHi").innerHTML=`${h<12?"Morning":h<17?"Afternoon":"Evening"}${nm?`, <span>${esc(nm)}</span>`:""}`}
- $("#wkTxt").innerHTML=`Block ${ST.block} · Week ${ST.week}<span>/6</span>`;$("#weekBtn").setAttribute("aria-label",`Block ${ST.block} · Week ${ST.week}/6, change week`);
+ $("#wkTxt").innerHTML=`Week ${ST.week}<span> of 6</span>`;$("#weekBtn").setAttribute("aria-label",`Week ${ST.week} of 6, block ${ST.block}. Change week`);
  $("#rirTxt").textContent=wk.r;
  const dn=trainingDays(P,S,ST.block,ST.week);
- $("#wkSeg").innerHTML=W.map((_,i)=>`<i class="${i<ST.week-1?"on":i===ST.week-1?"cur":""}"${i===ST.week-1?` style="--p:${Math.max(8,Math.round(100*dn.size/P.length))}%"`:""}></i>`).join("");
  {const m0=wkStart(0),td=new Date();td.setHours(0,0,0,0);const ds=s=>{const x=new Date(s);x.setHours(0,0,0,0);return x.getTime()},tset=new Set(S.filter(s=>s.ts>=m0).map(s=>ds(s.ts)));
   weeklyGoal([...tset].filter(t=>t<=td.getTime()).length);
   $("#wStrip").innerHTML=["M","T","W","T","F","S","S"].map((l,i)=>{const dd=new Date(m0);dd.setDate(dd.getDate()+i);const t=dd.getTime(),tr=tset.has(t),isT=t===td.getTime(),fu=t>td.getTime();return `<span class="wd${tr?" tr":""}${isT?" td":""}${fu?" fu":""}" role="img" aria-label="${dd.toLocaleDateString("en-AU",{weekday:"long"})}${tr?", trained":""}${isT?", today":""}"><small>${l}</small><i style="animation-delay:${i*45}ms">${dd.getDate()}</i></span>`}).join("")}
@@ -8594,7 +8588,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=95,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=96,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
