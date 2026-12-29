@@ -281,13 +281,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .resume span{display:block;font-size:.8125rem;color:var(--mute);margin-top:4px}
 .resume .rgo{height:44px;min-height:44px;padding:0 18px;border-radius:14px;background:linear-gradient(180deg,var(--acc-hi),var(--acc) 50%,var(--acc-lo));color:var(--acc-ink);box-shadow:var(--sh-pri);font:800 1rem var(--fh);letter-spacing:.06em;text-transform:uppercase}
 .resume .rx{grid-column:1/-1;justify-self:start;min-height:34px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
-.welcome{display:flex;align-items:center;gap:10px;padding:16px 6px 16px 20px;overflow:hidden}
-.welcome::after{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--acc);box-shadow:0 0 14px var(--glow)}
-.welcome b{display:block;font:800 2rem/1 var(--fh);font-style:italic;text-transform:uppercase}.welcome span{display:block;color:var(--mute);font-size:.9375rem;margin-top:4px}.welcome .wlq{font-style:italic;color:var(--ink);opacity:.85;margin-top:6px}.wlj{margin-top:8px;font-size:.9375rem;line-height:1.35;color:var(--mute)}.wlj em{font-style:normal}.wlj strong{color:var(--ink);opacity:0;transition:opacity .6s}.wlj strong.on{opacity:1}
-.welcome.anim{animation:wlIn .6s var(--spring) both}@keyframes wlIn{from{opacity:0;transform:translateY(-18px) scale(.96)}to{opacity:1;transform:none}}
-.welcome b .ch{display:inline-block;font:inherit;color:inherit;margin:0;animation:chIn .45s var(--spring) both}@keyframes chIn{from{opacity:0;transform:translateY(14px) scale(.5)}to{opacity:1;transform:none}}
-.welcome .wlq.anim{animation:qIn .7s ease-out 1s both}@keyframes qIn{from{opacity:0;transform:translateY(6px)}to{opacity:.85;transform:none}}
-.welcome .cf{position:absolute;top:40%;width:7px;height:11px;border-radius:2px;pointer-events:none;animation:cf 1.2s cubic-bezier(.15,.7,.3,1) both}@keyframes cf{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
+@keyframes cf{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
 .wlx{margin-left:auto;align-self:flex-start;flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--mute)}
 .next{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-xl);color:#F3F4F0;background:radial-gradient(120% 80% at 90% 0%,#34393f 0%,#1a1d21 42%,#0c0d0f 85%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05),0 28px 50px -26px rgba(0,0,0,.9)}
 .next::after{content:"";position:absolute;inset:0;background:var(--noise);opacity:.14;mix-blend-mode:overlay;pointer-events:none}
@@ -3150,7 +3144,6 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
   </div>
   <div class="hello"><div><p class="lbl" id="hDate"></p><h2 id="hHi">Let's train</h2></div><div id="streak" hidden role="img"><svg viewBox="0 0 32 40" aria-hidden="true"><defs><linearGradient id="flameTon" x2="0" y2="1"><stop stop-color="#ffdc75"/><stop offset=".52" stop-color="#ff8926"/><stop offset="1" stop-color="#ef4022"/></linearGradient></defs><path fill="url(#flameTon)" d="M16 1C17 12 6 13 9 23Q5 20 5 15C-5 30 7 40 16 39C30 39 35 23 24 11Q25 17 21 19C24 10 19 4 16 1"/><path fill="#ffec9b" d="M16 38C9 37 9 30 15 25L18 20C19 27 24 28 22 34Q21 38 16 38"/></svg><span><b></b><small>STREAK</small></span></div></div>
   <div id="hcards">
-    <div id="welcome" class="welcome card hide" data-card="welcome"><div><b>Welcome Phoebe</b><span id="wlQ" class="wlq"></span><div id="wlJ" class="wlj"></div></div><button id="wlX" class="wlx" aria-label="Close the welcome message"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="next" data-card="next">
       <div class="fx" aria-hidden="true"><i class="streaks"></i><i class="slash"></i><i class="slash2"></i><span class="big" id="nPlate"><b>01</b></span><span id="todayDisc"></span></div>
       <div class="in">
@@ -3184,7 +3177,7 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
   <button id="revCard" class="revc card hide"><span class="lbl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M9 13l2 2 4-4"/></svg>Latest coach review</span><b id="rcT"></b><small id="rcS"></small></button>
   <p class="lbl">Pick any day</p>
   <div id="days" class="days"></div>
-  <p id="status" class="mut sm">Loading your log…</p>
+  <p id="status" class="mut sm"></p>
 </div></section>
 
 <section id="v-work" class="view hide"><div class="track" id="track"></div></section>
@@ -3479,12 +3472,12 @@ const JOE=[
 ];
 let P=JOE;
 const W=[
- {r:"Leave 3 reps in reserve",s:"Find your working weights"},
- {r:"Leave 2 reps in reserve",s:"Beat week 1 by a rep or a little weight"},
- {r:"Leave 1–2 reps in reserve",s:"Keep beating the log"},
- {r:"Leave 1 rep in reserve",s:"Add a set to 2 priority exercises with + Set"},
- {r:"0–1 reps in reserve",s:"Hardest week: take isolations to failure"},
- {r:"Deload: easy, about 4 in reserve",s:"Half the sets, about 10% lighter"}
+ {r:"Stop each set with about 3 reps left in you",s:"Find your working weights"},
+ {r:"Stop each set with about 2 reps left",s:"Beat week 1 by a rep or a little weight"},
+ {r:"Stop each set with 1 or 2 reps left",s:"Beat last week’s numbers"},
+ {r:"Stop each set with 1 rep left",s:"Add a set to 2 key exercises with + Set"},
+ {r:"Stop each set with 1 rep left, or none",s:"Hardest week: on curls, raises and other small moves, go until you can’t do another rep"},
+ {r:"Easy week: stop with about 4 reps left",s:"Half the sets, about 10% lighter"}
 ];
 const ST0={"inc-db":30,"cs-row":60,"db-ohp":60,"ng-pd":65,"ez-curl":30,"oh-ext":25,"c-crunch":30,"smith-sq":60,"rdl":60,"lp":100,"sl-curl":35,"lp-calf":100,"cc-raise":0,"bench":60,"m-chest":50,"c-lat":5,"pec-deck":45,"rope-pd":25,"woodchop":15,"wg-pd":60,"cable-row":60,"rev-pec":30,"db-lat":8,"inc-curl":10,"hammer":12.5,"hack":40,"ht-machine":60,"leg-ext":40,"seat-calf":30,"ab-machine":30,"pc-curl":25,"dip-m":60,"bayes":7.5,"tri-m":30,"cab-curl":25,"sa-pd":10,"rev-curl":20};
 const ST1={"inc-db":50,"cs-row":40,"db-ohp":20,"ez-curl":25,"oh-ext":25,"c-crunch":30,"smith-sq":40,"rdl":25,"lp":40,"sl-curl":15,"lp-calf":60,"cc-raise":0,"bench":25,"m-chest":40,"c-lat":8,"pec-deck":12.5,"rope-pd":30,"woodchop":15,"cable-row":50,"rev-pec":5,"db-lat":20,"inc-curl":7.5,"hammer":20,"hack":100,"ht-machine":60,"leg-ext":0,"seat-calf":60,"ab-machine":30,"pc-curl":20,"dip-m":50,"bayes":12.5,"tri-m":20,"cab-curl":25,"sa-pd":25,"rev-curl":20};
@@ -4418,10 +4411,6 @@ async function keepAwake(){
 document.addEventListener("visibilitychange",keepAwake);
 document.addEventListener("pointerup",()=>{if(view==="work"||view==="clive")keepAwake()});
 
-const JOKES=[["Why did the gym close down?", "It just didn't work out."], ["What's a ghost's favourite exercise?", "Deadlifts."], ["What did the triceps say to the biceps?", "“I've always got your back.”"], ["Why do cows love leg day?", "They've got great calves."], ["Why did the cheese go to the gym?", "It wanted to get shredded."], ["What do you call a dinosaur that lifts?", "A Tyrannosaurus flex."], ["Why did the burpee need a holiday?", "Too many ups and downs."], ["What's a lifter's favourite seafood?", "Mussels."], ["Why can't you trust a treadmill?", "It's always running away from its problems."], ["My trainer told me to do more lunges.", "Apparently it's a big step forward."], ["What's an egg's favourite exercise?", "Eggs-tensions."], ["Why are squats so wise?", "They always get to the bottom of things."], ["Why did the banana go to the gym?", "To work on its peel-ates."], ["What did the kettlebell say to the dumbbell?", "“Let's swing by later.”"], ["What's a pirate's favourite exercise?", "The plank."], ["Why did the protein shake win the race?", "It was whey ahead."], ["Why did the dough join a gym?", "It needed to rise to the occasion."], ["What do you call a sleeping bull at the gym?", "A bulldozer."], ["Why don't skeletons go to the gym?", "Their heart isn't in it."], ["What's a frog's favourite exercise?", "Jump squats. Obviously."]];
-const QUOTES=["Every rep today is a gift to future you.", "Show up. The results will follow.", "You don't have to be extreme, just consistent.", "Small steps every day add up to big changes.", "Progress, not perfection.", "The hardest part is walking in the door. You've already done it.", "Be proud of how far you've come, and excited for where you're going.", "Your only competition is who you were yesterday.", "Strength grows in the moments you want to stop and don't.", "Today's effort is tomorrow's strength.", "You're building something nobody can take from you.", "Lift heavy, stand tall, feel unstoppable.", "One more set, one step closer.", "Train like you love yourself, because you do.", "Confidence is built one workout at a time.", "Sweat now, shine later.", "You are stronger than you think.", "Make today count.", "Strong is a feeling. Go and get it.", "Done is better than perfect. Start the first set.","Come on P, you can do it!"];let wlHide=false,wlAt=0;
-function wlAnim(){const c=$("#welcome"),b=c.querySelector("b"),q=$("#wlQ");if(reduced)return;const txt=b.getAttribute("aria-label")||b.textContent;b.setAttribute("aria-label",txt);b.innerHTML=[...txt].map((ch,i)=>`<span class="ch" aria-hidden="true" style="animation-delay:${(.2+i*.045).toFixed(3)}s">${ch===" "?"&nbsp;":esc(ch)}</span>`).join("");[c,q].forEach(x=>{x.classList.remove("anim");void x.offsetWidth;x.classList.add("anim")});c.querySelectorAll(".cf").forEach(x=>x.remove());for(let i=0;i<26;i++){const s=document.createElement("i"),a=Math.random()*Math.PI*2,d=55+Math.random()*95;s.className="cf";s.style.cssText=`background:${COL[i%4]};left:${15+Math.random()*45}%;--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d*.7-25).toFixed(0)}px;--r:${(Math.random()*600-300).toFixed(0)}deg;animation-delay:${(.75+Math.random()*.15).toFixed(2)}s`;c.appendChild(s)}setTimeout(()=>c.querySelectorAll(".cf").forEach(x=>x.remove()),2600)}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&wlAt&&Date.now()-wlAt>30*60e3){wlHide=false;$("#wlQ").textContent="";$("#wlJ").innerHTML="";if(view==="home")renderHome()}});
 function trainingDays(plan,history,block,week){
  return new Set(history.filter(s=>s.block===block&&s.week===week&&plan.some(day=>sameDay(s,day))).map(s=>s.day));
 }
@@ -4498,7 +4487,6 @@ function launchWorkout(i){
 function renderHome(){
  todayDetails();
  layoutHome();
- {const me=ME(),on=!!(me&&/^phoebe\b/i.test(String(me.name||"").trim())&&!wlHide);$("#welcome").classList.toggle("hide",!on);if(on&&!$("#wlQ").textContent){const last=ls.get(pk("gl-quote"),-1);let i=Math.floor(Math.random()*QUOTES.length);if(i===last)i=(i+1)%QUOTES.length;if(!ls.get(pk("gl-q-p"),false)){i=QUOTES.indexOf("Come on P, you can do it!");ls.set(pk("gl-q-p"),true)}ls.set(pk("gl-quote"),i);wlAt=Date.now();$("#wlQ").textContent="“"+QUOTES[i]+"”";const lj=ls.get(pk("gl-joke"),-1);let j=Math.floor(Math.random()*JOKES.length);if(j===lj)j=(j+1)%JOKES.length;ls.set(pk("gl-joke"),j);$("#wlJ").innerHTML=`😄 <em>${esc(JOKES[j][0])}</em> <strong>${esc(JOKES[j][1])}</strong>`;const jp=$("#wlJ strong");setTimeout(()=>jp.classList.add("on"),reduced?0:2800);wlAnim()}}
  const wk=W[ST.week-1]||W[0],nx=P[ST.next]?ST.next:0,d=P[nx],nd=x=>String(x).replace(/^[A-Za-z]+,?\s+/,""),exl=p=>p.b.flat().map(x=>{const e=getE(eid(x[0]),p);return `<li><span>${esc(e.n)}</span><b>${nSets(e,ST.week)} × ${e.lo}–${e.hi}</b></li>`});
  {const h=new Date().getHours(),me=ME(),nm=me&&me.name?String(me.name).trim().split(/\s+/)[0]:"";$("#hDate").textContent=new Date().toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"});$("#hHi").innerHTML=`${h<12?"Morning":h<17?"Afternoon":"Evening"}${nm?`, <span>${esc(nm)}</span>`:""}`}
  $("#wkTxt").innerHTML=`Block ${ST.block} · Week ${ST.week}<span>/6</span>`;$("#weekBtn").setAttribute("aria-label",`Block ${ST.block} · Week ${ST.week}/6, change week`);
@@ -7684,7 +7672,6 @@ $("#v-home").addEventListener("click",ev=>{
  else if(b.dataset.day)startDay(+b.dataset.day);
  else if(b.id==="nGo")startDay(P[ST.next]?ST.next:0);
  else if(b.id==="resGo")openWork();
- else if(b.id==="wlX"){wlHide=true;$("#welcome").classList.add("hide")}
  else if(b.id==="resX")sheet(`<h3>Discard this workout?</h3><p class="mut">The ${doneCount(D)} set${doneCount(D)===1?"":"s"} you logged in ${P[dayIdx(D.day)].n} won't be saved.</p><div class="sb"><button data-s="close">Keep it</button><button class="red" data-s="discard">Discard</button></div>`);
 });
 $("#sheet").addEventListener("input",ev=>{if(ev.target.id==="pcW")calcPlates()});
@@ -7791,9 +7778,8 @@ $("#sheet").addEventListener("keydown",ev=>{const t=ev.target;
 
 /* Display: text size and Today layout. Per person, saved under pk("gl-appearance"); applied by GLA in <head> */
 const HCN={next:"Up next",cardio:"Cardio",week:"Week progress",prot:"Protein",welcome:"Welcome card"};
-const hasWl=()=>{const me=ME();return !!(me&&/^phoebe\b/i.test(String(me.name||"").trim()))};
-/* the cards a person can move: the workout is always first, and not everyone has a welcome card */
-const onList=k=>k!=="next"&&(k!=="welcome"||hasWl());
+/* the cards a person can move: the workout is always first. "welcome" stays in saved orders but has no card any more */
+const onList=k=>k!=="next"&&k!=="welcome";
 function layoutHome(){const box=$("#hcards");AP.order.forEach(k=>{const el=box.querySelector(`[data-card="${k}"]`);if(el){box.appendChild(el);el.classList.toggle("off",AP.hide.includes(k))}})}
 function setAP(p){AP=GLA.apply(Object.assign({},AP,p));ls.set(pk("gl-appearance"),AP);if(view==="look")renderLook()}
 function renderLook(){
@@ -8608,7 +8594,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=94,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=95,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -13357,7 +13343,7 @@ const HOMEWARD=(()=>{
  const got=()=>S.length+CV.count(),NAG="gl-home-nag";
  const atRisk=()=>nDevice.ios&&!!way()&&!!ME()&&got()>0&&Date.now()-(+ls.get(pk(NAG),0)||0)>7*864e5;
  function nag(){
-  const d=document.createElement("div");d.className="xnag";d.innerHTML=`<div><b>Only in ${way()==="safari"?"Safari":"this browser"}</b><p>It can clear your log. Move it somewhere safe.</p></div><button type="button" class="x1">Move it</button><button type="button" class="x2" aria-label="Remind me in a week">${ic("x")}</button>`;
+  const d=document.createElement("div");d.className="xnag";d.innerHTML=`<div><b>Keep your log safe</b><p>${way()==="safari"?"Safari":"Your browser"} can clear it if you don’t open BothPlates for a while. Move it to your Home Screen.</p></div><button type="button" class="x1">Move it</button><button type="button" class="x2" aria-label="Remind me in a week">${ic("x")}</button>`;
   d.querySelector(".x1").onclick=()=>open();d.querySelector(".x2").onclick=()=>{ls.set(pk(NAG),Date.now());d.remove();toast("I’ll remind you in a week")};return d}
  /* A log that is already here has to be carried over by hand, because the Home Screen app starts empty. */
  async function open(){
@@ -14078,7 +14064,7 @@ if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.r
 
 (async()=>{
  const c=window.claude;
- if(!c||!c.use){setStatus("Saved on this phone. To keep a copy or move to a new phone, use Settings → Your data → Back up.");return}
+ if(!c||!c.use)return;
  c.use("downloads").then(x=>{dl=x;if(view==="hist")renderHist()}).catch(()=>{});
  try{db=await c.use("db")}catch(e){db=null}
  if(!db){setStatus("Saving on this device only.");return}
