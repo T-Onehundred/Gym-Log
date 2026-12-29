@@ -337,7 +337,7 @@ button.wp:active{transform:scale(.94)}
 .ph .lnk{min-height:32px}
 .pnum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:2px 0 0}
 .pnum b{font:800 2.5rem/1 var(--fh)}
-.pnum .of{font:700 1rem var(--fh);color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.pnum .of{font:700 1.25rem var(--fh);color:var(--mute);letter-spacing:.04em}
 .pnum .left{display:block;width:100%;font:700 .8125rem var(--fh);color:var(--acc);letter-spacing:.1em;text-transform:uppercase}
 .padd{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
 .padd button{padding:0 6px;height:44px;min-height:44px}
@@ -2278,6 +2278,7 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .ngo .go{height:60px;font-size:1.94rem;margin:0}
 .nround{width:60px;height:60px;border-radius:16px;display:grid;place-items:center}
 .nround .ic{width:26px;height:26px}
+.nround.nlab{width:auto;min-width:68px;padding:0 8px;grid-auto-flow:row;align-content:center;gap:3px;font:700 13px/1 var(--f);color:#fff}.nround.nlab .ic{width:22px;height:22px}
 .nround:active:not(:disabled){transform:scale(.9)}
 .nres{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 0;color:#fff;font-weight:600;font-size:.95rem}
 .nres button{min-height:36px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
@@ -2657,6 +2658,7 @@ html.less-motion #nroom *,html.less-motion .go.nslab::after{animation:none!impor
 #v-done .done{position:relative}
 #v-done .done::before{content:"";position:absolute;z-index:-1;left:-12%;top:20px;width:86%;height:270px;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 26%,transparent),transparent);pointer-events:none}
 .nround[hidden]{display:none!important}
+.nlampkey{position:absolute;translate:0 calc(26px/var(--k));font:600 calc(13px/var(--k))/1.2 var(--f);color:#dfe9f2;text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none}
 .mlist .nswp{padding:6px 14px 6px 6px;min-height:78px;gap:12px}
 .nswp .nfig{width:70px;height:66px;flex:none}
 .nswp>span:not(.nfig){flex:1;min-width:0}
@@ -3163,7 +3165,7 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
       <div class="ring-w" id="pRing"></div>
       <div>
         <div class="ph"><p class="lbl">Protein today</p><button id="ptEdit" class="lnk">Target <span id="pT">155</span> g</button></div>
-        <p class="pnum"><b id="pG">0</b><span class="of">/ <span id="pTo">155</span> g</span><span class="left" id="pLeft">155 g to go</span></p>
+        <p class="pnum"><b id="pG">0</b><span class="of">g</span><span class="left" id="pLeft">155 g to go</span></p>
       </div>
       <div class="padd"><button data-p="25">+25 g</button><button data-p="40">+40 g</button><button data-p="other">Foods</button><button data-p="undo" aria-label="Undo last protein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
       <i id="pBar" class="hide"></i>
@@ -4952,11 +4954,12 @@ function saveExtra(f){const s=S.find(x=>x.id===lastSid);if(!s)return;Object.assi
 const effL=n=>n<=4?"easy":n<=6?"moderate":n<=8?"hard":n===9?"very hard":"max effort";
 function bests(list){const b={};list.forEach(s=>(s.log||[]).forEach(x=>{if(!(+x.w>0))return;const v=e1(x.w,x.r);if(!b[x.ex]||v>b[x.ex].v)b[x.ex]={v,w:+x.w,r:+x.r,n:x.n,ts:s.ts}}));return b}
 function protDay(){if(PR.date!==today())PR={date:today(),g:0,adds:[]};return PR}
-function renderProt(){const p=protDay(),t=ST.pt||155,left=t-p.g,pc=Math.min(100,Math.round(100*p.g/t));$("#pT").textContent=t;$("#pTo").textContent=t;
+function renderProt(){const p=protDay(),t=ST.pt||155,left=t-p.g,pc=Math.min(100,Math.round(100*p.g/t));$("#pT").textContent=t;
  {const g=$("#pG"),old=g.dataset.v===undefined?0:+g.dataset.v;g.dataset.v=p.g;countUp(g,p.g,{from:old,d:old?450:800})}
  $("#pLeft").textContent=left>0?`${left} g to go`:"Target hit";
  const R=$("#pRing");if(!R.firstChild)R.innerHTML=ringSVG(96,10,"")+`<div class="ring-c"><b></b><small>of target</small></div>`;R.querySelector(".ring-c b").textContent=pc+"%";setRing(R,p.g/t);
- $("#pBar").style.width=pc+"%"}
+ $("#pBar").style.width=pc+"%";
+ {const u=$('.padd [data-p="undo"]'),n=p.adds.at(-1);u.disabled=!n;u.setAttribute("aria-label",n?`Undo +${n} g`:"Nothing to undo")}}
 function protSave(p){p.g=Math.max(0,p.g);ls.set(pk("gl-prot"),p);PH=[{date:p.date,g:p.g,t:ST.pt||155},...PH.filter(x=>x.date!==p.date)].sort((a,b)=>a.date<b.date?1:-1).slice(0,30);ls.set(pk("gl-prot-hist"),PH);renderProt();if(db&&dbOK){const v={date:p.date,g:p.g,adds:p.adds.slice(-60),t:ST.pt||155,ts:Date.now()};pq=pq.then(()=>db.doc("protein/"+p.date).set(v)).catch(()=>{})}}
 function addProt(n){const p=protDay();if(n==="undo"){if(!p.adds.length)return;p.g-=p.adds.pop()}else{n=Math.round(+n);if(!(n>0&&n<=300))return;p.adds.push(n);p.g+=n}protSave(p)}
 function subProt(n){const p=protDay(),i=p.adds.lastIndexOf(n);if(i<0)return;p.adds.splice(i,1);p.g-=n;protSave(p)}
@@ -8588,7 +8591,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=96,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=97,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -11652,7 +11655,7 @@ function home(){
  $("#cvKey")?.remove();if(strip.some(e=>e.classList.contains("ca")))$("#wStrip").insertAdjacentHTML("afterend",`<p id="cvKey" class="cv-key"><i></i>Cardio</p>`);
  if(prefs.cardioWork)P.forEach((d,k)=>{const x=sameDayKey(d);if(!x)return;const ul=document.querySelector(`#today-day-${k} ul`),li=i=>`<li class="cv-li"><span>${esc(A(i.act).n)}</span><b>${esc(targetText(i))}</b></li>`;ul?.insertAdjacentHTML("afterbegin",x.warm.map(li).join(""));ul?.insertAdjacentHTML("beforeend",x.post.map(li).join(""));
   if(k===(P[ST.next]?ST.next:0)){const m=[...x.warm,...x.post].reduce((n,i)=>n+K.itemSecs(i),0);$("#nMeta").insertAdjacentHTML("beforeend",`<span class="cv-chip">${ic("cardio")}${m?K.mins(m):"Cardio"}</span>`)}});
- el.hidden=!used()&&CS.seen;if(el.hidden)return;
+ el.hidden=!used()&&(CS.seen||!S.length);if(el.hidden)return;
  if(!used()){el.classList.add("cv-new");el.innerHTML=`<span class="cv-i">${ic("cardio")}</span><button type="button" class="cv-tx" data-c="open"><b>Cardio is here</b><small>Runs, rides, rows and intervals, next to your lifting.</small></button><button type="button" class="wlx" data-c="notNow" aria-label="Hide the cardio card">${ic("x")}</button>`;return}
  const due=K.matchDue(K.dueOn(CS,now()),C,now(),CS),W=weekView(),g=W.g,done=C.filter(s=>K.iso(s.ts)===K.iso(now())&&!due.some(x=>x.done?.id===s.id)),next=!due.length?upcoming():null,quick=recentActs()[0];
  const [v,of,unit]=g?goalText(g,W.v):[K.mins(W.t.secs),"",""];
@@ -12151,7 +12154,7 @@ function nHome(){
  const i=P[ST.next]?ST.next:0,d=P[i],box=document.getElementById("hcards");let h=document.getElementById("nHero");
  if(!h){h=document.createElement("section");h.id="nHero";h.className="nhero";box.parentElement.prepend(h);
   h.innerHTML=`<div class="nover" data-pin><button type="button" id="nSign" class="nsr2" aria-label="Neon sign: lights on or off" style="position:absolute;left:26px;top:246px;width:116px;height:140px;min-height:0"></button><button type="button" id="nClk" aria-label="Clock: when you’ll finish" style="position:absolute;left:158px;top:274px;width:68px;height:70px;min-height:0"></button><div id="nLampB"></div></div><div class="nhi"><h2 class="nh"></h2></div>
-  <div class="nhb"><div class="nhrow"><h1 class="ext" id="nDayN"></h1><p class="nfact"><b id="nFacts"></b><span id="nBy"></span></p></div><div class="nlane"><div id="nLane"></div></div><div class="ngo"><button type="button" class="go nslab" id="nStart"></button><button type="button" class="nround nglass" id="nShort" aria-label="Short on time? Do part of it">${ic("timer")}</button></div><div class="nres" id="nResB" hidden></div></div>`;
+  <div class="nhb"><div class="nhrow"><h1 class="ext" id="nDayN"></h1><p class="nfact"><b id="nFacts"></b><span id="nBy"></span></p></div><div class="nlane"><div id="nLane"></div></div><div class="ngo"><button type="button" class="go nslab" id="nStart"></button><button type="button" class="nround nglass nlab" id="nShort" aria-label="Shorter: do part of today’s workout">${ic("timer")}<span>Shorter</span></button></div><div class="nres" id="nResB" hidden></div></div>`;
   h.querySelector(".nhi").append(document.getElementById("streak"));
   const lit={on:true,t0:performance.now()-5000};nHome.lit=lit;
   h.querySelector("#nSign").addEventListener("click",e=>{e.stopPropagation();lit.on=!lit.on;nBuzz(lit.on?[10,40,14]:12);nS.clip();if(lit.on){lit.t0=performance.now();nS.buzz(.6);toast("Lights on")}else toast("Lights off. Tap the sign again");nHomeLoop()});
@@ -12178,6 +12181,7 @@ function nLamps(){
  const dn=trainingDays(P,S,ST.block,ST.week),n=P.length,L=[],y0=.40,y1=2.523,gap=.062,w=(y1-y0-gap*(n-1))/n,hid=nHidden[nRoom.name]||[];
  P.forEach((d,i)=>{const a=y0+i*(w+gap),b=a+w,on=dn.has(d.id)?1:i===ST.next?2:0;let cuts=[[a,b]];for(const [p,q] of hid){const m=y0+p*(y1-y0),r=y0+q*(y1-y0);cuts=cuts.flatMap(([s,e])=>r<=s||m>=e?[[s,e]]:[[s,Math.min(e,m)],[Math.max(s,r),e]].filter(([u,v])=>v-u>.02))}L.push({i,a,b,on,cuts})});nHome.L=L;
  document.getElementById("nLampB").innerHTML=L.map(q=>{const x=nLampX(q.a),z=nLampX(q.b);return `<button type="button" data-lamp="${q.i}" aria-label="${esc(P[q.i].n)}: ${q.on===1?"done":q.on?"next":"to come"}" style="position:absolute;left:${x.toFixed(0)}px;top:${nLampY((x+z)/2).toFixed(0)}px;width:${(z-x).toFixed(0)}px;height:calc(46px/var(--k));translate:0 -50%;min-height:0"></button>`}).join("");
+ {const b=document.getElementById("nLampB"),q=L[0];if(!S.length&&q){const x=nLampX(q.a);b.insertAdjacentHTML("beforeend",`<span class="nlampkey" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${nLampY(x).toFixed(0)}px">Each light is a day · ${dn.size} of ${n} done</span>`)}}
  nRoom.svg.innerHTML=`<defs><filter id="nblur" x="-60%" y="-300%" width="220%" height="700%"><feGaussianBlur stdDeviation="5"/></filter></defs><g id="nlG" fill="none" stroke="${nB.hex}" stroke-linecap="round"></g><g fill="none" stroke="#0b0c0c" stroke-linecap="round"><path id="nhh" stroke-width="3.2"/><path id="nmh" stroke-width="2.3"/><path id="nsh" stroke-width="1.2" stroke="#e0452b"/></g>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lamp]");if(!b)return;const i=+b.dataset.lamp,d=P[i],s=S.find(s=>sameDay(s,d)&&s.week===ST.week&&s.block===ST.block);nS.tick(i);toast(s?`${d.n}, ${fdate(s.ts)}: ${Math.round(recapVolume(s)).toLocaleString("en-AU")} kg in ${s.mins} min`:i===ST.next?`${d.n} is next`:`${d.n} is still to come`)});
 function nHomeLoop(){
