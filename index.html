@@ -312,7 +312,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .wd.tr i{background:radial-gradient(circle at 30% 25%,var(--acc-hi),var(--acc) 60%,var(--acc-lo));color:var(--acc-ink);box-shadow:0 4px 14px -4px var(--glow);animation:pop .5s var(--spring) both}
 .wd.td i{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .wd.tr.td i{color:var(--acc-ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
-.wd.fu i{opacity:.5}
+.wd.fu i{background:none;box-shadow:none;border:1.5px dashed var(--line)}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @keyframes grow{from{width:0}}
 .wplates{display:grid;gap:8px 5px;align-items:start}
@@ -2658,7 +2658,7 @@ html.less-motion #nroom *,html.less-motion .go.nslab::after{animation:none!impor
 #v-done .done{position:relative}
 #v-done .done::before{content:"";position:absolute;z-index:-1;left:-12%;top:20px;width:86%;height:270px;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 26%,transparent),transparent);pointer-events:none}
 .nround[hidden]{display:none!important}
-.nlampkey{position:absolute;translate:0 calc(26px/var(--k));font:600 calc(13px/var(--k))/1.2 var(--f);color:#dfe9f2;text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none}
+.nlampkey{position:absolute;translate:0 calc(26px/var(--k));font:600 calc(13px/var(--k))/1.2 var(--f);color:#eef4f9;background:rgba(8,10,12,.78);padding:calc(4px/var(--k)) calc(9px/var(--k));border-radius:calc(8px/var(--k));white-space:nowrap;pointer-events:none}
 .mlist .nswp{padding:6px 14px 6px 6px;min-height:78px;gap:12px}
 .nswp .nfig{width:70px;height:66px;flex:none}
 .nswp>span:not(.nfig){flex:1;min-width:0}
@@ -4485,7 +4485,7 @@ function renderHome(){
  todayDetails();
  layoutHome();
  const wk=W[ST.week-1]||W[0],nx=P[ST.next]?ST.next:0,d=P[nx],nd=x=>String(x).replace(/^[A-Za-z]+,?\s+/,""),exl=p=>p.b.flat().map(x=>{const e=getE(eid(x[0]),p);return `<li><span>${esc(e.n)}</span><b>${nSets(e,ST.week)} × ${e.lo}–${e.hi}</b></li>`});
- {const h=new Date().getHours(),me=ME(),nm=me&&me.name?String(me.name).trim().split(/\s+/)[0]:"";$("#hDate").textContent=new Date().toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"});$("#hHi").innerHTML=`${h<12?"Morning":h<17?"Afternoon":"Evening"}${nm?`, <span>${esc(nm)}</span>`:""}`}
+ {const h=new Date().getHours(),me=ME(),nm=me&&me.name?String(me.name).trim().split(/\s+/)[0]:"";$("#hDate").textContent=new Date().toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"});$("#hHi").innerHTML=`${h<4?"Evening":h<12?"Morning":h<17?"Afternoon":"Evening"}${nm?`, <span>${esc(nm)}</span>`:""}`}
  $("#wkTxt").innerHTML=`Week ${ST.week}<span> of 6</span>`;$("#weekBtn").setAttribute("aria-label",`Week ${ST.week} of 6, block ${ST.block}. Change week`);
  $("#rirTxt").textContent=wk.r;
  const dn=trainingDays(P,S,ST.block,ST.week);
@@ -8591,7 +8591,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=97,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=98,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12153,7 +12153,7 @@ const nSetsOf=e=>nSets(e,ST.week),nDaySets=(d,k)=>d.b.flat().slice(0,k).reduce((
 function nHome(){
  const i=P[ST.next]?ST.next:0,d=P[i],box=document.getElementById("hcards");let h=document.getElementById("nHero");
  if(!h){h=document.createElement("section");h.id="nHero";h.className="nhero";box.parentElement.prepend(h);
-  h.innerHTML=`<div class="nover" data-pin><button type="button" id="nSign" class="nsr2" aria-label="Neon sign: lights on or off" style="position:absolute;left:26px;top:246px;width:116px;height:140px;min-height:0"></button><button type="button" id="nClk" aria-label="Clock: when you’ll finish" style="position:absolute;left:158px;top:274px;width:68px;height:70px;min-height:0"></button><div id="nLampB"></div></div><div class="nhi"><h2 class="nh"></h2></div>
+  h.innerHTML=`<div class="nover" data-pin><button type="button" id="nSign" class="nsr2" tabindex="-1" aria-label="Neon sign: lights on or off" style="position:absolute;left:26px;top:246px;width:116px;height:140px;min-height:0"></button><button type="button" id="nClk" tabindex="-1" aria-label="Clock: when you’ll finish" style="position:absolute;left:158px;top:274px;width:68px;height:70px;min-height:0"></button><div id="nLampB"></div></div><div class="nhi"><h2 class="nh"></h2></div>
   <div class="nhb"><div class="nhrow"><h1 class="ext" id="nDayN"></h1><p class="nfact"><b id="nFacts"></b><span id="nBy"></span></p></div><div class="nlane"><div id="nLane"></div></div><div class="ngo"><button type="button" class="go nslab" id="nStart"></button><button type="button" class="nround nglass nlab" id="nShort" aria-label="Shorter: do part of today’s workout">${ic("timer")}<span>Shorter</span></button></div><div class="nres" id="nResB" hidden></div></div>`;
   h.querySelector(".nhi").append(document.getElementById("streak"));
   const lit={on:true,t0:performance.now()-5000};nHome.lit=lit;
@@ -12180,8 +12180,8 @@ const nBy=()=>nClock(new Date(Date.now()+nMins(P[P[ST.next]?ST.next:0],nTrim||99
 function nLamps(){
  const dn=trainingDays(P,S,ST.block,ST.week),n=P.length,L=[],y0=.40,y1=2.523,gap=.062,w=(y1-y0-gap*(n-1))/n,hid=nHidden[nRoom.name]||[];
  P.forEach((d,i)=>{const a=y0+i*(w+gap),b=a+w,on=dn.has(d.id)?1:i===ST.next?2:0;let cuts=[[a,b]];for(const [p,q] of hid){const m=y0+p*(y1-y0),r=y0+q*(y1-y0);cuts=cuts.flatMap(([s,e])=>r<=s||m>=e?[[s,e]]:[[s,Math.min(e,m)],[Math.max(s,r),e]].filter(([u,v])=>v-u>.02))}L.push({i,a,b,on,cuts})});nHome.L=L;
- document.getElementById("nLampB").innerHTML=L.map(q=>{const x=nLampX(q.a),z=nLampX(q.b);return `<button type="button" data-lamp="${q.i}" aria-label="${esc(P[q.i].n)}: ${q.on===1?"done":q.on?"next":"to come"}" style="position:absolute;left:${x.toFixed(0)}px;top:${nLampY((x+z)/2).toFixed(0)}px;width:${(z-x).toFixed(0)}px;height:calc(46px/var(--k));translate:0 -50%;min-height:0"></button>`}).join("");
- {const b=document.getElementById("nLampB"),q=L[0];if(!S.length&&q){const x=nLampX(q.a);b.insertAdjacentHTML("beforeend",`<span class="nlampkey" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${nLampY(x).toFixed(0)}px">Each light is a day · ${dn.size} of ${n} done</span>`)}}
+ document.getElementById("nLampB").innerHTML=L.map(q=>{const x=nLampX(q.a),z=nLampX(q.b);return `<button type="button" data-lamp="${q.i}" tabindex="-1" aria-label="${esc(P[q.i].n)}: ${q.on===1?"done":q.on?"next":"to come"}" style="position:absolute;left:${x.toFixed(0)}px;top:${nLampY((x+z)/2).toFixed(0)}px;width:${(z-x).toFixed(0)}px;height:calc(46px/var(--k));translate:0 -50%;min-height:0"></button>`}).join("");
+ {const b=document.getElementById("nLampB"),q=L[0];if(!S.length&&q){const x=nLampX(q.a);b.insertAdjacentHTML("beforeend",`<span class="nlampkey" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${nLampY(x).toFixed(0)}px">Each light is a workout · ${dn.size} of ${n} done</span>`)}}
  nRoom.svg.innerHTML=`<defs><filter id="nblur" x="-60%" y="-300%" width="220%" height="700%"><feGaussianBlur stdDeviation="5"/></filter></defs><g id="nlG" fill="none" stroke="${nB.hex}" stroke-linecap="round"></g><g fill="none" stroke="#0b0c0c" stroke-linecap="round"><path id="nhh" stroke-width="3.2"/><path id="nmh" stroke-width="2.3"/><path id="nsh" stroke-width="1.2" stroke="#e0452b"/></g>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lamp]");if(!b)return;const i=+b.dataset.lamp,d=P[i],s=S.find(s=>sameDay(s,d)&&s.week===ST.week&&s.block===ST.block);nS.tick(i);toast(s?`${d.n}, ${fdate(s.ts)}: ${Math.round(recapVolume(s)).toLocaleString("en-AU")} kg in ${s.mins} min`:i===ST.next?`${d.n} is next`:`${d.n} is still to come`)});
 function nHomeLoop(){
@@ -12194,7 +12194,7 @@ function nHomeLoop(){
   const d=new Date(),s=d.getSeconds(),f=d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
   const hand=(a,r)=>{const [cx,cy]=R.at(191.85,309.3,.051);return `M${cx.toFixed(2)} ${cy.toFixed(2)}l${(14.9*Math.sin(a)*r).toFixed(2)} ${(2.7*Math.sin(a)*r-19.1*Math.cos(a)*r).toFixed(2)}`};const j=s-1+Math.min(1,f*9)+(f<.16?Math.sin(f*40)*.12:0);
   const G=document.getElementById("nlG");if(!G)return;document.getElementById("nhh").setAttribute("d",hand(h*Math.PI/6,.5));document.getElementById("nmh").setAttribute("d",hand(m*Math.PI/30,.74));document.getElementById("nsh").setAttribute("d",nCalm()?hand(s*Math.PI/30,.8):hand((j+0)*Math.PI/30,.8));
-  G.innerHTML=nHome.L.filter(q=>q.on).map(q=>{const o=(q.on===2?.62+.38*Math.sin(t/420):1)*nClamp(R.k,0,1),p=q.cuts.map(([a,b])=>{const A=R.at(nLampX(a),nLampY(nLampX(a)),.067),B=R.at(nLampX(b),nLampY(nLampX(b)),.067);return `M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}`}).join("");return `<path d="${p}" stroke-width="13" stroke="rgb(${nB.glow})" opacity="${(o*.85).toFixed(2)}" filter="url(#nblur)"/><path d="${p}" stroke-width="4.4" opacity="${o.toFixed(2)}"/><path d="${p}" stroke-width="1.9" stroke="rgb(${nPale(.8)})" opacity="${o.toFixed(2)}"/>`}).join("");
+  G.innerHTML=nHome.L.filter(q=>q.on).map(q=>{const o=(q.on===2&&!nCalm()?.62+.38*Math.sin(t/420):1)*nClamp(R.k,0,1),p=q.cuts.map(([a,b])=>{const A=R.at(nLampX(a),nLampY(nLampX(a)),.067),B=R.at(nLampX(b),nLampY(nLampX(b)),.067);return `M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}`}).join("");return `<path d="${p}" stroke-width="13" stroke="rgb(${nB.glow})" opacity="${(o*.85).toFixed(2)}" filter="url(#nblur)"/><path d="${p}" stroke-width="4.4" opacity="${o.toFixed(2)}"/><path d="${p}" stroke-width="1.9" stroke="rgb(${nPale(.8)})" opacity="${o.toFixed(2)}"/>`}).join("");
   if(s!==lastS){lastS=s;if(!D){const b=document.getElementById("nBy"),v="Done by "+nBy();if(b&&b.textContent!==v)b.textContent=v}}
  })}
 /* Walk up to the machine, then the lifting screen opens. */
