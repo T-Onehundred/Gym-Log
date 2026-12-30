@@ -470,7 +470,7 @@ button.wp:active{transform:scale(.94)}
 .row.cur .fld{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:4px;align-items:center;position:relative}
 .row.cur .fw{grid-area:w}.row.cur .fr{grid-area:r}
 .row.cur .fld input{height:52px;font-size:1.875rem}
-.row.cur .fld small{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font:700 .625rem var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.row.cur .fld small{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font:700 .6875rem var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .stp{width:40px;height:52px;min-height:52px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,var(--s3),var(--s2));box-shadow:var(--sh-btn);color:var(--ink)}
 .stp:active:not(:disabled){box-shadow:var(--sh-btn-dn)}
 .stp .ic{width:18px;height:18px;stroke-width:2.6}
@@ -591,7 +591,7 @@ button.wp:active{transform:scale(.94)}
 #dFigs{isolation:isolate;overflow:hidden;padding:20px;background:linear-gradient(125deg,#262a2e,#15181b 65%);border-color:#ffffff21}
 #dFigs .lbl{margin:0}
 .dload{font:800 clamp(50px,15vw,84px)/1 var(--fh);letter-spacing:-.035em;margin:6px 0}
-.dload small{color:var(--acc);font-size:.45em;letter-spacing:0}
+.dload small{color:var(--acc);font-size:max(.45em,12px);letter-spacing:0}
 #dfDelta{font-size:13px;color:#c2c6ca;max-width:76%;line-height:1.4}
 #dfDelta strong{color:var(--acc)}
 .dplate{position:absolute;right:-9%;top:max(-22px,calc(12px - 8vw));width:43%;max-width:162px;z-index:-1;filter:drop-shadow(-9px 8px 6px #0007)}
@@ -868,6 +868,8 @@ button.wp:active{transform:scale(.94)}
 .wkl button span{font-weight:600}.wkl button small{color:var(--mute);font-size:.8125rem}
 .wkl button.on{background:linear-gradient(180deg,var(--acc-hi),var(--acc));color:var(--acc-ink);box-shadow:var(--sh-pri-dn)}.wkl button.on small{color:inherit;opacity:.75}
 .inp{width:100%;height:54px;border:0;border-radius:16px;background:var(--bg);box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 0 0 1px var(--line);color:var(--ink);font:600 1.125rem var(--f);padding:0 14px;-webkit-appearance:none;appearance:none}
+/* an empty box has to be findable in gym light: 3.6:1 edge */
+.inp{box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.36)}
 .inp:focus{box-shadow:inset 0 0 0 2px var(--acc)}
 .sb .inp{flex:1}
 .foods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -1195,7 +1197,7 @@ button.wp:active{transform:scale(.94)}
 @keyframes hubRise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-width:374px){
  #app{--dock-h:66px}#dock{--dock-pad:6px;width:calc(100% - 14px)}
- .tabs .ic{width:22px;height:22px}.tabs>button{font-size:10px}
+ .tabs .ic{width:22px;height:22px}.tabs>button{font-size:11px}
  .hub-grid{gap:7px}.hub-grid button{font-size:.75rem}
  .hub-scroll{padding:6px 12px 14px}.hub-top{padding-left:15px}
 }
@@ -4840,7 +4842,7 @@ function askFinish(){
  SL.forEach(s=>{if(!s.cx)tot+=getEx(eid(s.id)).n});dayKeys(d).forEach(k=>{const x=D.ex[k];if(x)dn+=x.s.slice(0,x.n).filter(s=>s&&s.done).length});
  const cl=CV.cxLeft(),cd=(D.cx||[]).length-cl.length,on=cl.find(CV.isLive),lost=cl.filter(x=>x!==on),cn=x=>esc(CARDIO.act(x.act).n);
  if(!dn&&cd){sheet(`<h3>No sets logged</h3><p class="mut">Your cardio is already saved. Close this workout without any lifting?</p><div class="sb"><button data-s="close">Keep going</button><button class="red" data-s="discard">Close workout</button></div>`);return}
- if(!dn){sheet(`<h3>Nothing logged yet</h3><p class="mut">Tick at least one set before finishing.</p><div class="sb"><button data-s="close">OK</button></div>`);return}
+ if(!dn){sheet(`<h3>Nothing logged yet</h3><p class="mut">Tick at least one set before finishing.</p><div class="sb"><button class="red" data-s="close">OK</button></div>`);return}
  if(dn<tot||cl.length){sheet(`<h3>${dn<tot?`Finish with ${dn} of ${tot} sets?`:lost.length?"Finish without your cardio?":"Finish while your cardio is running?"}</h3><p class="mut">${dn<tot?"Sets you haven't ticked won't be saved. ":""}${lost.length?"Cardio not done: "+lost.map(cn).join(", ")+". ":""}${on?cn(on)+" is still being timed. It joins this workout when you finish it.":""}</p><div class="sb"><button data-s="close">Keep going</button><button class="red" data-s="finish">Finish</button></div>`);return}
  finish();
 }
@@ -8644,7 +8646,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=112,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=113,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
