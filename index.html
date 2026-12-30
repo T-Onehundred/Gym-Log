@@ -2258,12 +2258,12 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nhero .nover,.nover{position:absolute;left:0;width:440px;height:956px;transform-origin:0 0;pointer-events:none}
 .nover>*{pointer-events:auto}
 .nhi{position:absolute;left:20px;right:20px;top:6px;display:flex;align-items:center;gap:12px;color:#fff;pointer-events:none}
-.nhi h2{font-size:2.5rem;color:#fff}
-.nhi h2 span{color:#fff;-webkit-text-stroke:0;text-shadow:none}
+.nhi .nh{font-size:2.5rem;color:#fff}
+.nhi .nh span{color:#fff;-webkit-text-stroke:0;text-shadow:none}
 #streak{pointer-events:auto;margin-left:auto}
-.nhb{position:absolute;left:0;right:0;bottom:calc(var(--dock-space) + 62px)}
+.nhb{position:absolute;left:0;right:0;bottom:calc(var(--dock-space) + 62px);display:flex;flex-direction:column}.nhb>.nlane{order:1}.nhb>.ngo{order:2}.nhb>.nres{order:3}
 /* protein without scrolling: a slim bar above the dock while the protein card's buttons are out of view */
-.pdock{position:fixed;left:16px;right:16px;bottom:calc(var(--dock-h) + 8px);z-index:20;display:flex;gap:8px;align-items:center;padding:4px;border-radius:16px;background:rgba(14,16,18,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 10px 24px -10px #000}
+.pdock{position:fixed;left:16px;right:16px;bottom:calc(var(--dock-h) + 8px);z-index:6;display:flex;gap:8px;align-items:center;padding:4px;border-radius:16px;background:rgba(14,16,18,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 10px 24px -10px #000}
 .pdock[hidden]{display:none}
 .pdock button{min-height:44px;border-radius:12px;font:600 15px/1 var(--f);color:#fff}
 .pdock [data-pq]{flex:1;display:flex;align-items:center;gap:2px;padding:0 12px;text-align:left;background:none}
@@ -2273,6 +2273,7 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nhrow .ext{font-size:var(--dayfs,124px);letter-spacing:-.01em;white-space:nowrap}
 .nfact{text-align:right;color:#fff;font-weight:600;font-size:1.0625rem;line-height:1.3;text-shadow:0 1px 3px #000,0 2px 14px #000;padding-bottom:6px;flex:none}
 .nfact b{display:block;font:700 1.56rem/1.15 var(--fh)}
+.nfact{position:relative;isolation:isolate}.nfact::before{content:"";position:absolute;inset:-16px -20px -6px -28px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}
 .nlane{overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:20px}.nlane::-webkit-scrollbar{display:none}
 .nlane>div{display:flex;gap:9px;width:max-content;padding:0 20px}
 .nlift{scroll-snap-align:start;position:relative;width:174px;height:92px;min-height:0;border-radius:16px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;text-align:left;font:700 .97rem/1.1 var(--f);color:#fff}
@@ -3051,8 +3052,9 @@ html.nlogo #ttl svg{opacity:0}
 @media (prefers-reduced-motion:reduce){.hs.in .own img,.hs.in .own b,.hs.in::after,.rtag.in,.rtag.gone{animation:none}}
 html.calm :is(.hs.in .own img,.hs.in .own b,.hs.in::after,.rtag.in,.rtag.gone){animation:none}
 /* Buttons a sweaty thumb can hit */
-html[data-text=large] #nStart{white-space:nowrap;font-size:min(2.15rem,7vw);padding:0 10px}
-.view .seg button,.view [role=group]>button,.ntog button,#chartRange button,#pRange button{min-height:44px}.chips .chip,button.chip{min-height:44px!important;height:auto}#sheetIn .seg button{min-height:46px}#nWg,#nPg,#nWo{position:relative}#nWg::after,#nPg::after,#nWo::after{content:"";position:absolute;left:0;right:-3px;bottom:-4px;height:calc(46px/var(--k))}#pRange button,#chartRange button{min-width:44px}#sheetIn .acts button{min-height:44px}#weekBtn{min-height:44px}#hList .del{min-height:46px;padding-left:16px;padding-right:16px}.cv-lk{min-width:44px}#hList .sharePast,#hList .tb{min-height:46px}small.ld{font-size:.8rem!important}#streak small{font-size:12px;letter-spacing:.08em}.wd small{font-size:12px!important}
+html[data-text=large] #meBtn{width:44px;height:44px;min-height:44px}
+#nStart{white-space:nowrap;font-size:min(2.15rem,7vw);padding:0 10px}
+.view .seg button,.view [role=group]>button,.ntog button,#chartRange button,#pRange button{min-height:44px}.chips .chip,button.chip{min-height:44px!important;height:auto}#sheetIn .seg button{min-height:46px}#nWg,#nPg,#nWo{position:relative}#nWg::after,#nPg::after,#nWo::after{content:"";position:absolute;left:0;right:-3px;bottom:-4px;height:calc(46px/var(--k))}#pRange button,#chartRange button{min-width:44px}#sheetIn .acts button{min-height:44px}#weekBtn{min-height:44px}#hList .del{min-height:46px;padding-left:16px;padding-right:16px}.cv-lk{min-width:44px}#hList .sharePast,#hList .tb{min-height:46px}small.ld{font-size:.8rem!important}#streak small{font-size:12px;letter-spacing:.08em}.wd small{font-size:13px!important}
 /* ---- version 76: the editor for plans and saved workouts, and choosing an exercise ---- */
 .bdDays{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 8px}.bdDays::-webkit-scrollbar{display:none}
 .bdDays .chip{flex:none;flex-direction:column;align-items:flex-start;gap:2px;height:auto;min-height:56px!important;padding:8px 16px;font:italic 800 1.25rem/1 var(--fh);text-transform:uppercase}.bdDays .chip small{font:600 .8125rem/1.1 var(--f);text-transform:none;opacity:.75}
@@ -4428,7 +4430,7 @@ function plateStrip(root,done,next,interactive){
  root.style.gridTemplateColumns="repeat("+Math.min(P.length,5)+",minmax(0,1fr))";
  root.innerHTML=P.map((day,i)=>{
   const ok=done.has(day.id),up=!ok&&i===next,tag=interactive?"button":"span";
-  return `<${tag} class="wp${ok?" on":up?" nx":""}" style="--index:${i}" ${interactive?'type="button" data-plate-day="'+i+'" aria-controls="today-day-'+i+'"':'role="img"'} aria-label="Day ${i+1}, ${esc(day.n)}, ${ok?"completed":up?"up next":"remaining"}">
+  return `<${tag} class="wp${ok?" on":up?" nx":""}" style="--index:${i}" ${interactive?'type="button" data-plate-day="'+i+'" aria-controls="today-day-'+i+'"':'role="img"'} aria-label="${String(i+1).padStart(2,"0")} ${esc(day.n)}, ${ok?"completed":up?"up next":"remaining"}">
    <svg viewBox="0 0 80 80" aria-hidden="true"><g>
     <circle cx="40" cy="40" r="38" fill="#121415" stroke="currentColor" stroke-width="2"/>
     <circle cx="40" cy="40" r="32" fill="currentColor"/>
@@ -8602,7 +8604,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=102,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=103,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12149,8 +12151,9 @@ const nFigHTML=n=>{const f=nFig(n);return f?`<span class="nfig" aria-hidden="tru
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nfig]");if(!b)return;const f=b.querySelector(".nfig");if(!f||nCalm())return;clearInterval(f._t);let n=0;f._t=setInterval(()=>{f.classList.toggle("go2");if(++n>=6){clearInterval(f._t);f.classList.remove("go2")}},480)});
 /* a lift on Today opens how to do it, with the illustration when there is one */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nlift]");if(!b)return;const x=getE(b.dataset.nlift);if(!x)return;const g=gx(x.n),has=!!(g&&g[1]>=0&&GA[g[1]]);
- sheet(`<h3>${esc(x.n)}</h3><p class="mut">${nSetsOf(x)} sets of ${x.lo}–${x.hi} reps</p>${g?`<div class="gd"><p class="gd-d"><span>How to</span>${esc(g[0])}</p></div>`:""}${has?'<div class="gd-p" id="nLiftP"></div>':""}`);
+ sheet(`<h3>${esc(x.n)}</h3><p class="mut">${nSetsOf(x)} sets of ${x.lo}–${x.hi} reps</p>${g?`<div class="gd"><p class="gd-d"><span>How to</span>${esc(g[0])}</p></div>`:""}${has?'<div class="gd-p" id="nLiftP"></div>':""}<button type="button" class="btn-p" data-s="close" data-nstart style="width:100%;margin-top:18px">${esc($("#nStart").textContent)}</button>`);
  if(has){const p=$("#nLiftP");gdFill(p,g[1]);p.querySelector(".gd-en")?.remove()}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-nstart]"))setTimeout(()=>$("#nStart").click(),320)});
 /* one corner of the gym for each kind of day */
 const nSpots={hack2:"Quads Hamstrings Glutes Calves",bench:"Chest",tower:"Back",incline:"Shoulders",curl:"Biceps Triceps Forearms Core"};
 function nSpot(d){
@@ -12168,8 +12171,8 @@ const nSetsOf=e=>nSets(e,ST.week),nDaySets=(d,k)=>d.b.flat().slice(0,k).reduce((
 function nHome(){
  const i=P[ST.next]?ST.next:0,d=P[i],box=document.getElementById("hcards");let h=document.getElementById("nHero");
  if(!h){h=document.createElement("section");h.id="nHero";h.className="nhero";box.parentElement.prepend(h);
-  h.innerHTML=`<div class="nover" data-pin><button type="button" id="nSign" class="nsr2" tabindex="-1" aria-label="Neon sign: lights on or off" style="position:absolute;left:26px;top:246px;width:116px;height:140px;min-height:0"></button><button type="button" id="nClk" tabindex="-1" aria-label="Clock: when you’ll finish" style="position:absolute;left:158px;top:274px;width:68px;height:70px;min-height:0"></button><div id="nLampB"></div></div><div class="nhi"><h2 class="nh"></h2></div>
-  <div class="nhb"><div class="nhrow"><h1 class="ext" id="nDayN"></h1><p class="nfact"><b id="nFacts"></b><span id="nBy"></span></p></div><div class="nlane"><div id="nLane"></div></div><div class="ngo"><button type="button" class="go nslab" id="nStart"></button><button type="button" class="nround nglass nlab" id="nShort" aria-label="Shorter: do part of today’s workout">${ic("timer")}<span>Shorter</span></button></div><div class="nres" id="nResB" hidden></div></div>`;
+  h.innerHTML=`<div class="nover" data-pin><button type="button" id="nSign" class="nsr2" tabindex="-1" aria-label="Neon sign: lights on or off" style="position:absolute;left:26px;top:246px;width:116px;height:140px;min-height:0"></button><button type="button" id="nClk" tabindex="-1" aria-label="Clock: when you’ll finish" style="position:absolute;left:158px;top:274px;width:68px;height:70px;min-height:0"></button><div id="nLampB"></div></div><div class="nhi"><p class="nh"></p></div>
+  <div class="nhb"><div class="nhrow"><h1 class="ext" id="nDayN"></h1><p class="nfact"><b id="nFacts"></b><span id="nBy"></span></p></div><div class="ngo"><button type="button" class="go nslab" id="nStart"></button><button type="button" class="nround nglass nlab" id="nShort" aria-label="Shorter: do part of today’s workout">${ic("timer")}<span>Shorter</span></button></div><div class="nlane"><div id="nLane"></div></div><div class="nres" id="nResB" hidden></div></div>`;
   h.querySelector(".nhi").append(document.getElementById("streak"));
   const lit={on:true,t0:performance.now()-5000};nHome.lit=lit;
   h.querySelector("#nSign").addEventListener("click",e=>{e.stopPropagation();lit.on=!lit.on;nBuzz(lit.on?[10,40,14]:12);nS.clip();if(lit.on){lit.t0=performance.now();nS.buzz(.6);toast("Lights on")}else toast("Lights off. Tap the sign again");nHomeLoop()});
@@ -12182,7 +12185,7 @@ function nHome(){
   const v=document.getElementById("v-home");v.addEventListener("scroll",()=>{const y=v.scrollTop;nRoom.shade.style.opacity=nClamp(y/(v.clientHeight*.55),0,.9);h.querySelector(".nhi").style.opacity=nClamp(1-y/120,0,1)},{passive:true});
  }
  const n=d.b.flat().length,k=nTrim&&!D?Math.min(nTrim,n):n,ew=D?P[dayIdx(D.day)]:d;
- h.querySelector(".nhi h2").innerHTML=document.getElementById("hHi").innerHTML.replace(/^Evening/,nHour()>=22||nHour()<4?"Late one":"Evening");
+ h.querySelector(".nhi .nh").innerHTML=document.getElementById("hHi").innerHTML.replace(/^Evening/,nHour()>=22||nHour()<4?"Late one":"Evening");
  const name=h.querySelector("#nDayN");name.textContent=ew.n;name.style.setProperty("--dayfs",Math.min(124,Math.floor(258/(.468*Math.max(3,ew.n.length))))*nK+"px");
  h.querySelector("#nFacts").textContent=D?`${doneCount(D)} set${doneCount(D)===1?"":"s"} logged`:`${nDaySets(d,k)} sets, ${nMins(d,k)} min`;h.querySelector("#nBy").textContent=D?`Started ${Math.max(0,Math.round((Date.now()-D.start)/6e4))} min ago`:"Finish around "+nBy();
  h.querySelector("#nLane").innerHTML=ew.b.flat().slice(0,D?99:k).map(x=>{const e=getE(eid(x[0]));return `<button type="button" class="nlift nglass" data-nlift="${esc(eid(x[0]))}">${nFigHTML(e.n)}<span>${esc(e.n)} <span class="nn">${nSetsOf(e)} × ${e.lo}–${e.hi}</span></span></button>`}).join("");
@@ -12208,7 +12211,7 @@ function nHomeLoop(){
   R.k=lit.on?nFlick(t-lit.t0):Math.max(0,R.k-dt*14);R.paint();
   const d=new Date(),s=d.getSeconds(),f=d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
   const hand=(a,r)=>{const [cx,cy]=R.at(191.85,309.3,.051);return `M${cx.toFixed(2)} ${cy.toFixed(2)}l${(14.9*Math.sin(a)*r).toFixed(2)} ${(2.7*Math.sin(a)*r-19.1*Math.cos(a)*r).toFixed(2)}`};const j=s-1+Math.min(1,f*9)+(f<.16?Math.sin(f*40)*.12:0);
-  const G=document.getElementById("nlG");if(!G)return;document.getElementById("nhh").setAttribute("d",hand(h*Math.PI/6,.5));document.getElementById("nmh").setAttribute("d",hand(m*Math.PI/30,.74));document.getElementById("nsh").setAttribute("d",nCalm()?hand(s*Math.PI/30,.8):hand((j+0)*Math.PI/30,.8));
+  const G=document.getElementById("nlG");if(!G)return;document.getElementById("nhh").setAttribute("d",hand(h*Math.PI/6,.5));document.getElementById("nmh").setAttribute("d",hand(m*Math.PI/30,.74));document.getElementById("nsh").setAttribute("d",nCalm()?hand(Math.floor(s)*Math.PI/30,.8):hand((j+0)*Math.PI/30,.8));
   G.innerHTML=nHome.L.map(q=>{const o=(q.on===2&&!nCalm()?.62+.38*Math.sin(t/420):1)*nClamp(R.k,0,1),p=q.cuts.map(([a,b])=>{const A=R.at(nLampX(a),nLampY(nLampX(a)),.067),B=R.at(nLampX(b),nLampY(nLampX(b)),.067);return `M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}`}).join("");if(!q.on)return `<path d="${p}" stroke-width="2.2" stroke="rgb(${nPale(.55)})" opacity="${(.4*nClamp(R.k,0,1)).toFixed(2)}"/>`;return `<path d="${p}" stroke-width="13" stroke="rgb(${nB.glow})" opacity="${(o*.85).toFixed(2)}" filter="url(#nblur)"/><path d="${p}" stroke-width="4.4" opacity="${o.toFixed(2)}"/><path d="${p}" stroke-width="1.9" stroke="rgb(${nPale(.8)})" opacity="${o.toFixed(2)}"/>`}).join("");
   if(s!==lastS){lastS=s;if(!D){const b=document.getElementById("nBy"),v="Finish around "+nBy();if(b&&b.textContent!==v)b.textContent=v}}
  })}
