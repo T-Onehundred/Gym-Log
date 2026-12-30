@@ -2215,7 +2215,8 @@ body::before{display:none}
 #nroom .nsc{position:absolute;left:0;top:0;width:440px;height:956px;transform-origin:0 0;filter:none;transition:opacity 220ms}
 #nroom .nov>img{mix-blend-mode:screen;mix-blend-mode:plus-lighter}
 #nroom .nsc>img,#nroom .nsc>canvas,#nroom .nsc>svg,#nroom .nov>img{position:absolute;left:0;top:0;width:440px;height:956px;display:block}
-#nroom .nend{position:absolute;left:0;right:0;top:955px;height:1600px;background:linear-gradient(#0f1012,#060707 420px)}
+/* the floor below the room fades in over the picture's last 180px, so long pages have no straight seam */
+#nroom .nend{position:absolute;left:0;right:0;top:775px;height:1780px;background:linear-gradient(#0f101200,#0f1012 180px,#060707 600px)}
 #nshade{position:absolute;inset:0;background:#060707;opacity:0}
 #nroom::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(rgba(3,4,4,0),rgba(3,4,4,.86) 60%,#030404)}
 #nroom[data-scene=wall]::after,#nroom[data-scene=plan]::after,#nroom[data-scene=shelf]::after{height:150px;background:linear-gradient(rgba(3,4,4,0),rgba(3,4,4,.85))}
@@ -8629,7 +8630,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=109,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=110,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -11434,7 +11435,7 @@ const linkedLines=sid=>{const s=S.find(x=>x.id===sid);return inWorkout(sid).map(
 function planDays(){
  if(!prefs.cardioWork)return;
  P.forEach((d,k)=>{const box=document.querySelector(`#plan-day-${k}>div`);if(!box)return;const x=sameDayKey(d),line=(i,slot)=>`<div class="cv-row">${tile(i.act)}<span class="cv-tx"><b>${esc(A(i.act).n)}</b><small>${SLOT[slot]} · ${esc(itemLine(i))}</small></span><button type="button" class="cv-x" data-c="dayOut" data-k="${k}" data-slot="${slot}" data-id="${esc(i.id)}" aria-label="Remove ${esc(A(i.act).n)}">${ic("x")}</button></div>`;
-  box.insertAdjacentHTML("beforeend",`<div class="cv-pday">${x?["warm","post"].flatMap(s=>x[s].map(i=>line(i,s))).join(""):""}<button type="button" class="cv-add" data-c="dayAdd" data-k="${k}">${ic("plus")}Add cardio</button></div>`);
+  box.insertAdjacentHTML("beforeend",`<div class="cv-pday">${x?["warm","post"].flatMap(s=>x[s].map(i=>line(i,s))).join(""):""}<button type="button" class="cv-add" data-c="dayAdd" data-k="${k}">${ic("plus")}Add cardio to ${esc(P[k]?.n||"this day")}</button></div>`);
   if(x){const n=x.warm.length+x.post.length,m=[...x.warm,...x.post].reduce((a,i)=>a+K.itemSecs(i),0),s=box.closest(".dcard").querySelector(".day small");if(n&&s)s.textContent+=m?` · ${K.mins(m)} cardio`:" · cardio"}});
 }
 DO.dayAdd=b=>{const d=P[+b.dataset.k];let slot="post";DO.slotPick=q=>{slot=q.dataset.v;q.parentElement.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",String(z===q)))};
