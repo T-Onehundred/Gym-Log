@@ -2455,6 +2455,9 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 /* ---------- Progress ---------- */
 .nboard{position:relative;margin:4px -4px 20px;border-radius:18px;overflow:hidden;padding:0;filter:none}
 .nboard .nbimg{display:block;width:100%;height:auto;filter:none}
+.nbcut,.nbend{background:0 0/100% auto no-repeat}
+.nbcut{aspect-ratio:412/var(--t)}
+.nbend{aspect-ratio:412/24;background-position:0 100%}
 .nboard .nbx{display:block;height:5px;margin:0 22px 14px;border-radius:3px;background:color-mix(in srgb,var(--acc) 60%,#fff);box-shadow:0 0 14px var(--acc),0 0 34px color-mix(in srgb,var(--acc) 60%,transparent)}
 .nboard .nbin{position:absolute;left:0;top:0;width:412px;transform-origin:0 0;color:#fff}
 .nbh{position:absolute;left:18px;right:18px;top:22px;height:66px;display:flex;align-items:center;justify-content:space-between}
@@ -5175,7 +5178,7 @@ function chartFor(id){
 function inspectLift(i){
  const a=chartData[i];if(!a)return;
  liftIndex=i;
- const diff=Math.round((a.v-chartData[0].v)*100)/100,svg=$("#chart");
+ const diff=Math.round((a.v-chartData[0].v)*10)/10,svg=$("#chart");
  const date=new Date(a.ts).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
  const detail=liftMetric==="volume"?a.sets+(a.sets===1?" weighted set":" weighted sets"):progressNum(a.w)+" kg × "+a.r;
  const delta=i?(diff>0?"+":"")+progressNum(diff)+" kg":"";
@@ -8624,7 +8627,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=107,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=108,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12406,7 +12409,9 @@ const nBaseProg=renderProg;
 renderProg=()=>{nBaseProg();const w=document.querySelector("#v-prog>.wrap");let b=document.getElementById("nBoard");if(!b){b=document.createElement("section");b.id="nBoard";b.className="nboard";w.querySelector("#cvProg").after(b)}
  b.hidden=!!document.querySelector('#v-prog[data-mode]:not([data-mode="lift"])');
  const rows=Object.entries(bests(S)).filter(([,x])=>x.v>0).map(([id,x])=>({id,n:x.n,v:x.v,w:+x.w,r:+x.r,ts:x.ts})).sort((p,q)=>q.v-p.v).slice(0,7),heavy=id=>S.reduce((m,s)=>Math.max(m,...(s.log||[]).filter(x=>x.ex===id).map(x=>+x.w||0)),0);
- b.innerHTML=`<div style="position:relative"><img class="nbimg" src="${NI}board.webp" alt="" width="824" height="1344"><div class="nbin"><div class="nbh"><h2 class="nh">Records</h2><div class="ntog" role="group" aria-label="Show"><span aria-hidden="true"></span><button type="button" data-nb="0">Est. max</button><button type="button" data-nb="1">Heaviest</button></div></div>
+ // fewer than 7 records: the board is cut below the last filled row and keeps its bottom frame, so no empty slots show
+ const cut=rows.length&&rows.length<7;
+ b.innerHTML=`<div style="position:relative">${cut?`<div class="nbimg nbcut" style="--t:${102+77*rows.length};background-image:url(${NI}board.webp)"></div><div class="nbend" style="background-image:url(${NI}board.webp)"></div>`:`<img class="nbimg" src="${NI}board.webp" alt="" width="722" height="1142">`}<div class="nbin"><div class="nbh"><h2 class="nh">Records</h2><div class="ntog" role="group" aria-label="Show"><span aria-hidden="true"></span><button type="button" data-nb="0">Est. max</button><button type="button" data-nb="1">Heaviest</button></div></div>
  ${rows.map((r,i)=>`<button type="button" class="nbr" data-nbr="${esc(r.id)}" style="top:${98+i*77}px" aria-label="${esc(r.n)}: open its history"><span><span class="nh" style="display:block;font-size:${r.n.length<16?27:r.n.length<21?23:r.n.length<27?19.5:17}px">${esc(r.n)}</span><small>${fw(r.w)} kg × ${esc(r.r)}${r.ts?", "+esc(new Date(r.ts).toLocaleDateString("en-AU",{day:"numeric",month:"short"})):""}</small></span><span class="nflap" data-a="${esc(+r.v.toFixed(1))}" data-b="${esc(+heavy(r.id).toFixed(1))}"></span></button>`).join("")||'<p class="nempty">Log your first weighted set and it goes up on the board.</p>'}</div></div>`;
  const fit=()=>{const im=b.querySelector(".nbimg");b.querySelector(".nbin").style.transform=`scale(${im.clientWidth/412})`};fit();b.querySelector(".nbimg").onload=fit;
  const fl=[...b.querySelectorAll(".nflap")];let run=0;const wide=Math.max(4,...fl.flatMap(f=>[f.dataset.a.length,f.dataset.b.length]));fl.forEach(f=>{f.innerHTML=Array.from({length:wide},()=>'<span aria-hidden="true"><i style="font-style:normal"></i></span>').join("")});
