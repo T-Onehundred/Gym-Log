@@ -305,16 +305,21 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .wk{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:0}
 .wk .lbl{margin:0}
 #ptEdit{white-space:nowrap}
+/* a backup or Home Screen message under the greeting takes the caption's place */
+.nhero:has(.nhi .xnag) .nlampkey{display:none}
 .wk .lbl,.ph .lbl{font:800 italic 1.375rem/1 var(--fh)!important;letter-spacing:.01em!important;text-transform:uppercase!important;color:#fff!important}
 .wkchip b{font:700 .875rem var(--fh);letter-spacing:.06em;text-transform:uppercase}.wkchip b span{color:var(--mute)}
 .wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 18px}
 .wd{display:flex;flex-direction:column;align-items:center;gap:6px}
 .wd small{font:700 .6875rem var(--fh);letter-spacing:.12em;color:var(--mute)}
-.wd i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:700 .9375rem var(--fh);font-style:normal;color:var(--mute);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
-.wd.tr i{background:radial-gradient(circle at 30% 25%,var(--acc-hi),var(--acc) 60%,var(--acc-lo));color:var(--acc-ink);box-shadow:0 4px 14px -4px var(--glow);animation:pop .5s var(--spring) both}
-.wd.td i{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.wd.tr.td i{color:var(--acc-ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
-.wd.fu i{background:none;box-shadow:none;border:1.5px dashed var(--line)}
+/* the week as a strip of neon tube: each day's number sits over a short tube, lit blue on a trained day, white today, unlit to come */
+.wd i{position:relative;display:block;padding:4px 0 12px;font:800 italic 1.375rem/1 var(--fh);color:var(--mute)}
+.wd i::after{content:"";position:absolute;left:50%;bottom:0;width:24px;height:5px;margin-left:-12px;border-radius:3px;background:#2b3036;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.wd.tr i{color:#fff;animation:pop .5s var(--spring) both}
+.wd.tr i::after{background:linear-gradient(180deg,#d4f6ff,#5bbcff 45%,#2a7fe8);box-shadow:0 0 10px rgba(70,145,255,.75),0 0 2px #bfefff}
+.wd.td i{color:#fff}
+.wd.td:not(.tr) i::after{background:#f4f6f8}
+.wd.fu i::after{background:none;box-shadow:inset 0 0 0 1px #3a4148}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @keyframes grow{from{width:0}}
 .wplates{display:grid;gap:8px 5px;align-items:start}
@@ -2284,9 +2289,10 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nfact{position:relative;isolation:isolate}.nfact::before{content:"";position:absolute;inset:-16px -20px -6px -28px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}
 .nlane{overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:20px}.nlane::-webkit-scrollbar{display:none}
 .nlane>div{display:flex;gap:9px;width:max-content;padding:0 20px}
-.nlift{scroll-snap-align:start;position:relative;width:174px;height:92px;min-height:0;border-radius:16px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;text-align:left;font:700 .97rem/1.1 var(--f);color:#fff}
+.nlift{scroll-snap-align:start;position:relative;width:192px;height:92px;min-height:0;border-radius:16px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;text-align:left;font:700 .97rem/1.1 var(--f);color:#fff}
 .nlift .nn{display:block;margin-top:5px;font-size:1.0625rem;color:var(--acc)}.nlift.ok{opacity:.72}.nlift.ok .nn{color:#9fe3b0;display:flex;align-items:center;gap:4px}.nlift.ok .nn .ic{width:18px;height:18px}
-.nfig{position:relative;width:66px;height:76px;flex:none;display:block}
+.nfig{position:relative;width:60px;height:76px;flex:none;display:block}
+.nlift .nl1{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;hyphens:auto}
 .nfig img,.gd-pair img{filter:none}
 .nfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 90ms}
 .nfig img+img{opacity:0}
@@ -8612,7 +8618,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=105,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=106,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12196,7 +12202,7 @@ function nHome(){
  h.querySelector(".nhi .nh").innerHTML=document.getElementById("hHi").innerHTML.replace(/^Evening/,nHour()>=22||nHour()<4?"Late one":"Evening");
  const name=h.querySelector("#nDayN");name.textContent=ew.n;name.style.setProperty("--dayfs",Math.min(124,Math.floor(258/(.468*Math.max(3,ew.n.length))))*nK+"px");
  h.querySelector("#nFacts").textContent=D?`${doneCount(D)} set${doneCount(D)===1?"":"s"} logged`:`${nDaySets(d,k)} sets, ${nMins(d,k)} min`;h.querySelector("#nBy").textContent=D?`Started ${Math.max(0,Math.round((Date.now()-D.start)/6e4))} min ago`:"Finish around "+nBy();
- h.querySelector("#nLane").innerHTML=ew.b.flat().slice(0,D?99:k).map(x=>{const e=getE(eid(x[0]));const tot=nSetsOf(e),dn=D?(D.ex[eid(x[0])]?.s||[]).filter(q=>q&&q.done).length:0,ok=D&&dn>=tot;return `<button type="button" class="nlift nglass${ok?" ok":""}" data-nlift="${esc(eid(x[0]))}">${nFigHTML(e.n)}<span>${esc(e.n)} <span class="nn">${D?`${ok?ic("check"):""}${Math.min(dn,tot)} of ${tot} sets`:`${tot} × ${e.lo}–${e.hi}`}</span></span></button>`}).join("");if(D){const ln=h.querySelector("#nLane"),nx=ln.querySelector(".nlift:not(.ok)");if(nx&&nx.previousElementSibling)ln.parentElement.scrollLeft=nx.offsetLeft-20}
+ h.querySelector("#nLane").innerHTML=ew.b.flat().slice(0,D?99:k).map(x=>{const e=getE(eid(x[0]));const tot=nSetsOf(e),dn=D?(D.ex[eid(x[0])]?.s||[]).filter(q=>q&&q.done).length:0,ok=D&&dn>=tot;return `<button type="button" class="nlift nglass${ok?" ok":""}" data-nlift="${esc(eid(x[0]))}">${nFigHTML(e.n)}<span><span class="nl1">${esc(e.n)}</span> <span class="nn">${D?`${ok?ic("check"):""}${Math.min(dn,tot)} of ${tot} sets`:`${tot} × ${e.lo}–${e.hi}`}</span></span></button>`}).join("");if(D){const ln=h.querySelector("#nLane"),nx=ln.querySelector(".nlift:not(.ok)");if(nx&&nx.previousElementSibling)ln.parentElement.scrollLeft=nx.offsetLeft-20}
  h.querySelector("#nStart").textContent=(D?"Resume ":"Start ")+ew.n;h.querySelector("#nShort").hidden=!!D||n<3;{const sb=h.querySelector("#nShort"),on=!!nTrim&&!D;sb.querySelector("span").textContent=on?`${k} lifts`:"Shorter";sb.classList.toggle("on",on);sb.setAttribute("aria-label",on?`Shorter: ${k} of ${n} lifts. Change`:"Shorter: do part of today’s workout")}h.querySelector(".ngo").style.gridTemplateColumns=D||n<3?"minmax(0,1fr)":"";
  const rb=h.querySelector("#nResB");rb.hidden=!D;rb.innerHTML=D?`<span>Your sets are safe on this phone</span><button type="button">Discard it</button>`:"";
  const st=document.getElementById("streak");st.hidden=st.hidden||false;
