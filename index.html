@@ -637,8 +637,13 @@ button.wp:active{transform:scale(.94)}
 #v-prog .pmain{background:radial-gradient(ellipse at top right,var(--acc-soft),transparent 70%),var(--card-bg)}
 .pWeek{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .pWeek>div:first-child{min-width:0}
-#pmRing,#pmRing svg{width:clamp(78px,23vw,106px);height:auto;aspect-ratio:1}
-#pmRing b{font-size:1.6rem}
+.pstack{flex:none;width:104px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pstack>div{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.pstack i{position:relative;display:block;width:96px;height:13px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #343b43}
+.pstack i.on{box-shadow:0 3px 6px -2px #000;animation:pop .5s var(--spring) both}
+.pstack i.on::before{content:"";position:absolute;left:41.5px;top:-41.5px;width:13px;height:96px;background:url(night-ice/side20.webp) center/100% 100%;transform:rotate(90deg)}
+.pstack b{font:italic 800 1.6rem/1 var(--fh)}
+.pstack small{font:700 .8125rem var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:2px}
 #pmV{font:italic 800 clamp(38px,12vw,58px)/1.1 var(--fh);font-variant-numeric:tabular-nums}
 .pWeek strong{font:700 1.25rem var(--fh);color:var(--acc)}
 #wkUp{font:600 .94rem/1.15 var(--fh);color:var(--acc);margin:5px 0 0}
@@ -3211,7 +3216,7 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
   <div class="seg" id="cvMode" role="group" aria-label="Type of training" hidden></div>
   <div class="cv-prog" id="cvProg" hidden></div>
   <div class="pmain card">
-    <div class="pWeek"><div><span class="pKey">Lifted this week</span><b id="pmV">0</b> <strong>kg</strong><p id="wkUp"></p></div><div class="ring-w" id="pmRing"></div></div>
+    <div class="pWeek"><div><span class="pKey">Lifted this week</span><b id="pmV">0</b> <strong>kg</strong><p id="wkUp"></p></div><div class="pstack" id="pmRing"></div></div>
     <p id="plateEq"></p>
   </div>
   <div class="chartc card">
@@ -5006,7 +5011,7 @@ function renderProg(){
  progressOverview(T,LP);
  renderMuscles();
  {const f7=dstr(new Date(Date.now()-6*864e5)),h7=PH.filter(x=>x.date>=f7&&x.g>=(x.t||ST.pt||155)).length,dl=(x,y)=>LP.n?`<small class="${x>y?"up2":""}">${x===y?"same":(x>y?"+":"−")+Math.abs(x-y)}</small>`:"<small></small>";
-  $("#wkFigs").innerHTML=[["cal","Sessions",`${T.n}/${P.length}`,dl(T.n,LP.n)],["layers","Working sets",T.sets,dl(T.sets,LP.sets)],["trophy","Personal bests",prw,"<small></small>"],["flame","Average effort",T.rpe?T.rpe.toFixed(1):"–","<small>/10</small>"],["clock","Average session",T.n?Math.round(T.mins):"–","<small>min</small>"],["food","Protein target hit",h7,"<small>of 7 days</small>"]].map(([i,l,v,x])=>`<div class="wr">${ic(i)}<span>${l}</span><b>${v}</b>${x}</div>`).join("")+(LP.n?`<p class="cap" style="margin:0 0 12px">Changes compare with this point last week.</p>`:"")}
+  $("#wkFigs").innerHTML=[["cal","Workouts",`${T.n}/${P.length}`,dl(T.n,LP.n)],["layers","Working sets",T.sets,dl(T.sets,LP.sets)],["trophy","Personal bests",prw,"<small></small>"],["flame","Average effort",T.rpe?T.rpe.toFixed(1):"<small>Not rated</small>",T.rpe?"<small>/10</small>":""],["clock","Average session",T.n?Math.round(T.mins):"–","<small>min</small>"],["food","Protein target hit",h7,"<small>of 7 days</small>"]].map(([i,l,v,x])=>`<div class="wr">${ic(i)}<span>${l}</span><b>${v}</b>${x}</div>`).join("")+(LP.n?`<p class="cap" style="margin:0 0 12px">Changes compare with this point last week.</p>`:"")}
  const seen=new Map();[...S].reverse().forEach(s=>(s.log||[]).forEach(x=>{if(+x.w>0)seen.set(String(x.ex),String(x.n))}));
  const sel=$("#exSel"),prev=sel.value;
  if(!seen.size){sel.innerHTML="<option>No weighted lifts logged yet</option>";sel.disabled=true;chartFor("")}
@@ -5131,8 +5136,9 @@ const awardObserver=new IntersectionObserver(entries=>{
 },{threshold:.45});
 function progressOverview(T,LP){
  const R=$("#pmRing"),u=$("#wkUp");
- R.innerHTML=ringSVG(110,9,"")+'<div class="ring-c"><b>'+T.n+'/'+P.length+'</b><small>Sessions</small></div>';
- setRing(R,T.n/P.length);countUp($("#pmV"),T.vol,{d:900});
+ // one 20 kg plate on the stack per workout this week, an empty slot for each still to come
+ R.innerHTML='<div aria-hidden="true">'+P.map((_,i)=>'<i'+(P.length-1-i<T.n?' class="on"':'')+'></i>').join("")+'</div><b>'+T.n+'/'+P.length+'</b><small>Workouts</small>';
+ countUp($("#pmV"),T.vol,{d:900});
  const pc=LP.vol?Math.round(100*(T.vol/LP.vol-1)):0;
  u.className=pc>0?"":"neg";
  u.textContent=!T.n?"No workouts yet this week":!T.vol?"Bodyweight sets logged":!LP.vol?"No weight logged by this time last week":(pc>0?"↑ "+pc+"%":pc<0?"↓ "+(-pc)+"%":"Level")+" vs this time last week";
@@ -8618,7 +8624,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=106,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=107,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
