@@ -823,6 +823,13 @@ button.wp:active{transform:scale(.94)}
 .empty h3{font-size:2.25rem}.empty p{max-width:32ch;margin:8px auto 0}
 
 /* ===== Setup, people, plan ===== */
+/* set-up: where you are, boxes you can see, and Next always in reach */
+.sun{margin:0 0 8px;text-align:right;color:#c9d1d9;font:italic 700 .8125rem/1 var(--fh);letter-spacing:.12em;text-transform:uppercase}
+#v-setup.hfirst .sun{display:none}
+#v-setup .inp{background:#171a1d;box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.36)}
+#v-setup .inp:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+#v-setup .sufoot{position:sticky;bottom:0;z-index:3;margin-inline:calc(-1*var(--pad));padding:14px var(--pad) calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(rgba(16,18,20,0),#101214 22px)}
+#v-setup .sufoot .sb{margin-top:10px}#v-setup .sufoot .err2:empty{display:none}
 .subar{height:6px;border-radius:3px;background:var(--s3);margin-bottom:24px;overflow:hidden}.subar i{display:block;height:100%;border-radius:3px;background:var(--acc);box-shadow:0 0 10px var(--glow);width:0;transition:width var(--t-med) var(--ease-out)}
 #v-setup h2{font-size:2.75rem}#v-setup .wrap{padding-bottom:40px}#v-setup h2+p{margin-top:8px}
 .opts{display:grid;gap:8px;margin-top:16px}
@@ -2799,7 +2806,11 @@ html.nlogo #ttl svg{opacity:0}
 /* no WebGL 2: the plain logo, lit */
 #nstart.flat{background:rgba(5,6,6,.74)}
 .ns-flat{position:absolute;left:50%;top:56%;width:min(46vw,210px);transform:translate(-50%,-50%);color:#7eedff;filter:drop-shadow(0 0 18px rgb(var(--ng)));pointer-events:none}
-.ns-skip{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:9;min-height:44px;padding:10px 20px;border-radius:14px;background:var(--acc);color:#0b0d07;font:700 17px/1.2 var(--f);opacity:0;pointer-events:none}
+.ns-skip{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:9;width:min(calc(100% - 40px),354px);white-space:nowrap;opacity:0;pointer-events:none}
+/* someone new with a backup from another phone can go straight to it */
+#nstart:has(.ns-bk) .ns-skip{bottom:calc(env(safe-area-inset-bottom,0px) + 78px)}
+.ns-bk{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:9;min-height:44px;padding:0 16px;color:#dfe3da;font:600 1.02rem var(--f);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:5px;white-space:nowrap}
+.ns-bk:focus-visible{outline:3px solid #fff;border-radius:8px}
 .ns-skip:focus-visible{opacity:1;pointer-events:auto;outline:3px solid #fff}
 #nstart.calm .ns-skip{opacity:1;pointer-events:auto}
 
@@ -3278,10 +3289,10 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
   <p class="cap" style="margin-top:18px">Each person's plan, log, meals and protein are kept separate on this phone.</p>
 </div></section>
 <section id="v-setup" class="view hide"><div class="wrap">
-  <div class="subar"><i id="suBar"></i></div>
+  <p class="sun" id="suN"></p><div class="subar"><i id="suBar"></i></div>
   <div id="suBody"></div>
-  <p class="err2" id="suErr"></p>
-  <div class="sb su"><button id="suBack">Back</button><button id="suNext" class="red">Next</button></div>
+  <div class="sufoot"><p class="err2" id="suErr"></p>
+  <div class="sb su"><button id="suBack">Back</button><button id="suNext" class="red">Next</button></div></div>
 </div></section>
 <section id="v-plan" class="view hide"><div class="wrap" id="planBody"></div></section>
 <section id="v-build" class="view hide" aria-label="Editor"><div class="wrap" id="bdBody"></div></section>
@@ -5510,10 +5521,10 @@ const chip=(k,v,t)=>`<button class="chip${String(A[k])===String(v)?" on":""}" da
 const mchip=(k,v,t)=>`<button class="chip${A[k].includes(v)?" on":""}" data-m="${k}" data-v="${v}">${t}</button>`;
 const fld=(f,l,t,x)=>`<label class="fl"><span>${l}</span><input class="inp" data-f="${f}" id="su-${f}" value="${esc(A[f])}" ${t}${x?" "+x:""}></label>`;
 function renderSetup(){
- $("#suBar").style.width=((stp+1)/STEPS*100)+"%";$("#suErr").textContent="";const nx=$("#suNext"),bk=$("#suBack");
+ $("#suBar").style.width=((stp+1)/STEPS*100)+"%";$("#suN").textContent=`${stp+1} of ${STEPS}`;$("#suErr").textContent="";const nx=$("#suNext"),bk=$("#suBack");
  bk.disabled=stp===0&&!ME()&&!A._redo&&!PROFILES.length;nx.textContent=stp===STEPS-1?"Start training":"Next";
  let h="";
- if(stp===0)h=`<h2>${A._redo?"Update your plan":"Let's build your plan"}</h2><p class="mut">A few quick questions, about two minutes. Your answers stay on this phone.</p>${fld("name","Your name",'autocomplete="given-name" maxlength="20"')}${fld("age","Age",'inputmode="numeric" maxlength="2"')}<p class="mut sm">BothPlates is for people aged ${MIN_AGE} and over.</p>${A._redo?"":fld("pin","PIN, optional (4 digits)",'type="password" inputmode="numeric" maxlength="4" autocomplete="off"')+'<p class="mut sm">Only needed if you share a phone. It stops someone opening your log by accident.</p>'}${A._redo||PROFILES.some(q=>q.plan==="builtin")?"":`<button class="lnk" data-su="builtin" style="margin-top:14px;text-align:left">Skip the questions and use the 5-day muscle program instead</button>`}${A._redo||inClaude?"":`<button class="lnk" data-su="restore" style="display:block;margin-top:14px">I have a backup</button>`}`;
+ if(stp===0)h=`<h2>${A._redo?"Update your plan":"Let’s build your plan"}</h2><p class="mut">A few quick questions, about two minutes. Your answers stay on this phone.</p>${fld("name","Your name",'autocomplete="given-name" maxlength="20"')}${fld("age","Age",'inputmode="numeric" maxlength="2"')}<p class="mut sm">BothPlates is for people aged ${MIN_AGE} and over.</p>${A._redo?"":fld("pin","PIN, optional (4 digits)",'type="password" inputmode="numeric" maxlength="4" autocomplete="off"')+'<p class="mut sm">Only needed if you share a phone. It stops someone opening your log by accident.</p>'}${A._redo||PROFILES.some(q=>q.plan==="builtin")?"":`<button class="lnk" data-su="builtin" style="margin-top:14px;text-align:left">Skip the questions and use the 5-day muscle program instead</button>`}${A._redo||inClaude?"":`<button class="lnk" data-su="restore" style="display:block;margin-top:14px">I have a backup</button>`}`;
  if(stp===1)h=`<h2>About you</h2><p class="mut">Used for your starting weights, and to suggest protein and calorie targets.</p><div class="g2">${A.units==="st"?`${fld("hf","Height, feet",'inputmode="numeric" maxlength="1"')}${fld("hi","and inches",'inputmode="decimal" maxlength="4"')}${fld("ws","Weight, stone",'inputmode="numeric" maxlength="2"')}${fld("wl","and pounds",'inputmode="decimal" maxlength="4"')}`:fld("ht","Height (cm)",'inputmode="numeric" maxlength="3"')+fld("wt","Weight (kg)",'inputmode="decimal" maxlength="5"')}</div><div class="seg" role="group" aria-label="Units" style="margin-top:14px"><button type="button" data-units="kg" aria-pressed="${A.units!=="st"}">kg and cm</button><button type="button" data-units="st" aria-pressed="${A.units==="st"}">st and ft</button></div><p class="lbl" style="margin-top:18px">Sex (optional)</p><div class="chips">${chip("sex","f","Female")}${chip("sex","m","Male")}${chip("sex","x","Prefer not to say")}</div><p class="mut sm" style="margin-top:12px">This also sets your default muscle map. You can change the map style in Progress.</p>`;
  if(stp===2)h=`<h2>Your main goal</h2><div class="opts">${GOALS.map(g=>opt("goal",g[0],g[1],g[2])).join("")}</div>`;
  if(stp===3)h=`<h2>Lifting experience</h2><div class="opts">${EXPS.map((e,i)=>opt("exp",i,e[0],e[1])).join("")}</div>`;
@@ -8633,7 +8644,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=111,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=112,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12788,7 +12799,7 @@ startLaunch=()=>{
  /* Someone new, or nobody signed in, has no gym behind the page yet. They get one for the length of the start. */
  const away=!me||view!=="home",spot=away?"bench":nSpot(P[P[ST.next]?ST.next:0]),hands=(()=>{const d=new Date(),m=d.getMinutes()+d.getSeconds()/60,h=d.getHours()%12+m/60,l=(a,z)=>`M191.85 309.3l${(14.9*Math.sin(a)*z).toFixed(2)} ${(2.7*Math.sin(a)*z-19.1*Math.cos(a)*z).toFixed(2)}`;return `<svg viewBox="0 0 440 956" fill="none" stroke="#0b0c0c" stroke-linecap="round"><path stroke-width="3.2" d="${l(h*Math.PI/6,.5)}"/><path stroke-width="2.3" d="${l(m*Math.PI/30,.74)}"/></svg>`})();
  const logo=`<svg class="ns-flat" viewBox="0 0 491 532" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${document.querySelector("#ttl svg path").getAttribute("d")}"/></svg>`;
- el.innerHTML=(away?`<div class="ns-rm" aria-hidden="true"><img alt="" src="${NI}bench-off.webp"><img alt="" src="${NI}bench.webp">${hands}</div>`:"")+`<img class="ns-wall" alt="" hidden>${flat?logo:""}<div class="ns-sc"><div class="ns-hi" aria-hidden="true">${lead?`<span>${esc(lead)}</span>`:""}<b>${cut(name)}</b><p>${esc(small)}</p></div><div class="ns-word" aria-hidden="true" style="left:0;top:0"><span>${nWordSVG(0,4,0,252)}</span><span>${nWordSVG(4,10,252,346)}</span></div></div><button type="button" class="ns-skip">Open the gym</button>`;
+ el.innerHTML=(away?`<div class="ns-rm" aria-hidden="true"><img alt="" src="${NI}bench-off.webp"><img alt="" src="${NI}bench.webp">${hands}</div>`:"")+`<img class="ns-wall" alt="" hidden>${flat?logo:""}<div class="ns-sc"><div class="ns-hi" aria-hidden="true">${lead?`<span>${esc(lead)}</span>`:""}<b>${cut(name)}</b><p>${esc(small)}</p></div><div class="ns-word" aria-hidden="true" style="left:0;top:0"><span>${nWordSVG(0,4,0,252)}</span><span>${nWordSVG(4,10,252,346)}</span></div></div><button type="button" class="ns-skip go">Open the gym</button>${!me&&!PROFILES.length&&!inClaude?`<button type="button" class="ns-bk">I have a backup</button>`:""}`;
  if(!flat)el.querySelector(".ns-sc").before(cv);document.body.append(el);app.inert=true;html.classList.add("nstarting");if(nHome.lit){nHome.lit.on=false;nRoom.k=0;nRoom.paint(true)}if(nFX.cv)nFX.cv.style.zIndex=90;
  const rm=el.querySelector(".ns-rm"),wall=el.querySelector(".ns-wall"),sc=el.querySelector(".ns-sc"),hi=el.querySelector(".ns-hi"),nb=hi.querySelector("b"),word=el.querySelector(".ns-word"),[w0,w1]=word.children,skb=el.querySelector(".ns-skip"),WH=40,READ=Math.max(3300,900+(big+" "+small).split(/\s+/).length*260);
  let up=0,out=false,gone=0,fx=null,press=0,held=0,missed=0,seen="",count=0,slow=0,sp=[];
@@ -12842,12 +12853,12 @@ startLaunch=()=>{
  /* ---------- your finger ---------- */
  const begin=t=>{if(out||gone||press||!up)return;if(calm){leave();return}press=t;X.press=t;act.press(t)};
  /* Listened for on the window, so nothing on the page can be in the way. Phones only let sound start when a finger lifts, so that is asked for again then. */
- const touch=e=>{if(!el.isConnected||e.button||out||fx?.rel||gone&&!fx)return;if(e.target.closest?.(".ns-skip"))return;if(e.cancelable)e.preventDefault();if(press){if(e.type!=="click")held=1;return}if(gone||!up)return;initAudio();const p=e.touches?.[0]||e,[x,y,w,h]=X.hit,t=performance.now();
+ const touch=e=>{if(!el.isConnected||e.button||out||fx?.rel||gone&&!fx)return;if(e.target.closest?.(".ns-skip,.ns-bk"))return;if(e.cancelable)e.preventDefault();if(press){if(e.type!=="click")held=1;return}if(gone||!up)return;initAudio();const p=e.touches?.[0]||e,[x,y,w,h]=X.hit,t=performance.now();
   /* only the logo starts it. Anywhere else and the crack flares, to show where. */
   if(Math.abs(p.clientX-x)>w||Math.abs(p.clientY-y)>h){if(!calm&&t-missed>450){missed=t;act.nudge()}return}
   if(e.type!=="click")held=1;X.finger=[p.clientX,p.clientY];begin(t)},lift=()=>{held=0;if(el.isConnected)initAudio()};
  const ON=[["pointerdown",touch],["touchstart",touch],["mousedown",touch],["click",touch],["pointerup",lift],["touchend",lift],["pointercancel",lift],["touchcancel",lift],["mouseup",lift]];for(const [n,h] of ON)addEventListener(n,h,{capture:true,passive:false});
- skb.addEventListener("click",()=>begin(performance.now()));el.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key===" "||e.key==="Enter")begin(performance.now())});
+ skb.addEventListener("click",()=>begin(performance.now()));el.addEventListener("keydown",e=>{if(e.target.closest?.(".ns-bk")&&e.key!=="Escape")return;if(e.key==="Escape"||e.key===" "||e.key==="Enter")begin(performance.now())});el.querySelector(".ns-bk")?.addEventListener("click",()=>{if(out)return;leave();setTimeout(()=>restoreSheet(true),300)});
  fit();addEventListener("resize",fit);skb.focus({preventScroll:true});skb.blur();
  const show=()=>{if(up||!el.isConnected)return;fit();up=performance.now()||1;X.up=up;el.classList.add("up");if(calm)act.still()};
  Promise.race([Promise.all([document.fonts.load('italic 800 44px "Barlow Condensed"'),document.fonts.load("600 19px Barlow")]),new Promise(r=>setTimeout(r,700))]).then(show,show);
