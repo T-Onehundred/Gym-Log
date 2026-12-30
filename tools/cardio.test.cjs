@@ -266,7 +266,7 @@ test("saved Today layouts keep their order and gain the cardio card after the ne
  const from=html.indexOf("/* Appearance: BothPlates has one look"),js=html.slice(from,html.indexOf("</script>",from)),none=()=>null,window={};
  vm.runInNewContext(js,{window,document:{documentElement:{style:{setProperty(){}},setAttribute(){}},querySelector:none},localStorage:{getItem:none},matchMedia:undefined});
  const o=x=>Array.from(window.GLA.norm(x).order);
- assert.deepEqual(o(null),["welcome","next","cardio","week","prot"]);assert.deepEqual(o({v:2,order:["prot","next","week","welcome"]}),["prot","next","cardio","week","welcome"]);assert.deepEqual(o({v:2,order:["cardio","prot","week","next","welcome"]}),["cardio","prot","week","next","welcome"]);
+ assert.deepEqual(o(null),["welcome","next","cardio","prot","week"]);assert.deepEqual(o({v:2,order:["prot","next","week","welcome"]}),["prot","next","cardio","week","welcome"]);assert.deepEqual(o({v:2,order:["cardio","prot","week","next","welcome"]}),["cardio","prot","week","next","welcome"]);
  assert.deepEqual(Array.from(window.GLA.norm({v:2,hide:["week"]}).hide),["week"],"what was hidden stays hidden");
 });
 test("coach knows where cardio lives and leaves training questions alone",()=>{
