@@ -8592,7 +8592,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=100,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=101,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12151,7 +12151,7 @@ const nHidden={"tower": [[0.281, 0.306], [0.371, 0.459]]};
 const nLampX=y=>(149.0948*y-49.2146)/(.15354*y+1),nLampY=x=>.261263*x+198.2284;
 
 /* ---------- Today ---------- */
-const nHour=()=>new Date().getHours(),nClock=d=>d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false});
+const nHour=()=>new Date().getHours(),nClock=d=>d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 let nTrim=0;
 const nMins=(d,k)=>{const n=d.b.flat().length,L=dayMins(d);return k>=n?L:Math.max(5,Math.round(L*k/n/5)*5)};
 const nSetsOf=e=>nSets(e,ST.week),nDaySets=(d,k)=>d.b.flat().slice(0,k).reduce((a,x)=>a+nSetsOf(getE(eid(x[0]),d)),0);
@@ -12163,7 +12163,7 @@ function nHome(){
   h.querySelector(".nhi").append(document.getElementById("streak"));
   const lit={on:true,t0:performance.now()-5000};nHome.lit=lit;
   h.querySelector("#nSign").addEventListener("click",e=>{e.stopPropagation();lit.on=!lit.on;nBuzz(lit.on?[10,40,14]:12);nS.clip();if(lit.on){lit.t0=performance.now();nS.buzz(.6);toast("Lights on")}else toast("Lights off. Tap the sign again");nHomeLoop()});
-  h.querySelector("#nClk").addEventListener("click",e=>{e.stopPropagation();toast(`It’s ${nClock(new Date())}. Start now, done by ${nBy()}`)});
+  h.querySelector("#nClk").addEventListener("click",e=>{e.stopPropagation();toast(`It’s ${nClock(new Date())}. Start now, finish around ${nBy()}`)});
   h.querySelector("#nStart").addEventListener("click",e=>{e.stopPropagation();const n=P[ST.next]?ST.next:0;if(D){nGoIn(()=>openWork());return}startDay(n)});
   h.querySelector("#nShort").addEventListener("click",e=>{e.stopPropagation();nCutSheet()});
   h.querySelector("#nResB").addEventListener("click",e=>{if(e.target.closest("button")){e.stopPropagation();document.getElementById("resX").click()}});
@@ -12174,7 +12174,7 @@ function nHome(){
  const n=d.b.flat().length,k=nTrim&&!D?Math.min(nTrim,n):n,ew=D?P[dayIdx(D.day)]:d;
  h.querySelector(".nhi h2").innerHTML=document.getElementById("hHi").innerHTML.replace(/^Evening/,nHour()>=22||nHour()<4?"Late one":"Evening");
  const name=h.querySelector("#nDayN");name.textContent=ew.n;name.style.setProperty("--dayfs",Math.min(124,Math.floor(258/(.468*Math.max(3,ew.n.length))))*nK+"px");
- h.querySelector("#nFacts").textContent=D?`${doneCount(D)} set${doneCount(D)===1?"":"s"} logged`:`${nDaySets(d,k)} sets, ${nMins(d,k)} min`;h.querySelector("#nBy").textContent=D?`Started ${Math.max(0,Math.round((Date.now()-D.start)/6e4))} min ago`:"Done by "+nBy();
+ h.querySelector("#nFacts").textContent=D?`${doneCount(D)} set${doneCount(D)===1?"":"s"} logged`:`${nDaySets(d,k)} sets, ${nMins(d,k)} min`;h.querySelector("#nBy").textContent=D?`Started ${Math.max(0,Math.round((Date.now()-D.start)/6e4))} min ago`:"Finish around "+nBy();
  h.querySelector("#nLane").innerHTML=ew.b.flat().slice(0,D?99:k).map(x=>{const e=getE(eid(x[0]));return `<button type="button" class="nlift nglass" data-nlift="${esc(eid(x[0]))}">${nFigHTML(e.n)}<span>${esc(e.n)} <span class="nn">${nSetsOf(e)} × ${e.lo}–${e.hi}</span></span></button>`}).join("");
  h.querySelector("#nStart").textContent=(D?"Resume ":"Start ")+ew.n;h.querySelector("#nShort").hidden=!!D||n<3;h.querySelector(".ngo").style.gridTemplateColumns=D||n<3?"minmax(0,1fr)":"";
  const rb=h.querySelector("#nResB");rb.hidden=!D;rb.innerHTML=D?`<span>Your sets are safe on this phone</span><button type="button">Discard it</button>`:"";
@@ -12200,7 +12200,7 @@ function nHomeLoop(){
   const hand=(a,r)=>{const [cx,cy]=R.at(191.85,309.3,.051);return `M${cx.toFixed(2)} ${cy.toFixed(2)}l${(14.9*Math.sin(a)*r).toFixed(2)} ${(2.7*Math.sin(a)*r-19.1*Math.cos(a)*r).toFixed(2)}`};const j=s-1+Math.min(1,f*9)+(f<.16?Math.sin(f*40)*.12:0);
   const G=document.getElementById("nlG");if(!G)return;document.getElementById("nhh").setAttribute("d",hand(h*Math.PI/6,.5));document.getElementById("nmh").setAttribute("d",hand(m*Math.PI/30,.74));document.getElementById("nsh").setAttribute("d",nCalm()?hand(s*Math.PI/30,.8):hand((j+0)*Math.PI/30,.8));
   G.innerHTML=nHome.L.filter(q=>q.on).map(q=>{const o=(q.on===2&&!nCalm()?.62+.38*Math.sin(t/420):1)*nClamp(R.k,0,1),p=q.cuts.map(([a,b])=>{const A=R.at(nLampX(a),nLampY(nLampX(a)),.067),B=R.at(nLampX(b),nLampY(nLampX(b)),.067);return `M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}`}).join("");return `<path d="${p}" stroke-width="13" stroke="rgb(${nB.glow})" opacity="${(o*.85).toFixed(2)}" filter="url(#nblur)"/><path d="${p}" stroke-width="4.4" opacity="${o.toFixed(2)}"/><path d="${p}" stroke-width="1.9" stroke="rgb(${nPale(.8)})" opacity="${o.toFixed(2)}"/>`}).join("");
-  if(s!==lastS){lastS=s;if(!D){const b=document.getElementById("nBy"),v="Done by "+nBy();if(b&&b.textContent!==v)b.textContent=v}}
+  if(s!==lastS){lastS=s;if(!D){const b=document.getElementById("nBy"),v="Finish around "+nBy();if(b&&b.textContent!==v)b.textContent=v}}
  })}
 /* Walk up to the machine, then the lifting screen opens. */
 function nGoIn(then){
