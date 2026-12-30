@@ -76,7 +76,7 @@ window.nErr=[];
 (function(){
 /* the app's colour, and its neutrals: bg, s1, s2, s3, ink, mute */
 var A="#2E9BFF",N=["#101214","#16191C","#1E2125","#292D32","#F3F4F0","#9AA0A8"];
-var ORD=["welcome","next","cardio","week","prot"],V={density:["comfortable","compact"],card:["elevated","outlined","flat"],corners:["soft","sharp"],text:["standard","large"]};
+var ORD=["welcome","next","cardio","prot","week"],V={density:["comfortable","compact"],card:["elevated","outlined","flat"],corners:["soft","sharp"],text:["standard","large"]};
 var D={density:"comfortable",card:"elevated",corners:"soft",text:"standard",order:ORD,hide:[]};
 function rgb(h){var n=parseInt(String(h).slice(1),16);return [n>>16&255,n>>8&255,n&255]}
 function hex(c){return "#"+c.map(function(x){return ("0"+Math.round(Math.max(0,Math.min(255,x))).toString(16)).slice(-2)}).join("")}
@@ -2253,7 +2253,7 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 /* ---------- Today ---------- */
 #v-home .wrap{padding-top:0}
 #v-home .hello,#v-home .next,#v-home #resume{display:none!important}
-.nhero{position:relative;height:var(--heroH,760px);margin:0 calc(-1*var(--pad)) 18px;touch-action:pan-y}
+.nhero{position:relative;height:var(--heroH,760px);margin:0 calc(-1*var(--pad)) calc(6px - var(--dock-space,83px));touch-action:pan-y}
 .nhero .nover,.nover{position:absolute;left:0;width:440px;height:956px;transform-origin:0 0;pointer-events:none}
 .nover>*{pointer-events:auto}
 .nhi{position:absolute;left:20px;right:20px;top:6px;display:flex;align-items:center;gap:12px;color:#fff;pointer-events:none}
@@ -8591,7 +8591,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=98,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=99,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12136,6 +12136,10 @@ ICP.drop='<path d="M12 3s6.5 6.7 6.5 11.3A6.5 6.5 0 0 1 12 21a6.5 6.5 0 0 1-6.5-
 const nFig=n=>{const g=gx(n);return g&&g[1]>=0&&GA[g[1]]?GA[g[1]].f.map(f=>nB.fig+f):null};
 const nFigHTML=n=>{const f=nFig(n);return f?`<span class="nfig" aria-hidden="true"><img src="${f[0]}" alt="" loading="lazy" decoding="async"><img src="${f[1]||f[0]}" alt="" loading="lazy" decoding="async"></span>`:'<span class="nfig" aria-hidden="true"></span>'};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nfig]");if(!b)return;const f=b.querySelector(".nfig");if(!f||nCalm())return;clearInterval(f._t);let n=0;f._t=setInterval(()=>{f.classList.toggle("go2");if(++n>=6){clearInterval(f._t);f.classList.remove("go2")}},480)});
+/* a lift on Today opens how to do it, with the illustration when there is one */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nlift]");if(!b)return;const x=getE(b.dataset.nlift);if(!x)return;const g=gx(x.n),has=!!(g&&g[1]>=0&&GA[g[1]]);
+ sheet(`<h3>${esc(x.n)}</h3><p class="mut">${nSetsOf(x)} sets of ${x.lo}–${x.hi} reps</p>${g?`<div class="gd"><p class="gd-d"><span>How to</span>${esc(g[0])}</p></div>`:""}${has?'<div class="gd-p" id="nLiftP"></div>':""}`);
+ if(has){const p=$("#nLiftP");gdFill(p,g[1]);p.querySelector(".gd-en")?.remove()}});
 /* one corner of the gym for each kind of day */
 const nSpots={hack2:"Quads Hamstrings Glutes Calves",bench:"Chest",tower:"Back",incline:"Shoulders",curl:"Biceps Triceps Forearms Core"};
 function nSpot(d){
@@ -12170,7 +12174,7 @@ function nHome(){
  h.querySelector(".nhi h2").innerHTML=document.getElementById("hHi").innerHTML.replace(/^Evening/,nHour()>=22||nHour()<4?"Late one":"Evening");
  const name=h.querySelector("#nDayN");name.textContent=ew.n;name.style.setProperty("--dayfs",Math.min(124,Math.floor(258/(.468*Math.max(3,ew.n.length))))*nK+"px");
  h.querySelector("#nFacts").textContent=D?`${doneCount(D)} set${doneCount(D)===1?"":"s"} logged`:`${nDaySets(d,k)} sets, ${nMins(d,k)} min`;h.querySelector("#nBy").textContent=D?`Started ${Math.max(0,Math.round((Date.now()-D.start)/6e4))} min ago`:"Done by "+nBy();
- h.querySelector("#nLane").innerHTML=ew.b.flat().slice(0,D?99:k).map(x=>{const e=getE(eid(x[0]));return `<button type="button" class="nlift nglass" data-nfig>${nFigHTML(e.n)}<span>${esc(e.n)}<span class="nn">${nSetsOf(e)} × ${e.lo}–${e.hi}</span></span></button>`}).join("");
+ h.querySelector("#nLane").innerHTML=ew.b.flat().slice(0,D?99:k).map(x=>{const e=getE(eid(x[0]));return `<button type="button" class="nlift nglass" data-nlift="${esc(eid(x[0]))}">${nFigHTML(e.n)}<span>${esc(e.n)} <span class="nn">${nSetsOf(e)} × ${e.lo}–${e.hi}</span></span></button>`}).join("");
  h.querySelector("#nStart").textContent=(D?"Resume ":"Start ")+ew.n;h.querySelector("#nShort").hidden=!!D||n<3;h.querySelector(".ngo").style.gridTemplateColumns=D||n<3?"minmax(0,1fr)":"";
  const rb=h.querySelector("#nResB");rb.hidden=!D;rb.innerHTML=D?`<span>Your sets are safe on this phone</span><button type="button">Discard it</button>`:"";
  const st=document.getElementById("streak");st.hidden=st.hidden||false;
