@@ -2208,6 +2208,7 @@ body::before{display:none}
 .bar h1.sm{letter-spacing:.02em;font-size:1.5rem}
 .hb,.back{background:rgba(18,20,20,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;transition:transform 220ms cubic-bezier(.2,1.6,.4,1)}
 .hb:active:not(:disabled),.back:active:not(:disabled),.me:active:not(:disabled){transform:scale(.88)}
+#coachBtn{width:auto;height:44px;min-height:44px;padding:0 14px 0 11px;border-radius:22px;grid-auto-flow:column;gap:6px;font:600 15px/1 var(--f)}
 .clock{font:700 1.3rem/1 var(--fh);color:#fff}
 .dots i{height:5px;border-radius:2px;background:rgba(255,255,255,.16)}.dots i.on{background:color-mix(in srgb,var(--acc) 55%,#222)}
 .view{scrollbar-width:none}.view::-webkit-scrollbar{display:none}
@@ -3127,7 +3128,7 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
     <button id="back" class="back hide" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
     <h1 id="ttl" class="logo"><svg role="img" aria-label="BothPlates" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 180" width="840" height="180" fill-rule="evenodd"><g transform="scale(.338)"><path fill="var(--mark,var(--acc))" stroke="var(--rim,none)" stroke-width="15" stroke-linejoin="round" paint-order="stroke" d="M69 0H330L365 40 335 103 303 123 328 150 98 312 130 257H0L98 41Z M176 58L161 93H246L261 58Z M139 149L122 189H205L222 149Z M130 312L352 160H455L491 202 446 308 390 349H262L106 532 180 312Z M307 229L286 279H371L392 229Z"/></g><g transform="translate(205 54)"><g fill="var(--ink)" transform="translate(27 2) skewX(-21)"><path transform="translate(0)" d="M0 0H44Q66 0 66 17Q66 29 54 33Q69 36 69 49Q69 68 46 68H0ZM22 15V26H39Q45 26 45 20Q45 15 39 15ZM22 41V53H41Q48 53 48 47Q48 41 41 41Z"/><path transform="translate(73)" d="M32 13C53 13 64 22 64 41S53 69 32 69 0 60 0 41 11 13 32 13ZM32 29C24 29 21 33 21 41S24 53 32 53 43 49 43 41 40 29 32 29Z"/><path transform="translate(139)" d="M8 3H29V14H46V30H29V47Q29 53 36 53L46 52V67Q38 69 29 69Q8 69 8 50V30H0V14H8Z"/><path transform="translate(190)" d="M0 -2H21V20Q28 13 41 13Q61 13 61 34V68H40V39Q40 30 32 30Q21 30 21 42V68H0Z"/><path transform="translate(258)" d="M0 0H42Q69 0 69 24Q69 50 41 50H22V68H0ZM22 17V33H37Q47 33 47 25Q47 17 37 17Z"/><path transform="translate(332)" d="M0 -2H21V68H0Z"/><path transform="translate(358)" d="M5 16Q17 13 33 13Q59 13 59 35V68H39V63Q32 69 19 69Q0 69 0 52Q0 34 24 34H38Q38 26 25 27L5 29ZM38 45H28Q20 45 20 50Q20 55 27 55Q38 55 38 45Z"/><path transform="translate(420)" d="M8 3H29V14H46V30H29V47Q29 53 36 53L46 52V67Q38 69 29 69Q8 69 8 50V30H0V14H8Z"/><path transform="translate(469)" d="M21 46Q22 55 37 55Q48 55 58 52V66Q48 69 33 69Q0 69 0 41Q0 13 32 13Q64 13 61 46ZM21 35H41Q41 26 31 26Q22 26 21 35Z"/><path transform="translate(534)" d="M51 16V30Q42 27 30 27Q22 27 22 30Q22 33 35 34Q55 36 55 51Q55 69 26 69Q10 69 1 66V51Q12 55 25 55Q34 55 34 52Q34 49 21 48Q1 46 1 31Q1 13 29 13Q43 13 51 16Z"/></g></g></svg></h1>
     <span id="clock" class="clock hide">0:00</span>
-    <button id="coachBtn" class="hb hide" aria-label="Ask coach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
+    <button id="coachBtn" class="hb hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Coach</span></button>
     <button id="meBtn" class="me hide" aria-label="Profile and switch person">?</button>
   </div>
   <div id="dots" class="dots hide"></div>
@@ -3296,10 +3297,10 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
   <div id="hubLayer" class="hub-layer" hidden>
     <div class="hub-panel" id="hubPanel">
       <div class="hub-top">
-        <h2 id="hubTitle">Hub</h2>
+        <h2 id="hubTitle">More</h2>
         <button type="button" data-act="reset" hidden>Reset</button>
         <button type="button" data-act="edit">Edit</button>
-        <button type="button" data-act="close" aria-label="Close Hub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <button type="button" data-act="close" aria-label="Close More"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
       <p class="hub-error" role="alert" hidden></p>
       <div class="hub-scroll">
@@ -5774,12 +5775,12 @@ const hub=(()=>{
   const timer=bar.querySelector('[data-tab="timer"]')||launcher();
   if(!timer)return;
   const label=timer.querySelector("span");
-  const name=timer.dataset.tab==="timer"?"Timer":"Hub";
+  const name=timer.dataset.tab==="timer"?"Timer":"More";
   const value=left>0&&!draft?mmss(left):name;
   if(label.textContent===value)return;
   label.textContent=value;
   label.classList.toggle("counting",!!left&&!draft);
-  timer.setAttribute("aria-label",(name==="Hub"?name:"Rest timer")+(left&&!draft?", rest remaining "+mmss(left):""));
+  timer.setAttribute("aria-label",(name==="More"?name:"Rest timer")+(left&&!draft?", rest remaining "+mmss(left):""));
  }
  function renderBar(){
   const pins=visible(draft||prefs.navigation).slice(0,4);
@@ -5789,7 +5790,7 @@ const hub=(()=>{
    lastPins=key;
    bar.querySelectorAll("button").forEach(b=>b.remove());
    bar.insertAdjacentHTML("beforeend",ids.map((id,i)=>id==="hub"?
-    '<button type="button" data-tab="hub" aria-haspopup="dialog" aria-controls="hubLayer">'+ic("hubGrid")+'<span>Hub</span></button>':button(id,true,i)).join(""));
+    '<button type="button" data-tab="hub" aria-haspopup="dialog" aria-controls="hubLayer">'+ic("hubGrid")+'<span>More</span></button>':button(id,true,i)).join(""));
   }
   const tab=layer.hidden&&pins.includes(current())?current():"hub";
   bar.style.setProperty("--ti",ids.indexOf(tab));
@@ -5811,9 +5812,9 @@ const hub=(()=>{
   const list=visible(draft||prefs.navigation).slice(4);
   grid.innerHTML=list.map((id,i)=>button(id,false,i)).join("")||'<p class="hub-empty" style="grid-column:1/-1">Tap Edit to bring back hidden shortcuts.</p>';
   dock.classList.toggle("editing",!!draft);
-  $("#hubTitle").textContent=draft?"Edit Hub":"Hub";
+  $("#hubTitle").textContent=draft?"Edit More":"More";
   edit.textContent=draft?"Done":"Edit";
-  close.setAttribute("aria-label",draft?"Cancel changes":"Close Hub");
+  close.setAttribute("aria-label",draft?"Cancel changes":"Close More");
   $('#dock [data-act="reset"]').hidden=!draft;
   $(".hub-tools").hidden=!draft;
   $(".hub-hidden").hidden=!draft?.hidden.length;
@@ -5943,7 +5944,7 @@ function renderSettings(){
   <div class="pref-group card">
    ${me?row("profile","user","Manage profiles",me.name+" · "+planLine(me)):""}
    ${row("appearance","layers","Display",(AP.text==="large"?"Large":"Standard")+" text · Today layout")}
-   ${row("navigation","hubGrid","Customise navigation","Edit shortcuts and Hub")}
+   ${row("navigation","hubGrid","Customise navigation","Edit shortcuts and More")}
    ${choose("start","home","Opening screen",startOptions)}
    ${choose("intensity","grow","Animation intensity",motionOptions)}
    ${toggle("lessMotion","grow","Reduce motion","Limit animations and transitions.")}
@@ -8591,7 +8592,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=99,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=100,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9912,11 +9913,11 @@ const APPQ=[
  ["How do I add an exercise?",/\b(add|make|create)\b.*\b(own|new|another|extra|different|custom|an) (exercise|lift)s?\b/,"During a workout, tap Add an exercise here under the lift on screen. To add one for good, open Plan and tap Edit this plan. If it isn’t in the list, tap Make your own exercise."],
  ["How do I delete a workout?",/\b(delete|remove) (an? |my |the )?(last |old )?(workout|session)s?\b/,"Open History, tap the workout, then tap Delete workout twice."],
  ["How do I delete my profile?",/\b(delete|remove) (an? |my |the |this )?(profile|account|person)\b/,"Tap your profile button at the top right, then Delete this profile. That removes the workouts, meals and photos on this device for good, so back up first."],
- ["How do I log cardio?",/\b(how|where)\b.*\b(log|add|track|record|start|time)\b.*\bcardio\b|^(log|track|record|start) (some |my )?cardio\b|\b(log|track|record|time) (an? |my |the )?(run|ride|bike ride|swim|walk|hike)\b/,"Open Cardio from the Hub or the card on Today. Tap Start cardio to time a session, or Log one you’ve already done to type it in. Each lifting day can have its own cardio too: open Plan, pull the day down and tap Add cardio."],
+ ["How do I log cardio?",/\b(how|where)\b.*\b(log|add|track|record|start|time)\b.*\bcardio\b|^(log|track|record|start) (some |my )?cardio\b|\b(log|track|record|time) (an? |my |the )?(run|ride|bike ride|swim|walk|hike)\b/,"Open Cardio from More or the card on Today. Tap Start cardio to time a session, or Log one you’ve already done to type it in. Each lifting day can have its own cardio too: open Plan, pull the day down and tap Add cardio."],
  ["How do I connect an Apple Watch?",/\bapple ?watch\b|\bapple health\b/,"This web version can’t read Apple Health. The BothPlates iPhone app will be able to, and it isn’t in the App Store yet. Until then, type the session into Cardio with Log one you’ve already done."],
  ["Does this work with Strava?",/\bstrava\b/,"Not directly. You can bring a Strava activity in as a file: on strava.com, open one of your own activities, tap the three dots and choose Export GPX. Then in BothPlates open Cardio, tap Log one you’ve already done, then Import from a watch."],
  ["How do I change my plan?",/\b(change|edit|rebuild|redo|switch) (my |the )?(training |workout |gym )?(plan|programme|program|routine)\b(?!.*(meal|food|calor|kcal))/,"Open Plan and tap Edit this plan. You can change the days, exercises, order, sets, reps and rest, or tap Build a new one to start from blank. To answer the questions again instead, tap your profile button at the top right, then Redo my questions and rebuild my plan. Your past workouts stay in History. For one week only, tell me the days, such as “I can train Mon, Wed and Fri this week”. For one exercise, tap Swap on it during a workout."],
- ["How do I use the plate calculator?",/\bplate calculator\b|\b(which|what) plates\b/,"Open Plates from the Hub, or tap the plates button on a lift during a workout. Type the total weight and pick your bar, and it shows what goes on each side."],
+ ["How do I use the plate calculator?",/\bplate calculator\b|\b(which|what) plates\b/,"Open Plates from More, or tap the plates button on a lift during a workout. Type the total weight and pick your bar, and it shows what goes on each side."],
  ["How do I connect my Garmin?",/\b(garmin|polar|suunto|coros|wahoo|fitbit)\b|\b(import|sync|connect|link)\b.*\bwatch\b/,"Open Settings, then Connect your Garmin under Cardio. There are three ways. Live heart rate comes over Bluetooth while you lift or do cardio, in Chrome on Android or a computer. Cardio arrives by itself through Apple Health, in the BothPlates iPhone app only. And a file from connect.garmin.com brings in any workout, with sets, reps and weights for strength. BothPlates can’t read saved workouts straight off the watch. Files from most other watch apps work too."],
  ["How do I see my live heart rate?",/\b(live|connect|show|see|track|monitor|record|pair)\b.*\b(heart ?rate|hr|pulse|bpm)\b(?! zones?)|\b(heart ?rate|hr) (monitor|strap|sensor|broadcast)|\bchest strap\b/,"During a workout, tap the heart at the top left of a lift. In a cardio session, tap Connect heart rate. It works with a Bluetooth chest strap, or a Garmin set to Broadcast Heart Rate. You need Chrome on Android or a computer: no browser on an iPhone can use Bluetooth. Your average, highest and zones are saved with the session."],
  ["How do I set my heart rate zones?",/\b(heart ?rate|hr) zones?\b|\bmax(imum)? heart ?rate\b/,"Open Cardio, then Heart rate zones. Enter your maximum if you know it. Otherwise the app estimates it from your age, and says so."],
@@ -9924,7 +9925,7 @@ const APPQ=[
  ["How do I set my daily goals?",/\b(how|where)\b.*\b(set|change|edit|update)\b.*\b(target|goal)s?\b/,"In Meals, tap Edit goals to set water, calories, protein, carbs and fat."],
  ["How do I add my own food?",/\b(how|where)\b.*\b(add|log|enter|track) (an? |my |some )?(own |custom |new )?(food|meal)s?\b/,"In Meals, tap Add food, then Enter food manually to use your own numbers."],
  ["How do I lock my photos?",/\b(photo|picture)s?\b.*\b(pin|lock|hide|private|password)|\b(pin|lock|hide)\b.*\b(photo|picture)s?\b/,"Open Photos and tap Set photo PIN. There's no way to recover a forgotten photo PIN, so keep your original photos."],
- ["How do I make a 360 scan?",/\b360\b|\bbody scan(ner)?\b|\bspin(ning)?\b.*\b(photo|picture|scan)s?\b/,"Open 360 scans from the Hub and tap Film a turn. Prop your phone up, step back, and turn slowly to your right when it beeps. You can also choose a video you already have. With two scans saved, tap Compare to spin them side by side."],
+ ["How do I make a 360 scan?",/\b360\b|\bbody scan(ner)?\b|\bspin(ning)?\b.*\b(photo|picture|scan)s?\b/,"Open 360 scans from More and tap Film a turn. Prop your phone up, step back, and turn slowly to your right when it beeps. You can also choose a video you already have. With two scans saved, tap Compare to spin them side by side."],
  ["How do I keep the screen on?",/\bscreen\b.*\b(on|awake|off)\b/,"In Settings, under Workouts, turn on Keep screen on. It works while a workout or cardio session is open, on phones that support it."],
  ["Where are my personal bests?",/\b(see|find|view|where|show)\b.*\b(personal bests?|pbs?|prs?)\b/,"Open Progress and look for Personal bests."]];
 const STARTER=["What should I do today?","How did my last workout go?","Am I getting stronger?","How many calories should I eat?","Am I eating enough protein this week?","Is my calorie target right?","I only have 20 minutes today","2,000 calories, two meals and a snack","Make me a vegan week","Give me 3 meals and 2 snacks","How much protein is in 150 g chicken?","Show today’s macros","What can I swap for chicken?","What’s for dinner?","Build my shopping list","I can train three days this week","How do I do a front squat?","What can I eat before training?","How long should I rest between sets?"];
