@@ -2254,14 +2254,21 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 /* ---------- Today ---------- */
 #v-home .wrap{padding-top:0}
 #v-home .hello,#v-home .next,#v-home #resume{display:none!important}
-.nhero{position:relative;height:var(--heroH,760px);margin:0 calc(-1*var(--pad)) calc(6px - var(--dock-space,83px));touch-action:pan-y}
+.nhero{position:relative;height:var(--heroH,760px);margin:0 calc(-1*var(--pad)) calc(22px - var(--dock-space,83px));touch-action:pan-y}
 .nhero .nover,.nover{position:absolute;left:0;width:440px;height:956px;transform-origin:0 0;pointer-events:none}
 .nover>*{pointer-events:auto}
 .nhi{position:absolute;left:20px;right:20px;top:6px;display:flex;align-items:center;gap:12px;color:#fff;pointer-events:none}
 .nhi h2{font-size:2.5rem;color:#fff}
 .nhi h2 span{color:#fff;-webkit-text-stroke:0;text-shadow:none}
 #streak{pointer-events:auto;margin-left:auto}
-.nhb{position:absolute;left:0;right:0;bottom:calc(var(--dock-space) + 14px)}
+.nhb{position:absolute;left:0;right:0;bottom:calc(var(--dock-space) + 62px)}
+/* protein without scrolling: a slim bar above the dock while the protein card's buttons are out of view */
+.pdock{position:fixed;left:16px;right:16px;bottom:calc(var(--dock-h) + 8px);z-index:20;display:flex;gap:8px;align-items:center;padding:4px;border-radius:16px;background:rgba(14,16,18,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 10px 24px -10px #000}
+.pdock[hidden]{display:none}
+.pdock button{min-height:44px;border-radius:12px;font:600 15px/1 var(--f);color:#fff}
+.pdock [data-pq]{flex:1;display:flex;align-items:center;gap:2px;padding:0 12px;text-align:left;background:none}
+.pdock [data-pq] b{font:700 20px/1 var(--fh)}.pdock [data-pq]>span{color:#c9d4de}
+.pdock [data-p]{padding:0 16px;background:linear-gradient(180deg,var(--s3),var(--s2))}
 .nhrow{display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 14px 16px;gap:10px;pointer-events:none}
 .nhrow .ext{font-size:var(--dayfs,124px);letter-spacing:-.01em;white-space:nowrap}
 .nfact{text-align:right;color:#fff;font-weight:600;font-size:1.0625rem;line-height:1.3;text-shadow:0 1px 3px #000,0 2px 14px #000;padding-bottom:6px;flex:none}
@@ -3176,7 +3183,7 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
   <p class="lbl">Pick any day</p>
   <div id="days" class="days"></div>
   <p id="status" class="mut sm"></p>
-</div></section>
+</div><div id="pDock" class="pdock" role="group" aria-label="Protein" hidden><button type="button" data-pq><b id="pqG">0</b><span> / <span id="pqT">155</span> g protein</span></button><button type="button" data-p="25">+25 g</button></div></section>
 
 <section id="v-work" class="view hide"><div class="track" id="track"></div></section>
 
@@ -4501,7 +4508,7 @@ function renderHome(){
  $("#nMeta").innerHTML=`<span>${daySets(d,ST.week)} sets</span><span>${dayMins(d)} min</span><span>${ld?"Last "+esc(nd(ld)):"First time"}</span>`;
  {const L=exl(d);$("#nPrev").innerHTML=L.slice(0,3).join("")+(L.length>3?`<li class="more"><span>+ ${L.length-3} more exercise${L.length-3>1?"s":""}</span><b></b></li>`:"")}
  plateStrip($("#wPlates"),dn,nx,true);
- $("#wNote").innerHTML=`<b>${esc(wk.r)}.</b> ${dn.size} of ${P.length} done · ${esc(wk.s)}.`;
+ $("#wNote").innerHTML=`<b>${esc(wk.r)}.</b> ${esc(wk.s)}.`;
  $("#days").innerHTML=P.map((p,i)=>{
   const l=lastDone(p);
   return dayCard("today",i,p.n,`<small>${esc(p.f)}</small><small class="ld">${l?"Last "+esc(nd(l)):"New"}</small>`,dn.has(p.id)?"ok":i===nx?"nx":"",
@@ -4959,7 +4966,7 @@ function renderProt(){const p=protDay(),t=ST.pt||155,left=t-p.g,pc=Math.min(100,
  {const g=$("#pG"),old=g.dataset.v===undefined?0:+g.dataset.v;g.dataset.v=p.g;countUp(g,p.g,{from:old,d:old?450:800})}
  $("#pLeft").textContent=left>0?`${left} g to go`:"Target hit";
  const R=$("#pRing");if(!R.firstChild)R.innerHTML=ringSVG(96,10,"")+`<div class="ring-c"><b></b><small>of target</small></div>`;R.querySelector(".ring-c b").textContent=pc+"%";setRing(R,p.g/t);
- $("#pBar").style.width=pc+"%";
+ $("#pBar").style.width=pc+"%";$("#pqG").textContent=p.g;$("#pqT").textContent=t;$('#pDock [data-pq]').setAttribute("aria-label",`Protein today: ${p.g} of ${t} g. Show the protein card`);
  {const u=$('.padd [data-p="undo"]'),n=p.adds.at(-1);u.disabled=!n;u.setAttribute("aria-label",n?`Undo +${n} g`:"Nothing to undo")}}
 function protSave(p){p.g=Math.max(0,p.g);ls.set(pk("gl-prot"),p);PH=[{date:p.date,g:p.g,t:ST.pt||155},...PH.filter(x=>x.date!==p.date)].sort((a,b)=>a.date<b.date?1:-1).slice(0,30);ls.set(pk("gl-prot-hist"),PH);renderProt();if(db&&dbOK){const v={date:p.date,g:p.g,adds:p.adds.slice(-60),t:ST.pt||155,ts:Date.now()};pq=pq.then(()=>db.doc("protein/"+p.date).set(v)).catch(()=>{})}}
 function addProt(n){const p=protDay();if(n==="undo"){if(!p.adds.length)return;p.g-=p.adds.pop()}else{n=Math.round(+n);if(!(n>0&&n<=300))return;p.adds.push(n);p.g+=n}protSave(p)}
@@ -7660,11 +7667,14 @@ $("#prList").addEventListener("click",e=>{
  if(btn)showRecord(recordRuns(S).get(btn.dataset.record));
 });
 $("#exSel").addEventListener("change",ev=>chartFor(ev.target.value));
+/* the bar shows only while the card's own buttons are hidden, and not if protein is switched off on Today */
+{const v=$("#v-home"),bar=$("#pDock"),fit=()=>{const a=$(".prot .padd"),d=$("#dock");if(!a||!a.offsetParent){bar.hidden=true;return}const r=a.getBoundingClientRect(),top=d&&d.offsetParent?d.getBoundingClientRect().top:innerHeight;bar.hidden=r.top>=70&&r.bottom<=top-60};v.addEventListener("scroll",fit,{passive:true});addEventListener("resize",fit);new MutationObserver(fit).observe($("#hcards"),{attributes:true,subtree:true,attributeFilter:["class","hidden","style"]});requestAnimationFrame(fit);setTimeout(fit,800)}
 let chartWidth=0;const chRO=new ResizeObserver(()=>{const w=$("#chart").clientWidth;if(view==="prog"&&w&&w!==chartWidth)drawChart(true);chartWidth=w});chRO.observe($("#chart"));
 $("#revCard").addEventListener("click",()=>show("rev"));
 $("#weekBtn").addEventListener("click",()=>sheet(`<h3>Which week of the block?</h3><p class="mut">Block ${ST.block}. The week moves on by itself once all ${P.length} days are done.</p><div class="wkl">${W.map((w,i)=>`<button data-s="week" data-i="${i+1}" class="${ST.week===i+1?"on":""}"><b>${i+1}</b><span>${w.r}</span><small>${w.s}</small></button>`).join("")}</div>`));
 $("#v-home").addEventListener("click",ev=>{
  const b=ev.target.closest("button");if(!b)return;
+ if(b.matches("[data-pq]")){$(".prot").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});return}
  if(b.dataset.p){if(b.dataset.p==="other")mealSheet();else{const u=b.dataset.p==="undo",n0=protDay().adds.length;addProt(u?"undo":+b.dataset.p);if(!u)toast(`+${b.dataset.p} g protein · ${protDay().g} g today`);else if(n0)toast(`Undone · ${protDay().g} g today`)}}
  else if(b.id==="ptEdit")sheet(`<h3>Daily protein target</h3><p class="mut">${(()=>{const bw=+(ME()&&ME().info&&ME().info.wt)||78,r5=g=>Math.round(g/5)*5;return `About 1.8 to 2 g per kg of bodyweight. At ${fw(bw)} kg that's about ${r5(bw*1.8)} to ${r5(bw*2)} g.`})()}</p><div class="sb"><input id="ptIn" class="inp" inputmode="numeric" value="${ST.pt||155}" aria-label="Target in grams"><button class="red" data-s="pt">Save</button></div><div class="sb"><button data-s="close">Cancel</button></div>`);
  else if(b.dataset.day)startDay(+b.dataset.day);
@@ -8592,7 +8602,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=101,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=102,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12186,7 +12196,7 @@ function nLamps(){
  const dn=trainingDays(P,S,ST.block,ST.week),n=P.length,L=[],y0=.40,y1=2.523,gap=.062,w=(y1-y0-gap*(n-1))/n,hid=nHidden[nRoom.name]||[];
  P.forEach((d,i)=>{const a=y0+i*(w+gap),b=a+w,on=dn.has(d.id)?1:i===ST.next?2:0;let cuts=[[a,b]];for(const [p,q] of hid){const m=y0+p*(y1-y0),r=y0+q*(y1-y0);cuts=cuts.flatMap(([s,e])=>r<=s||m>=e?[[s,e]]:[[s,Math.min(e,m)],[Math.max(s,r),e]].filter(([u,v])=>v-u>.02))}L.push({i,a,b,on,cuts})});nHome.L=L;
  document.getElementById("nLampB").innerHTML=L.map(q=>{const x=nLampX(q.a),z=nLampX(q.b);return `<button type="button" data-lamp="${q.i}" tabindex="-1" aria-label="${esc(P[q.i].n)}: ${q.on===1?"done":q.on?"next":"to come"}" style="position:absolute;left:${x.toFixed(0)}px;top:${nLampY((x+z)/2).toFixed(0)}px;width:${(z-x).toFixed(0)}px;height:calc(46px/var(--k));translate:0 -50%;min-height:0"></button>`}).join("");
- {const b=document.getElementById("nLampB"),q=L[0];if(!S.length&&q){const x=nLampX(q.a);b.insertAdjacentHTML("beforeend",`<span class="nlampkey" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${nLampY(x).toFixed(0)}px">Each light is a workout · ${dn.size} of ${n} done</span>`)}}
+ {const b=document.getElementById("nLampB"),q=L[0];if(q){const x=nLampX(q.a);b.insertAdjacentHTML("beforeend",`<span class="nlampkey" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${nLampY(x).toFixed(0)}px">${S.length?"":"Each light is a workout · "}${dn.size} of ${n} done</span>`)}}
  nRoom.svg.innerHTML=`<defs><filter id="nblur" x="-60%" y="-300%" width="220%" height="700%"><feGaussianBlur stdDeviation="5"/></filter></defs><g id="nlG" fill="none" stroke="${nB.hex}" stroke-linecap="round"></g><g fill="none" stroke="#0b0c0c" stroke-linecap="round"><path id="nhh" stroke-width="3.2"/><path id="nmh" stroke-width="2.3"/><path id="nsh" stroke-width="1.2" stroke="#e0452b"/></g>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lamp]");if(!b)return;const i=+b.dataset.lamp,d=P[i],s=S.find(s=>sameDay(s,d)&&s.week===ST.week&&s.block===ST.block);nS.tick(i);toast(s?`${d.n}, ${fdate(s.ts)}: ${Math.round(recapVolume(s)).toLocaleString("en-AU")} kg in ${s.mins} min`:i===ST.next?`${d.n} is next`:`${d.n} is still to come`)});
 function nHomeLoop(){
@@ -12199,7 +12209,7 @@ function nHomeLoop(){
   const d=new Date(),s=d.getSeconds(),f=d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
   const hand=(a,r)=>{const [cx,cy]=R.at(191.85,309.3,.051);return `M${cx.toFixed(2)} ${cy.toFixed(2)}l${(14.9*Math.sin(a)*r).toFixed(2)} ${(2.7*Math.sin(a)*r-19.1*Math.cos(a)*r).toFixed(2)}`};const j=s-1+Math.min(1,f*9)+(f<.16?Math.sin(f*40)*.12:0);
   const G=document.getElementById("nlG");if(!G)return;document.getElementById("nhh").setAttribute("d",hand(h*Math.PI/6,.5));document.getElementById("nmh").setAttribute("d",hand(m*Math.PI/30,.74));document.getElementById("nsh").setAttribute("d",nCalm()?hand(s*Math.PI/30,.8):hand((j+0)*Math.PI/30,.8));
-  G.innerHTML=nHome.L.filter(q=>q.on).map(q=>{const o=(q.on===2&&!nCalm()?.62+.38*Math.sin(t/420):1)*nClamp(R.k,0,1),p=q.cuts.map(([a,b])=>{const A=R.at(nLampX(a),nLampY(nLampX(a)),.067),B=R.at(nLampX(b),nLampY(nLampX(b)),.067);return `M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}`}).join("");return `<path d="${p}" stroke-width="13" stroke="rgb(${nB.glow})" opacity="${(o*.85).toFixed(2)}" filter="url(#nblur)"/><path d="${p}" stroke-width="4.4" opacity="${o.toFixed(2)}"/><path d="${p}" stroke-width="1.9" stroke="rgb(${nPale(.8)})" opacity="${o.toFixed(2)}"/>`}).join("");
+  G.innerHTML=nHome.L.map(q=>{const o=(q.on===2&&!nCalm()?.62+.38*Math.sin(t/420):1)*nClamp(R.k,0,1),p=q.cuts.map(([a,b])=>{const A=R.at(nLampX(a),nLampY(nLampX(a)),.067),B=R.at(nLampX(b),nLampY(nLampX(b)),.067);return `M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}`}).join("");if(!q.on)return `<path d="${p}" stroke-width="2.2" stroke="rgb(${nPale(.55)})" opacity="${(.4*nClamp(R.k,0,1)).toFixed(2)}"/>`;return `<path d="${p}" stroke-width="13" stroke="rgb(${nB.glow})" opacity="${(o*.85).toFixed(2)}" filter="url(#nblur)"/><path d="${p}" stroke-width="4.4" opacity="${o.toFixed(2)}"/><path d="${p}" stroke-width="1.9" stroke="rgb(${nPale(.8)})" opacity="${o.toFixed(2)}"/>`}).join("");
   if(s!==lastS){lastS=s;if(!D){const b=document.getElementById("nBy"),v="Finish around "+nBy();if(b&&b.textContent!==v)b.textContent=v}}
  })}
 /* Walk up to the machine, then the lifting screen opens. */
