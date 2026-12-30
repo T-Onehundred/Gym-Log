@@ -304,6 +304,8 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .wkc{padding:16px 16px 14px}
 .wk{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:0}
 .wk .lbl{margin:0}
+#ptEdit{white-space:nowrap}
+.wk .lbl,.ph .lbl{font:800 italic 1.375rem/1 var(--fh)!important;letter-spacing:.01em!important;text-transform:uppercase!important;color:#fff!important}
 .wkchip b{font:700 .875rem var(--fh);letter-spacing:.06em;text-transform:uppercase}.wkchip b span{color:var(--mute)}
 .wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 18px}
 .wd{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -344,6 +346,12 @@ button.wp:active{transform:scale(.94)}
 .pbar{height:6px;border-radius:3px;background:var(--s3);overflow:hidden}
 .pbar i{display:block;height:100%;width:0;border-radius:3px;background:var(--acc);box-shadow:0 0 10px var(--glow);transition:width var(--t-slow) var(--ease-out)}
 .ring-w{position:relative;display:grid;place-items:center;flex:none}
+/* the shaker: the art's chain is cropped off; the liquid is clipped to the bottle (52.8%–95.8% of the art, narrowing to the base) */
+.pshk{width:112px;aspect-ratio:288/206;overflow:hidden;flex:none;margin:-6px -4px -2px -10px}
+.pshk>div{position:relative;margin-top:-28.5%;aspect-ratio:1}
+.pshk img{display:block;width:100%;height:100%}
+.pshk i{position:absolute;inset:0;clip-path:polygon(29.5% 53%,70.2% 53%,67.4% 95.6%,32.3% 95.6%);pointer-events:none}
+.pshk i::before{content:"";position:absolute;left:0;right:0;bottom:4.4%;height:calc(42.6% * var(--f,0));background:linear-gradient(180deg,#9fe9ff,#3ba1ff 38%,#1c63d6);mix-blend-mode:screen;opacity:.9;transition:height .7s cubic-bezier(.16,1,.3,1)}
 .ring{display:block}
 .ring .rt{fill:none;stroke:var(--s3)}
 .ring .rp{fill:none;stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1.1s var(--ease-out);filter:drop-shadow(0 0 6px var(--glow))}
@@ -2277,7 +2285,7 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nlane{overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:20px}.nlane::-webkit-scrollbar{display:none}
 .nlane>div{display:flex;gap:9px;width:max-content;padding:0 20px}
 .nlift{scroll-snap-align:start;position:relative;width:174px;height:92px;min-height:0;border-radius:16px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;text-align:left;font:700 .97rem/1.1 var(--f);color:#fff}
-.nlift .nn{display:block;margin-top:5px;font-size:1.0625rem;color:var(--acc)}.nlift.ok{opacity:.72}.nlift.ok .nn{color:#9fe3b0}
+.nlift .nn{display:block;margin-top:5px;font-size:1.0625rem;color:var(--acc)}.nlift.ok{opacity:.72}.nlift.ok .nn{color:#9fe3b0;display:flex;align-items:center;gap:4px}.nlift.ok .nn .ic{width:18px;height:18px}
 .nfig{position:relative;width:66px;height:76px;flex:none;display:block}
 .nfig img,.gd-pair img{filter:none}
 .nfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 90ms}
@@ -3172,9 +3180,9 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
       <p class="cap" id="wNote"></p><span id="rirTxt" class="hide"></span>
     </div>
     <div class="prot card" data-card="prot">
-      <div class="ring-w" id="pRing"></div>
+      <div class="pshk" id="pShk" aria-hidden="true"><div><img src="night-ice/item-meals.webp" alt="" decoding="async"><i></i></div></div>
       <div>
-        <div class="ph"><p class="lbl">Protein today</p><button id="ptEdit" class="lnk">Target <span id="pT">155</span> g</button></div>
+        <div class="ph"><p class="lbl">Protein</p><button id="ptEdit" class="lnk">Target <span id="pT">155</span> g</button></div>
         <p class="pnum"><b id="pG">0</b><span class="of">g</span><span class="left" id="pLeft">155 g to go</span></p>
       </div>
       <div class="padd"><button data-p="25">+25 g</button><button data-p="40">+40 g</button><button data-p="other">Foods</button><button data-p="undo" aria-label="Undo last protein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button></div>
@@ -4967,7 +4975,7 @@ function protDay(){if(PR.date!==today())PR={date:today(),g:0,adds:[]};return PR}
 function renderProt(){const p=protDay(),t=ST.pt||155,left=t-p.g,pc=Math.min(100,Math.round(100*p.g/t));$("#pT").textContent=t;
  {const g=$("#pG"),old=g.dataset.v===undefined?0:+g.dataset.v;g.dataset.v=p.g;countUp(g,p.g,{from:old,d:old?450:800})}
  $("#pLeft").textContent=left>0?`${left} g to go`:"Target hit";
- const R=$("#pRing");if(!R.firstChild)R.innerHTML=ringSVG(96,10,"")+`<div class="ring-c"><b></b><small>of target</small></div>`;R.querySelector(".ring-c b").textContent=pc+"%";setRing(R,p.g/t);
+ $("#pShk").style.setProperty("--f",Math.min(1,p.g/t).toFixed(3));
  $("#pBar").style.width=pc+"%";$("#pqG").textContent=p.g;$("#pqT").textContent=t;$('#pDock [data-pq]').setAttribute("aria-label",`Protein today: ${p.g} of ${t} g. Show the protein card`);
  {const u=$('.padd [data-p="undo"]'),n=p.adds.at(-1);u.disabled=!n;u.setAttribute("aria-label",n?`Undo +${n} g`:"Nothing to undo")}}
 function protSave(p){p.g=Math.max(0,p.g);ls.set(pk("gl-prot"),p);PH=[{date:p.date,g:p.g,t:ST.pt||155},...PH.filter(x=>x.date!==p.date)].sort((a,b)=>a.date<b.date?1:-1).slice(0,30);ls.set(pk("gl-prot-hist"),PH);renderProt();if(db&&dbOK){const v={date:p.date,g:p.g,adds:p.adds.slice(-60),t:ST.pt||155,ts:Date.now()};pq=pq.then(()=>db.doc("protein/"+p.date).set(v)).catch(()=>{})}}
@@ -8604,7 +8612,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=104,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=105,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12188,7 +12196,7 @@ function nHome(){
  h.querySelector(".nhi .nh").innerHTML=document.getElementById("hHi").innerHTML.replace(/^Evening/,nHour()>=22||nHour()<4?"Late one":"Evening");
  const name=h.querySelector("#nDayN");name.textContent=ew.n;name.style.setProperty("--dayfs",Math.min(124,Math.floor(258/(.468*Math.max(3,ew.n.length))))*nK+"px");
  h.querySelector("#nFacts").textContent=D?`${doneCount(D)} set${doneCount(D)===1?"":"s"} logged`:`${nDaySets(d,k)} sets, ${nMins(d,k)} min`;h.querySelector("#nBy").textContent=D?`Started ${Math.max(0,Math.round((Date.now()-D.start)/6e4))} min ago`:"Finish around "+nBy();
- h.querySelector("#nLane").innerHTML=ew.b.flat().slice(0,D?99:k).map(x=>{const e=getE(eid(x[0]));const tot=nSetsOf(e),dn=D?(D.ex[eid(x[0])]?.s||[]).filter(q=>q&&q.done).length:0,ok=D&&dn>=tot;return `<button type="button" class="nlift nglass${ok?" ok":""}" data-nlift="${esc(eid(x[0]))}">${nFigHTML(e.n)}<span>${esc(e.n)} <span class="nn">${D?`${ok?"✓ ":""}${Math.min(dn,tot)} of ${tot} sets`:`${tot} × ${e.lo}–${e.hi}`}</span></span></button>`}).join("");if(D){const ln=h.querySelector("#nLane"),nx=ln.querySelector(".nlift:not(.ok)");if(nx&&nx.previousElementSibling)ln.parentElement.scrollLeft=nx.offsetLeft-20}
+ h.querySelector("#nLane").innerHTML=ew.b.flat().slice(0,D?99:k).map(x=>{const e=getE(eid(x[0]));const tot=nSetsOf(e),dn=D?(D.ex[eid(x[0])]?.s||[]).filter(q=>q&&q.done).length:0,ok=D&&dn>=tot;return `<button type="button" class="nlift nglass${ok?" ok":""}" data-nlift="${esc(eid(x[0]))}">${nFigHTML(e.n)}<span>${esc(e.n)} <span class="nn">${D?`${ok?ic("check"):""}${Math.min(dn,tot)} of ${tot} sets`:`${tot} × ${e.lo}–${e.hi}`}</span></span></button>`}).join("");if(D){const ln=h.querySelector("#nLane"),nx=ln.querySelector(".nlift:not(.ok)");if(nx&&nx.previousElementSibling)ln.parentElement.scrollLeft=nx.offsetLeft-20}
  h.querySelector("#nStart").textContent=(D?"Resume ":"Start ")+ew.n;h.querySelector("#nShort").hidden=!!D||n<3;{const sb=h.querySelector("#nShort"),on=!!nTrim&&!D;sb.querySelector("span").textContent=on?`${k} lifts`:"Shorter";sb.classList.toggle("on",on);sb.setAttribute("aria-label",on?`Shorter: ${k} of ${n} lifts. Change`:"Shorter: do part of today’s workout")}h.querySelector(".ngo").style.gridTemplateColumns=D||n<3?"minmax(0,1fr)":"";
  const rb=h.querySelector("#nResB");rb.hidden=!D;rb.innerHTML=D?`<span>Your sets are safe on this phone</span><button type="button">Discard it</button>`:"";
  const st=document.getElementById("streak");st.hidden=st.hidden||false;
