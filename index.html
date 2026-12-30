@@ -199,7 +199,7 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 .bar h1.logo{min-width:0;padding:0}
 .bar h1.logo svg{overflow:visible;display:block;width:min(100%,11.75rem,208px);height:auto;max-height:46px}
 .bar h1.sm{font:800 1.125rem/1 var(--fh);font-style:italic;letter-spacing:.12em;text-align:center;padding:0}
-.back,.hb,.me{width:42px;height:42px;min-height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink);background:linear-gradient(180deg,var(--s3),var(--s2));box-shadow:var(--sh-btn)}
+.back,.hb,.me{width:44px;height:44px;min-height:44px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink);background:linear-gradient(180deg,var(--s3),var(--s2));box-shadow:var(--sh-btn)}
 .me{font:800 1.125rem/1 var(--fh);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc),0 6px 18px -6px var(--glow)}
 .av{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,var(--s3),var(--s2));color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);font:800 1.25rem/1 var(--fh);flex:none}
 .clock{display:inline-flex;align-items:center;gap:7px;font:700 1.375rem/1 var(--fh);letter-spacing:.03em;flex:none}
@@ -2327,6 +2327,8 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 @media (min-height:651px) and (max-height:700px){.slide:has(.nwarm+.note) .note{margin-top:3px}.slide:has(.nwarm+.note) .nex .rigw{zoom:.65}}
 @media (min-height:701px) and (max-height:830px){.slide:has(.nwarm+.note) .nex .rigw{zoom:.82}.slide:has(.nwarm+.note) .nex .rigw .rigt{font-size:1.2rem}}
 .nwarm{display:flex;align-items:center;gap:2px;height:46px;border-radius:23px;padding:0 6px 0 14px;overflow:auto hidden;scrollbar-width:none;font:600 .94rem/1.05 var(--f)}
+/* on narrow phones the last warm-up weight runs past the edge: fade it so the strip reads as scrollable */
+@media (max-width:359px){.nwarm{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}
 .nwarm::-webkit-scrollbar{display:none}
 .nwarm>span{flex:none;white-space:nowrap;margin-right:4px}
 .nwarm button{flex:none;min-height:38px;height:38px;padding:0 8px;border-radius:19px;font:700 1.125rem/1 var(--fh);display:flex;align-items:center;gap:5px;white-space:nowrap;color:#fff;text-decoration:none}
@@ -2425,7 +2427,8 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nsignrow{position:absolute;left:12px;width:366px;text-align:left;color:#fff;min-height:0}
 .nsignrow .nsg{position:absolute;left:206px;top:50%;transform:translateY(-50%);font-size:16px;line-height:1.3;width:164px}
 .nsignrow .nsg b{font:700 20px/1.15 var(--fh);display:block}
-.nsignrow[aria-pressed=true] .nsg span{color:var(--acc)}
+/* the picked day's line sits on the sign's blue glow: a lighter blue keeps it readable there */
+.nsignrow[aria-pressed=true] .nsg span{color:#bfe6ff}
 .nneon{position:absolute;left:10px;top:50%;transform:translateY(-50%);font:italic 800 68px/1 var(--fh);text-transform:uppercase;white-space:nowrap;color:#a9b39c;text-shadow:1px 2px 0 #15171a,2px 4px 0 #101214,3px 6px 0 #0a0b0d,10px 16px 14px rgba(0,0,0,.75);transition:color .1s}
 .nneon.lit{color:color-mix(in srgb,var(--acc) 88%,#fff);text-shadow:0 0 1px var(--acc),0 0 10px var(--acc),0 0 30px color-mix(in srgb,var(--acc) 70%,transparent),0 0 70px color-mix(in srgb,var(--acc) 50%,transparent)}
 .nneon.done{color:color-mix(in srgb,var(--acc) 48%,#8d9683)}
@@ -8630,7 +8633,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=110,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=111,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12198,7 +12201,7 @@ function nHome(){
  const i=P[ST.next]?ST.next:0,d=P[i],box=document.getElementById("hcards");let h=document.getElementById("nHero");
  if(!h){h=document.createElement("section");h.id="nHero";h.className="nhero";box.parentElement.prepend(h);
   h.innerHTML=`<div class="nover" data-pin><button type="button" id="nSign" class="nsr2" tabindex="-1" aria-label="Neon sign: lights on or off" style="position:absolute;left:26px;top:246px;width:116px;height:140px;min-height:0"></button><button type="button" id="nClk" tabindex="-1" aria-label="Clock: when you’ll finish" style="position:absolute;left:158px;top:274px;width:68px;height:70px;min-height:0"></button><div id="nLampB"></div></div><div class="nhi"><p class="nh"></p></div>
-  <div class="nhb"><div class="nhrow"><h1 class="ext" id="nDayN"></h1><p class="nfact"><b id="nFacts"></b><span id="nBy"></span></p></div><div class="ngo"><button type="button" class="go nslab" id="nStart"></button><button type="button" class="nround nglass nlab" id="nShort" aria-label="Shorter: do part of today’s workout">${ic("timer")}<span>Shorter</span></button></div><div class="nlane"><div id="nLane"></div></div><div class="nres" id="nResB" hidden></div></div>`;
+  <div class="nhb"><div class="nhrow"><h1 class="ext" id="nDayN" aria-level="2"></h1><p class="nfact"><b id="nFacts"></b><span id="nBy"></span></p></div><div class="ngo"><button type="button" class="go nslab" id="nStart"></button><button type="button" class="nround nglass nlab" id="nShort" aria-label="Shorter: do part of today’s workout">${ic("timer")}<span>Shorter</span></button></div><div class="nlane"><div id="nLane"></div></div><div class="nres" id="nResB" hidden></div></div>`;
   h.querySelector(".nhi").append(document.getElementById("streak"));
   const lit={on:true,t0:performance.now()-5000};nHome.lit=lit;
   h.querySelector("#nSign").addEventListener("click",e=>{e.stopPropagation();lit.on=!lit.on;nBuzz(lit.on?[10,40,14]:12);nS.clip();if(lit.on){lit.t0=performance.now();nS.buzz(.6);toast("Lights on")}else toast("Lights off. Tap the sign again");nHomeLoop()});
