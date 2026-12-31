@@ -85,6 +85,17 @@ The list is `food/uk.json`, made by `tools/food/build.py` from the UK government
 
 To add or change a food, edit `tools/food/list.txt` and run the script again. Less common foods are in `tools/food/more.txt`, in the same format: they only show up when someone searches, after everyday foods that match as well. Both files hold names, portions and official food codes only, so every nutrition value comes from the tables. Portion weights are typical UK sizes, not official ones. Plates such as fish and chips are added up from their parts. The tables count carbohydrate as its sugar equivalent, so starchy foods can read a few percent higher than a pack label.
 
+## Dinners
+
+**Meals → Dinners** has real recipes, such as fajitas, curries and pies, with grams for each food, steps and a shopping list.
+
+- **They follow training.** `TRAIN` grades the day from the log: rest, training, hard, or hard legs (8 leg sets or more). A hard day brings bigger carbs and smaller toppings. A rest day brings fewer carbs and more veg. The day's calorie target never changes.
+- **Sized to the day.** A dinner fits what is left of the calorie goal. The person can make it bigger or smaller, and cook for up to eight.
+- **Diet choices:** halal, gluten-free, dairy-free, vegetarian, vegan, pescatarian, and single foods to leave out. Choices made in the planner count here too. Each recipe's `sub` says what is swapped or dropped, and a recipe that can't be changed isn't shown. **Keep the "check the label" warning (`LABEL`) wherever these choices appear.**
+- **In the planner,** dinner is one of these recipes, built round a protein picked in My foods. The week is matched to an approved training week, or to the weekdays the person usually trains, and any day can be changed by hand. **Real dinners with steps** turns it off.
+
+`DISHES` in `index.html` holds the recipes, in grams for one person at raw or dry weight. Their foods are listed in `tools/food/dinner-foods.txt`, and `python3 -I tools/food/dinners.py the-download.xlsx` fills in `DISH_FOOD` from the UK tables, so no nutrition value is typed by hand. Tamari uses the soy sauce entry, and Thai curry paste the general curry paste one. `tools/version-125.test.cjs` checks that no recipe holds or mentions a food that was left out.
+
 ## 360 scans
 
 Open **360 scans** from More to turn a short film into a picture you can spin. The room is taken away and you stand on a turntable: slide across to turn, slide up and down to move through the months.

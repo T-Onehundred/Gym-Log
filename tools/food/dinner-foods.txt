@@ -1,0 +1,56 @@
+# The raw and dry foods the dinners are cooked from, and which entry of the official UK tables (CoFID 2021) each one uses.
+# tools/food/dinners.py puts them in index.html. No nutrition values belong in this file.
+#
+#   key | name | how it is weighed | code | groups to leave it out for | the planner food it counts as
+#
+# Groups: milk eggs nuts soya wheat gluten fish shellfish sesame halal, and meat or animal for the diets.
+rawchicken | Chicken breast | raw weight | 18-290 | meat | chicken
+rawthigh | Chicken thigh fillets | raw weight, no skin | 18-289 | meat | thigh
+rawturkey | Turkey breast mince | raw weight | 18-349 | meat | turkeymince
+rawmince | Lean beef mince, 5% fat | raw weight | 18-508 | meat | beef
+rawrump | Rump steak | raw weight, fat trimmed | 18-043 | meat | rump
+rawstew | Braising steak, diced | raw weight | 18-006 | meat | beef
+rawlammince | Lamb mince | raw weight | 18-481 | meat | lamb
+rawlamb | Lamb leg, diced | raw weight, lean | 18-475 | meat | lamb
+rawpork | Pork fillet | raw weight | 18-511 | meat halal | pork
+rawsausage | Pork sausages | raw weight | 19-510 | meat halal wheat gluten | sausage
+rawbacon | Back bacon, fat trimmed | raw weight | 19-646 | meat halal | bacon
+rawgammon | Gammon steak | raw weight | 19-020 | meat halal | gammon
+rawsalmon | Salmon fillet | raw weight | 16-356 | fish | salmon
+rawcod | Cod fillet | raw weight | 16-372 | fish | cod
+rawprawn | King prawns, peeled | raw weight | 16-387 | shellfish | prawns
+rawegg | Eggs | shelled | 12-937 | eggs | egg
+paneer | Paneer | as sold | 12-495 | milk | halloumi
+drylentil | Red split lentils | dry weight | 13-657 | | lentil
+dryrice | Basmati rice | dry weight | 11-857 | | rice
+drypasta | Dried pasta | dry weight | 11-716 | wheat gluten | fusilli
+drynoodle | Egg noodles | dry weight | 11-719 | wheat gluten eggs | noodles
+drycouscous | Couscous | dry weight | 11-901 | wheat gluten | couscous
+rawpotato | Potatoes | raw weight, peeled | 13-489 | | potato
+rawnewpot | New potatoes | raw weight | 13-618 | | newpot
+naan | Naan bread | as sold | 11-973 | wheat gluten milk |
+bun | Soft white roll | as sold | 11-1006 | wheat gluten |
+flour | Plain flour | as sold | 11-886 | wheat gluten |
+cornflour | Cornflour | as sold | 11-1045 | |
+rawbroc | Broccoli | raw weight | 13-502 | | broc
+rawbean | Green beans | raw weight | 13-514 | | greenbean
+frozenpea | Frozen peas | frozen weight | 13-527 | | peas
+rawleek | Leeks | raw weight | 13-624 | | leek
+cherrytom | Cherry tomatoes | raw weight | 13-519 | | tomato
+mangetout | Mangetout | raw weight | 13-122 | |
+springonion | Spring onions | raw weight | 13-352 | | onion
+tinnedcorn | Sweetcorn | tinned, drained | 13-529 | | corn
+tompuree | Tomato puree | as sold | 13-531 | |
+butter | Butter | as sold | 17-661 | milk |
+creme | Half-fat crème fraîche | as sold | 12-336 | milk |
+natyog | Low-fat plain yoghurt | as sold | 12-379 | milk |
+coconut | Light coconut milk | tinned | 14-890 | |
+currypaste | Mild curry paste | as sold | 17-720 | |
+thaipaste | Thai green curry paste | as sold | 17-720 | shellfish fish animal |
+soysauce | Soy sauce | as sold | 17-721 | soya wheat gluten |
+tamari | Tamari, marked gluten-free | as sold | 17-721 | soya |
+sesameoil | Sesame oil | as sold | 17-043 | sesame |
+pesto | Green pesto | as sold | 17-622 | milk nuts animal halal |
+mayo | Mayonnaise | as sold | 17-654 | eggs |
+sugar | Brown sugar | as sold | 17-060 | |
+gravy | Gravy granules | dry weight | 17-724 | gluten wheat |

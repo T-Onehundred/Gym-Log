@@ -120,3 +120,8 @@ night styles. Each is its own block, so any one can be removed on its own.
 - **Pinch zoom** stays blocked. The owner decided that on 26 December 2026: an app should not zoom.
 - **Medal dates** for the nine newer medals come from the log (`nExtraWhen`). A later date saved before is corrected once; an earlier one is kept.
 - **Restoring to a new phone** carries the backup over the reload as plain JSON, not as the code, which is a third longer.
+
+## Dinners
+
+- `dishArt` draws each plate from the recipe's own foods and grams, in the food's own colours. A new kind of food needs a shape there, or it is left off the picture.
+- The plate rim is `--nb`. The page has no room of its own: it uses the planner's plain wall.
