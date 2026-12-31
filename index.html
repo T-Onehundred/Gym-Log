@@ -1841,6 +1841,29 @@ input,select,textarea{font-size:16px}
 .less-motion .view.in .wrap>*,.less-motion .view.in #hcards>*{opacity:1!important;transform:none!important}
 @media(max-width:355px){.member-card{padding:16px;gap:15px}.avatar-wrap .av{width:54px;height:54px}.portrait-actions{gap:6px}.portrait-actions button{padding:0 9px}}
 
+/* ===== Dinners ===== */
+.dn-art{display:block;flex:none}.dn-art svg,.dn-big svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.dn-top{margin:4px 0 14px}.dn-top .lbl{margin:0 0 6px;color:#BFE6FF}.dn-top h2{margin:0;font-size:clamp(2.2rem,10.5vw,2.9rem);line-height:.95}.dn-top p:not(.lbl){margin:10px 0 0;font-size:1rem;line-height:1.45}.dn-top .mut{font-size:.9375rem!important}
+.dn-diet{margin:0 0 14px}.dn-diet .chip{min-height:44px}
+.dn-more summary{display:flex;align-items:center;gap:6px;min-height:44px;font-size:.9375rem;color:var(--silver);cursor:pointer;list-style:none}.dn-more summary::-webkit-details-marker{display:none}.dn-more summary .ic{width:18px;height:18px}.dn-more[open] summary .ic{transform:rotate(180deg)}
+.dn-warn{display:flex;gap:10px;margin:12px 0 0;font-size:.875rem;line-height:1.45;color:var(--silver)}.dn-warn .ic{width:20px;height:20px;flex:none;margin-top:1px}
+.dn-hero{padding:0;overflow:hidden}.dn-hero>button{display:block;width:100%;padding:18px 16px 16px;text-align:center;color:var(--ink)}
+.dn-hero .dn-art{width:min(62%,236px);margin:0 auto 12px}.dn-name b{display:block;font:italic 800 1.9rem/1 var(--fh);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}.dn-name small{display:block;margin-top:6px;font-size:.9375rem;color:var(--mute)}
+.dn-nums{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0}.dn-nums span{font-size:.875rem;color:var(--mute)}.dn-nums span+span{border-left:1px solid var(--line)}.dn-nums b{display:block;font:800 1.6rem/1.1 var(--fh);color:var(--ink)}
+.dn-go{display:grid;place-items:center;min-height:54px;border-radius:16px;font:italic 800 1.125rem var(--fh);letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(180deg,var(--acc-hi),var(--acc) 50%,var(--acc-lo));color:var(--acc-ink);box-shadow:var(--sh-pri)}
+.dn-list{padding:0 12px;margin-top:12px}.dn-row{display:flex;align-items:center;gap:12px;width:100%;min-height:80px;padding:9px 0;text-align:left;color:var(--ink)}.dn-row+.dn-row{border-top:1px solid var(--line)}.dn-row .dn-art{width:62px}.dn-row>span:nth-child(2){flex:1;min-width:0}.dn-row b{display:block;font-size:1rem;line-height:1.25}.dn-row small{display:block;margin-top:4px;font-size:.84rem;line-height:1.35;color:var(--mute)}.dn-row>.ic{width:18px;height:18px;color:var(--mute);flex:none}
+.dn-spin{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px}.dn-spin .ic{width:18px;height:18px}
+#dnHost .sec small{font-size:1rem;color:var(--mute)}
+.dn-big{width:min(66%,250px);margin:0 auto 14px}#dnOne h4{margin:20px 0 6px}#dnOne h3{text-wrap:balance}
+.dn-steppers{display:grid;gap:8px;margin-top:14px}.dn-step{display:grid;grid-template-columns:1fr 48px 92px 48px;align-items:center;gap:4px;min-height:56px;padding:4px 6px 4px 14px;border-radius:16px;background:var(--s2);font-size:1rem}.dn-step b{text-align:center;font-variant-numeric:tabular-nums;font-size:1rem}.dn-step button{width:48px;height:48px;border-radius:14px;background:var(--s3);box-shadow:var(--sh-btn);font-size:1.4rem;line-height:1;color:var(--ink)}
+#dnOne .mp-ing li,.dn-how+.x{font-size:1rem}#dnOne .mp-ing li{font-size:1rem;padding:10px 0}#dnOne .mp-ing small{font-size:.8125rem}#dnOne .mp-ing b{text-align:right}#dnOne .mp-ing b small{font-weight:400}
+.dn-cup{margin:12px 0 0;font-size:.9375rem;line-height:1.5;color:var(--silver)}
+.dn-steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:dn}.dn-steps li{position:relative;counter-increment:dn;padding:0 0 16px 42px;font-size:1rem;line-height:1.5}.dn-steps li::before{content:counter(dn);position:absolute;left:0;top:-1px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--s3);font:800 1rem/1 var(--fh)}
+.dn-in{display:flex;align-items:center;gap:14px;margin:0 16px 12px}.dn-in .dn-art{width:84px}.dn-in h3{margin:0;font-size:1.45rem;line-height:1.05}.dn-in p{margin:5px 0 0;font-size:.875rem;color:var(--mute)}
+.mp-card .dn-how{margin-top:0}
+.dn-load{margin:12px 0 0;padding:14px 14px 12px}.dn-load .lbl{margin:0 0 8px}.dn-moved{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.dn-moved p{margin:0;font-size:.9375rem;line-height:1.4}
+@media(max-width:359px){.mlseg button{font-size:.9375rem!important}.dn-step{grid-template-columns:1fr 44px 82px 44px}.dn-step button{width:44px}}
+
 /* Planner onboarding and weighed items */
 .fp-intro,.fp-setup{padding-top:4px}
 .fp-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:2px;overflow:hidden;padding:20px 0 20px 6%;min-height:154px;background:radial-gradient(ellipse at 90% 50%,var(--acc-soft),transparent 75%),var(--card-bg);border-radius:var(--r-l);box-shadow:var(--sh-card),inset 0 0 0 1px var(--line)}
@@ -5500,8 +5523,9 @@ async function restoreCode(code){
  if(o.MPL&&typeof o.MPL==="object"&&o.MPL.v===1){const k=pk("gl-mealplan"),cur=ls.get(k,null),all=cur&&cur.v===1&&cur.weeks&&typeof cur.weeks==="object"?cur:{v:1,weeks:{}};
   if(o.MPL.weeks&&typeof o.MPL.weeks==="object")Object.keys(o.MPL.weeks).forEach(m=>{if(/^\d{4}-\d{2}-\d{2}$/.test(m)&&Array.isArray(o.MPL.weeks[m])&&o.MPL.weeks[m].length===7&&!all.weeks[m]){all.weeks[m]=o.MPL.weeks[m];mpAdd++}});
   if(!(all.foods&&Array.isArray(all.foods.likes)&&all.foods.likes.length)&&o.MPL.foods&&typeof o.MPL.foods==="object"&&Array.isArray(o.MPL.foods.likes)&&o.MPL.foods.likes.length){all.foods=o.MPL.foods;mpFoods=true}
+  const mpDiet=!all.dinner&&o.MPL.dinner&&typeof o.MPL.dinner==="object";if(mpDiet)all.dinner=o.MPL.dinner;
   const ks=Object.keys(all.weeks).sort();while(ks.length>26)delete all.weeks[ks.shift()];
-  if(mpAdd||mpFoods){ls.set(k,all);MP.reset()}}
+  if(mpAdd||mpFoods||mpDiet){ls.set(k,all);MP.reset()}}
  const cxAdd=CV.unpack(o),medals=nMedMerge(o.MD);
  // Everything here came from the backup, so it was last backed up on the day the backup was made.
  if(bare&&cxAdd>=0&&+o.at>0)ls.set(pk("gl-backup-at"),Math.min(+o.at,Date.now()));
@@ -8271,8 +8295,9 @@ function nextMealLink(){
  return `<button class="logPlan card" data-ml="nextMeal" data-slot="${i}">${ic("food")}<span><b>Next in your plan · ${esc(m.meal)}</b><small>${esc(MP.itemText(m))}</small></span>${ic("right")}</button>`;
 }
 function renderMeals(){
- const mseg=`<div class="seg mlseg" role="group" aria-label="Meals view"><button type="button" data-ml="mode" data-v="log" aria-pressed="${mlMode!=="plan"}">Food log</button><button type="button" data-ml="mode" data-v="plan" aria-pressed="${mlMode==="plan"}">Planner</button></div>`;
+ const mseg=`<div class="seg mlseg" role="group" aria-label="Meals view"><button type="button" data-ml="mode" data-v="log" aria-pressed="${mlMode==="log"}">Food log</button><button type="button" data-ml="mode" data-v="dinner" aria-pressed="${mlMode==="dinner"}">Dinners</button><button type="button" data-ml="mode" data-v="plan" aria-pressed="${mlMode==="plan"}">Planner</button></div>`;
  if(mlMode==="plan"){$("#mealBody").innerHTML=mseg+`<div id="mpHost"></div>`;MP.render($("#mpHost"));return}
+ if(mlMode==="dinner"){$("#mealBody").innerHTML=mseg+`<div id="dnHost"></div>`;DNR.draw();return}
  const d=logDay(),past=!!mlDay,items=mealsDay(d),kc=items.reduce((a,x)=>a+(+x.kcal||0),0),p={g:proteinOn(d)},pt=past&&PH.find(x=>x.date===d)?.t||ST.pt||155,kt=ST.kt?+ST.kt+CV.extra(d):0;
  const data=drinks(),top=fuelSummary(kc,p,pt,kt,d);
  const wasWater=$("#waterBox")?.dataset.date===d?drinkTotal(data,d):0;
@@ -8282,7 +8307,7 @@ function renderMeals(){
   L.map(x=>`<div class="ml-it"><button type="button" class="ml-go" data-ml="edit" data-id="${esc(x.id)}" aria-label="Change ${esc(x.name)}, ${kfmt(+x.kcal||0)} kcal, ${kfmt(+x.p||0)} g protein"><span>${esc(foodTitle(x))}<small>${esc(loggedPortion(x))}</small></span><span class="kc"><b>${x.kcal?kfmt(x.kcal):"–"}</b><small>${kfmt(+x.p||0)} g</small></span></button><button class="ml-del" data-ml="del" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic("x")}</button></div>`).join("")+(kept.has(sameFood(L.map(bare)))?"":`<button type="button" class="ml-keep" data-ml="keep" data-m="${k}">Save ${L.length>1?"this "+(k==="snacks"?"snack":n.toLowerCase()):"this food"} to use again</button>`)+`</section>`}).join("");
  const nav=`<nav class="dayNav" aria-label="Day"><button type="button" data-ml="day" data-d="${dayBack(d,1)}" aria-label="The day before"${d<=dayBack(today(),399)?" disabled":""}>${ic("back")}</button><h3>${past?esc(dayName(d)):"Today’s food"}</h3><button type="button" data-ml="day" data-d="${dayBack(d,-1)}" aria-label="The day after"${past?"":" disabled"}>${ic("right")}</button></nav>`;
  $("#mealBody").innerHTML=mseg+(past?`<button type="button" class="toToday" data-ml="day" data-d="">${ic("back")}Back to today</button>`:"")+top+(past?"":CV.meals()+`<div class="drinkCard card" id="waterBox" data-date="${d}">${waterCard(data)}</div>
- ${nextMealLink()}`)+`<section class="foodJournal"><header>${nav}</header>${nWeekPlates(d)}${items.length?dayMacros(items,data):""}${secs||`<div class="empty nfe"><b>${past?"Nothing logged":"Nothing on the plate yet"}</b><p>${past?"If you forgot something, add it now and it counts for this day.":"Tap a tub or Add food and it lands here. The Planner can build your week for you."}</p></div>`}</section>
+ ${nextMealLink()||DNR.link()}`)+`<section class="foodJournal"><header>${nav}</header>${nWeekPlates(d)}${items.length?dayMacros(items,data):""}${secs||`<div class="empty nfe"><b>${past?"Nothing logged":"Nothing on the plate yet"}</b><p>${past?"If you forgot something, add it now and it counts for this day.":"Tap a tub or Add food and it lands here. The Planner can build your week for you."}</p></div>`}</section>
  ${past?"":weighCard()+checkCard()}<details class="card weekFood" id="weekLog">${foodWeek(data)}</details>`;
  if(!past)drawWater(data,wasWater);
  $("#mealBody").querySelectorAll("[data-fill]").forEach(bar=>{requestAnimationFrame(()=>bar.style.width=bar.dataset.fill+"%")});
@@ -8688,7 +8713,7 @@ $("#v-meals").addEventListener("click",ev=>{const b=ev.target.closest("[data-ml]
  else if(a==="waterCustom")waterSheet(false);
  else if(a==="water"||a==="undoWater")changeDrink(+b.dataset.amount||0);
  else if(a==="kt")ktSheet();
- else if(a==="mode"){mlDay="";mlMode=b.dataset.v==="plan"?"plan":"log";renderMeals();$("#v-meals").scrollTop=0}
+ else if(a==="mode"){mlDay="";mlMode=["plan","dinner"].includes(b.dataset.v)?b.dataset.v:"log";renderMeals();$("#v-meals").scrollTop=0}
  else if(a==="del"){if(b.dataset.arm){delMeal(b.dataset.id);renderMeals()}else{b.dataset.arm="1";b.classList.add("arm");b.textContent="Remove";setTimeout(()=>{if(b.isConnected&&b.dataset.arm){delete b.dataset.arm;b.classList.remove("arm");b.innerHTML=ic("x")}},2500)}}
 });
 $("#coachBtn").addEventListener("click",()=>CO.open());
@@ -8705,7 +8730,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=123,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=125,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -8834,6 +8859,288 @@ $("#track").addEventListener("click",ev=>{const t=ev.target.closest("[data-gdt],
 ["gesturestart","gesturechange","gestureend"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 
+
+/* ===================================================================================================
+   DINNERS: real recipes, and what the day's training does to them.
+   DISH_FOOD is filled by tools/food/dinners.py from the UK food tables. Never type a nutrition value here.
+   DISHES hold grams for ONE person, weighed the way a shop sells them. `cup` is the cupboard: herbs, spices and splashes that are bought but not counted.
+   sub: what to do when a food is left out. A list is what goes in instead, 0 means it is simply left off, and a food with no entry takes the dish off the list.
+   A step that starts "?wrap " is only shown when that food is in the pan, and "!wrap " only when it isn't.
+   =================================================================================================== */
+const DISH_FOOD=[
+["rawchicken","Chicken breast","raw weight","18-290","Chicken, light meat, raw",[106.0,24.0,0.0,1.1,0.0,0.0],"meat","chicken"],
+["rawthigh","Chicken thigh fillets","raw weight, no skin","18-289","Chicken, dark meat, raw",[109.0,20.9,0.0,2.8,0.0,0.0],"meat","thigh"],
+["rawturkey","Turkey breast mince","raw weight","18-349","Turkey, light meat, raw",[105.0,24.4,0.0,0.8,0.0,0.0],"meat","turkeymince"],
+["rawmince","Lean beef mince, 5% fat","raw weight","18-508","Beef, mince, raw, extra lean",[130.0,21.9,0.0,4.2,null,0.0],"meat","beef"],
+["rawrump","Rump steak","raw weight, fat trimmed","18-043","Beef, rump steak, raw, lean",[125.0,22.0,0.0,4.1,null,0.0],"meat","rump"],
+["rawstew","Braising steak, diced","raw weight","18-006","Beef, braising steak, raw, lean",[139.0,21.8,0.0,5.7,null,0.0],"meat","beef"],
+["rawlammince","Lamb mince","raw weight","18-481","Lamb, mince, raw",[196.0,19.1,0.0,13.3,0.0,0.0],"meat","lamb"],
+["rawlamb","Lamb leg, diced","raw weight, lean","18-475","Lamb, lean only, raw, average",[153.0,20.2,0.0,8.0,0.0,0.0],"meat","lamb"],
+["rawpork","Pork fillet","raw weight","18-511","Pork, fillet medallions, raw, lean and fat",[106.0,22.6,0.0,1.8,0.0,0.0],"meat halal","pork"],
+["rawsausage","Pork sausages","raw weight","19-510","Sausages, pork, raw",[309.0,11.9,9.6,25.0,2.8,2.8],"meat halal wheat gluten","sausage"],
+["rawbacon","Back bacon, fat trimmed","raw weight","19-646","Bacon rashers, back, fat trimmed, raw",[136.0,18.8,0.0,6.7,0.0,0.0],"meat halal","bacon"],
+["rawgammon","Gammon steak","raw weight","19-020","Ham, gammon joint, raw",[138.0,17.5,0.0,7.5,0.0,0.0],"meat halal","gammon"],
+["rawsalmon","Salmon fillet","raw weight","16-356","Salmon, farmed, flesh only, raw",[217.0,20.4,0.0,15.0,0.2,0.0],"fish","salmon"],
+["rawcod","Cod fillet","raw weight","16-372","Cod, flesh only, raw",[75.0,17.5,0.0,0.6,0.0,0.0],"fish","cod"],
+["rawprawn","King prawns, peeled","raw weight","16-387","Prawns, king, raw",[77.0,17.6,0.0,0.7,0.0,0.0],"shellfish","prawns"],
+["rawegg","Eggs","shelled","12-937","Eggs, chicken, whole, raw",[131.0,12.6,0.0,9.0,0.0,0.0],"eggs","egg"],
+["paneer","Paneer","as sold","12-495","Cheese, Paneer",[328.0,26.0,0.9,24.5,0.0,0.9],"milk","halloumi"],
+["drylentil","Red split lentils","dry weight","13-657","Lentils, red, split, dried, raw",[311.0,25.6,51.2,1.8,17.4,1.3],"","lentil"],
+["dryrice","Basmati rice","dry weight","11-857","Rice, white, basmati, raw",[351.0,8.1,83.7,0.5,1.1,0.1],"","rice"],
+["drypasta","Dried pasta","dry weight","11-716","Pasta, white, dried, raw",[343.0,11.3,75.6,1.6,null,2.1],"wheat gluten","fusilli"],
+["drynoodle","Egg noodles","dry weight","11-719","Noodles, egg, dried, raw",[338.0,12.0,72.6,2.0,null,1.7],"wheat gluten eggs","noodles"],
+["drycouscous","Couscous","dry weight","11-901","Couscous, plain, raw",[364.0,12.0,79.2,2.1,3.7,2.3],"wheat gluten","couscous"],
+["rawpotato","Potatoes","raw weight, peeled","13-489","Potatoes, old, raw, flesh only",[82.0,1.9,19.6,0.1,2.0,0.9],"","potato"],
+["rawnewpot","New potatoes","raw weight","13-618","Potatoes, new and salad, flesh only, raw",[68.0,1.7,16.1,0.1,1.8,1.3],"","newpot"],
+["naan","Naan bread","as sold","11-973","Bread, naan, retail",[285.0,7.8,50.2,7.3,2.9,3.1],"wheat gluten milk",""],
+["bun","Soft white roll","as sold","11-1006","Bread rolls, white, soft",[254.0,9.3,51.5,2.6,2.6,2.6],"wheat gluten",""],
+["flour","Plain flour","as sold","11-886","Flour, wheat, white, plain, soft",[352.0,9.1,80.9,1.4,4.0,0.6],"wheat gluten",""],
+["cornflour","Cornflour","as sold","11-1045","Flour, corn",[354.0,0.6,92.0,0.7,null,0.0],"",""],
+["rawbroc","Broccoli","raw weight","13-502","Broccoli, green, raw",[34.0,4.3,3.2,0.6,4.0,1.9],"","broc"],
+["rawbean","Green beans","raw weight","13-514","Beans, green, raw",[24.0,2.1,3.1,0.4,3.4,2.2],"","greenbean"],
+["frozenpea","Frozen peas","frozen weight","13-527","Peas, frozen, raw",[68.0,5.3,10.7,0.7,5.3,5.7],"","peas"],
+["rawleek","Leeks","raw weight","13-624","Leeks, raw",[23.0,1.5,4.1,0.2,2.8,3.8],"","leek"],
+["cherrytom","Cherry tomatoes","raw weight","13-519","Tomatoes, cherry, raw",[22.0,1.1,3.6,0.5,1.3,3.6],"","tomato"],
+["mangetout","Mangetout","raw weight","13-122","Peas, mange-tout, raw",[32.0,3.6,4.2,0.2,null,3.4],"",""],
+["springonion","Spring onions","raw weight","13-352","Spring onions, bulbs and tops, raw",[23.0,2.0,3.0,0.5,null,2.8],"","onion"],
+["tinnedcorn","Sweetcorn","tinned, drained","13-529","Sweetcorn kernels, canned in water, drained",[78.0,2.6,13.9,1.7,3.1,7.5],"","corn"],
+["tompuree","Tomato puree","as sold","13-531","Tomato puree",[67.0,4.4,12.9,0.2,4.7,12.9],"",""],
+["butter","Butter","as sold","17-661","Butter, unsalted",[744.0,0.6,0.6,82.2,0.0,0.6],"milk",""],
+["creme","Half-fat crème fraîche","as sold","12-336","Creme fraiche, half fat",[162.0,2.7,4.4,15.0,0.0,3.0],"milk",""],
+["natyog","Low-fat plain yoghurt","as sold","12-379","Yogurt, low fat, plain",[57.0,4.8,7.8,1.0,null,7.5],"milk",""],
+["coconut","Light coconut milk","tinned","14-890","Coconut milk, reduced fat, retail",[79.0,0.7,2.0,7.7,0.1,1.1],"",""],
+["currypaste","Mild curry paste","as sold","17-720","Curry paste",[253.0,4.7,11.3,21.3,6.8,7.0],"",""],
+["thaipaste","Thai green curry paste","as sold","17-720","Curry paste",[253.0,4.7,11.3,21.3,6.8,7.0],"shellfish fish animal",""],
+["soysauce","Soy sauce","as sold","17-721","Soy sauce, light and dark varieties",[79.0,3.0,17.9,0.0,0.0,16.4],"soya wheat gluten",""],
+["tamari","Tamari, marked gluten-free","as sold","17-721","Soy sauce, light and dark varieties",[79.0,3.0,17.9,0.0,0.0,16.4],"soya",""],
+["sesameoil","Sesame oil","as sold","17-043","Oil, sesame",[898.0,0.2,0.0,99.7,0.0,0.0],"sesame",""],
+["pesto","Green pesto","as sold","17-622","Pesto, green",[420.0,5.6,3.9,42.5,null,2.3],"milk nuts animal halal",""],
+["mayo","Mayonnaise","as sold","17-654","Mayonnaise, standard, retail",[686.0,1.1,2.4,74.8,0.0,2.4],"eggs",""],
+["sugar","Brown sugar","as sold","17-060","Sugar, brown",[380.0,0.1,101.3,0.0,0.0,101.3],"",""],
+["gravy","Gravy granules","dry weight","17-724","Gravy instant granules",[407.0,4.4,65.2,16.1,1.6,5.3],"gluten wheat",""]
+];
+const DISHES=[
+{id:"fajitas",n:"Chicken fajitas",t:25,main:"rawchicken",st:"wrap",p:{rawchicken:150,wrap:130,pepper:120,onion:60,tomato:60,lettuce:30,creme:30,cheddar:20,oil:7},sub:{wrap:["dryrice",80],creme:0,cheddar:0,lettuce:0,tomato:0},alt:{wrap:"Chicken fajita rice bowl"},
+ cup:"0.5 tsp smoked paprika;0.5 tsp ground cumin;0.25 tsp mild chilli powder;1 clove garlic;0.5 whole lime",
+ s:["!wrap Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Slice the chicken, peppers and onion into strips. Toss with the crushed garlic, spices, half the oil and a pinch of salt.","Get a big frying pan very hot with the rest of the oil. Fry the chicken for 6 to 7 minutes, until browned with no pink left, then lift it out.","Fry the peppers and onion hard for 5 minutes, so they char but keep some bite. Put the chicken back and squeeze over the lime.","?wrap Warm the wraps for 20 seconds each in a dry pan. Fill them at the table with whatever else is on your list.","!wrap Pile everything over the rice."]},
+{id:"tikka",n:"Chicken tikka masala",t:35,main:"rawchicken",st:"dryrice",p:{rawchicken:150,dryrice:75,onion:70,tom:150,natyog:40,currypaste:25,creme:25,spinach:40,oil:4},sub:{natyog:0,creme:["coconut",60],spinach:0},
+ cup:"1 clove garlic;1 tsp grated ginger;0.5 tsp garam masala",
+ s:["Cut the chicken into chunks and stir in half the curry paste.","?natyog Stir the yoghurt through the chicken too. If you have time, leave it in the fridge for an hour.","Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Soften the chopped onion in the oil for 8 minutes. Add the garlic, ginger and the rest of the curry paste and fry for 1 minute.","Add the chicken and brown it for 5 minutes. Pour in the tomatoes and simmer for 12 minutes, until the chicken has no pink in the middle.","?spinach Stir in the spinach until it wilts.","?creme Take it off the heat, stir in the crème fraîche and garam masala, and serve with the rice.","!creme Stir in the coconut milk and garam masala, warm through, and serve with the rice."]},
+{id:"katsu",n:"Chicken katsu curry",t:40,main:"rawchicken",st:"dryrice",p:{rawchicken:140,dryrice:75,bread:35,flour:10,rawegg:20,carrot:60,onion:50,coconut:60,soysauce:5,cucumber:60,oil:8},sub:{cucumber:0},
+ cup:"2 tsp mild curry powder;1 clove garlic;1 tsp grated ginger;120 ml vegetable stock",
+ s:["Heat the oven to 200°C, or 180°C fan. Blitz or grate the bread into crumbs, toss with half the oil and toast on a tray for 4 minutes.","Bash the chicken to an even thickness. Dip it in half the flour, then the beaten egg, then the crumbs. Bake for 20 minutes, until there is no pink in the middle.","Simmer the rinsed rice for 10 to 12 minutes, then drain.","Soften the sliced onion and carrot in the rest of the oil for 8 minutes. Stir in the garlic, ginger, curry powder and remaining flour for 1 minute.","Pour in the stock, coconut milk and {soy}. Simmer for 10 minutes, then blend until smooth.","Slice the chicken over the rice, pour on the sauce and serve with sliced cucumber."]},
+{id:"thai",n:"Thai green chicken curry",t:25,main:"rawchicken",st:"dryrice",p:{rawchicken:150,dryrice:75,thaipaste:25,coconut:130,rawbean:70,pepper:60,soysauce:5,oil:3},sub:{soysauce:["tamari",5],pepper:["rawbroc",60],rawbean:["rawbroc",70]},
+ cup:"0.5 whole lime;handful of basil or coriander",
+ s:["Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Fry the curry paste in the oil for 1 minute, until it smells strong.","Add the chicken in thin strips and stir for 3 minutes. Pour in the coconut milk and {soy} and simmer for 6 minutes.","Add the vegetables in bite-sized pieces and cook for 4 minutes. Check the chicken has no pink left.","Squeeze in the lime, scatter over the herbs and spoon over the rice."]},
+{id:"jerk",n:"Jerk chicken with rice and peas",t:45,main:"rawthigh",st:"dryrice",p:{rawthigh:170,dryrice:65,bean:80,coconut:60,springonion:25,redcabbage:60,carrot:40,oil:5},sub:{redcabbage:0,springonion:0},
+ cup:"1.5 tsp jerk seasoning;0.5 tsp dried thyme;1 clove garlic;0.5 whole lime",
+ s:["Heat the oven to 200°C, or 180°C fan. Rub the chicken with the jerk seasoning and oil and roast for 30 minutes, until there is no pink left.","Put the rinsed rice, drained kidney beans, coconut milk, thyme and garlic in a pan with twice the rice’s volume of water. Bring to the boil.","Cover, turn right down and cook for 12 minutes. Leave it off the heat with the lid on for 5 minutes.","Shred the raw vegetables and toss them with the lime and a pinch of salt.","Fluff up the rice and serve everything together."]},
+{id:"traybake",n:"Greek lemon chicken traybake",t:50,main:"rawthigh",st:"rawnewpot",p:{rawthigh:170,rawnewpot:300,rawbean:80,cherrytom:80,feta:25,oil:9},sub:{feta:0,rawbean:["rawbroc",80],cherrytom:["pepper",80]},
+ cup:"0.5 whole lemon;1 tsp dried oregano;2 clove garlic",
+ s:["Heat the oven to 200°C, or 180°C fan. Halve the potatoes and toss with half the oil, the oregano and a pinch of salt. Roast for 15 minutes.","Rub the chicken with the rest of the oil, the crushed garlic and the lemon juice. Lay it on the potatoes and roast for 20 minutes.","Scatter over the rest of the vegetables and roast for 12 minutes more, until the chicken has no pink left.","?feta Crumble over the feta and serve from the tray.","!feta Serve straight from the tray with the juices spooned over."]},
+{id:"stirfry",n:"Chicken stir-fry noodles",t:20,main:"rawchicken",st:"drynoodle",p:{rawchicken:150,drynoodle:70,pepper:70,mangetout:60,carrot:50,springonion:20,soysauce:15,honey:8,oil:5,sesameoil:3},sub:{drynoodle:["dryrice",70],soysauce:["tamari",15],honey:["sugar",7],sesameoil:0,springonion:0,mangetout:["rawbroc",60],pepper:["rawbroc",70],carrot:0},alt:{drynoodle:"Chicken stir-fry with rice"},
+ cup:"1 tsp grated ginger;1 clove garlic;0.25 tsp chilli flakes",
+ s:["?drynoodle Cook the noodles as the pack says, drain and rinse under cold water so they don’t stick.","!drynoodle Simmer the rinsed rice for 10 to 12 minutes, then drain and keep the lid on.","Mix the {soy}, ginger, garlic and chilli flakes with the honey or sugar.","Get a wok or big pan very hot with the oil. Stir-fry the chicken in thin strips for 5 minutes, until it has no pink left.","Add the vegetables, cut thin, and stir-fry for 3 minutes.","?drynoodle Tip in the noodles and sauce and toss for 1 minute.","!drynoodle Add the sauce, toss for 1 minute and serve on the rice.","?sesameoil Finish with the sesame oil."]},
+{id:"satay",n:"Chicken satay rice bowl",t:25,main:"rawchicken",st:"dryrice",p:{rawchicken:150,dryrice:70,peanut:22,coconut:50,soysauce:10,rawbroc:100,cucumber:60,oil:3},sub:{soysauce:["tamari",10],cucumber:0,rawbroc:["rawbean",100]},
+ cup:"1 clove garlic;0.5 tsp mild curry powder;0.5 whole lime",
+ s:["Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Fry the chicken in thin strips in the oil for 7 minutes, until browned with no pink left.","Stir the peanut butter, coconut milk, {soy}, garlic and curry powder together in a small pan. Warm gently, adding a splash of water until it pours.","Boil or steam the green vegetables for 4 minutes.","Fill the bowls, spoon over the sauce and squeeze on the lime."]},
+{id:"pesto",n:"Chicken pesto pasta",t:20,main:"rawchicken",st:"drypasta",p:{rawchicken:130,drypasta:80,pesto:25,cherrytom:100,spinach:50,oil:3},sub:{drypasta:["rawnewpot",310],spinach:0,cherrytom:["pepper",100]},alt:{drypasta:"Pesto chicken with new potatoes"},
+ cup:"1 clove garlic;black pepper",
+ s:["?drypasta Boil the pasta as the pack says. Keep back half a mug of the water before you drain it.","!drypasta Boil the potatoes for 15 to 18 minutes, until a knife slides in, then drain.","Fry the chicken in small pieces in the oil for 7 minutes, until browned with no pink left.","Add the garlic and the other vegetables and cook for 3 minutes.","?drypasta Stir in the pasta and pesto with a splash of the pasta water, off the heat.","!drypasta Stir in the potatoes and pesto, off the heat."]},
+{id:"periperi",n:"Peri-peri chicken and wedges",t:45,main:"rawthigh",st:"rawpotato",p:{rawthigh:180,rawpotato:290,tinnedcorn:70,redcabbage:60,carrot:40,mayo:14,oil:9},sub:{mayo:0,redcabbage:0,tinnedcorn:["frozenpea",70]},
+ cup:"1.5 tsp peri-peri seasoning;0.5 tsp smoked paprika;0.5 whole lemon",
+ s:["Heat the oven to 220°C, or 200°C fan. Cut the potatoes into wedges, toss with half the oil and the paprika and roast for 40 minutes, turning once.","Rub the chicken with the peri-peri seasoning, the rest of the oil and the lemon juice.","When the wedges have had 12 minutes, put the chicken in on its own tray for 28 minutes, until it has no pink left.","Shred the raw vegetables and toss with a squeeze of lemon.","?mayo Stir the mayonnaise through the shredded vegetables to make a slaw.","Warm the last of the vegetables and serve."]},
+{id:"keema",n:"Turkey keema with peas",t:30,main:"rawturkey",st:"dryrice",p:{rawturkey:160,dryrice:75,frozenpea:70,onion:70,tom:120,currypaste:22,natyog:40,oil:5},sub:{natyog:0},
+ cup:"1 clove garlic;1 tsp grated ginger;0.5 tsp garam masala",
+ s:["Soften the chopped onion in the oil for 8 minutes. Add the garlic, ginger and curry paste and fry for 1 minute.","Add the mince, break it up and cook for 6 minutes, until it has no pink left.","Pour in the tomatoes and simmer for 10 minutes, until thick.","Meanwhile simmer the rinsed rice for 10 to 12 minutes, then drain.","Stir the peas and garam masala into the mince for 3 minutes and serve with the rice.","?natyog Top with the yoghurt."]},
+{id:"bolognese",n:"Spaghetti bolognese",t:45,main:"rawmince",st:"drypasta",p:{rawmince:130,drypasta:80,tom:200,onion:60,carrot:50,mushroom:60,tompuree:12,parmesan:10,oil:5},sub:{drypasta:["rawpotato",320],parmesan:0,mushroom:0,carrot:0},alt:{drypasta:"Bolognese jacket potato"},
+ cup:"1 clove garlic;1 tsp dried oregano;60 ml vegetable stock",
+ s:["!drypasta Heat the oven to 200°C, or 180°C fan. Prick the potatoes and bake for about 1 hour, until soft right through.","Finely chop the vegetables and soften them in the oil for 8 minutes.","Turn up the heat, add the mince and brown it for 6 minutes, breaking it up. Stir in the garlic and tomato purée for 1 minute.","Add the tomatoes, oregano and stock. Simmer for 25 minutes, until thick.","?drypasta Boil the spaghetti as the pack says, drain and toss through the sauce.","!drypasta Split the potatoes and pile the sauce in.","?parmesan Grate over the Parmesan."]},
+{id:"chilli",n:"Chilli con carne",t:45,main:"rawmince",st:"dryrice",p:{rawmince:125,dryrice:75,bean:80,tom:180,onion:60,pepper:60,creme:25,oil:5},sub:{creme:0,pepper:0},
+ cup:"1 clove garlic;1 tsp ground cumin;0.5 tsp hot chilli powder;0.5 tsp smoked paprika;60 ml vegetable stock",
+ s:["Soften the chopped vegetables in the oil for 8 minutes.","Turn up the heat, add the mince and brown it for 6 minutes. Stir in the garlic and spices for 1 minute.","Add the tomatoes and stock and simmer for 20 minutes. Stir in the drained beans for the last 10.","Meanwhile simmer the rinsed rice for 10 to 12 minutes, then drain.","Serve the chilli over the rice.","?creme Finish with a spoon of crème fraîche."]},
+{id:"cottagepie",n:"Cottage pie",t:75,main:"rawmince",st:"rawpotato",p:{rawmince:130,rawpotato:300,onion:60,carrot:60,frozenpea:60,tompuree:12,butter:8,milk:20,cornflour:4,oil:3},sub:{butter:["oil",7],milk:0,frozenpea:0,carrot:0},
+ cup:"150 ml vegetable stock;0.5 tsp dried thyme",
+ s:["Boil the potatoes in chunks for 15 minutes, until soft. Heat the oven to 200°C, or 180°C fan.","Soften the chopped vegetables in the oil for 8 minutes. Add the mince and brown it for 6 minutes.","Stir in the tomato purée, thyme and stock and simmer for 15 minutes. Mix the cornflour with a little cold water and stir it in to thicken.","?frozenpea Stir in the peas and tip it all into a baking dish.","!frozenpea Tip it all into a baking dish.","?butter Mash the potatoes with the butter and any milk on your list.","!butter Mash the potatoes with the last of the oil and a splash of their water.","Spread the mash over the mince, rough it up with a fork and bake for 25 minutes, until golden."]},
+{id:"steak",n:"Steak and oven chips",t:45,main:"rawrump",st:"rawpotato",p:{rawrump:180,rawpotato:290,rawbroc:100,mushroom:80,cherrytom:80,oil:10},sub:{mushroom:0,cherrytom:0,rawbroc:["rawbean",100]},
+ cup:"1 clove garlic;black pepper",
+ s:["Take the steak out of the fridge. Heat the oven to 220°C, or 200°C fan.","Cut the potatoes into chips, toss with half the oil and a pinch of salt and roast for 35 minutes, turning once.","Roast or fry the mushrooms and tomatoes, if you’re having them, with the garlic for 8 minutes. Boil the green vegetables for 4 minutes.","Rub the steak with the rest of the oil and season it. Fry in a very hot pan for 2 to 3 minutes a side for medium-rare, or 4 for well done.","Rest the steak for 5 minutes before you slice it."]},
+{id:"beefbroc",n:"Beef and broccoli stir-fry",t:25,main:"rawrump",st:"dryrice",p:{rawrump:150,dryrice:80,rawbroc:120,pepper:60,soysauce:15,honey:8,cornflour:5,oil:6,sesameoil:3},sub:{soysauce:["tamari",15],honey:["sugar",7],sesameoil:0,pepper:0},
+ cup:"1 clove garlic;1 tsp grated ginger",
+ s:["Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Slice the steak thinly across the grain and toss it in the cornflour.","Mix the {soy}, garlic and ginger with the honey or sugar and 3 tablespoons of water a person.","Get a wok or big pan very hot with the oil. Fry the steak for 2 minutes, then lift it out.","Stir-fry the vegetables for 4 minutes with a splash of water. Add the steak and sauce and bubble for 1 minute, until glossy.","?sesameoil Finish with the sesame oil and serve on the rice.","!sesameoil Serve on the rice."]},
+{id:"burger",n:"Homemade burger and chips",t:45,main:"rawmince",st:"rawpotato",p:{rawmince:140,bun:65,rawpotato:220,cheddar:20,lettuce:30,tomato:60,onion:25,mayo:10,oil:7},sub:{bun:["rawpotato",330],cheddar:0,mayo:0,lettuce:0,tomato:0},alt:{bun:"Naked burger and chips"},
+ cup:"0.5 tsp smoked paprika;1 tsp mustard;black pepper",
+ s:["Heat the oven to 220°C, or 200°C fan. Cut the potatoes into chips, toss with most of the oil and the paprika and roast for 35 minutes, turning once.","Mix the mince with the grated onion, mustard and a good pinch of salt and pepper. Shape one burger each, a little wider than you want it, because it shrinks.","Fry in the rest of the oil over a medium-high heat for 5 to 6 minutes a side. Homemade burgers need cooking right through, with no pink in the middle.","?cheddar Lay the cheese on for the last minute.","?bun Toast the bun, stack it all up and serve with the chips.","!bun Serve the burger on the salad, with the chips."]},
+{id:"stew",n:"Slow-cooked beef stew",t:160,main:"rawstew",st:"rawpotato",p:{rawstew:150,rawpotato:270,carrot:100,onion:70,frozenpea:50,flour:8,tompuree:10,oil:5},sub:{flour:["cornflour",6],frozenpea:0},
+ cup:"250 ml vegetable stock;1 whole bay leaf;0.5 tsp dried thyme",
+ s:["Heat the oven to 160°C, or 140°C fan.","?flour Toss the beef in the flour.","!flour Toss the beef in the cornflour.","Brown the beef in the oil in an ovenproof pot, in batches, for about 8 minutes. Lift it out.","Soften the chopped onion and carrot for 5 minutes. Stir in the tomato purée, stock, bay and thyme.","Put the beef back, cover and cook in the oven for 1 hour 15 minutes.","Add the potatoes in chunks and cook for 50 minutes more, until the beef falls apart.","?frozenpea Stir in the peas for the last 5 minutes."]},
+{id:"kofta",n:"Lamb koftas with couscous",t:30,main:"rawlammince",st:"drycouscous",p:{rawlammince:115,drycouscous:75,cucumber:80,tomato:80,onion:30,natyog:60,chickpea:40},sub:{drycouscous:["quinoa",70],natyog:["hummus",40],chickpea:0},alt:{drycouscous:"Lamb koftas with quinoa"},
+ cup:"1 clove garlic;1 tsp ground cumin;0.5 tsp ground coriander;0.5 whole lemon;handful of mint",
+ s:["Mix the mince with the grated onion, garlic, spices and a pinch of salt. Roll into short sausages, three or four each.","Grill or dry-fry the koftas for 10 to 12 minutes, turning, until there is no pink in the middle.","?drycouscous Cover the couscous with the same volume of boiling water, put a plate on top and leave for 5 minutes. Fluff with a fork.","!drycouscous Rinse the quinoa and simmer it for 15 minutes, then drain and leave with the lid on for 5.","Stir the chopped cucumber and tomato, lemon and mint through the grains.","?chickpea Stir in the chickpeas too.","?natyog Serve with the yoghurt, stirred with a little lemon and garlic.","!natyog Serve with the hummus."]},
+{id:"roganjosh",n:"Lamb rogan josh",t:95,main:"rawlamb",st:"dryrice",p:{rawlamb:145,dryrice:75,onion:80,tom:150,currypaste:22,natyog:40,spinach:50,oil:4},sub:{natyog:0,spinach:0},
+ cup:"2 clove garlic;1 tsp grated ginger;1 tsp paprika;100 ml vegetable stock",
+ s:["Brown the lamb in the oil in a heavy pan for 6 minutes. Lift it out.","Soften the sliced onion for 10 minutes. Add the garlic, ginger, paprika and curry paste and fry for 1 minute.","Put the lamb back with the tomatoes and stock. Cover and simmer very gently for 1 hour 10 minutes, until it is tender.","Simmer the rinsed rice for 10 to 12 minutes, then drain.","?spinach Stir the spinach into the curry until it wilts.","?natyog Take the pan off the heat, stir in the yoghurt and serve with the rice.","!natyog Serve with the rice."]},
+{id:"sausagemash",n:"Sausage and mash with onion gravy",t:35,main:"rawsausage",st:"rawpotato",p:{rawsausage:115,rawpotato:290,onion:80,frozenpea:90,butter:6,milk:25,gravy:8,oil:2},sub:{butter:["oil",5],milk:0,frozenpea:["rawbroc",90]},
+ cup:"1 tsp mustard",
+ s:["Grill or bake the sausages for 20 minutes, turning, until browned all over with no pink in the middle.","Boil the potatoes in chunks for 15 minutes, until soft.","Cook the sliced onion slowly in the oil for 15 minutes, until golden. Make up the gravy as the pack says and stir it in.","Cook the green vegetables for 3 to 4 minutes.","?butter Mash the potatoes with the mustard, butter and any milk on your list, and serve.","!butter Mash the potatoes with the mustard, the last of the oil and a splash of their water, and serve."]},
+{id:"sweetsour",n:"Sweet and sour pork",t:25,main:"rawpork",st:"dryrice",p:{rawpork:150,dryrice:80,pepper:100,pine:70,onion:50,tompuree:12,sugar:8,soysauce:8,cornflour:6,oil:7},sub:{soysauce:["tamari",8]},
+ cup:"1 tbsp vinegar;1 clove garlic;1 tsp grated ginger",
+ s:["Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Mix the tomato purée, sugar, {soy}, vinegar and half the cornflour with 4 tablespoons of water a person.","Toss the pork in thin strips in the rest of the cornflour. Stir-fry in the hot oil for 5 minutes, until it is cooked through, then lift it out.","Stir-fry the peppers and onion with the garlic and ginger for 3 minutes. Add the pineapple and the sauce and bubble until thick.","Put the pork back for 1 minute and serve on the rice."]},
+{id:"carbonara",n:"Spaghetti carbonara with peas",t:20,main:"rawbacon",st:"drypasta",p:{rawbacon:75,drypasta:85,rawegg:75,parmesan:18,frozenpea:70},sub:{frozenpea:0},
+ cup:"1 clove garlic;black pepper",
+ s:["Boil the spaghetti as the pack says.","?frozenpea Add the peas for the last 3 minutes.","Fry the bacon in strips for 6 minutes, until crisp. Add the garlic for the last minute, then take the pan off the heat.","Beat the eggs with the Parmesan and plenty of black pepper.","Keep back half a mug of the pasta water, then drain the pasta and toss it with the bacon.","Off the heat, pour in the egg and stir fast, adding splashes of pasta water, until it turns into a glossy sauce. The eggs stay soft, so use ones with the British Lion mark."]},
+{id:"gammon",n:"Gammon, egg and chips",t:45,main:"rawgammon",st:"rawpotato",p:{rawgammon:170,rawegg:50,rawpotato:290,frozenpea:90,oil:8},sub:{rawegg:["pine",80],frozenpea:["rawbroc",90]},alt:{rawegg:"Gammon, pineapple and chips"},
+ cup:"black pepper",
+ s:["Heat the oven to 220°C, or 200°C fan. Cut the potatoes into chips, toss with most of the oil and roast for 35 minutes, turning once.","Snip the fat round the gammon so it doesn’t curl. Grill it for 4 to 5 minutes a side.","Cook the green vegetables for 3 to 4 minutes.","?rawegg Fry the egg in the rest of the oil and serve it on top.","!rawegg Warm the pineapple under the grill and serve it on top."]},
+{id:"teriyaki",n:"Teriyaki salmon with rice",t:25,main:"rawsalmon",st:"dryrice",p:{rawsalmon:130,dryrice:75,rawbroc:90,mangetout:50,soysauce:15,honey:10,oil:2},sub:{soysauce:["tamari",15],honey:["sugar",9],mangetout:0,rawbroc:["rawbean",90]},
+ cup:"1 tsp grated ginger;1 clove garlic",
+ s:["Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Mix the {soy}, ginger and garlic with the honey or sugar.","Fry the salmon skin side down in the oil for 5 minutes. Turn it, pour in the sauce and cook for 3 to 4 minutes, spooning it over, until the fish flakes.","Steam or boil the green vegetables for 4 minutes.","Serve on the rice with the sticky sauce from the pan."]},
+{id:"fishchips",n:"Oven fish and chips",t:45,main:"rawcod",st:"rawpotato",p:{rawcod:170,rawpotato:300,bread:30,flour:8,rawegg:20,frozenpea:100,mayo:12,oil:10},sub:{mayo:0,frozenpea:["rawbean",100]},
+ cup:"0.5 whole lemon;1 tsp capers or chopped gherkin;black pepper",
+ s:["Heat the oven to 220°C, or 200°C fan. Cut the potatoes into chips, toss with half the oil and roast for 35 minutes, turning once.","Blitz or grate the bread into crumbs and mix with the rest of the oil and some pepper.","Dip the fish in the flour, then the beaten egg, then the crumbs. Bake on its own tray for the last 14 minutes, until it flakes.","Cook the green vegetables for 3 to 4 minutes, and crush them with a squeeze of lemon if you like.","?mayo Stir the capers or gherkin and some lemon into the mayonnaise.","Serve with the rest of the lemon."]},
+{id:"linguine",n:"Garlic and chilli prawn linguine",t:20,main:"rawprawn",st:"drypasta",p:{rawprawn:170,drypasta:85,cherrytom:150,spinach:50,oil:10},sub:{drypasta:["dryrice",85],spinach:0},alt:{drypasta:"Garlic and chilli prawn rice"},
+ cup:"2 clove garlic;0.5 whole red chilli;0.5 whole lemon",
+ s:["?drypasta Boil the linguine as the pack says. Keep back half a mug of the water before you drain it.","!drypasta Simmer the rinsed rice for 10 to 12 minutes, then drain.","Warm the oil with the sliced garlic and chilli for 1 minute. Add the tomatoes and cook for 5 minutes, until they burst.","Add the prawns and cook for 3 minutes, turning once, until they are pink all through.","?spinach Stir in the spinach until it wilts.","?drypasta Toss in the pasta with the lemon and a splash of its water.","!drypasta Fold in the rice with the lemon."]},
+{id:"prawncurry",n:"Coconut prawn curry",t:25,main:"rawprawn",st:"dryrice",p:{rawprawn:170,dryrice:80,coconut:110,tom:100,onion:60,currypaste:20,spinach:50,oil:3},sub:{spinach:0},
+ cup:"1 clove garlic;1 tsp grated ginger;0.5 whole lime",
+ s:["Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Soften the sliced onion in the oil for 6 minutes. Add the garlic, ginger and curry paste and fry for 1 minute.","Pour in the tomatoes and coconut milk and simmer for 8 minutes.","Add the prawns and cook for 3 to 4 minutes, until they are pink all through.","?spinach Stir in the spinach until it wilts.","Squeeze in the lime and serve with the rice."]},
+{id:"tunabake",n:"Tuna pasta bake",t:40,main:"tuna",st:"drypasta",p:{tuna:100,drypasta:75,tom:180,tinnedcorn:50,onion:50,cheddar:28,oil:4},sub:{tinnedcorn:0,cheddar:0},alt:{cheddar:"Tuna and tomato pasta"},
+ cup:"1 clove garlic;0.5 tsp dried oregano",
+ s:["Heat the oven to 200°C, or 180°C fan. Boil the pasta for 2 minutes less than the pack says, then drain.","Soften the chopped onion in the oil for 6 minutes. Add the garlic, oregano and tomatoes and simmer for 10 minutes.","Stir in the pasta and flaked tuna.","?tinnedcorn Stir in the sweetcorn.","?cheddar Tip into a baking dish, top with the grated cheese and bake for 15 minutes, until bubbling.","!cheddar Warm it through for 3 minutes and serve from the pan."]},
+{id:"fishtacos",n:"Fish tacos with lime slaw",t:20,main:"rawcod",st:"wrap",p:{rawcod:160,wrap:130,redcabbage:70,tinnedcorn:50,avo:40,natyog:35,oil:6},sub:{wrap:["dryrice",80],natyog:0,avo:0,tinnedcorn:0},alt:{wrap:"Spiced fish rice bowl"},
+ cup:"0.5 tsp smoked paprika;0.5 tsp ground cumin;0.5 whole lime;handful of coriander",
+ s:["!wrap Simmer the rinsed rice for 10 to 12 minutes, then drain and keep the lid on.","Shred the cabbage finely and toss with half the lime and a pinch of salt.","Dust the fish with the spices and fry in the oil for 3 to 4 minutes a side, until it flakes.","?wrap Warm the wraps for 20 seconds each in a dry pan. Fill with the slaw, the fish in big flakes and the rest of your list.","!wrap Pile the slaw, the fish in big flakes and the rest of your list over the rice.","?natyog Stir the last of the lime into the yoghurt and drizzle it over."]},
+{id:"fishpie",n:"Fish pie",t:60,main:"rawcod",st:"rawpotato",p:{rawcod:90,rawsalmon:60,rawpotato:290,rawleek:70,frozenpea:60,milk:110,butter:8,cornflour:8,cheddar:15},sub:{cheddar:0,frozenpea:0},
+ cup:"1 tsp mustard;handful of parsley;black pepper",
+ s:["Boil the potatoes in chunks for 15 minutes, until soft. Heat the oven to 200°C, or 180°C fan.","Soften the sliced leeks in half the butter for 6 minutes. Mix the cornflour with a little cold milk.","Keep back a splash of milk for the mash. Add the rest to the leeks, stir in the cornflour and simmer for 2 minutes, until thick. Stir in the mustard and parsley.","Fold in the raw fish in chunks and tip it all into a baking dish.","?frozenpea Scatter in the peas.","Mash the potatoes with the milk you kept back and the rest of the butter, and spread it over.","?cheddar Top with the grated cheese.","Bake for 25 minutes, until golden and bubbling."]},
+{id:"chana",n:"Chickpea and spinach curry",t:30,main:"chickpea",st:"dryrice",p:{chickpea:180,dryrice:70,tom:180,onion:70,spinach:80,coconut:60,currypaste:20,oil:3},sub:{coconut:0},
+ cup:"2 clove garlic;1 tsp grated ginger;0.5 tsp garam masala;0.5 whole lemon",
+ s:["Soften the chopped onion in the oil for 8 minutes. Add the garlic, ginger and curry paste and fry for 1 minute.","Add the tomatoes and drained chickpeas and simmer for 12 minutes, crushing a few chickpeas to thicken it.","Meanwhile simmer the rinsed rice for 10 to 12 minutes, then drain.","?coconut Stir in the coconut milk and simmer for 3 minutes.","Stir in the spinach until it wilts, then the garam masala and lemon. Serve with the rice."]},
+{id:"dal",n:"Red lentil dal with rice",t:35,main:"drylentil",st:"dryrice",p:{drylentil:80,dryrice:55,onion:60,tom:120,spinach:60,oil:8},sub:{spinach:0},
+ cup:"2 clove garlic;1 tsp grated ginger;1 tsp cumin seeds;0.5 tsp turmeric;0.5 tsp garam masala;0.5 whole lemon",
+ s:["Rinse the lentils well. Simmer them with the turmeric in four times their volume of water for 20 minutes, until soft, skimming off any foam.","Simmer the rinsed rice for 10 to 12 minutes, then drain.","Fry the cumin seeds in the oil for 30 seconds. Add the sliced onion and cook for 10 minutes, until golden. Add the garlic and ginger for 1 minute.","Stir in the tomatoes and cook for 5 minutes, then tip it all into the lentils.","?spinach Stir in the spinach until it wilts.","Finish with the garam masala and lemon and serve with the rice."]},
+{id:"beanchilli",n:"Smoky bean chilli",t:40,main:"bean",st:"dryrice",p:{bean:140,drylentil:30,dryrice:60,tom:200,pepper:80,onion:60,tinnedcorn:50,avo:40,oil:5},sub:{avo:0,tinnedcorn:0},
+ cup:"2 clove garlic;1 tsp smoked paprika;1 tsp ground cumin;0.5 tsp chilli powder;200 ml vegetable stock",
+ s:["Soften the chopped onion and peppers in the oil for 8 minutes. Stir in the garlic and spices for 1 minute.","Add the tomatoes, rinsed lentils and stock. Simmer for 20 minutes, until the lentils are soft.","Stir in the drained beans and cook for 8 minutes more.","?tinnedcorn Add the sweetcorn to warm through.","Meanwhile simmer the rinsed rice for 10 to 12 minutes, then drain and serve the chilli on top.","?avo Top with sliced avocado."]},
+{id:"tofu",n:"Crispy tofu satay",t:30,main:"tofu",st:"dryrice",p:{tofu:200,dryrice:70,cornflour:10,peanut:25,soysauce:12,rawbroc:100,pepper:60,oil:7},sub:{soysauce:["tamari",12],pepper:0,rawbroc:["rawbean",100]},
+ cup:"1 clove garlic;1 tsp grated ginger;0.5 whole lime;0.25 tsp chilli flakes",
+ s:["Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Press the tofu dry with kitchen paper, cut into cubes and toss in the cornflour.","Fry the tofu in the oil for 10 minutes, turning, until crisp all over. Lift it out.","Stir-fry the vegetables for 4 minutes with a splash of water.","Whisk the peanut butter, {soy}, garlic, ginger, chilli flakes and lime with enough hot water to pour.","Put the tofu back, toss in the sauce and serve on the rice."]},
+{id:"saag",n:"Saag paneer",t:30,main:"paneer",st:"dryrice",p:{paneer:75,dryrice:75,spinach:160,onion:70,tom:100,frozenpea:60,currypaste:12,oil:3},sub:{frozenpea:0},
+ cup:"2 clove garlic;1 tsp grated ginger;0.5 tsp garam masala",
+ s:["Rinse the rice, then simmer it in plenty of water for 10 to 12 minutes. Drain and keep the lid on.","Cut the paneer into cubes and fry in the oil for 5 minutes, until golden. Lift it out.","Soften the chopped onion in the same pan for 8 minutes. Add the garlic, ginger and curry paste for 1 minute, then the tomatoes for 5 minutes.","Add the spinach a handful at a time until it wilts.","?frozenpea Stir in the peas for 3 minutes.","Stir in the paneer and garam masala and serve with the rice."]},
+{id:"halloumi",n:"Halloumi and roast veg couscous",t:35,main:"halloumi",st:"drycouscous",p:{halloumi:75,drycouscous:75,courgette:100,pepper:80,onion:50,cherrytom:80,chickpea:60,oil:4},sub:{drycouscous:["quinoa",70],chickpea:0,courgette:0},alt:{drycouscous:"Halloumi and roast veg quinoa"},
+ cup:"0.5 whole lemon;0.5 tsp ground cumin;handful of mint",
+ s:["Heat the oven to 220°C, or 200°C fan. Toss the vegetables in chunks with the oil and cumin and roast for 25 minutes.","?drycouscous Cover the couscous with the same volume of boiling water, put a plate on top and leave for 5 minutes. Fluff with a fork.","!drycouscous Rinse the quinoa and simmer it for 15 minutes, then drain and leave with the lid on for 5.","?chickpea Stir the chickpeas through the grains.","Fry the sliced halloumi in a dry pan for 2 minutes a side, until golden.","Toss the vegetables through the grains with the lemon and mint and lay the halloumi on top."]},
+{id:"quornbol",n:"Quorn bolognese",t:35,main:"quorn",st:"drypasta",p:{quorn:150,drypasta:85,tom:200,onion:60,carrot:50,mushroom:60,tompuree:12,cheddar:15,oil:7},sub:{drypasta:["rawpotato",340],cheddar:0,mushroom:0,carrot:0},alt:{drypasta:"Quorn bolognese jacket potato"},
+ cup:"1 clove garlic;1 tsp dried oregano;100 ml vegetable stock",
+ s:["!drypasta Heat the oven to 200°C, or 180°C fan. Prick the potatoes and bake for about 1 hour, until soft right through.","Finely chop the vegetables and soften them in the oil for 8 minutes. Stir in the garlic and tomato purée for 1 minute.","Add the Quorn, tomatoes, oregano and stock and simmer for 15 minutes, until the Quorn is hot right through.","?drypasta Boil the spaghetti as the pack says, drain and toss through the sauce.","!drypasta Split the potatoes and pile the sauce in.","?cheddar Grate over the cheese."]},
+{id:"lentilpie",n:"Lentil shepherd’s pie",t:70,main:"drylentil",st:"rawpotato",p:{drylentil:75,rawpotato:290,carrot:70,onion:60,mushroom:80,tom:100,frozenpea:60,oil:11},sub:{mushroom:0,frozenpea:0},
+ cup:"250 ml vegetable stock;0.5 tsp dried thyme;1 clove garlic",
+ s:["Boil the potatoes in chunks for 15 minutes, until soft. Heat the oven to 200°C, or 180°C fan.","Soften the chopped vegetables in a third of the oil for 8 minutes. Add the garlic and thyme for 1 minute.","Stir in the rinsed lentils, tomatoes and stock and simmer for 20 minutes, until thick and soft.","?frozenpea Stir in the peas and tip it all into a baking dish.","!frozenpea Tip it all into a baking dish.","Mash the potatoes with the rest of the oil and a splash of their water. Spread it over and bake for 20 minutes, until golden."]},
+{id:"eggrice",n:"Egg-fried rice with greens",t:20,main:"rawegg",st:"dryrice",p:{rawegg:150,dryrice:80,frozenpea:90,carrot:50,springonion:30,tinnedcorn:40,soysauce:12,oil:4,sesameoil:3},sub:{soysauce:["tamari",12],sesameoil:0,springonion:0,tinnedcorn:0,carrot:0},
+ cup:"1 clove garlic;1 tsp grated ginger;0.25 tsp chilli flakes",
+ s:["Simmer the rinsed rice for 10 to 12 minutes. Drain it well and spread it on a plate to steam dry. If you use leftover rice, it must have been cooled within an hour, kept in the fridge for no more than a day, and heated until steaming.","Beat the eggs, scramble them in half the oil over a high heat for 1 minute and lift them out.","Stir-fry the vegetables with the garlic, ginger and chilli flakes in the rest of the oil for 3 minutes.","Add the rice and {soy} and fry hard for 3 minutes. Fold the egg back in.","?sesameoil Finish with the sesame oil."]},
+{id:"shakshuka",n:"Shakshuka with toast",t:30,main:"rawegg",st:"bread",p:{rawegg:150,bread:120,tom:230,pepper:100,onion:60,feta:25,oil:6},sub:{feta:0,bread:["rawnewpot",300]},alt:{bread:"Shakshuka with new potatoes"},
+ cup:"2 clove garlic;1 tsp smoked paprika;1 tsp ground cumin;0.25 tsp chilli flakes",
+ s:["!bread Boil the potatoes for 15 to 18 minutes, until a knife slides in, then drain.","Soften the sliced onion and peppers in the oil for 10 minutes. Stir in the garlic and spices for 1 minute.","Add the tomatoes and simmer for 10 minutes, until thick.","Make a hollow for each egg, crack them in, cover and cook gently for 6 to 8 minutes, until the whites are set.","?feta Crumble over the feta.","?bread Toast the bread and serve it alongside for dipping.","!bread Serve with the potatoes."]},
+{id:"jacket",n:"Cheesy bean jacket potato",t:70,main:"bakedbeans",st:"rawpotato",p:{bakedbeans:200,rawpotato:340,cheddar:35,tomato:80,cucumber:60,lettuce:30,oil:3},sub:{cheddar:["peas",80],lettuce:0,cucumber:0,tomato:0},alt:{cheddar:"Bean and pea jacket potato"},
+ cup:"0.5 tsp smoked paprika;black pepper",
+ s:["Heat the oven to 200°C, or 180°C fan. Prick the potatoes, rub with the oil and a pinch of salt and bake for about 1 hour. Or microwave them for 10 minutes, then bake for 15 to crisp the skin.","Warm the beans with the smoked paprika.","!cheddar Warm the peas and stir them in.","Split the potatoes and pile the beans in.","?cheddar Top with the grated cheese.","Serve with the salad."]}
+];
+/* What a day's training asks of dinner. legs and hard: more carbs. rest: fewer, with more veg. The day's calories stay as they were. */
+const LOADS={rest:"Rest day",train:"Training day",hard:"Hard day",legs:"Hard leg day"};
+const TRAIN=(()=>{
+ const LEGS=["Quads","Hamstrings","Glutes"],atHour=(d,h=12)=>new Date(d+"T"+String(h).padStart(2,"0")+":00:00");
+ const grade=(sets,legs,rpe,mins,push)=>legs>=8?"legs":sets>=18||sets>=12&&rpe>=9||mins>=60||mins>=35&&push>=7||sets>=10&&mins>=30?"hard":sets>=4||mins>=15?"train":"rest";
+ // What the log says was done on a day.
+ function done(d){
+  let sets=0,legs=0,rpe=0;const names=[];
+  for(const s of S)if((s.date||dstr(new Date(s.ts)))===d){const log=s.log||[];sets+=log.length;legs+=log.filter(x=>LEGS.includes(pbMuscle(x.ex,x.n))).length;rpe=Math.max(rpe,+s.rpe||0);names.push(s.dayN||s.day)}
+  let mins=0,push=0;for(const x of CV.n.C)if(dstr(new Date(x.start))===d){mins+=(+x.secs||0)/60;push=Math.max(push,+x.rpe||0)}
+  mins=Math.round(mins);return {load:grade(sets,legs,rpe,mins,push),sets,legs,mins,names:names.filter(Boolean),any:sets>0||mins>0};
+ }
+ // What a day of the plan would come to, before it is done.
+ function planned(p){let sets=0,legs=0;for(const e of p.b.flat()){const x=getE(e[0],p);if(!x)continue;const n=nSets(x,ST.week);sets+=n;if(LEGS.includes(pbMuscle(e[0],x.n)))legs+=n}return grade(sets,legs,0,0,0)}
+ // The seven days of a week. What was done wins, then an approved training week, then the weekdays this person usually trains on.
+ function week(mon){
+  const now=today(),out=Array(7).fill(""),days=out.map((_,i)=>{const t=atHour(mon);t.setDate(t.getDate()+i);return dstr(t)}),cw=ls.get(pk("gl-coachweek"),null),set=cw&&cw.mon===mon&&Array.isArray(cw.plan)?cw.plan:null;
+  const wd=Array(7).fill(0),from=atHour(now);from.setDate(from.getDate()-28);const seen=new Set();for(const s of S){const t=new Date(s.ts);if(t<from)continue;const k=dstr(t);if(!seen.has(k)){seen.add(k);wd[(t.getDay()+6)%7]++}}
+  const usual=wd.map(n=>n>=2),any=usual.some(Boolean);let at=P[ST.next]?ST.next:0;
+  // A week further on starts where the sessions before it leave off.
+  if(any&&days[0]>now){const t=atHour(now);if(done(now).any)t.setDate(t.getDate()+1);for(;dstr(t)<days[0];t.setDate(t.getDate()+1))if(usual[(t.getDay()+6)%7])at++}
+  days.forEach((d,i)=>{if(d<now||d===now&&done(d).any){out[i]=done(d).load;return}
+   if(set){const p=P.find(x=>x.id===(set.find(x=>x[0]===i)||[])[1]);out[i]=p?planned(p):"rest";return}
+   if(any)out[i]=usual[i]?planned(P[at++%P.length]):"rest"});
+  // The day after a hard one is still for refilling, the same as tonight() says.
+  const big=x=>x==="legs"||x==="hard",first=big(done(dayBack(days[0],1)).load);
+  return out.map((x,i)=>x==="rest"&&(i?big(out[i-1]):first)?"train":x);
+ }
+ // Tonight: today's log first, then a hard session yesterday, which is still being refilled.
+ function tonight(){
+  const a=done(today()),y=done(dayBack(today(),1)),bits=[];if(a.sets)bits.push(a.sets+" sets"+(a.legs>=4?", "+a.legs+" of them legs":""));if(a.mins)bits.push(a.mins+" minutes of cardio");
+  if(a.any&&a.load!=="rest"){const big=a.load==="legs"||a.load==="hard",what=[...new Set(a.names)].join(" and ")||"Cardio";
+   return {load:a.load,head:a.load==="legs"?"Hard leg day":big?"Hard day":"Training day",why:`${what} today: ${bits.join(" and ")}. ${big?"Tonight’s dinners carry more carbs, to refill the fuel your muscles used.":"These balance carbs and protein, to refuel and repair."}`}}
+  if(D)return {load:"train",head:"Workout in progress",why:"These suit a training day. Finish your workout and they’ll match what you did."};
+  if(y.load==="legs"||y.load==="hard")return {load:"train",head:"The day after a "+(y.load==="legs"?"hard leg day":"hard day"),why:"Your muscles are still refilling after yesterday, so these keep a good helping of carbs with plenty of protein."};
+  return {load:"rest",head:"Rest day so far",why:"No training logged today, so these go lighter on carbs and heavier on protein and veg. Train later and they’ll change."};
+ }
+ return {done,planned,week,tonight,grade};
+})();
+
+
+/* A drawn plate of what is really in the recipe, in the food's own colours. How much of each depends on the grams, so a hard day's plate looks fuller of carbs. */
+function dishArt(parts,id=""){
+ let h=7;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;
+ const rnd=()=>(h=(Math.imul(1664525,h)+1013904223)>>>0)/4294967296,f=n=>n.toFixed(1),out=[],has=k=>parts[k]>0,any=s=>s.split(" ").some(has),g=s=>s.split(" ").reduce((a,k)=>a+(parts[k]||0),0);
+ // points spread evenly over an oval, so nothing bunches up
+ const spots=(n,x,y,rx,ry)=>Array.from({length:n},(_,i)=>{const r=Math.sqrt((i+.6)/n),a=i*2.4+rnd()*.5;return [x+Math.cos(a)*r*rx,y+Math.sin(a)*r*ry,rnd()*360]}).sort((a,b)=>a[1]-b[1]);
+ const put=(n,x,y,rx,ry,draw)=>out.push(spots(Math.max(1,Math.round(n)),x,y,rx,ry).map(([a,b,t],i)=>`<g transform="translate(${f(a)} ${f(b)}) rotate(${f(t)})">${draw(i,t)}</g>`).join(""));
+ const flat=(n,x,y,rx,ry,draw)=>out.push(spots(n,x,y,rx,ry).map(([a,b,t],i)=>`<g transform="translate(${f(a)} ${f(b)}) rotate(${f(t%40-20)})">${draw(i)}</g>`).join(""));
+ const oval=(x,y,rx,ry,c)=>out.push(`<ellipse cx="${x}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}" fill="${c}"/>`);
+ // sauce
+ const sauce=has("thaipaste")?"#8a9c4e":id==="katsu"?"#b5782c":any("peanut")?"#a8743c":has("gravy")||id==="stew"?"#5e3520":any("currypaste")?has("coconut")?"#c67a2c":"#a8481f":has("pesto")?"#5d7a2e":any("soysauce tamari")&&id!=="eggrice"?"#4a2614":has("tom")||has("tompuree")||has("bakedbeans")?"#9c3219":"";
+ // the carbs, on the left: bigger when there is more of them
+ const rice=g("dryrice"),grain=g("drycouscous quinoa"),paste=g("drypasta"),nood=g("drynoodle"),pot=g("rawpotato rawnewpot"),big=Math.min(1.3,Math.max(.72,rice?rice/75:grain?grain/75:paste?paste/80:nood?nood/70:pot?pot/290:1));
+ const pie=/pie$/.test(id),mash=id==="sausagemash",jacket=/jacket/.test(id)||pot&&any("bakedbeans"),bowl=/^(bolognese|quornbol|pesto|carbonara|linguine|tunabake|stirfry|eggrice)$/.test(id)&&!pot;
+ if(pie){oval(50,50,33,30,"#6d2f19");oval(50,50,31,28,"#e0b465");out.push(`<g fill="none" stroke="#b97f35" stroke-width="1.6" stroke-linecap="round">${[-18,-9,0,9,18].map(y=>`<path d="M${f(50-Math.sqrt(1-(y/28)**2)*25)} ${50+y}q6-4 12.5 0t12.5 0t12.5 0t${f(Math.max(2,Math.sqrt(1-(y/28)**2)*50-37.5))} 0"/>`).join("")}</g>`)}
+ if(sauce&&!pie&&!bowl)oval(60,54,25,24,sauce);
+ const cx=bowl?50:35,cy=bowl?50:47,rr=bowl?31*Math.sqrt(big):21*Math.sqrt(big);
+ if(rice||grain){oval(cx,cy+1.5,rr+1.5,rr*.95+1,rice?"#b9b2a0":"#b08a45");oval(cx,cy,rr,rr*.92,rice?"#ece7d8":"#dcb768");put(rice?rr*2.6:rr*3,cx,cy,rr*.92,rr*.84,()=>rice?'<ellipse rx="2" ry=".75" fill="#fffdf4" stroke="#cfc7b2" stroke-width=".3"/>':`<circle r=".95" fill="${rnd()>.5?"#f0cf87":"#c79a4a"}"/>`)}
+ if(paste||nood){oval(cx,cy,rr,rr*.92,paste?"#d9a94e":"#c98e3a");out.push(`<g fill="none" stroke-linecap="round" stroke-width="1.7">${spots(Math.round(rr*1.5),cx,cy,rr*.82,rr*.76).map(([a,b,t],i)=>`<path transform="translate(${f(a)} ${f(b)}) rotate(${f(t)})" stroke="${i%3?"#f0cb78":"#c89239"}" d="M-6 0q3-5 6 0t6 0"/>`).join("")}</g>`)}
+ if(pot&&!pie){
+  if(mash){oval(cx,cy+1.5,rr+1,rr*.9+1,"#b99a55");oval(cx,cy,rr,rr*.88,"#efdca0");out.push(`<path d="M${cx-11} ${cy}q5-7 11 0t11 0M${cx-9} ${cy+7}q5-5 9 0t9 0" fill="none" stroke="#cfb36a" stroke-width="1.7" stroke-linecap="round"/>`)}
+  else if(jacket){for(const [x,y] of [[36,40],[37,62]].slice(0,pot>250?2:1))out.push(`<ellipse cx="${x}" cy="${y}" rx="18" ry="10.5" fill="#8a5a2b"/><ellipse cx="${x}" cy="${y}" rx="13.5" ry="6" fill="#f0dca0"/>`)}
+  else if(/^(steak|burger|fishchips|gammon|periperi)$/.test(id))put(pot/11,cx,cy,rr*.95,rr*.95,()=>'<rect x="-7" y="-1.7" width="14" height="3.4" rx="1" fill="#e9b84f" stroke="#a8741f" stroke-width=".6"/>');
+  else put(pot/24,cx,cy,rr*.85,rr*.85,()=>'<rect x="-4.5" y="-3.6" width="9" height="7.2" rx="3" fill="#ecc970" stroke="#a87a2c" stroke-width=".7"/>')}
+ if(has("bread")&&id!=="katsu"&&id!=="fishchips")for(const [x,y,t] of [[27,42,-14],[33,64,10],[24,55,4]].slice(0,Math.round(parts.bread/40)))out.push(`<g transform="translate(${x} ${y}) rotate(${t})"><rect x="-10" y="-9" width="20" height="18" rx="4" fill="#8a5426"/><rect x="-8" y="-7" width="16" height="14" rx="3" fill="#dda85c"/></g>`);
+ if(has("wrap"))for(const [x,y,t] of [[36,40,-28],[42,62,-16]].slice(0,Math.max(1,Math.round(parts.wrap/65))))out.push(`<g transform="translate(${x} ${y}) rotate(${t})"><path d="M-21 6a21 17 0 0 1 42 0Z" fill="#c99a56"/><path d="M-19 4a19 15 0 0 1 38 0Z" fill="#efd3a0"/><path d="M-9-3h.1M2-8h.1M9-2h.1M-3 0h.1" stroke="#a86f30" stroke-width="3" stroke-linecap="round"/></g>`);
+ // the main food and the veg, on the right, or over the top of a bowl
+ const mx=bowl?50:62,my=bowl?48:50,mr=bowl?22:18;
+ if(bowl&&sauce)oval(50,49,19,16,sauce);
+ const vegs=[["frozenpea peas",.12,()=>'<circle r="1.9" fill="#6db33f" stroke="#3c7a22" stroke-width=".5"/>'],["rawbroc broc",.05,()=>'<path d="M-1 0h2.2l.6 5h-3.4Z" fill="#8fbf62"/><circle cx="-2.2" cy="-.6" r="2.7" fill="#3f8a34"/><circle cx="2.2" cy="-.6" r="2.7" fill="#4c9a3e"/><circle cy="-2.6" r="2.8" fill="#58a847"/>'],["rawbean",.08,()=>'<rect x="-6" y="-1" width="12" height="2" rx="1" fill="#5c9f3c"/>'],["mangetout",.07,()=>'<ellipse rx="5" ry="1.9" fill="#7cbc4a" stroke="#43802a" stroke-width=".5"/>'],["pepper",.08,i=>`<path d="M-5 1q5-5 10 0" fill="none" stroke="${["#e2452f","#f2b035","#e2452f"][i%3]}" stroke-width="2.4" stroke-linecap="round"/>`],["carrot",.09,()=>'<circle r="2.6" fill="#f0862c" stroke="#b95b13" stroke-width=".6"/>'],["cherrytom tomato",.06,()=>'<circle r="3.3" fill="#dd3d2a"/><path d="M-1.6-1.2a2.6 2.6 0 0 1 2-1" stroke="#ff9d88" stroke-width=".8" fill="none" stroke-linecap="round"/>'],["spinach lettuce",.09,()=>'<path d="M-5 0q5-5.5 10 0q-5 5.5-10 0Z" fill="#4f9a45"/><path d="M-4 0h7" stroke="#a7d58f" stroke-width=".5"/>'],["cucumber courgette",.07,()=>'<circle r="3.3" fill="#cfe6a6" stroke="#4d8a3a" stroke-width="1"/>'],["mushroom",.06,()=>'<path d="M-3.5.5a3.5 3.3 0 0 1 7 0Z" fill="#d9c4a5"/><rect x="-1" y=".3" width="2" height="2.8" rx=".8" fill="#f1e6d2"/>'],["redcabbage",.1,()=>'<path d="M-4.5 0q2-2.6 4.5 0t4.5 0" fill="none" stroke="#a64a8c" stroke-width="1.5" stroke-linecap="round"/>'],["tinnedcorn",.14,()=>'<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".9" fill="#ffd34d"/>'],["pine",.06,()=>'<path d="M-3.5 2.5 0-3l3.5 5.5Z" fill="#ffd95c" stroke="#c99a1e" stroke-width=".5"/>'],["springonion rawleek",.12,()=>'<circle r="1.7" fill="none" stroke="#a5d480" stroke-width="1"/>'],["avo",.09,()=>'<path d="M-5 1q5-6 10 0" fill="none" stroke="#b9d46a" stroke-width="3" stroke-linecap="round"/>']].filter(v=>any(v[0]));
+ const kinds=vegs.length;if(!pie)vegs.forEach(([ks,per,draw],j)=>{const n=Math.max(2,Math.min(9,g(ks)*per*(kinds>3?.75:1)));if(bowl)put(n,50,50,27,24,draw);else{const a=(j+.5)/kinds*3.4+.95-Math.PI/2;put(n,57+Math.cos(a)*18,50+Math.sin(a)*21,8,7,draw)}});
+ const chunk=(a,b)=>()=>`<path d="M-4.6-1.2-2-3.8 2.6-3.2 4.8-.4 3.2 3-1.6 3.7-4.4 1.7Z" fill="${a}" stroke="${b}" stroke-width=".9" stroke-linejoin="round"/><path d="M-3-1.2-1.4-2.7 2-2.2" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".9" stroke-linecap="round"/>`;
+ const burger=id==="burger";
+ if(pie){}
+ else if(burger)out.push(has("bun")?'<g transform="translate(64 48)"><circle r="18" fill="#7a4520"/><circle r="16.5" fill="#d28f45"/><path d="M-6-7h.1M3-9h.1M8-2h.1M-9 1h.1M0-1h.1M4 6h.1M-5 8h.1" stroke="#ffedc4" stroke-width="2" stroke-linecap="round"/></g>':'<g transform="translate(64 48)"><circle r="14" fill="#5b2f1a"/><circle r="12.5" fill="#7c4425"/><path d="M-8-4 5-9M-8 3 9-4M-4 9l12-5" stroke="#43200f" stroke-width="1.8" stroke-linecap="round"/></g>');
+ else if(has("rawrump")&&id==="steak"||has("rawgammon")){const p=has("rawgammon");out.push(`<path d="M50 38q10-10 24-3 9 6 5 18-4 13-17 13-11-1-14-11-2-10 2-17Z" fill="${p?"#d9776a":"#6b3420"}" stroke="${p?"#f3c3b4":"#3c1a0d"}" stroke-width="1.8"/><path d="M54 42 72 37M53 50 77 43M54 58 77 51" stroke="${p?"#a84a3f":"#35160a"}" stroke-width="2" stroke-linecap="round"/>`)}
+ else if(id==="teriyaki"||id==="fishchips"){const s=id==="teriyaki";out.push(`<g transform="rotate(-14 63 48)"><path d="M45 40q18-9 36 1 3 7-2 13-17 7-33 0-5-7-1-14Z" fill="${s?"#e8794f":"#d9973c"}" stroke="${s?"#8d3416":"#8f5715"}" stroke-width="1.4"/>${s?'<path d="M52 39q-3 8 1 16M60 37q-3 9 1 20M68 38q-2 9 0 18M75 40q-1 7-1 14" fill="none" stroke="#ffbd9b" stroke-width="1.2"/>':'<path d="M52 43h.1M58 49h.1M64 42h.1M70 48h.1M75 44h.1M61 54h.1M54 51h.1" stroke="#ffd98e" stroke-width="2" stroke-linecap="round"/>'}</g>`)}
+ else if(has("rawsausage"))for(const [y,t] of [[38,-10],[48,-4],[58,4]].slice(0,Math.max(2,Math.round(parts.rawsausage/50))))out.push(`<g transform="translate(64 ${y}) rotate(${t})"><rect x="-15" y="-4" width="30" height="8" rx="4" fill="#8f4a22"/><path d="M-9-1.5H8" stroke="#cf8650" stroke-width="1.4" stroke-linecap="round"/></g>`);
+ else if(id==="kofta")for(const [y,t] of [[37,-12],[48,-4],[59,5]])out.push(`<g transform="translate(64 ${y}) rotate(${t})"><rect x="-13" y="-4.3" width="26" height="8.6" rx="4.3" fill="#6d3a1f"/><path d="M-6-3.5v7M1-3.5v7M8-3.5v7" stroke="#48220f" stroke-width="1.3"/></g>`);
+ else if(has("rawprawn"))put(parts.rawprawn/24,mx,my,mr,mr*.9,()=>'<path d="M4.5-3a5 5 0 1 0 0 6.5" fill="none" stroke="#f58d6b" stroke-width="3.6" stroke-linecap="round"/><path d="M4.5-3a5 5 0 1 0 0 6.5" fill="none" stroke="#ffc9b3" stroke-width="1" stroke-dasharray="1.5 2"/>');
+ else if(any("rawmince rawturkey quorn"))put(26,mx,my,mr*.9,mr*.85,()=>`<circle r="${f(1.8+rnd()*1.1)}" fill="${has("rawmince")?["#7a3f22","#93512c"][rnd()>.5|0]:["#c08a55","#d9a874"][rnd()>.5|0]}"/>`);
+ else if(any("tofu paneer halloumi"))put(g("tofu paneer halloumi")/(has("tofu")?22:11),mx,my,mr*.9,mr*.85,()=>'<rect x="-3.8" y="-3.8" width="7.6" height="7.6" rx="1.4" fill="#f4e3b8" stroke="#c98f3a" stroke-width="1.2"/>');
+ else if(has("rawcod")||has("tuna"))put(8,mx,my,mr*.8,mr*.7,()=>`<path d="M-5-2q5-3.5 10 0 0 4-3 4.5-6 .5-7-4.5Z" fill="${has("tuna")?"#e3b795":"#f6efe0"}" stroke="${has("tuna")?"#a8764f":"#c99a5a"}" stroke-width=".9"/>`);
+ else if(has("rawchicken")||has("rawthigh")||has("rawpork")){if(id==="katsu")out.push([0,1,2,3,4].map(i=>`<rect x="${46+i*7}" y="${f(39+Math.abs(i-2)*1.5)}" width="6" height="${f(21-Math.abs(i-2)*3)}" rx="2.5" fill="#f4e6cd" stroke="#c4812f" stroke-width="1.8"/>`).join(""));else put(g("rawchicken rawthigh rawpork")/17,mx,my,mr*.86,mr*.8,chunk(sauce&&!any("soysauce tamari")?"#e0a868":"#dba35a","#8f5423"))}
+ else if(any("rawstew rawlamb rawrump"))put(g("rawstew rawlamb rawrump")/17,mx,my,mr*.86,mr*.8,chunk("#7d452a","#48220f"));
+ if(!pie&&any("chickpea bean bakedbeans"))put(g("chickpea bean bakedbeans")/(id==="kofta"||id==="jerk"||id==="halloumi"?9:8),id==="jerk"?35:id==="kofta"||id==="halloumi"?36:mx,my,mr*.85,mr*.8,()=>has("chickpea")?'<circle r="2.3" fill="#e7c283" stroke="#a87a35" stroke-width=".6"/>':`<ellipse rx="3" ry="1.9" fill="${has("bakedbeans")?"#e08a3c":"#7d2a24"}" stroke="${has("bakedbeans")?"#a04c17":"#4c1512"}" stroke-width=".5"/>`);
+ if(has("drylentil")&&!pie&&!has("bean")){oval(mx,my,20,18,"#cf8a26");put(40,mx,my,18,16,()=>'<circle r="1.2" fill="#f1b64c"/>')}
+ if(has("rawbacon"))put(9,50,49,21,18,()=>'<path d="M-5 0q2.5-2.5 5 0t5 0" fill="none" stroke="#b5452f" stroke-width="3" stroke-linecap="round"/><path d="M-5 0q2.5-2.5 5 0t5 0" fill="none" stroke="#f0b9a2" stroke-width=".9"/>');
+ if(has("rawegg")&&/^(gammon|shakshuka)$/.test(id))for(const [x,y] of id==="gammon"?[[64,44]]:[[56,40],[70,48],[57,59]])out.push(`<ellipse cx="${x}" cy="${y}" rx="8.5" ry="7.5" fill="#fffaf0"/><circle cx="${x}" cy="${y}" r="3.6" fill="#ffb52e"/>`);
+ if(id==="eggrice")put(10,50,49,22,19,()=>'<path d="M-3.5-1q3-2.5 7 0 0 3-3 3-4 0-4-3Z" fill="#ffd25e"/>');
+ if(any("feta creme natyog parmesan cheddar mozzarella")&&!pie)put(has("creme")||has("natyog")?1:8,bowl||/jacket/.test(id)?48:mx,my,/jacket/.test(id)?16:10,8,()=>has("creme")||has("natyog")?'<ellipse rx="5.5" ry="4" fill="#fffdf6"/>':`<rect x="-2" y="-.8" width="4" height="1.6" rx=".6" fill="${has("cheddar")?"#ffc44a":"#fffbea"}"/>`);
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#0b0e12"/><circle cx="50" cy="50" r="46.5" fill="#20262d" stroke="rgb(var(--nb))" stroke-opacity=".6" stroke-width="1.2"/><circle cx="50" cy="50" r="38.5" fill="#14181d" stroke="#fff" stroke-opacity=".08"/>${out.join("")}<path d="M14 31a40 40 0 0 1 24-20" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+}
 
 /* ===================================================================================================
    MEAL PLANNER (day and week) + LOCAL COACH
@@ -8971,10 +9278,21 @@ GROUPS.soya.push("soyabean","darkchoc");
 GROUPS.wheat.push("whitebread","wrap","bagel","muffin","crumpet","weet","fusilli","sausage");
 GROUPS.fish.push("haddock","hake","trout","mackerel","sardines","smokedsalmon");
 GROUPS.shellfish.push("crab");
-const GLAB={milk:"Dairy",eggs:"Eggs",nuts:"Nuts & peanuts",soya:"Soya",wheat:"Wheat",fish:"Fish",shellfish:"Shellfish",sesame:"Sesame"};
+// Diets rather than single foods. Breakfast cereals and oats are left out of gluten-free because ordinary packs aren't safe for coeliac disease.
+GROUPS.gluten=[...GROUPS.wheat,"barley","oats","cornflakes","crispies"];
+GROUPS.halal=["pork","porkchop","gammon","bacon","sausage","parmesan"];
+const DISH_MEAT=[],DISH_ANIMAL=[];
+/* ----- Dinners. Their raw foods can be looked up like any other, but are never listed, searched or offered on their own. ----- */
+const ALIAS={};
+for(const [k,name,how,id,source,values,groups,like] of DISH_FOOD){
+ for(const [o,v] of [[FD,[name,values,id,source]],[GRAMS,100]])Object.defineProperty(o,k,{value:v,enumerable:false});
+ ST8[k]=how;WEIGH[k]=how.replace(/^./,x=>x.toUpperCase());if(like)ALIAS[k]=like;
+ for(const g of list(groups))if(GROUPS[g])GROUPS[g].push(k);else if(g==="meat")DISH_MEAT.push(k);else if(g==="animal")DISH_ANIMAL.push(k);
+}
+const GLAB={milk:"Dairy",eggs:"Eggs",nuts:"Nuts & peanuts",soya:"Soya",wheat:"Wheat",fish:"Fish",shellfish:"Shellfish",sesame:"Sesame",gluten:"Gluten",halal:"Halal"};
 const PROF={mixed:"My foods",veggie:"Vegetarian",vegan:"Vegan",sea:"Pescatarian",chicken:"Chicken",turkey:"Turkey",beef:"Beef",steak:"Steak",fish:"Fish & seafood",poultry:"Poultry"};
-const steaks=list("sirloin rump fillet"),poultry=list("chicken thigh turkey turkeymince duck"),MEATS=[...steaks,...poultry,...list("beef lamb pork porkchop gammon bacon sausage")],SEA=[...GROUPS.fish,...GROUPS.shellfish];
-const LIMITS={veggie:[...MEATS,...SEA,"parmesan"],vegan:[...MEATS,...SEA,...GROUPS.milk,...GROUPS.eggs,"honey"],sea:MEATS};
+const steaks=list("sirloin rump fillet"),poultry=list("chicken thigh turkey turkeymince duck"),MEATS=[...steaks,...poultry,...list("beef lamb pork porkchop gammon bacon sausage"),...DISH_MEAT],SEA=[...GROUPS.fish,...GROUPS.shellfish];
+const LIMITS={veggie:[...MEATS,...SEA,"parmesan",...DISH_ANIMAL],vegan:[...MEATS,...SEA,...GROUPS.milk,...GROUPS.eggs,"honey",...DISH_ANIMAL],sea:MEATS};
 const PRIMARY={chicken:["chicken","thigh"],turkey:["turkey","turkeymince"],beef:["beef",...steaks],steak:steaks,fish:SEA,poultry};
 const DEF={target:2000,meals:3,snacks:0,breakfast:false,profile:"mixed",exclude:[],ban:[],protein:false};
 const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
@@ -9060,6 +9378,9 @@ function allowed(r,c,p=prefs){
 function slots(c){
  const weights=c.meals===2?[.48,.52]:c.meals===3?(c.breakfast?[.26,.36,.38]:[.33,.33,.34]):c.breakfast?[.22,.26,.25,.27]:[.25,.25,.25,.25];
  const snacks=[0,.12,.2,.27][c.snacks],energy=weights.map(w=>w*(1-snacks)*c.target);
+ // Training moves food towards dinner, or away from it, and the other meals make the difference. The day still adds up to the same target.
+ const lean={legs:.06,hard:.05,rest:-.04}[c.load]||0;
+ if(lean&&c.cook!==false){const last=c.meals-1,d=energy[last]+lean*c.target,k=1-lean*c.target/energy.slice(0,last).reduce((a,b)=>a+b,0);energy.forEach((n,i)=>{energy[i]=i===last?d:n*k})}
  for(let i=0;i<c.snacks;i++)energy.push(c.target*snacks/c.snacks);
  return energy.map((n,i)=>{
   const sn=i>=c.meals,bf=i===0&&c.breakfast,meal=sn?"Snack "+(i-c.meals+1):"Meal "+(i+1);
@@ -9072,6 +9393,65 @@ function recipe(type,keys,base="",side=""){
  const parts=Object.fromEntries(keys.map(k=>[k,GRAMS[k]]));
  return {type,id:type+":"+keys.join(","),name:PARTS_NAME(parts),parts,key:keys[0],side,starch:base,base:calc(parts)};
 }
+/* ----- Real dinners: which ones fit a diet, and how big each part of the plate is ----- */
+const TOP=["cheddar","feta","creme","mayo","parmesan"],VEG=new Set(["pepper","onion","tomato","lettuce","tom","spinach","carrot","cucumber","mushroom","courgette","redcabbage","rawbroc","rawbean","frozenpea","rawleek","cherrytom","mangetout","springonion","tinnedcorn","peas"]);
+const UNIT={wrap:["wrap","wraps",65],bun:["roll","rolls",65],naan:["naan","naans",90],bread:["slice","slices",40],rawegg:["egg","eggs",50]},STEP=k=>UNIT[k]&&k!=="rawegg"?UNIT[k][2]:/^raw(pot|new)/.test(k)?10:5;
+const dishOut=(k,c)=>blocked(k,c)||!!ALIAS[k]&&c.ban.includes(ALIAS[k]);
+// The dish as this person can eat it: foods they leave out are swapped or dropped. Null when it wouldn't be the same dinner without them.
+function dishFor(d,c){
+ if(PRIMARY[c.profile]&&!PRIMARY[c.profile].includes(ALIAS[d.main]||d.main))return null;
+ const parts={};let name=d.n,st=d.st;
+ for(const [k,g] of Object.entries(d.p)){
+  if(!dishOut(k,c)){parts[k]=(parts[k]||0)+g;continue}
+  const s=d.sub&&d.sub[k];if(s===undefined)return null;
+  if(d.alt&&d.alt[k])name=d.alt[k];
+  if(!s)continue;
+  if(dishOut(s[0],c))return null;
+  // What stands in for a food already on the plate, such as more chips instead of a bun, is the new amount, not an extra one.
+  parts[s[0]]=parts[s[0]]&&k!==st&&s[0]===d.st?s[1]:(parts[s[0]]||0)+s[1];if(k===st)st=s[0];
+ }
+ return {id:d.id,d,name,parts,st};
+}
+/* Sizes one portion. The starch moves first, because that is what training changes. Then the protein, a little. A hard day keeps the toppings small to leave room for carbs. */
+function dishFit(x,kcal,load=""){
+ const p={...x.parts},big=load==="hard"||load==="legs",rest=load==="rest",st=x.st,main=x.d.main;
+ if(big)for(const k of TOP)if(p[k]&&k!==main)p[k]=Math.max(5,Math.round(p[k]*.6/5)*5);
+ if(rest)for(const k in p)if(VEG.has(k)&&k!=="tom"&&k!==main)p[k]=Math.round(p[k]*1.3/5)*5;
+ const base={...p},E=()=>calc(p)[0],go=(k,lo,hi)=>{const s=STEP(k),kc=FD[k][1][0]/100,want=base[k]+(kcal-E())/kc;p[k]=Math.max(s,Math.ceil(base[k]*lo/s-1e-9)*s,Math.min(Math.floor(base[k]*hi/s+1e-9)*s,Math.round(want/s)*s))};
+ if(rest&&p[main])p[main]=Math.round(base[main]*1.1/5)*5;
+ go(st,...(rest?[.5,1]:big?[1,1.9]:[.6,1.6]));
+ if(Math.abs(kcal-E())>kcal*.05&&p[main]&&main!==st&&main!=="rawegg")go(main,.85,rest?1.35:1.25);
+ return p;
+}
+const dishBy=id=>DISHES.find(d=>d.id===id);
+const dishSteps=(d,parts)=>d.s.map(s=>{const m=/^([?!])(\w+) /.exec(s);return m?(m[1]==="?")===!!parts[m[2]]?s.slice(m[0].length):"":s}).filter(Boolean).map(s=>s.replace("{soy}",parts.tamari?"tamari":"soy sauce"));
+const FRAC={25:"¼",50:"½",75:"¾"},frac=n=>{const w=Math.floor(n+.01),f=Math.round((n-w)*4)*25;return (w||"")+(FRAC[f]||"")||"¼"};
+// The cupboard: herbs, spices and stock for so many people, in words.
+const dishCup=(d,c,n=1)=>(d.cup?d.cup.split(";"):[]).map(s=>{
+ const m=/^([\d.]+) (tsp|tbsp|ml|clove|whole) (.*)$/.exec(s);let t=s;
+ if(m){const v=m[1]*n,q=frac(v);t=m[2]==="ml"?Math.round(v/10)*10+" ml "+m[3]:m[2]==="clove"?q+" "+m[3]+" clove"+(v>1?"s":""):m[2]==="whole"?q+" "+(v>1?m[3].replace(/leaf$/,"leave")+"s":m[3]):q+" "+m[2]+" "+m[3]}
+ return c.exclude.includes("gluten")?t.replace("vegetable stock","gluten-free vegetable stock").replace("mustard","gluten-free mustard"):t});
+const PACK={tom:["tin",400],bean:["drained tin",240],chickpea:["drained tin",240],bakedbeans:["tin",400],coconut:["tin",400],tuna:["drained tin",110]};
+// "2 wraps", "about ½ a tin". Grams are always beside it.
+function amount(k,g){const u=UNIT[k];if(u&&g>=u[2]*.9){const n=Math.round(g/u[2]);if(n)return n+" "+u[n>1?1:0]}const t=PACK[k];if(!t)return "";const q=Math.round(g/t[1]*4)/4;return q?"about "+(q===1?"1 "+t[0]:q<1?frac(q)+" a "+t[0]:frac(q)+" "+t[0]+"s"):""}
+const DIETS={halal:"Halal",gluten:"Gluten-free",milk:"Dairy-free"};
+const HOLDS=[["gluten","gluten"],["milk","milk"],["eggs","egg"],["fish","fish"],["shellfish","shellfish"],["soya","soya"],["nuts","nuts or peanuts"],["sesame","sesame"]];
+const dishHolds=parts=>HOLDS.filter(([g])=>Object.keys(parts).some(k=>GROUPS[g].includes(k))).map(x=>x[1]);
+const LABEL="Always check the label on every packet, for allergens and traces. Stock, sauces and spice mixes can hide gluten, milk, celery or mustard.";
+const HALAL="Halal here leaves out pork and foods that aren’t usually halal. It can’t check how meat was slaughtered, so buy halal-certified meat and check cheese, sauces and stock.";
+// Carbs a dinner should bring on this kind of day, as a share of its calories.
+const CARBS={legs:.52,hard:.5,train:.43,rest:.3};
+function dishScore(n,load){const kc=n[0]||1,carb=n[2]*4/kc,prot=n[1]*4/kc,want=CARBS[load];if(!want)return Math.min(.3,prot);return load==="rest"?-1.6*Math.max(0,carb-want)+2.4*Math.min(.45,prot):-2.4*Math.abs(carb-want)-1.2*Math.max(0,n[3]*9/kc-.3)+Math.min(.3,prot)}
+// Every dinner this person can eat, sized for the calories and the day, best match first.
+function dinners(c,kcal,load,rand=()=>0,avoid=[]){
+ return DISHES.map(d=>dishFor(d,c)).filter(Boolean).map(x=>{const parts=dishFit(x,kcal,load),n=calc(parts);return {...x,parts,n,score:dishScore(n,load)-1.5*Math.max(0,Math.abs(n[0]-kcal)/kcal-.05)-(avoid.includes(x.id)?.6:0)+rand()*.22}}).sort((a,b)=>b.score-a.score);
+}
+const cooks=(slot,c)=>slot.label==="Dinner"&&c.cook!==false;
+// In the planner a dinner is built round a protein the person picked. It brings its own veg, sauces and starch.
+const likesDish=(d,p)=>{const k=ALIAS[d.main]||d.main,l=p.likes;return l.includes(k)||k==="thigh"&&l.includes("chicken")||k==="chicken"&&l.includes("thigh")||k==="rump"&&l.some(x=>steaks.includes(x))||k==="turkeymince"&&l.includes("turkey")||k==="lentil"&&PULSES.some(x=>l.includes(x))||PULSES.includes(k)&&PULSES.some(x=>l.includes(x))||k==="cod"&&["haddock","hake"].some(x=>l.includes(x))};
+const PULSES=list("chickpea lentil bean whitebean blackeye soyabean");
+const dishPool=(c,p=prefs)=>p?DISHES.filter(d=>likesDish(d,p)).map(d=>dishFor(d,c)).filter(Boolean).map(x=>({type:"main",id:"dish:"+x.id,dish:x.id,name:x.name,parts:x.parts,key:x.d.main,starch:x.st,base:calc(x.parts),x})):[];
+const isMain=(d,k)=>{const a=ALIAS[d.main]||d.main;return a===k||["chicken","thigh"].includes(k)&&["chicken","thigh"].includes(a)||k==="beef"&&steaks.includes(a)||steaks.includes(k)&&a==="rump"||/^turkey/.test(k)&&/^turkey/.test(a)};
 // The same choices power generation, coach drafts and swaps. Reuse the pool across a week.
 const optionCache=new Map();
 function options(type,c,p=prefs){
@@ -9170,14 +9550,21 @@ function options(type,c,p=prefs){
 const noMatch={main:"Select a protein and a side that go together in My foods. Try a protein with veg or rice.",breakfast:"Choose a breakfast in My foods, such as oats, eggs with bread or yoghurt with fruit. You can also switch breakfast off.",snack:"Choose a snack in My foods, such as fruit or yoghurt, or set snacks to zero."};
 function choices(slot,c,p=prefs){
  if(!p)throw Error("Get started in Meals → Planner to choose your foods first.");
- const pool=options(slot.type,c,p);
+ const pool=[...(cooks(slot,c)?dishPool(c,p):[]),...options(slot.type,c,p)];
  if(!pool.length)throw Error(noMatch[slot.type]);
  return pool;
+}
+// A real dinner keeps its name and steps with the plate. If its main food is edited out, it goes back to being a plain plate.
+function asDish(parts,slot,id,c){
+ const d=dishBy(id),x=d&&parts[d.main]&&dishFor(d,c);if(!x)return asMeal(parts,slot);
+ const steps=dishSteps(d,parts);
+ return {id:"dish:"+id,dish:id,label:slot.label,meal:slot.meal,type:slot.type,name:x.name,parts,n:calc(parts),steps,mins:d.t,cup:dishCup(d,c),method:"From the cupboard: "+dishCup(d,c).join(", ")+". "+steps.map((s,i)=>i+1+". "+s).join(" ")};
 }
 function asMeal(parts,slot){
  return {id:slot.type+":"+Object.keys(parts).join(","),label:slot.label,meal:slot.meal,type:slot.type,name:PARTS_NAME(parts),parts,n:calc(parts),method:"Weigh each item as marked. Totals only include the items shown."};
 }
-function fit(rec,slot){
+function fit(rec,slot,c){
+ if(rec.dish)return asDish(dishFit(rec.x,slot.energy,c.load),slot,rec.dish,c);
  const parts={...rec.parts};
  // Keep real-world weights. Adjust a starch within practical bounds, never inflate veg or lean meat to force a target.
  const k=rec.starch||(slot.type==="breakfast"&&parts.oats?"oats":"");
@@ -9196,29 +9583,30 @@ function buildDay(c,seed,avoid=[],focus="",keep=null,p=prefs){
  const rand=rng(seed),picked=[],seen=new Set(avoid),sl=slots(c),pool={},items=[];
  for(const [i,slot] of sl.entries()){
   const fixed=keep&&keep[i];
-  if(fixed&&fixed.type===slot.type&&allowed(fixed,c,p)){
-   items.push(asMeal({...fixed.parts},slot));picked.push(fixed);continue;
+  if(fixed&&fixed.type===slot.type&&(fixed.dish&&cooks(slot,c)?dishOK(fixed.parts,fixed.dish,c,p):allowed(fixed,c,p))){
+   items.push(fixed.dish&&cooks(slot,c)?asDish({...fixed.parts},slot,fixed.dish,c):asMeal({...fixed.parts},slot));picked.push(fixed);continue;
   }
-  if(!pool[slot.type])pool[slot.type]=choices(slot,c,p);
+  const dish=cooks(slot,c)&&dishPool(c,p),kind=dish&&dish.length?"dish":slot.type;
+  if(!pool[kind])pool[kind]=kind==="dish"?dish:choices(slot,c,p);
   const prior=picked.filter(x=>x.type===slot.type);
   let win=null,score=-Infinity;
-  for(const r of pool[slot.type]){
+  for(const r of pool[kind]){
    const same=prior.some(x=>x.id===r.id),similar=prior.some(x=>Object.keys(x.parts)[0]===r.key);
    const variety=(similar?2.3:0)+(same?8:0)+(r.starch&&prior.some(x=>x.parts[r.starch])?.7:0)+(seen.has(r.id)?1.4:0);
    const energy=Math.abs(r.base[0]-slot.energy)/slot.energy;
-   const value=rand()+(c.protein?Math.min(.9,r.base[1]*7/r.base[0]):0)+(focus&&r.parts[focus]?3:0)-variety-1.4*energy;
+   const value=rand()+(c.protein?Math.min(.9,r.base[1]*7/r.base[0]):0)+(focus&&r.parts[focus]?3:0)-variety-1.4*energy+(r.dish?1.5*dishScore(calc(dishFit(r.x,slot.energy,c.load)),c.load)-(seen.has(r.id)?3:0):0);
    if(value>score){win=r;score=value}
   }
-  picked.push(win);items.push(fit(win,slot));
+  picked.push(win);items.push(fit(win,slot,c));
  }
  return {c:clonePlan(c),items,pin:[],done:[]};
 }
 
 const dayN=d=>totals(d.items.map(m=>m.n));
 function grocery(ds){const o={};for(const d of ds)for(const m of d.items)for(const [k,g] of Object.entries(m.parts))o[k]=Math.round(((o[k]||0)+g)*10)/10;return Object.entries(o).sort((a,b)=>FD[a[0]][0].localeCompare(FD[b[0]][0]))}
-const valid=c=>!!c&&(c.breakfast===undefined||typeof c.breakfast==="boolean")&&Number.isInteger(c.target)&&c.target>=KMIN&&c.target<=KMAX&&[2,3,4].includes(c.meals)&&[0,1,2,3].includes(c.snacks)&&Object.prototype.hasOwnProperty.call(PROF,c.profile)&&Array.isArray(c.ban)&&Array.isArray(c.exclude)&&c.ban.every(k=>Object.prototype.hasOwnProperty.call(FD,k))&&c.exclude.every(k=>Object.prototype.hasOwnProperty.call(GROUPS,k))&&typeof c.protein==="boolean";
+const valid=c=>!!c&&(c.cook===undefined||typeof c.cook==="boolean")&&(c.load===undefined||c.load===""||Object.prototype.hasOwnProperty.call(LOADS,c.load))&&(c.breakfast===undefined||typeof c.breakfast==="boolean")&&Number.isInteger(c.target)&&c.target>=KMIN&&c.target<=KMAX&&[2,3,4].includes(c.meals)&&[0,1,2,3].includes(c.snacks)&&Object.prototype.hasOwnProperty.call(PROF,c.profile)&&Array.isArray(c.ban)&&Array.isArray(c.exclude)&&c.ban.every(k=>Object.prototype.hasOwnProperty.call(FD,k))&&c.exclude.every(k=>Object.prototype.hasOwnProperty.call(GROUPS,k))&&typeof c.protein==="boolean";
 const describe=c=>PROF[c.profile]+" · "+c.meals+" meals"+(c.snacks?" + "+c.snacks+" snack"+(c.snacks>1?"s":""):"")+" · "+num(c.target)+" kcal";
-const constraints=c=>[PROF[c.profile],...(c.protein?["higher protein"]:[]),...c.exclude.map(k=>"no "+GLAB[k].toLowerCase()),...c.ban.map(k=>"no "+FD[k][0].toLowerCase())];
+const constraints=c=>[PROF[c.profile],...(c.protein?["higher protein"]:[]),...c.exclude.map(k=>k==="halal"?"halal":k==="gluten"?"gluten-free":"no "+GLAB[k].toLowerCase()),...c.ban.map(k=>"no "+FD[k][0].toLowerCase())];
 const ntext=n=>num(n[0])+" kcal. Protein "+gr(n[1])+", carbs "+gr(n[2])+", fat "+gr(n[3])+", fibre "+gr(n[4])+", sugars "+gr(n[5])+".";
 const macro=n=>Math.round(n[1])+" g protein · "+Math.round(n[2])+" g carbs · "+Math.round(n[3])+" g fat";
 const qty=g=>g>=1000?(Math.round(g/100)/10)+" kg":(Math.round(g*10)/10)+" g";
@@ -9236,7 +9624,15 @@ function readPrefs(){
  const p=store().foods;
  return p&&p.v===1&&valid(p.cfg)&&Array.isArray(p.likes)&&p.likes.length&&p.likes.every(k=>typeof k==="string"&&!blocked(k,p.cfg))?p:null;
 }
-function verifyParts(parts,slot,c){
+const goodGrams=parts=>Object.values(parts).every(g=>Number.isFinite(g)&&g>0&&g<2000);
+// A saved dinner may hold its own recipe's foods, what stands in for them, and anything added by hand from My foods. Never one that is left out.
+function dishOK(parts,id,c,p=prefs){
+ const d=dishBy(id);if(!d||!parts||typeof parts!=="object"||Array.isArray(parts)||!Object.keys(parts).length)return false;
+ const own=new Set([...Object.keys(d.p),...Object.values(d.sub||{}).filter(Boolean).map(x=>x[0])]);
+ return !!dishFor(d,c)&&Object.keys(parts).every(k=>own.has(k)?!dishOut(k,c):ingredientOK(k,c,p));
+}
+function verifyParts(parts,slot,c,dish){
+ if(dish&&cooks(slot,c)&&dishOK(parts,dish,c)){if(!goodGrams(parts))throw Error("Check the weight of each food.");return asDish(parts,slot,dish,c)}
  if(!parts||typeof parts!=="object"||Array.isArray(parts)||!allowed({type:slot.type,parts},c))throw Error("These foods no longer match your selections. Review My foods.");
  for(const g of Object.values(parts))if(!Number.isFinite(g)||g<=0||g>=2000)throw Error("Check the weight of each food.");
  return asMeal(parts,slot);
@@ -9253,7 +9649,7 @@ function restoreWeek(mon){
    const stored=d.parts||d.ids;
    if(!Array.isArray(stored)||stored.length!==sl.length)throw 0;
    const items=sl.map((slot,i)=>{
-    if(d.parts)return verifyParts(d.parts[i],slot,c);
+    if(d.parts)return verifyParts(d.parts[i],slot,c,d.dish&&d.dish[i]);
     const rec=BOOK.find(r=>r.id===d.ids[i]);
     if(!rec||rec.type!==slot.type)throw 0;
     return verifyParts(legacyFit(rec,legacySlots(c)[i]).parts,slot,c);
@@ -9264,7 +9660,7 @@ function restoreWeek(mon){
  });
  return {week,bad,saved:week.some(Boolean)};
 }
-const packWeek=w=>w.map(d=>d?{c:d.c,parts:d.items.map(m=>m.parts),pin:d.pin||[],done:d.done||[]}:null);
+const packWeek=w=>w.map(d=>d?{c:d.c,parts:d.items.map(m=>m.parts),...(d.items.some(m=>m.dish)?{dish:d.items.map(m=>m.dish||0)}:{}),pin:d.pin||[],done:d.done||[]}:null);
 function writeStore(all){
  const k=pk("gl-mealplan"),ks=Object.keys(all.weeks).sort();
  while(ks.length>26)delete all.weeks[ks.shift()];
@@ -9295,13 +9691,15 @@ function undoLog(s,u){
 }
 function goWeek(off){const s=st();if(s.dirty&&!s.example&&!confirm("You have unsaved plan changes for this week. Leave them without saving?"))return;const mon=monOf(off),r=restoreWeek(mon);S={...s,mon,week:r.week,bad:r.bad,undo:[],dirty:false,example:false,rev:s.rev+1,day:off===0?todayIdx():0,open:{}};S.cfg=clonePlan((S.week[S.day]||S.week.find(Boolean)||{c:s.cfg}).c);S.pending=false;redraw()}
 const weekOff=()=>Math.round((new Date(st().mon+"T12:00:00")-new Date(monOf(0)+"T12:00:00"))/(7*864e5));
-function weekOf(c,prev=null,p=prefs){if(!valid(c))throw Error(`Use a whole daily target from ${num(KMIN)} to ${num(KMAX)} kcal.`);const pl=prev?clonePlan(prev):Array(7).fill(null),seen=pl.filter(Boolean).flatMap(d=>d.items.map(m=>m.id));for(let i=0;i<7;i++)if(!pl[i]){pl[i]=buildDay(c,nextSeed(),seen,"",null,p);seen.push(...pl[i].items.map(m=>m.id))}return pl}
+// What each day of a week asks of dinner. An empty answer means the log can't say yet, and dinner stays as it is.
+const loads=mon=>{try{return TRAIN.week(mon)}catch(e){return Array(7).fill("")}};
+function weekOf(c,prev=null,p=prefs,mon=st().mon){if(!valid(c))throw Error(`Use a whole daily target from ${num(KMIN)} to ${num(KMAX)} kcal.`);const pl=prev?clonePlan(prev):Array(7).fill(null),seen=pl.filter(Boolean).flatMap(d=>d.items.map(m=>m.id));const load=loads(mon);for(let i=0;i<7;i++)if(!pl[i]){pl[i]=buildDay({...c,load:load[i]},nextSeed(),seen,"",null,p);seen.push(...pl[i].items.map(m=>m.id))}return pl}
 
 /* ----- drafts (from buttons or the coach) are validated before they touch the plan ----- */
 const DR={};let drN=0;
 function draft(o){const s=st(),id="d"+(++drN);DR[id]={...o,mon:s.mon,rev:s.rev};return id}
 function checkDay(d){if(!d)return true;if(!valid(d.c))throw Error("That draft has settings outside the planner's range.");const sl=slots(d.c);if(d.items.length!==sl.length)throw Error("That draft doesn't match its meal split.");
- d.items.forEach((m,i)=>{d.items[i]=verifyParts(m.parts,sl[i],d.c)});return true}
+ d.items.forEach((m,i)=>{d.items[i]=verifyParts(m.parts,sl[i],d.c,m.dish)});return true}
 function applyDraft(id){const s=st(),d=DR[id];if(!d)throw Error("That draft has expired. Ask again or make a new one.");
  if(d.mon!==s.mon||d.rev!==s.rev)throw Error("Your plan changed after this draft was made, so it wasn't applied. Make a new draft to use the latest plan.");
  if(d.kind==="week"){d.next.forEach(checkDay);change(d.next,d.fill?s.day:(d.next[s.day]?s.day:d.next.findIndex(Boolean)),d.fill?"Empty days filled. Save to keep them.":"New week applied. Save to keep it.");s.sub="week"}
@@ -9323,9 +9721,9 @@ function plateArt(){
 }
 function foodIntro(){
  return `<section class="fp-intro"><div class="fp-banner"><div><p class="lbl">Meal planner</p><h2>Your food.<br><em>Your plan.</em></h2></div>${plateArt()}</div>
- <p class="fp-copy">Choose the foods you like. Get a week of meals with every item weighed out in grams.</p>
+ <p class="fp-copy">Choose the foods you like. Get a week of meals weighed out in grams, with real dinners to cook.</p>
  <div class="fp-demo card"><div class="fp-line"><b>Meal 1</b><span>Example</span></div>${ingList({chicken:200,stem:100,pepper:60})}</div>
- ${B("begin","Get started"+ic("right"),"btn-p go")}<p class="fp-foot">Only the foods you pick will appear in your plan.</p></section>`;
+ ${B("begin","Get started"+ic("right"),"btn-p go")}<p class="fp-foot">Simple plates from the foods you pick, and real dinners built round them.</p></section>`;
 }
 function setupNav(i){
  return `<div class="fp-top">${B("fback",ic("left"),"mp-ib",'aria-label="Previous step"')}<div><b>${setupSteps[i]}</b><span>Step ${i+1} of ${setupSteps.length}</span></div>${prefs?B("fcancel","Cancel","lnk"):""}</div><div class="fp-steps" aria-hidden="true">${setupSteps.map((_,j)=>`<i class="${j<=i?"active":""}"></i>`).join("")}</div>`;
@@ -9338,8 +9736,10 @@ function routineHTML(){
  `<div class="mp-row3"><label class="fl"><span>Daily kcal</span><input id="fptarget" class="inp" type="number" min="${KMIN}" max="${KMAX}" step="1" inputmode="numeric" value="${c.target||""}"></label>${picker("meals","Meals",[2,3,4])}${picker("snacks","Snacks",[0,1,2,3])}</div>
  <p class="mp-min">Planner range ${num(KMIN)}–${num(KMAX)} kcal. Set your own target.</p>
  <label class="mp-chk fp-box"><input type="checkbox" id="fpbreakfast" data-fcfg="breakfast"${c.breakfast?" checked":""}><span><b>Breakfast for meal 1</b><small>Leave off for a main meal instead.</small></span></label>
+ <label class="mp-chk fp-box"><input type="checkbox" id="fpcook" data-fcfg="cook"${c.cook===false?"":" checked"}><span><b>Real dinners with steps</b><small>Curries, pies and stir-fries that change with your training. Turn off for simple plates.</small></span></label>
  <label class="fl"><span>Diet</span><select id="fpprofile" data-fcfg="profile" class="inp">${["mixed","veggie","vegan","sea"].map(k=>`<option value="${k}"${c.profile===k?" selected":""}>${k==="mixed"?"No diet restrictions":PROF[k]}</option>`).join("")}</select></label>
- <p class="lbl">Always leave out</p><div class="mp-pref fp-ex">${Object.keys(GROUPS).map(k=>B("fexclude",GLAB[k],"chip"+(c.exclude.includes(k)?" on":""),`data-v="${k}" aria-pressed="${c.exclude.includes(k)}"`)).join("")}</div><p class="mp-min">Filters can’t check allergens or traces. Check the label on each product.</p>`;
+ <p class="lbl">Diet needs</p><div class="mp-pref fp-ex">${Object.keys(DIETS).map(k=>B("fexclude",DIETS[k],"chip"+(c.exclude.includes(k)?" on":""),`data-v="${k}" aria-pressed="${c.exclude.includes(k)}"`)).join("")}</div>
+ <p class="lbl">Always leave out</p><div class="mp-pref fp-ex">${Object.keys(GROUPS).filter(k=>!DIETS[k]).map(k=>B("fexclude",GLAB[k],"chip"+(c.exclude.includes(k)?" on":""),`data-v="${k}" aria-pressed="${c.exclude.includes(k)}"`)).join("")}</div><p class="mp-min">${LABEL} ${HALAL}</p>`;
 }
 function picksHTML(i){
  const [,question,detail,groups]=FOODS_BY_STEP[i-1];
@@ -9383,7 +9783,7 @@ function summaryHTML(){
   const repeat=numbers.some(([t,num])=>num<slots(c).filter(s=>s.type===t).length);
   info=`<div class="fp-count"><strong>${form.likes.length} foods</strong><span>${DAYS[st().day]}’s sample: ${num(n[0])} of ${num(c.target)} kcal</span></div>${gapNotice(n,c.target)}${repeat?'<p class="mp-min">Some meals repeat because of your selections. Add more favourites for variety.</p>':""}`;
  }
- return heading("Check your choices","Your plan will use only these foods. Tap a section to change it.")+issues+info+
+ return heading("Check your choices",form.cfg.cook===false?"Your plan will use only these foods. Tap a section to change it.":"Your meals use these foods. Dinners are real recipes built round the proteins you picked, and bring their own veg and sauces.")+issues+info+
  `<div class="fp-review card">${B("fjump",`<span><b>Routine</b><small>${esc(describe(c))}${c.breakfast?" · breakfast":""}</small></span>${ic("right")}`,"fp-jump",'data-i="0"')}${lines}</div>
  <p class="mp-min">${willReplace()?"Generating replaces the open week, including any unsaved changes. ":""}Your choices and week are saved on this device. Food logs stay as they are.</p>`;
 }
@@ -9457,7 +9857,7 @@ function setupAction(a,b){
 document.addEventListener("input",ev=>{if(form&&ev.target.id==="fptarget")form.cfg.target=Number(ev.target.value)});
 document.addEventListener("change",ev=>{
  const t=ev.target,k=t.dataset.fcfg;if(!form||!k)return;
- form.cfg[k]=k==="profile"?t.value:k==="breakfast"?t.checked:Number(t.value);
+ form.cfg[k]=k==="profile"?t.value:k==="breakfast"||k==="cook"?t.checked:Number(t.value);
  trimLikes();
 });
 
@@ -9497,6 +9897,7 @@ function ingList(parts,scope=""){
  return `<ul class="mp-ing">${Object.entries(parts).map(([k,g])=>`<li data-food="${k}"><span>${esc(foodName(k))}<small>${esc(weigh(k))}${showFoodEnergy()?" · "+num(FD[k][1][0]*g/100)+" kcal":""}</small></span><b>${gr(g)}</b></li>`).join("")}</ul>`;
 }
 function itemText(m){
+ if(m.dish)return m.name;
  return Object.entries(m.parts).map(([k,g])=>foodName(k)+" "+gr(g)).join(" · ");
 }
 function brief(m){
@@ -9509,10 +9910,29 @@ function card(m,i,d,di){
  <button type="button" class="mp-ch" data-mp="toggle" data-k="${key}" aria-expanded="${open}">
  <span class="mp-lb">${esc(m.meal)}<small>${esc(label)}${pinned?" · kept":""}${done?" · logged":""}</small></span><span class="mp-mc">${macro(m.n)}</span>
  <span class="mp-kc"><b>${num(m.n[0])}</b><small>kcal</small></span>${ic("dn")}</button>
- <p class="mp-min" style="margin:0 16px 8px;color:var(--silver);font-size:.91rem;line-height:1.5">${esc(itemText(m))}</p>
+ ${m.dish?dishHead(m):`<p class="mp-min" style="margin:0 16px 8px;color:var(--silver);font-size:.91rem;line-height:1.5">${esc(itemText(m))}</p>`}
  ${ingList(m.parts,s.mon+"|"+key+"|"+JSON.stringify(m.parts))}
  <div class="mp-det"${open?"":" hidden"}><div class="mp-nut">${["kcal","Protein","Carbs","Fat","Fibre","Sugars"].map((l,j)=>`<span><small>${l}</small>${j?gr(m.n[j]):num(m.n[0])}</span>`).join("")}</div><p class="mp-min">Estimated for the weights shown. Any unlisted extras are excluded.</p></div>
- <div class="mp-acts">${B("edit","Edit","","data-i="+i+` aria-label="Edit ${m.meal} items and weights"`)}${B("swap",ic("swap")+"Swap","","data-i="+i)}${B("pin",pinned?"Kept":"Keep",pinned?"on":"",`data-i="${i}" aria-pressed="${pinned}"`)}${isToday&&!done?B("log","Log it","fp-log","data-i="+i):""}</div></article>`;
+ ${m.dish?dishCook(m):""} <div class="mp-acts">${B("edit","Edit","","data-i="+i+` aria-label="Edit ${m.meal} items and weights"`)}${B("swap",ic("swap")+"Swap","","data-i="+i)}${B("pin",pinned?"Kept":"Keep",pinned?"on":"",`data-i="${i}" aria-pressed="${pinned}"`)}${isToday&&!done?B("log","Log it","fp-log","data-i="+i):""}</div></article>`;
+}
+const dishHead=m=>`<div class="dn-in"><div class="dn-art">${dishArt(m.parts,m.dish)}</div><div><h3>${esc(m.name)}</h3><p>${m.mins} minutes</p></div></div>`;
+const dishCook=m=>`<details class="prepList dn-how"><summary>How to cook it · ${m.steps.length} steps</summary><p class="dn-cup"><b>From the cupboard:</b> ${esc(m.cup.join(", "))}.</p><ol class="dn-steps">${m.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="mp-min">${dishHoldsText(m.parts)} ${LABEL}</p></details>`;
+const dishHoldsText=parts=>{const h=dishHolds(parts);return h.length?"Contains "+(h.length>1?h.slice(0,-1).join(", ")+" and "+h.at(-1):h[0])+".":"Nothing on this list usually contains gluten, milk, egg, fish, shellfish, soya, nuts or sesame."};
+// Under the day's title: what training that day asks of dinner. It can be changed by hand.
+function loadRow(d){
+ const di=d.items.findIndex((m,i)=>cooks(slots(d.c)[i],d.c));if(di<0)return "";
+ const s=st(),now=s.mon===monOf(0)&&s.day===todayIdx(),live=now&&!d.done.includes(di)?TRAIN.done(today()):null,l=d.c.load||"",moved=live&&live.any&&live.load!==l;
+ return `<div class="dn-load card"><p class="lbl" id="dnl">Dinner is set for a</p><div class="seg" role="group" aria-labelledby="dnl">${Object.entries({rest:"Rest day",train:"Training",hard:"Hard day"}).map(([k,n])=>B("load",n,"",`data-v="${k}" aria-pressed="${l===k||k==="hard"&&l==="legs"}"`)).join("")}</div>`+
+ (moved?`<div class="dn-moved"><p>${esc(LOADS[live.load])} logged today. Dinner can match it.</p>${B("load","Match dinner","mp-sm",`data-v="${live.load}"`)}</div>`:`<p class="mp-min">${l==="legs"||l==="hard"?"More of the day’s food goes to dinner, with bigger carbs.":l==="rest"?"Dinner is lighter on carbs, with more veg.":l==="train"?"Balanced carbs and protein.":"Pick one and dinner changes to suit."} The day’s target stays the same.</p>`)+"</div>";
+}
+// Refits a day to its training. Only dinner's recipe is allowed to change, and only when a better one is wanted.
+function setLoad(load){
+ const s=st(),d=s.week[s.day];if(!d||!(load in LOADS))return;
+ const w=clonePlan(s.week),x=w[s.day];x.c.load=load;const sl=slots(x.c);
+ x.items=x.items.map((m,i)=>{if(d.done.includes(i)||d.pin.includes(i)||!m.dish)return m;const f=dishFor(dishBy(m.dish),x.c),n=dishFit(f,sl[i].energy,load),got=calc(n);
+  const best=dishPool(x.c).map(r=>{const parts=dishFit(r.x,sl[i].energy,load),n=calc(parts);return {r,parts,v:dishScore(n,load)-1.5*Math.abs(n[0]-sl[i].energy)/sl[i].energy}}).filter(q=>!w.some((o,j)=>o&&j!==s.day&&o.items.some(y=>y.dish===q.r.dish))).sort((a,b)=>b.v-a.v)[0],mine=dishScore(got,load)-1.5*Math.abs(got[0]-sl[i].energy)/sl[i].energy;
+  return best&&best.v>mine+.25?asDish(best.parts,sl[i],best.r.dish,x.c):asDish(n,sl[i],m.dish,x.c)});
+ const now=x.items.find(m=>m.dish);change(w,s.day,now?"Dinner is now "+now.name+". Save to keep it.":"Changed. Save to keep it.");
 }
 let editor=null;
 function editParts(i){
@@ -9549,7 +9969,7 @@ function finishEdit(){
  if(!editor||!previewGrams())return;
  const s=st(),w=clonePlan(s.week),d=w[s.day],{i,items,rev}=editor;
  if(s.rev!==rev)throw Error("Your plan changed. Reopen the meal to edit.");
- try{d.items[i]=verifyParts({...items},slots(d.c)[i],d.c)}catch(e){$("#fpEditErr").textContent=e.message;return}
+ try{d.items[i]=verifyParts({...items},slots(d.c)[i],d.c,d.items[i].dish)}catch(e){$("#fpEditErr").textContent=e.message;return}
  editor=null;shut();change(w,s.day,"Meal updated. Save the plan to keep it.");
 }
 
@@ -9559,20 +9979,21 @@ function settingsHTML(){const s=st(),c=s.cfg,d=s.week[s.day];
  `<label class="fl"><span>Main meals</span><select id="mpM" class="inp">${[2,3,4].map(n=>`<option${n===c.meals?" selected":""}>${n}</option>`).join("")}</select></label><label class="fl"><span>Snacks</span><select id="mpN" class="inp">${[0,1,2,3].map(n=>`<option${n===c.snacks?" selected":""}>${n}</option>`).join("")}</select></label></div>`+
  `<label class="mp-chk"><input id="mpBF" type="checkbox"${c.breakfast?" checked":""}><span>Breakfast for meal 1</span></label>`+
  `<p class="lbl">Food preference</p><div class="mp-pref" role="group" aria-label="Food preference">${Object.entries(PROF).filter(([k])=>!PRIMARY[k]||PRIMARY[k].some(x=>prefs.likes.includes(x))).map(([k,n])=>`<button type="button" class="chip${c.profile===k?" on":""}" data-mp="prof" data-v="${k}" aria-pressed="${c.profile===k}">${n}</button>`).join("")}</div><p class="mp-min" id="mpPH">${prefHelp(c)}</p>`+
+ `<label class="mp-chk"><input type="checkbox" id="mpCook"${c.cook===false?"":" checked"}><span>Real dinners with steps</span></label>`+
  `<label class="mp-chk"><input type="checkbox" id="mpP"${c.protein?" checked":""}><span>Prefer higher-protein meals</span></label>`+
- `<p class="lbl">Leave out</p><div class="mp-pref" role="group" aria-label="Leave out">${Object.keys(GROUPS).map(k=>`<button type="button" class="chip${c.exclude.includes(k)?" on":""}" data-mp="excl" data-v="${k}" aria-pressed="${c.exclude.includes(k)}">${GLAB[k]}</button>`).join("")}</div>`+
+ `${[["Diet needs",Object.keys(DIETS),DIETS],["Leave out",Object.keys(GROUPS).filter(k=>!DIETS[k]),GLAB]].map(([t,ks,names])=>`<p class="lbl">${t}</p><div class="mp-pref" role="group" aria-label="${t}">${ks.map(k=>`<button type="button" class="chip${c.exclude.includes(k)?" on":""}" data-mp="excl" data-v="${k}" aria-pressed="${c.exclude.includes(k)}">${names[k]}</button>`).join("")}</div>`).join("")}`+
  `<label class="fl"><span>Avoid an ingredient</span><select id="mpBan" class="inp"><option value="">Choose an ingredient</option>${prefs.likes.slice().sort((a,b)=>FD[a][0].localeCompare(FD[b][0])).filter(k=>!c.ban.includes(k)).map(k=>`<option value="${k}">${esc(FD[k][0])}</option>`).join("")}</select></label>`+
  `<div class="mp-pref">${c.ban.map(k=>`<button type="button" class="chip on" data-mp="unban" data-v="${k}" aria-label="Stop avoiding ${esc(FD[k][0])}">${esc(FD[k][0])} ×</button>`).join("")}</div>`+
- `<p class="mp-min">These filters narrow your saved foods for this day. Check product labels for allergens.</p>`+
+ `<p class="mp-min">These narrow this day’s food. ${LABEL}${c.exclude.includes("halal")?" "+HALAL:""}</p>`+
  `<p class="mp-pend"${s.pending?"":" hidden"} id="mpPend">Changed settings apply when you generate.</p>`+
  `<div class="sb">${B("gen",`Generate ${DAYS[s.day]}`,"red")}</div>${B("weekprev","Preview a whole new week with these settings","lnk")}</details></div>`}
-const prefHelp=c=>PRIMARY[c.profile]?"Main meals include "+PROF[c.profile].toLowerCase()+".":"Only ingredients from My foods will be used.";
+const prefHelp=c=>PRIMARY[c.profile]?"Main meals include "+PROF[c.profile].toLowerCase()+".":c.cook===false?"Only ingredients from My foods will be used.":"Meals use My foods. Dinners are recipes built round the proteins in it.";
 function strip(){const s=st(),td=s.mon===monOf(0)?todayIdx():-1;return `<div class="mp-strip" role="tablist" aria-label="Days">${DAYS.map((n,i)=>{const d=dateOf(s.mon,i);return `<button type="button" role="tab" data-mp="day" data-i="${i}" aria-selected="${i===s.day&&s.sub==="day"}" aria-label="${n} ${d.getDate()}${s.week[i]?", planned":", empty"}" class="${i===s.day&&s.sub==="day"?"on":""}${i===td?" td":""}"><small>${n.slice(0,3)}</small><b>${d.getDate()}</b><i class="${s.week[i]?"f":""}"></i></button>`}).join("")}</div>`}
 function dayView(){const s=st(),d=s.week[s.day];
  if(!d)return settingsHTML()+`<div class="mp-empty card"><h3>${DAYS[s.day]} is empty</h3><p class="mut">Generate it with the settings above, or fill every empty day at once.</p>${s.week.some(Boolean)?B("fill","Fill remaining days","btn"):""}</div>`;
  const n=dayN(d),miss=missingN(d.items);
  return settingsHTML()+`<div class="mp-dh"><div><h2>${DAYS[s.day]}</h2><p class="mut">${num(n[0])} of ${num(d.c.target)} kcal</p></div>${B("reroll",ic("swap")+"Shuffle","mp-sm",'aria-label="New menu for this day, keeping kept and logged meals"')}</div>`+
- gapNotice(n,d.c.target)+d.items.map((m,i)=>card(m,i,d,s.day)).join("")+totalBox(n,d.c.target)+(miss.length?`<p class="mp-min">${esc(miss.join(" "))}</p>`:"")+
+ gapNotice(n,d.c.target)+loadRow(d)+d.items.map((m,i)=>card(m,i,d,s.day)).join("")+totalBox(n,d.c.target)+(miss.length?`<p class="mp-min">${esc(miss.join(" "))}</p>`:"")+
  `<div class="mp-tools">${B("coach",ic("chat")+"Ask coach","btn")}${B("shop",ic("cart")+"Shopping list","btn",'data-all="0"')}${s.week.filter(Boolean).length<7?B("fill","Fill remaining days","btn"):B("sub","Week overview","btn",'data-v="week"')}</div>`}
 function weekView(){const s=st(),ds=s.week.filter(Boolean);
  return `<div class="mp-dh"><div><h2>Your week</h2><p class="mut">${ds.length} of 7 days planned${ds.length<7?" · empty days aren't counted":""}</p></div></div>`+
@@ -9600,35 +10021,46 @@ function previewHTML(id){const d=DR[id],w=d.kind==="week",ds=w?d.next.map((x,i)=
  (w?totalBox(totals(ds.map(([x])=>dayN(x))),ds.reduce((a,[x])=>a+x.c.target,0),ds.length+" day"+(ds.length>1?"s":"")):totalBox(dayN(d.next),d.next.c.target))+
  `<div class="sb">${B("shut","Discard")}${B("apply",d.fill?"Fill empty days":w?"Apply week":"Apply day","red",`data-id="${id}"`)}</div>`}
 function swapHTML(i,search=""){const s=st(),d=s.week[s.day],sl=slots(d.c)[i],q=search;
- const opts=choices(sl,d.c).filter(r=>r.id!==d.items[i].id).filter(r=>!q||(r.name+" "+Object.keys(r.parts).map(k=>FD[k][0]+" "+weigh(k)).join(" ")).toLowerCase().includes(q.toLowerCase())).map(r=>fit(r,sl));
- if(d.c.protein)opts.sort((a,b)=>b.n[1]-a.n[1]);
+ const opts=choices(sl,d.c).filter(r=>r.id!==d.items[i].id).filter(r=>!q||(r.name+" "+Object.keys(r.parts).map(k=>FD[k][0]+" "+weigh(k)).join(" ")).toLowerCase().includes(q.toLowerCase())).map(r=>fit(r,sl,d.c));
+ if(d.c.protein)opts.sort((a,b)=>b.n[1]-a.n[1]);opts.sort((a,b)=>!!b.dish-!!a.dish||(a.dish&&b.dish?dishScore(b.n,d.c.load)-dishScore(a.n,d.c.load):0));
  if(!opts.length)return `<p class="mp-min">${q?"No matching items.":"No other combinations with your current choices. Edit the weights or add options in My foods."}</p>`;return `<p class="mp-min">${opts.length} match${opts.length===1?"":"es"}${opts.length>60?" · showing the first 60. Search to narrow down.":" · from your selected foods"}</p>`+opts.slice(0,60).map(m=>`<button type="button" class="mp-opt" data-mp="pick" data-i="${i}" data-id="${m.id}"><span><b>${esc(itemText(m))}</b><small>${macro(m.n)}${bigPortion(m)?" · big plate":""}</small></span><span>${num(m.n[0])}<small> kcal</small></span></button>`).join("")}
 function openSwap(i){const s=st(),d=s.week[s.day];if(!d||!d.items[i])throw Error("Plan this day first.");
  out(`<h3>Swap ${esc(d.items[i].meal.toLowerCase())}</h3><p class="mut">Replacing ${esc(itemText(d.items[i]))}. Your other meals stay the same.</p><input id="mpS" class="inp" type="search" placeholder="Find a food" aria-label="Search replacement dishes" autocomplete="off"><div id="mpSL" data-i="${i}">${swapHTML(i)}</div>`)}
 function shoppingKey(s,all,k,g){return ["shop",s.mon,all?"week":s.day,k,g].join("|")}
 function shopHTML(all){const s=st(),ds=all?s.week.filter(Boolean):[s.week[s.day]].filter(Boolean);if(!ds.length)throw Error("Plan a day first.");const L=grocery(ds),checks=checkedItems();
  return `<h3>Shopping list</h3><p class="lbl">${all?"All "+ds.length+" planned day"+(ds.length>1?"s":""):DAYS[s.day]} · one person</p><p class="mut">Amounts combine the same foods. Check whether the weight is raw, cooked or drained before shopping.</p>`+
- `<p class="lbl"><span data-tally>${L.filter(([k,g])=>checks.has(shoppingKey(s,all,k,g))).length}</span> of ${L.length} picked up</p><ul class="mp-shop">${L.map(([k,g])=>`<li><label>${checkControl(shoppingKey(s,all,k,g),checks)}<span>${esc(FD[k][0])}<small>${esc(ST8[k]||"")}</small></span></label><b>${qty(g)}</b></li>`).join("")}</ul><div class="sb">${B("shut","Done")}${B("shopx","Copy or share list","red",`data-all="${all?1:0}"`)}</div>`}
-function shopText(all){const checks=checkedItems(),s=st(),ds=all?s.week.filter(Boolean):[s.week[s.day]];return "SHOPPING LIST · "+(all?"week of "+s.mon:DAYS[s.day])+"\nEdible weights for one, after preparation as labelled. Cooked and drained weights differ from pack weights.\n\n"+grocery(ds).map(([k,g])=>(checks.has(shoppingKey(s,all,k,g))?"[x] ":"[ ] ")+FD[k][0]+" ("+(ST8[k]||"")+") — "+qty(g)).join("\n")}
+ `<p class="lbl"><span data-tally>${L.filter(([k,g])=>checks.has(shoppingKey(s,all,k,g))).length}</span> of ${L.length} picked up</p><ul class="mp-shop">${L.map(([k,g])=>`<li><label>${checkControl(shoppingKey(s,all,k,g),checks)}<span>${esc(FD[k][0])}<small>${esc(ST8[k]||"")}</small></span></label><b>${qty(g)}</b></li>`).join("")}</ul>${cupboard(ds).length?`<p class="mp-min"><b>Check the cupboard for:</b> ${esc(cupboard(ds).join(", "))}.</p>`:""}<div class="sb">${B("shut","Done")}${B("shopx","Copy or share list","red",`data-all="${all?1:0}"`)}</div>`}
+function shopText(all){const checks=checkedItems(),s=st(),ds=all?s.week.filter(Boolean):[s.week[s.day]];return "SHOPPING LIST · "+(all?"week of "+s.mon:DAYS[s.day])+"\nEdible weights for one, after preparation as labelled. Cooked and drained weights differ from pack weights.\n\n"+grocery(ds).map(([k,g])=>(checks.has(shoppingKey(s,all,k,g))?"[x] ":"[ ] ")+FD[k][0]+" ("+(ST8[k]||"")+") — "+qty(g)).join("\n")+cupText(ds)}
+const cupboard=ds=>[...new Set(ds.flatMap(d=>d.items.filter(m=>m.dish).flatMap(m=>dishBy(m.dish).cup.split(";").map(x=>x.replace(/^[\d.]+ (tsp|tbsp|ml|clove|whole) |^handful of /,"")))))].sort();
+const cupText=ds=>{const c=cupboard(ds);return c.length?"\n\nFROM THE CUPBOARD, for the dinners\n"+c.map(x=>"[ ] "+x).join("\n"):""}
 function weekText(){const s=st(),ds=s.week.filter(Boolean);let t="MEAL PLAN · week of "+s.mon+"\nEstimates from "+SOURCE+". Not medical advice.\n";
- s.week.forEach((d,i)=>{t+="\n"+DAYS[i].toUpperCase()+" "+dkey(dateOf(s.mon,i))+"\n";if(!d){t+="  Not planned\n";return}t+="  "+describe(d.c)+"\n";d.items.forEach(m=>{t+="  "+m.meal+" — "+num(m.n[0])+" kcal, "+macro(m.n)+"\n"+Object.entries(m.parts).map(([k,g])=>"     "+qty(g)+" "+FD[k][0]+" ("+(ST8[k]||"")+")").join("\n")+"\n     "+m.method+"\n"});t+="  Day: "+ntext(dayN(d))+"\n"});
+ s.week.forEach((d,i)=>{t+="\n"+DAYS[i].toUpperCase()+" "+dkey(dateOf(s.mon,i))+"\n";if(!d){t+="  Not planned\n";return}t+="  "+describe(d.c)+"\n";d.items.forEach(m=>{t+="  "+m.meal+" — "+(m.dish?m.name+", ":"")+num(m.n[0])+" kcal, "+macro(m.n)+"\n"+Object.entries(m.parts).map(([k,g])=>"     "+qty(g)+" "+FD[k][0]+" ("+(ST8[k]||"")+")").join("\n")+"\n     "+m.method+"\n"});t+="  Day: "+ntext(dayN(d))+"\n"});
  if(ds.length){const n=totals(ds.map(dayN));t+="\nTOTAL ("+ds.length+" days): "+ntext(n)+"\nDAILY AVERAGE: "+ntext(n.map(v=>v===null?null:v/ds.length))+"\n\n"+shopText(true)}return t}
 async function shareText(text,name){try{const f=new File([text],name,{type:"text/plain"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
  try{if(navigator.clipboard){await navigator.clipboard.writeText(text);toast("Copied to clipboard")}}catch(e){}
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2500)}
 function printWeek(){const s=st(),p=document.createElement("div");p.id="mpPrint";
- p.innerHTML=`<h1>BothPlates · Meal plan · week of ${esc(s.mon)}</h1><p>Estimates from ${esc(SOURCE)}. General guidance, not medical advice.</p>`+s.week.map((d,i)=>`<section><h2>${DAYS[i]} ${dateOf(s.mon,i).getDate()}</h2>${d?`<p>${esc(describe(d.c))}</p>`+d.items.map(m=>`<h3>${esc(m.meal)} — ${num(m.n[0])} kcal</h3><p>${Object.entries(m.parts).map(([k,g])=>qty(g)+" "+esc(FD[k][0])+" ("+esc(ST8[k]||"")+")").join(" · ")}</p><p>${esc(m.method)}</p>`).join("")+`<p><b>Day: ${esc(ntext(dayN(d)))}</b></p>`:"<p>Not planned</p>"}</section>`).join("")+`<section><h2>Shopping list</h2><pre>${esc(shopText(true))}</pre></section>`;
+ p.innerHTML=`<h1>BothPlates · Meal plan · week of ${esc(s.mon)}</h1><p>Estimates from ${esc(SOURCE)}. General guidance, not medical advice.</p>`+s.week.map((d,i)=>`<section><h2>${DAYS[i]} ${dateOf(s.mon,i).getDate()}</h2>${d?`<p>${esc(describe(d.c))}</p>`+d.items.map(m=>`<h3>${esc(m.meal)} — ${m.dish?esc(m.name)+", ":""}${num(m.n[0])} kcal</h3><p>${Object.entries(m.parts).map(([k,g])=>qty(g)+" "+esc(FD[k][0])+" ("+esc(ST8[k]||"")+")").join(" · ")}</p><p>${esc(m.method)}</p>`).join("")+`<p><b>Day: ${esc(ntext(dayN(d)))}</b></p>`:"<p>Not planned</p>"}</section>`).join("")+`<section><h2>Shopping list</h2><pre>${esc(shopText(true))}</pre></section>`;
  document.body.appendChild(p);document.documentElement.classList.add("mp-printing");const done=()=>{p.remove();document.documentElement.classList.remove("mp-printing");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{window.print();setTimeout(done,1500)},50)}
 function mealMotion(i,name){
  if(name==="mealTick"&&navigator.vibrate&&mealHaptics())try{navigator.vibrate(14)}catch{}
  const el=document.querySelector(`#mpHost [data-slot="${i}"]`);
  if(el&&!reduced)el.style.animation=name+" .45s ease-out";
 }
+// A dinner goes in the food log as one line, under its own name.
+const dishEntry=(name,n,g,meal)=>({meal,name,portion:"1 portion ("+Math.round(g)+" g of ingredients)",kcal:n[0],p:n[1],carb:n[2],fat:n[3],...(n[4]===null?{}:{fib:n[4]}),...(n[5]===null?{}:{sug:n[5]})});
 function logMeal(i){const s=st(),d=s.week[s.day],m=d&&d.items[i];if(!m)return;if(!(s.mon===monOf(0)&&s.day===todayIdx()))throw Error("You can only log today's meals.");
- const map={Breakfast:"breakfast",Lunch:"lunch","Meal 1":"lunch","Meal 2":"lunch","Meal 3":"lunch",Dinner:"dinner"};if(d.done.includes(i))return;const ids=[];let kcal=0,protein=0;for(const [k,g] of Object.entries(m.parts)){const n=calc({[k]:g});const it=addMeal({carb:n[2],fat:n[3],meal:map[m.label]||"snacks",name:foodName(k),portion:gr(g),kcal:Math.round(kcal+n[0])-Math.round(kcal),p:Math.round(protein+n[1])-Math.round(protein)});ids.push(it.id);kcal+=n[0];protein+=n[1]}
+ const map={Breakfast:"breakfast",Lunch:"lunch","Meal 1":"lunch","Meal 2":"lunch","Meal 3":"lunch",Dinner:"dinner"};if(d.done.includes(i))return;const ids=[];let kcal=0,protein=0;if(m.dish)ids.push(addMeal(dishEntry(m.name,m.n,plateG(m),map[m.label]||"dinner")).id);else for(const [k,g] of Object.entries(m.parts)){const n=calc({[k]:g});const it=addMeal({carb:n[2],fat:n[3],meal:map[m.label]||"snacks",name:foodName(k),portion:gr(g),kcal:Math.round(kcal+n[0])-Math.round(kcal),p:Math.round(protein+n[1])-Math.round(protein)});ids.push(it.id);kcal+=n[0];protein+=n[1]}
  // The food log is saved straight away, so save the tick too. Otherwise a reload offers the same meal again.
  const tidy=!s.dirty&&!s.bad,w=clonePlan(s.week);w[s.day].done=[...new Set([...(w[s.day].done||[]),i])];change(w,s.day,"Logged "+m.meal+(tidy?"":". Save the plan to keep the tick."));s.undo[s.undo.length-1].log={i,day:today(),ids,tidy};
  if(tidy){const all=store();all.weeks[s.mon]=packWeek(s.week);writeStore(all);s.dirty=false;redraw()}}
+
+// Puts a dinner picked on the Dinners page into today's plan and saves it. Says no when today has no plan, or dinner is already logged.
+function dinnerSpot(){const s=st(),t=todayIdx();if(!prefs||s.dirty||s.bad||s.mon!==monOf(0)||!s.week[t])return null;const d=s.week[t],i=d.items.findIndex((m,j)=>cooks(slots(d.c)[j],d.c));return i<0||d.done.includes(i)?null:{s,t,d,i}}
+function setDinner(id,parts,test){
+ const at=dinnerSpot();if(!at||!dishOK(parts,id,at.d.c)||at.d.items[at.i].dish===id)return false;if(test)return true;
+ const {s,t,i}=at,w=clonePlan(s.week);w[t].items[i]=verifyParts({...parts},slots(w[t].c)[i],w[t].c,id);change(w,t);const all=store();all.weeks[s.mon]=packWeek(s.week);writeStore(all);s.dirty=false;return true;
+}
 
 /* ----- events ----- */
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-mp]");if(!b)return;const a=b.dataset.mp,s=st();
@@ -9646,12 +10078,13 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-mp]");if
  case "prof":s.cfg.profile=b.dataset.v;s.pending=true;redraw();break;
  case "excl":{const v=b.dataset.v;s.cfg.exclude=s.cfg.exclude.includes(v)?s.cfg.exclude.filter(x=>x!==v):[...s.cfg.exclude,v];s.pending=true;redraw();break}
  case "unban":s.cfg.ban=s.cfg.ban.filter(x=>x!==b.dataset.v);s.pending=true;redraw();break;
- case "gen":{if(!valid(s.cfg))throw Error(`Use a whole daily target from ${num(KMIN)} to ${num(KMAX)} kcal.`);const w=clonePlan(s.week);w[s.day]=buildDay(s.cfg,nextSeed(),w.filter((x,i)=>x&&i!==s.day).flatMap(d=>d.items.map(m=>m.id)));change(w,s.day,DAYS[s.day]+" planned. Save to keep it.");break}
+ case "gen":{if(!valid(s.cfg))throw Error(`Use a whole daily target from ${num(KMIN)} to ${num(KMAX)} kcal.`);const w=clonePlan(s.week);w[s.day]=buildDay({...s.cfg,load:s.week[s.day]?s.week[s.day].c.load||"":loads(s.mon)[s.day]},nextSeed(),w.filter((x,i)=>x&&i!==s.day).flatMap(d=>d.items.map(m=>m.id)));change(w,s.day,DAYS[s.day]+" planned. Save to keep it.");break}
  case "reroll":{const d=s.week[s.day];if(!d)break;const keep=d.items.map((m,i)=>(d.pin||[]).includes(i)||(d.done||[]).includes(i)?m:null),w=clonePlan(s.week);const nd=buildDay(d.c,nextSeed(),w.filter((x,i)=>x&&i!==s.day).flatMap(x=>x.items.map(m=>m.id)),"",keep);nd.pin=d.pin||[];nd.done=d.done||[];w[s.day]=nd;change(w,s.day,"New menu. Kept and logged meals stayed.");break}
  case "pin":{const i=+b.dataset.i,w=clonePlan(s.week),d=w[s.day];d.pin=(d.pin||[]).includes(i)?d.pin.filter(x=>x!==i):[...(d.pin||[]),i];change(w,s.day);break}
+ case "load":setLoad(b.dataset.v);break;
  case "log":logMeal(+b.dataset.i);mealMotion(+b.dataset.i,"mealTick");break;
  case "swap":openSwap(+b.dataset.i);break;
- case "pick":{const i=+b.dataset.i,w=clonePlan(s.week),d=w[s.day],sl=slots(d.c)[i],r=choices(sl,d.c).find(x=>x.id===b.dataset.id);if(!r)throw Error("Choose a different combination.");d.items[i]=fit(r,sl);d.done=(d.done||[]).filter(x=>x!==i);shut();change(w,s.day,"Swapped to "+r.name+". Save to keep it.");mealMotion(i,"mealTurn");break}
+ case "pick":{const i=+b.dataset.i,w=clonePlan(s.week),d=w[s.day],sl=slots(d.c)[i],r=choices(sl,d.c).find(x=>x.id===b.dataset.id);if(!r)throw Error("Choose a different combination.");d.items[i]=fit(r,sl,d.c);d.done=(d.done||[]).filter(x=>x!==i);shut();change(w,s.day,"Swapped to "+r.name+". Save to keep it.");mealMotion(i,"mealTurn");break}
  case "fill":{if(s.pending)throw Error("Generate this day first to apply your new settings, or preview a whole new week.");const base=s.week[s.day]||s.week.find(Boolean);if(!base)throw Error("Plan one day first.");out(previewHTML(draft({kind:"week",fill:true,next:weekOf(base.c,s.week)})));break}
  case "weekprev":{if(!valid(s.cfg))throw Error(`Use a whole daily target from ${num(KMIN)} to ${num(KMAX)} kcal.`);out(previewHTML(draft({kind:"week",next:weekOf(s.cfg)})));break}
  case "apply":{applyDraft(b.dataset.id);shut();break}
@@ -9671,11 +10104,100 @@ document.addEventListener("input",ev=>{const t=ev.target,s=S;if(!s)return;
 document.addEventListener("change",ev=>{const t=ev.target,s=S;if(!s)return;
  if(t.id==="mpM"||t.id==="mpN"){s.cfg[t.id==="mpM"?"meals":"snacks"]=Number(t.value);s.pending=true;const p=$("#mpPend");if(p)p.hidden=false}
  else if(t.id==="mpBF"){s.cfg.breakfast=t.checked;s.pending=true;const p=$("#mpPend");if(p)p.hidden=false}
-  else if(t.id==="mpP"){s.cfg.protein=t.checked;s.pending=true;const p=$("#mpPend");if(p)p.hidden=false}
+  else if(t.id==="mpCook"){s.cfg.cook=t.checked;s.pending=true;const p=$("#mpPend");if(p)p.hidden=false}
+ else if(t.id==="mpP"){s.cfg.protein=t.checked;s.pending=true;const p=$("#mpPend");if(p)p.hidden=false}
  else if(t.id==="mpBan"&&t.value){if(!s.cfg.ban.includes(t.value))s.cfg.ban.push(t.value);s.pending=true;redraw()}});
 
 /* ----- what the coach may use ----- */
-return {reset:()=>{S=null;PIDX=null},refresh:()=>{if(S&&!S.dirty&&!form)S=null;PIDX=null},openFoods:()=>{st();if(!form)setupAction("begin")},steaks,ready:()=>!!prefs,itemText,FD,GROUPS,GLAB,PROF,DAYS,KMIN,KMAX,BOOK,valid,calc,totals,ntext,macro,num,gr,describe,constraints,choices,slots,fit,buildDay,weekOf,dayN,draft,previewHTML,openSwap,shopHTML,out,render,redraw,st,monOf,todayIdx,nextSeed,DEF};
+return {isMain,dishFor,dishFit,dishSteps,dishCup,dishBy,dishHoldsText,dinners,dishScore,dishEntry,amount,foodName,weigh,blocked,store,writeStore,DIETS,LABEL,HALAL,prefs:()=>prefs,setDinner,cooks,VEG,reset:()=>{S=null;PIDX=null},refresh:()=>{if(S&&!S.dirty&&!form)S=null;PIDX=null},openFoods:()=>{st();if(!form)setupAction("begin")},steaks,ready:()=>!!prefs,itemText,FD,GROUPS,GLAB,PROF,DAYS,KMIN,KMAX,BOOK,valid,calc,totals,ntext,macro,num,gr,describe,constraints,choices,slots,fit,buildDay,weekOf,dayN,draft,previewHTML,openSwap,shopHTML,out,render,redraw,st,monOf,todayIdx,nextSeed,DEF};
+})();
+/* ===================================================================================================
+   DINNERS PAGE (Meals → Dinners): tonight's picks, sized for what's left today and what was trained. Works without the planner.
+   Diet choices are kept in gl-mealplan as `dinner`. Anything left out in the planner is left out here too.
+   =================================================================================================== */
+const DNR=(()=>{
+const ORDER=["mixed","sea","veggie","vegan"],LEAVE=["eggs","nuts","soya","wheat","fish","shellfish","sesame"];
+let spin=0,all=false,open=null;
+const saved=()=>{const d=MP.store().dinner||{};return {profile:ORDER.includes(d.profile)?d.profile:"mixed",exclude:Array.isArray(d.exclude)?d.exclude.filter(k=>MP.GROUPS[k]):[],serves:Number.isInteger(d.serves)&&d.serves>0&&d.serves<9?d.serves:2}};
+function keep(o){const s=MP.store();s.dinner={...saved(),...o};try{MP.writeStore(s);return true}catch(e){toast(e.message);return false}}
+const mine=()=>{MP.st();const p=MP.prefs();return p?p.cfg:{profile:"mixed",exclude:[],ban:[]}};
+// Both sets of choices together, the stricter of the two diets.
+function diet(){const a=saved(),b=mine(),pb=ORDER.includes(b.profile)?b.profile:"mixed";return {...MP.DEF,profile:ORDER[Math.max(ORDER.indexOf(a.profile),ORDER.indexOf(pb))],exclude:[...new Set([...a.exclude,...b.exclude])],ban:b.ban||[]}}
+/* How big tonight's dinner should be: a share of the day that grows with training, but no more than is left of it. */
+function room(load){
+ const goal=(+ST.kt||0)&&+ST.kt+CV.extra(today()),kt=goal||2000,want=kt*({legs:.4,hard:.4,train:.37,rest:.33}[load]||.35),L=mealsDay(today()),eaten=L.reduce((a,x)=>a+(+x.kcal||0),0),had=L.some(x=>x.meal==="dinner"),r=n=>Math.round(n/10)*10;
+ const left=kt-eaten,kcal=r(!goal||had||!eaten?want:Math.max(400,Math.min(want*1.15,left)));
+ return {kcal,had,line:had?"Dinner is logged for today, so these are full-size ideas for next time.":!goal?`Sized at about ${kfmt(kcal)} kcal. Set a calorie goal in Food log to size them to your day.`:!eaten?`Sized at about ${kfmt(kcal)} of your ${kfmt(kt)} kcal today.`:left<400?`You have ${kfmt(Math.max(0,left))} kcal left today. A proper dinner goes a little over, and that’s fine.`:`Sized to fit the ${kfmt(left)} kcal you have left today.`};
+}
+function list(){
+ const t=TRAIN.tonight(),r=room(t.load),c=diet(),recent=new Set(Array.from({length:4},(_,i)=>mealsDay(dayBack(today(),i))).flat().map(x=>x.name)),L=DISHES.filter(d=>recent.has(d.n)).map(d=>d.id);
+ let h=(dayNo(today())*7919+spin*104729)>>>0;const rand=()=>(h=(Math.imul(1664525,h)+1013904223)>>>0)/4294967296;
+ const got=MP.dinners(c,r.kcal,t.load,rand,L),picks=[];
+ // Three different kinds of main food, so tonight is a real choice. Each go of "More ideas" moves on past the ones just shown.
+ const kind=x=>x.d.main.replace(/^raw/,"").replace(/thigh|turkey/,"chicken").replace(/mince|rump|stew/,"beef").replace(/lam.*/,"lamb").replace(/salmon|cod/,"fish"),best=got.slice().sort((a,b)=>b.score-a.score),n=best.length,at=n>5?spin*3%Math.max(3,Math.min(n,18)-2):0,turn=[...best.slice(at),...best.slice(0,at)];
+ for(const x of turn)if(picks.length<3&&!picks.some(y=>kind(y)===kind(x)))picks.push(x);for(const x of turn)if(picks.length<3&&!picks.includes(x))picks.push(x);
+ return {t,r,c,got,picks};
+}
+const facts=x=>`${kfmt(Math.round(x.n[0]))} kcal · ${Math.round(x.n[2])} g carbs · ${Math.round(x.n[1])} g protein`;
+const row=x=>`<button type="button" class="dn-row" data-dn="open" data-id="${x.id}"><span class="dn-art">${dishArt(x.parts,x.id)}</span><span><b>${esc(x.name)}</b><small>${x.d.t} min · ${kfmt(Math.round(x.n[0]))} kcal · ${Math.round(x.n[2])} g carbs</small></span>${ic("right")}</button>`;
+function html(){
+ const {t,r,c,got,picks}=list(),a=saved(),b=mine(),chip=(k,n,on,lock,kind)=>`<button type="button" class="chip${on?" on":""}" data-dn="${kind}" data-v="${k}" aria-pressed="${on}"${lock?" data-lock":""}>${n}</button>`;
+ const pLock=ORDER.indexOf(b.profile)>0,more=LEAVE.filter(k=>c.exclude.includes(k)).length,on=c.profile!=="mixed"||c.exclude.length,top=picks[0];
+ const chips=Object.entries(MP.DIETS).map(([k,n])=>chip(k,n,c.exclude.includes(k),b.exclude.includes(k),"ex")).join("")+[["veggie","Vegetarian"],["vegan","Vegan"],["sea","Pescatarian"]].map(([k,n])=>chip(k,n,c.profile===k,pLock&&b.profile===k,"diet")).join("");
+ return `<section class="dn-top" data-load="${t.load}"><p class="lbl">Tonight · ${esc(t.head)}</p><h2>What’s for dinner</h2><p class="dn-why">${esc(t.why)}</p><p class="mut">${esc(r.line)}</p></section>
+ <div class="dn-diet"><div class="mp-pref" role="group" aria-label="Diet needs">${chips}</div><details class="dn-more"${more?" open":""}><summary>Leave something out${more?" · "+more:""}${ic("dn")}</summary><div class="mp-pref" role="group" aria-label="Leave out">${LEAVE.map(k=>chip(k,MP.GLAB[k],c.exclude.includes(k),b.exclude.includes(k),"ex")).join("")}</div></details>
+ ${on?`<p class="dn-warn">${ic("info")}<span>${MP.LABEL}${c.exclude.includes("halal")?" "+MP.HALAL:""}</span></p>`:""}</div>`+
+ (top?`<article class="card dn-hero"><button type="button" data-dn="open" data-id="${top.id}"><span class="dn-art">${dishArt(top.parts,top.id)}</span><span class="dn-name"><b>${esc(top.name)}</b><small>${top.d.t} minutes</small></span><span class="dn-nums"><span><b>${kfmt(Math.round(top.n[0]))}</b>kcal</span><span><b>${Math.round(top.n[2])} g</b>carbs</span><span><b>${Math.round(top.n[1])} g</b>protein</span></span><span class="dn-go">See the recipe</span></button></article>
+ <div class="card dn-list">${picks.slice(1).map(row).join("")}</div>${got.length>3?`<button type="button" class="btn dn-spin" data-dn="spin">${ic("swap")}More ideas</button>`:""}
+ <h2 class="sec">All dinners <small>${got.length}</small></h2><div class="card dn-list">${got.slice(0,all?99:8).map(row).join("")}</div>${got.length>8&&!all?`<button type="button" class="btn dn-spin" data-dn="all">Show all ${got.length}</button>`:""}`
+ :`<div class="empty"><b>No dinner fits all of that yet</b><p>Take one of the choices off to see more.</p></div>`)+
+ `<p class="mp-min mp-src">Estimates from the UK government’s food tables (CoFID 2021), using raw weights. Herbs, spices and stock aren’t counted.</p>`;
+}
+function draw(){const h=$("#dnHost");if(h)h.innerHTML=html()}
+/* ----- one dinner ----- */
+function show1(id){
+ const t=TRAIN.tonight(),c=diet(),x=MP.dishFor(MP.dishBy(id),c);if(!x)return;
+ open={id,x,c,load:t.load,kcal:room(t.load).kcal,serves:saved().serves};sheet(`<div id="dnOne"></div>`);paint();$("#sheet").setAttribute("aria-label",x.name);
+}
+function size(){open.parts=MP.dishFit(open.x,open.kcal,open.load);open.n=MP.calc(open.parts)}
+function paint(){
+ size();const {x,c,parts,n,serves:sv}=open,d=x.d,kc=Math.round(n[0]);
+ const step=(a,label,down,up,val)=>`<div class="dn-step"><span>${label}</span><button type="button" data-dn="${a}" data-v="-1" aria-label="${down}">−</button><b aria-live="polite">${val}</b><button type="button" data-dn="${a}" data-v="1" aria-label="${up}">+</button></div>`;
+ $("#dnOne").innerHTML=`<div class="dn-big">${dishArt(parts,d.id)}</div><h3>${esc(x.name)}</h3><p class="mut">${d.t} minutes · ${facts({n})} · ${Math.round(n[3])} g fat a portion</p>
+ <div class="dn-steppers">${step("kcal","My portion","Smaller portion","Bigger portion",kfmt(kc)+" kcal")}${step("serves","Cooking for","One fewer","One more",sv)}</div>
+ <h4 class="lbl">Ingredients for ${sv}</h4><ul class="mp-ing">${Object.entries(parts).map(([k,g])=>{const w=g*sv,am=MP.amount(k,w);return `<li data-food="${k}"><span>${esc(MP.foodName(k))}<small>${esc(MP.weigh(k))}</small></span><b>${MP.num(w)} g${am?`<small>${am}</small>`:""}</b></li>`}).join("")}</ul>
+ <p class="dn-cup"><b>From the cupboard:</b> ${esc(MP.dishCup(d,c,sv).join(", "))}. These aren’t counted.</p>
+ <h4 class="lbl">Method</h4><ol class="dn-steps">${MP.dishSteps(d,parts).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+ <p class="dn-warn">${ic("info")}<span><b>${MP.dishHoldsText(parts)}</b> ${MP.LABEL}${c.exclude.includes("halal")?" "+MP.HALAL:""}</span></p>
+ <button type="button" class="btn dn-spin" data-dn="shop">${ic("cart")}Share the shopping list</button>${MP.setDinner(d.id,parts,true)?`<button type="button" class="btn dn-spin" data-dn="plan">${ic("cal")}Make it tonight’s dinner in my plan</button>`:""}
+ <div class="sb"><button data-s="close">Close</button><button class="red" data-dn="log">Log my portion</button></div>`;
+}
+const shopText=()=>{const {x,c,parts,serves:sv}=open;return x.name.toUpperCase()+" · for "+sv+"\n\n"+Object.entries(parts).map(([k,g])=>{const a=MP.amount(k,g*sv);return "[ ] "+MP.foodName(k)+", "+MP.num(g*sv)+" g"+(a?" ("+a+")":"")+", "+MP.weigh(k).toLowerCase()}).join("\n")+"\n\nCheck the cupboard for\n"+MP.dishCup(x.d,c,sv).map(s=>"[ ] "+s).join("\n")+"\n\nCheck every label for allergens."};
+async function share(){const text=shopText();try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(text);toast("Shopping list copied")}catch(e){toast("Couldn’t share the list on this phone")}}
+function lock(){toast("That comes from your planner. Change it in Planner → My foods.")}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-dn]");if(!b)return;const a=b.dataset.dn,v=b.dataset.v;
+ if(a==="open")show1(b.dataset.id);
+ else if(a==="go"){mlMode="dinner";renderMeals();$("#v-meals").scrollTop=0}
+ else if(a==="spin"){spin++;draw()}
+ else if(a==="all"){all=true;draw()}
+ else if(a==="ex"||a==="diet"){if("lock" in b.dataset)return lock();const s=saved();
+  if(a==="ex"?keep({exclude:s.exclude.includes(v)?s.exclude.filter(k=>k!==v):[...s.exclude,v]}):keep({profile:s.profile===v?"mixed":v})){spin=0;draw();$(`#dnHost [data-dn="${a}"][data-v="${v}"]`)?.focus({preventScroll:true})}}
+ else if(!open)return;
+ else if(a==="kcal"){const was=open.kcal,n0=open.n[0];for(let i=0;i<8;i++){open.kcal=Math.max(300,Math.min(1400,open.kcal+50*v));size();if(Math.abs(open.n[0]-n0)>15)break}if(Math.abs(open.n[0]-n0)<=15){open.kcal=was;toast(v>0?"That’s the biggest this one goes":"That’s the smallest this one goes")}paint();$(`#dnOne [data-dn="kcal"][data-v="${v}"]`).focus({preventScroll:true})}
+ else if(a==="serves"){open.serves=Math.max(1,Math.min(8,open.serves+ +v));keep({serves:open.serves});paint();$(`#dnOne [data-dn="serves"][data-v="${v}"]`).focus({preventScroll:true})}
+ else if(a==="shop")share();
+ else if(a==="plan"){try{if(MP.setDinner(open.x.id,open.parts))toast("Tonight’s plan is now "+open.x.name);paint()}catch(e){toast(e.message)}}
+ else if(a==="log"){const g=Object.values(open.parts).reduce((x,y)=>x+y,0),it=addMeal(MP.dishEntry(open.x.name,open.n,g,"dinner"),today());if(it.lost)return;closeSheet();mlMode="log";mlDay="";renderMeals();toast(open.x.name+" logged for dinner")}
+});
+// On Food log: a way in, when the planner has nothing to say about tonight.
+function link(){
+ if(mealsDay(today()).some(x=>x.meal==="dinner"))return "";const {t,picks}=list();if(!picks[0])return "";
+ return `<button type="button" class="logPlan card" data-dn="go">${ic("food")}<span><b>Tonight · ${esc(t.head)}</b><small>${esc(picks.map(x=>x.name).join(", "))}</small></span>${ic("right")}</button>`;
+}
+// Ask Coach: tonight's three, in words.
+function say(foods=[]){const l=list(),{t,c}=l,picks=foods.length?l.got.filter(x=>foods.some(k=>MP.isMain(x.d,k))).slice(0,3):l.picks;if(foods.length&&!picks.length)return "";if(!picks.length)return "None of my dinners fit everything you leave out. Open Dinners and take one choice off.";
+ return `${t.why}\n\n${picks.map(x=>`${x.name}: ${kfmt(Math.round(x.n[0]))} kcal, ${Math.round(x.n[2])} g carbs, ${Math.round(x.n[1])} g protein, ${x.d.t} minutes`).join("\n")}\n\nThe recipes are in Meals → Dinners.${c.exclude.length||c.profile!=="mixed"?" They keep to your diet choices. "+MP.LABEL:""}`}
+return {html,draw,link,list,room,diet,say};
 })();
 
 /* ===================================================================================================
@@ -10184,6 +10706,8 @@ function localAnswer(text,ctx){
  const unit=convert(q);if(unit)return {...R(unit),gen:true};
  const own=ctx.log&&coachLog(q,ctx.log);if(own)return own;
  const out=FAQ.find(f=>f[0]==="What can I eat at a restaurant?");if(out[1].test(q)&&!/calor|kcal|protein in/.test(q))return R(out[2]);
+ {const need=/\bhalal\b|gluten|coeliac|celiac|dairy.?free|lactose/.exec(q);if(need&&/meal|dinner|\btea\b|week|\bday\b|plan|diet|menu|recipe|cook|\beat\b/.test(q)){const hal=need[0]==="halal",gl=/glut|liac/.test(need[0]);
+  return R(`I can help with that. In Meals → Dinners, tap ${hal?"Halal":gl?"Gluten-free":"Dairy-free"} and you’ll only see recipes that ${hal?"leave out pork and foods that aren’t usually halal":gl?"are made without gluten ingredients":"are made without milk, butter, cheese or cream"}. Meals → Planner has the same choice for a whole week. ${MP.LABEL}${hal?" "+MP.HALAL:""}`,"dinners")}}
  if(/gluten|\bketo|halal|kosher|fodmap|paleo|carnivore/.test(q)&&/meal|week|\bday\b|plan|diet|menu|recipe|cook/.test(q))return R("I can't promise a "+/gluten|keto|halal|kosher|fodmap|paleo|carnivore/.exec(q)[0]+(/gluten/.test(q)?" free":"")+" plan, because my recipes don't record that and I can't see labels. You can still get close: in Meals → Planner, tick only the foods you buy and trust, and every meal will use just those. "+(/gluten/.test(q)?"Oats, sauces and stock can hide gluten, so check every packet, above all if you have coeliac disease.":"Then check each packet yourself."),"plan");
  {const have=/\bi('ve| have) (only )?got\b|\bi have\b|what can i (make|cook)/.test(q)&&!/swap|calor|protein/.test(q)?matchFoods(q):[];
   if(have.length>1||have.length&&/what can i (make|cook)/.test(q)){const c0=clonePlan(ctx.plan.cfg);let hit=null;if(MP.ready())try{hit=MP.choices({type:"main"},c0).filter(r=>have.every(k=>r.parts[k])).slice(0,3)}catch(e){}
@@ -10212,6 +10736,7 @@ function localAnswer(text,ctx){
  const tar=q.match(/\b(\d{3,5})\s*(?:kcals?|cals?|calories?)\b/)||q.match(/(?:calorie target|target|calories?|kcal)\D{0,8}(\d{3,5})\b/)||q.match(/^([1-4]\d{3})$/)||q.match(/\b(\d{4})\b(?=.*(?:plan|meal|day|week))/);
  const meals=q.match(/(\d+)\s*(?:main )?meals?\b/),sn=q.match(/(\d+|an?|none)\s*snacks?\b/),weekly=/week|7 days?/.test(q);
  let diet;if(/vegan|plant based/.test(q))diet="vegan";else if(/vegetarian|veggie|meat free/.test(q))diet="veggie";else if(/pescatarian/.test(q))diet="sea";else if(/mixed diet|omnivore|everything/.test(q))diet="mixed";
+ if(!tar&&!meals&&!sn&&!diet&&/(dinner|tea|supper) (idea|suggestion|recipe)s?\b|\b(what|which)\b.*\b(eat|have|cook|make|good)\b.*\b(dinner|tea|supper|tonight)\b|\bwhat (should|can|could|shall) i cook\b|\b(suggest|recommend|pick|choose)\b.*\b(dinner|supper|recipe)\b/.test(q)&&!/tomorrow|calor|kcal|macro/.test(q)){const say=DNR.say(foods);if(say)return R(say,"dinners")}
  if(!tar&&!meals&&!sn&&!/before|after|pre ?workout|post ?workout/.test(q)&&/meal ideas|meal options|what (can|should) i eat|suggest a meal|dinner ideas|breakfast ideas|lunch ideas|snack ideas/.test(q)){
   if(!MP.ready())return R("Choose your foods in Meals → Planner first. I’ll use only the foods you pick.","plan");
   const type=/snack/.test(q)?"snack":/breakfast/.test(q)?"breakfast":"main";if(diet)c.profile=diet;let pool;try{pool=MP.choices({type},c).filter(r=>!foods.length||foods.some(k=>r.parts[k]))}catch(e){return R(e.message)}
@@ -10336,7 +10861,7 @@ let turn=0,wait="";
 const TOAI="ask ai";
 function toChat(v){if(v&&!AIC.on()){wait=TOAI;panel(AIC.consent());return}if(!AIC.setChat(v)){note("That couldn't be saved.");return}panel(null);
  log.push(v?{q:"Ask AI",r:{text:"You're talking to the AI now. What would you like to know?",by:"AI coach"}}:{q:"Local coach",r:{text:"You're back with the local coach. Type “Ask AI” any time to switch."}});log=log.slice(-30);draw();const q=$("#coQ");if(q)q.focus({preventScroll:true})}
-const ACT={preview:"Review draft",plan:"Open planner",week:"Open week",shop:"Shopping list",fill:"Preview filled week",swap:"See swaps",train:"Review training week"};
+const ACT={preview:"Review draft",plan:"Open planner",week:"Open week",shop:"Shopping list",fill:"Preview filled week",swap:"See swaps",train:"Review training week",dinners:"Open Dinners"};
 function el(){let o=$("#coach");if(o)return o;o=document.createElement("div");o.id="coach";o.className="coach";o.hidden=true;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","coT");document.body.appendChild(o);
  o.addEventListener("keydown",ev=>{if(ev.key==="Tab"){const f=[...o.querySelectorAll("button:not([disabled]),input,select,a[href],[tabindex='0']")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}});
  o.addEventListener("submit",ev=>{ev.preventDefault();const i=$("#coQ");post(i.value)});
@@ -10399,6 +10924,7 @@ function act(i){const m=log[i];if(!m)return;const a=m.r.action,s=MP.st();
   if(a==="shop")return panel(MP.shopHTML(!!m.r.data));
   if(a==="fill"){const base=s.week[s.day]||s.week.find(Boolean);if(!base)throw Error("Plan one day first.");return panel(MP.previewHTML(MP.draft({kind:"week",fill:true,next:MP.weekOf(base.c,s.week)})))}
   if(a==="train")return panel(trainHTML(m.r.data));
+  if(a==="dinners"){if(view==="work"){note("Finish or leave your workout first. Your dinners are in Meals › Dinners.");return}close();mlMode="dinner";show("meals");renderMeals();$("#v-meals").scrollTop=0;return}
   if(a==="plan"||a==="week"){if(view==="work"){note("Finish or leave your workout first. Your plan is in Meals › Planner.");return}close();show("meals");mlMode="plan";const s2=MP.st();s2.sub=a==="week"?"week":"day";renderMeals()}
  }catch(e){note(e.message)}}
 function panel(h){const p=$("#coP");if(!p)return;if(h===null){p.hidden=true;p.innerHTML="";inPanel=false;return}inPanel=true;p.innerHTML=`<button type="button" class="mp-sm co-back" data-co="back">${ic("left")}Back to chat</button>`+h;p.hidden=false;p.scrollTop=0;const f=p.querySelector("input,button:not(.co-back)");if(f&&f.tagName==="INPUT")f.focus({preventScroll:true})}
@@ -12578,7 +13104,7 @@ function nDay(d,data=drinks()){const now=d===today(),items=mealsDay(d),kc=items.
 function nTopOf(e){let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y}
 const nRing=(kc,kt)=>kt?Math.min(1,kc/kt):0;
 function nShelf(){
- const box=$("#mealBody"),log=mlMode!=="plan",past=!!mlDay;box.classList.toggle("nlog",log);if(!log){nRoom.set("plan-blank",{follow:true,kind:"plan",shift:60});nFit();return}
+ const box=$("#mealBody"),log=mlMode==="log",past=!!mlDay;box.classList.toggle("nlog",log);if(!log){nRoom.set("plan-blank",{follow:true,kind:"plan",shift:60});nFit();return}
  const head=box.querySelector(".toToday")||box.querySelector(".mlseg"),sg=nTopOf(head)+head.offsetHeight;nRoom.set("fuel",{follow:true,kind:"shelf",shift:60,min:nClamp(147-sg/nK,-60,110)+nInset()/nK});
  const h=document.createElement("section");h.className="nshelf";h.setAttribute("aria-label",past?dayName(mlDay):"Today so far");h.innerHTML=`<div class="nover"><div class="nliq" data-l="w"></div><i class="nsurf" aria-hidden="true"></i><div class="nliq" data-l="m"></div>${MEALS.map(([k])=>`<div class="nliq" data-l="${k}"></div>`).join("")}
   <button type="button" class="nfp" data-ml="goals"><img src="${NI}fuel-plate.webp" alt="" decoding="async"><svg viewBox="0 0 290 290" aria-hidden="true"><defs><path id="nfA" d="M19 145a126 126 0 0 0 252 0"/></defs><circle class="g" cx="145" cy="145" r="99"/><circle class="r" cx="145" cy="145" r="99" pathLength="100"/><text><textPath href="#nfA" startOffset="50%" id="nfT"></textPath></text></svg><span class="nfw" aria-hidden="true"><small id="nF0"></small><b id="nF1"></b><em id="nF2"></em></span></button>
@@ -12609,7 +13135,7 @@ function nShelfSay(first){
 /* the last seven days, each one a small plate. Tap one to open that day */
 function nWeekPlates(d){const n=today(),end=d<dayBack(n,6)?d:n,data=drinks();
  return `<div class="nwk" role="group" aria-label="Pick a day">${Array.from({length:7},(_,i)=>{const k=dayBack(end,6-i),t=nDay(k,data),on=k===d,dt=new Date(k+"T12:00");return `<button type="button" data-ml="day" data-d="${k}" aria-pressed="${on}" aria-label="${esc(dayName(k))}, ${t.items.length?kfmt(t.kc)+" kcal":"nothing logged"}"><span class="${t.items.length?"":"e"}"><img src="${NI}fuel-plate.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 290 290" aria-hidden="true"><circle class="r" cx="145" cy="145" r="104" pathLength="100" style="stroke-dasharray:${(nRing(t.kc,t.kt)*100).toFixed(1)} 100"/></svg><b>${dt.getDate()}</b></span><small>${k===n?"Today":dt.toLocaleDateString("en-GB",{weekday:"short"})}</small></button>`}).join("")}</div>`}
-const nShelfLoop=()=>{if(view==="meals"&&mlMode!=="plan"){const y=$("#v-meals").scrollTop;renderMeals();$("#v-meals").scrollTop=y}};
+const nShelfLoop=()=>{if(view==="meals"&&mlMode==="log"){const y=$("#v-meals").scrollTop;renderMeals();$("#v-meals").scrollTop=y}};
 const nBaseMeals=renderMeals;renderMeals=()=>{nBaseMeals();if(view==="meals")nShelf()};
 const nBaseDrink=changeDrink;changeDrink=a=>{const ok=nBaseDrink(a);if(ok&&view==="meals"){nLiqs.w.v+=a?5:-3;nS[a?"pour":"clip"](.5);nBuzz(14);nShelfSay();nShelfLoop2()}return ok};
 const nShelfLoop2=()=>{if(!nSubs.has("shelf"))nShelfLoop()};
