@@ -48,16 +48,16 @@ Town names come from [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://
 
 ## Customise navigation
 
-The four default shortcuts are Today, Progress, Plan and Meals. The centre Hub opens Cardio, Photos, 360 scans, History, Settings, Plate calculator, Coach, Rest timer, Personal bests and Achievements.
+The four default shortcuts are Today, Progress, Plan and Meals. The centre button, More, opens Cardio, Photos, 360 scans, History, Settings, Plate calculator, Coach, Rest timer, Personal bests and Achievements.
 
-- Tap **Hub → Edit** or press and hold a shortcut. You can also open **Settings → Customise navigation**.
-- Tap any two shortcuts to swap them, including between the bar and the Hub.
-- Select a shortcut in the Hub and tap **Hide**. To hide a pinned shortcut, swap it into the Hub first. Today and Settings always remain available. Tap a hidden shortcut to bring it back.
+- Tap **More → Edit** or press and hold a shortcut. You can also open **Settings → Customise navigation**.
+- Tap any two shortcuts to swap them, including between the bar and More.
+- Select a shortcut in More and tap **Hide**. To hide a pinned shortcut, swap it into More first. Today and Settings always remain available. Tap a hidden shortcut to bring it back.
 - Tap **Done** to save for this profile. The close button cancels the edits. **Reset → Done** restores the default layout.
 
 ## Cardio
 
-Open **Cardio** from the Hub or the card on Today.
+Open **Cardio** from More or the card on Today.
 
 - **Start cardio** times a session: open, to a time, to a distance or in intervals. The clock stays right if the phone locks or the app closes.
 - **Log one you've already done** saves a session without the timer. It can also import activity files from Garmin Connect and other watch apps (`.fit`, `.tcx`, `.gpx` or `.zip`).
@@ -87,7 +87,7 @@ To add or change a food, edit `tools/food/list.txt` and run the script again. Le
 
 ## 360 scans
 
-Open **360 scans** from the Hub to turn a short film into a picture you can spin. The room is taken away and you stand on a turntable: slide across to turn, slide up and down to move through the months.
+Open **360 scans** from More to turn a short film into a picture you can spin. The room is taken away and you stand on a turntable: slide across to turn, slide up and down to move through the months.
 
 - **Film a turn**: prop the phone up, tap **Start countdown**, step back, then turn slowly to your right. Each beep is a quarter turn, 16 seconds in all. **Use a video** takes one you already have, up to 90 seconds.
 - **Side by side** stands the first scan next to the latest, always at the same angle. **Play** runs through every date.
