@@ -103,7 +103,7 @@ night styles. Each is its own block, so any one can be removed on its own.
   never called a slip and never becomes the mark to beat. It is worked out on the phone each time and not stored.
   What to do next comes from `aim`, the same rule the lifting screen reads through `hint`. Change the rule there, never
   in one of the two. "Matched" is only said when no set dropped and none was under the rep range.
-- **Backups** are still the same code, now saved as a text file. `gl-backup-at` is when the last one was made and
+- **Backups** are still the same code, saved as a text file, or as a zip when photos, scans or route maps go with it (README, Your log). `gl-backup-at` is when the last one was made and
   `gl-backup-nag` is when the reminder was last put off. The reminder shows after 10 workouts or cardio sessions without
   a backup, under the greeting on Today, or below the Start button's screen when there is no room for it.
   Copying the code counts only if the copy worked. A restore onto a phone with nothing logged takes the backup's own date.

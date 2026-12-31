@@ -132,7 +132,7 @@ test("medals from a backup are added, keep the earliest day and are never locked
 test("both kinds of backup carry the medals but no scan dates, and the backup screen lists what is left out", () => {
   assert.deepEqual(plain(medalBox({}).medalsOf({got: {a: 1}, struck: {a: 2}, scans: ["x"]})), {got: {a: 1}, struck: {a: 2}});
   assert.match(html, /MD:medalsOf\(ls\.get\(pk\("gl-medals"\),null\)\)/); assert.match(html, /MD:medalsOf\(read\("medals",null\)\)/);
-  assert.match(html, /Left out:<\/b> photos, your PIN, 360 scans, route maps and any open workout\./);
+  assert.match(html, /Left out:<\/b> your PINs and any open workout\./); assert.match(html, /A code leaves out photos, 360 scans and route maps\./);
 });
 
 /* ---------- e. The date after a restore ---------- */

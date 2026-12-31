@@ -93,7 +93,7 @@ final class PageTests: XCTestCase {
         print("Test Case video state \(state ?? "none")")
         let seen = try await js("""
         const t=document.querySelector('#tour'),v=t.querySelector('video'),top=document.elementFromPoint(innerWidth/2,innerHeight*.45);
-        return {covers:!!top.closest('#tour'),silent:v.muted,inPlace:!v.webkitDisplayingFullscreen,parts:t.querySelectorAll('.trB i').length===9,skip:t.querySelector('[data-tr=close]').innerText.trim()==='Skip'};
+        return {covers:!!top.closest('#tour'),silent:v.muted,inPlace:!v.webkitDisplayingFullscreen,parts:t.querySelectorAll('.trB i').length===(await fetch('tutorial/steps.json').then(r=>r.json())).chapters.length,skip:t.querySelector('[data-tr=close]').innerText.trim()==='Skip'};
         """) as? [String: Any]
         for (name, value) in try XCTUnwrap(seen) { XCTAssertEqual(value as? Bool, true, name) }
         let shot = XCTAttachment(image: try await web.takeSnapshot(configuration: nil)); shot.name = "tutorial"; shot.lifetime = .keepAlways; add(shot)
@@ -132,6 +132,20 @@ final class PageTests: XCTestCase {
         XCTAssertEqual(UIPasteboard.general.string, "from the page")
         _ = try await js("const c=document.createElement('canvas');c.width=c.height=8;const b=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})])")
         XCTAssertNotNil(UIPasteboard.general.data(forPasteboardType: "public.png"))
+    }
+
+    /// A backup with photos in it is far too big for one message, so it crosses in pieces.
+    func testABigFileCrossesInPieces() async throws {
+        let sent = try await js("""
+        const url=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)}),all=new Uint8Array(7e6).map((_,i)=>i*7%251),b=new Blob([all]);
+        for(let at=0;at<b.size;at+=3e6)if(!(await BPApp.call('part',{name:'big/test.zip',first:!at,data:await url(b.slice(at,at+3e6))})).ok)return 0;
+        return all.length;
+        """) as? Int
+        XCTAssertEqual(sent, 7_000_000)
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("share/big-test.zip"), bytes = try Data(contentsOf: file)
+        try FileManager.default.removeItem(at: file)
+        XCTAssertEqual(bytes.count, 7_000_000)
+        XCTAssertTrue([0, 2_999_999, 3_000_000, 6_999_999].allSatisfy { Int(bytes[$0]) == $0 * 7 % 251 })
     }
 
     func testALostLogComesBack() async throws {

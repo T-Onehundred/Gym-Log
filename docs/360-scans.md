@@ -61,7 +61,7 @@ The same figure filmed four messier ways, with the phone leaning up to 6 degrees
 - Scans have their own IndexedDB database, `gym-log.spins:<path>:<profile>`, next to the photo database. The photo database is unchanged, so going back to an older version of the app loses nothing.
 - Pictures are stored as plain bytes, because Safari's engine refused to store picture objects when tested in a private session.
 - The photo PIN and **Hide saved photos** cover scans too. Switching apps stops the camera, and an unsaved turn is kept until the PIN is entered.
-- Scans never enter backup codes and are never sent anywhere. Deleting a profile deletes them.
+- Scans never enter backup codes and are never sent anywhere. A backup file carries them if the person leaves them in. Deleting a profile deletes them.
 
 ## Limits
 
