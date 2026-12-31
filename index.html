@@ -2578,10 +2578,10 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nshelf .nbt .ic{width:20px;height:20px}
 #nWo{background:rgba(18,20,20,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07)}
 /* a tub for each meal, with its name on masking tape */
-.ntub{position:absolute;top:606px;width:102px;height:190px;min-height:0;padding:0;color:#fff;transition:translate .16s var(--ease-out)}
+.ntub{position:absolute;top:606px;width:102px;height:180px;min-height:0;padding:0;color:#fff;transition:translate .16s var(--ease-out)}
 .ntub:active{translate:0 3px}
-.ntub b{position:absolute;left:0;right:0;top:127px;height:25px;display:grid;place-items:center;font:italic 800 18px/1 var(--fh);text-transform:uppercase;color:#16191c}
-.ntub span{position:absolute;left:0;right:0;top:157px;height:30px;display:flex;align-items:baseline;justify-content:center;gap:3px;font:700 25px/30px var(--fh);font-variant-numeric:tabular-nums}
+.ntub b{position:absolute;left:0;right:0;top:117px;height:25px;display:grid;place-items:center;font:italic 800 18px/1 var(--fh);text-transform:uppercase;color:#16191c}
+.ntub span{position:absolute;left:0;right:0;top:147px;height:30px;display:flex;align-items:baseline;justify-content:center;gap:3px;font:700 25px/30px var(--fh);font-variant-numeric:tabular-nums}
 .ntub small{font:500 15px/1 var(--f);color:#c3ccd4}
 .ntub.e span{align-items:center;color:#7ec4ff;font-size:21px}.ntub .ic{width:17px;height:17px;stroke-width:3}
 #mealBody.nlog .fuel,#mealBody.nlog .drinkCard{display:none}
@@ -12560,13 +12560,15 @@ function nHang(v){
 
 /* ---------- Meals: both plates. A gym plate's rim round a dinner plate, with the day's food on the shelf under it ----------
    The picture is made by tools/fuel/scene.py. These are the places of things in it, in points on a phone 440 wide. */
-const nTUB=[64,168,272,376],nLiqs={w:{x0:7,x1:81,y0:284,y1:475,h:new NSpring(0,60,13),a:0,v:0},m:{x0:350,x1:434,y0:357,y1:475,h:new NSpring(0,60,13),a:0,v:0},...Object.fromEntries(MEALS.map(([k],i)=>[k,{x0:nTUB[i]-46,x1:nTUB[i]+46,y0:636,y1:699,h:new NSpring(0,60,13),a:0,v:0}]))};
+const nTUB=[64,168,272,376],nLiqs={w:{x0:7,x1:81,y0:284,y1:475,h:new NSpring(0,60,13),a:0,v:0},m:{x0:350,x1:434,y0:357,y1:475,h:new NSpring(0,60,13),a:0,v:0},...Object.fromEntries(MEALS.map(([k],i)=>[k,{x0:nTUB[i]-46,x1:nTUB[i]+46,y0:636,y1:703,h:new NSpring(0,60,13),a:0,v:0}]))};
 /* what a day adds up to, for the big plate and the small ones */
 function nDay(d,data=drinks()){const now=d===today(),items=mealsDay(d),kc=items.reduce((a,x)=>a+(+x.kcal||0),0),kt=ST.kt?+ST.kt+CV.extra(d):0,w=data.days[d];return {d,now,items,kc,kt,p:proteinOn(d),pt:!now&&PH.find(x=>x.date===d)?.t||ST.pt||155,w:drinkTotal(data,d),wg:now?data.goal:w?.goal||data.goal,last:!!w?.adds.length}}
+/* where something sits on the page when it is at rest. The page slides in, so what is on screen just then is a little low */
+function nTopOf(e){let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y}
 const nRing=(kc,kt)=>kt?Math.min(1,kc/kt):0;
 function nShelf(){
  const box=$("#mealBody"),log=mlMode!=="plan",past=!!mlDay;box.classList.toggle("nlog",log);if(!log){nRoom.set("plan-blank",{follow:true,kind:"plan",shift:60});nFit();return}
- const head=box.querySelector(".toToday")||box.querySelector(".mlseg"),sg=head.getBoundingClientRect().bottom+$("#v-meals").scrollTop;nRoom.set("fuel",{follow:true,kind:"shelf",shift:60,min:nClamp(152-sg/nK,-60,110)+nInset()/nK});
+ const head=box.querySelector(".toToday")||box.querySelector(".mlseg"),sg=nTopOf(head)+head.offsetHeight;nRoom.set("fuel",{follow:true,kind:"shelf",shift:60,min:nClamp(147-sg/nK,-60,110)+nInset()/nK});
  const h=document.createElement("section");h.className="nshelf";h.setAttribute("aria-label",past?dayName(mlDay):"Today so far");h.innerHTML=`<div class="nover"><div class="nliq" data-l="w"></div><div class="nliq" data-l="m"></div>${MEALS.map(([k])=>`<div class="nliq" data-l="${k}"></div>`).join("")}
   <button type="button" class="nfp" data-ml="goals"><img src="${NI}fuel-plate.webp" alt="" decoding="async"><svg viewBox="0 0 290 290" aria-hidden="true"><defs><path id="nfA" d="M19 145a126 126 0 0 0 252 0"/></defs><circle class="g" cx="145" cy="145" r="99"/><circle class="r" cx="145" cy="145" r="99" pathLength="100"/><text><textPath href="#nfA" startOffset="50%" id="nfT"></textPath></text></svg><span class="nfw" aria-hidden="true"><small id="nF0"></small><b id="nF1"></b><em id="nF2"></em></span></button>
   ${past?"":`<button type="button" class="nobj" data-nbot="w" aria-label="Add 250 ml of water. Hold for another amount" style="left:0;width:86px;top:238px;height:240px"></button><button type="button" class="nobj" data-nbot="m" aria-label="Add 25 g of protein. Hold to add a food" style="left:346px;width:94px;top:292px;height:186px"></button><span class="xtap" style="left:0;width:88px;top:442px">+250 ml</span><span class="xtap" style="left:346px;width:92px;top:442px">+25 g</span>`}
@@ -12579,7 +12581,7 @@ function nShelf(){
   if(t){const k=t.dataset.ntub,q=box.querySelector(`.ml-sec[data-m="${k}"]`);nS.clip();nBuzz(8);if(q){q.scrollIntoView({block:"start",behavior:nCalm()?"instant":"smooth"});q.classList.remove("nhi2");void q.offsetWidth;q.classList.add("nhi2")}else mealSheet(k)}});
  /* a tap adds, a hold asks how much */
  for(const [k,tap,hold] of [["w",()=>changeDrink(250),()=>waterSheet(false)],["m",()=>nProtTap("25",h),()=>mealSheet()]]){const b=h.querySelector(`[data-nbot="${k}"]`);if(!b)continue;let t=0,held=false;b.addEventListener("pointerdown",()=>{held=false;t=setTimeout(()=>{held=true;hold()},480)});for(const n of ["pointerup","pointerleave","pointercancel"])b.addEventListener(n,()=>clearTimeout(t));b.addEventListener("contextmenu",e=>e.preventDefault());b.addEventListener("click",e=>{e.stopPropagation();if(!held)tap()})}
- nFit();const y=(h.getBoundingClientRect().top+$("#v-meals").scrollTop)/nK+nRoom.shift;h.style.setProperty("--shy",y.toFixed(1)+"px");h.style.setProperty("--shh",(800-y).toFixed(1)+"px");nShelfSay(true);
+ nFit();const y=nTopOf(h)/nK+nRoom.shift;h.style.setProperty("--shy",y.toFixed(1)+"px");h.style.setProperty("--shh",(790-y).toFixed(1)+"px");nShelfSay(true);
  nLoop("shelf",(dt,t)=>{if(view!=="meals"||!h.isConnected||document.hidden)return false;let live=false;for(const k in nLiqs){const v=nLiqs[k],el=h.querySelector(`[data-l="${k}"]`),q=k==="m"?6:0;if(nCalm()){v.h.x=v.h.to;v.h.v=v.v=v.a=0}v.h.step(dt);v.v+=(-v.a*190-v.v*2.3)*dt;v.a+=v.v*dt;if(Math.abs(v.v)>.01||Math.abs(v.a)>.002||v.h.v)live=true;const y=nMix(v.y1+2,v.y0,nClamp(v.h.x,0,1.03)),n=12,p=[];for(let i=0;i<=n;i++){const u=i/n;p.push(`${nMix(v.x0,v.x1,u).toFixed(1)}px ${(y+(u-.5)*v.a*40+Math.sin(u*9+t/90)*Math.min(3,Math.abs(v.v)*.8)).toFixed(1)}px`)}el.style.clipPath=v.h.x<.004?"inset(100%)":`polygon(${p.join(",")},${v.x1-q}px ${v.y1+3}px,${v.x0+q}px ${v.y1+3}px)`}return live||t-(nShelf.t||0)<1200})}
 function nProtTap(n,h){const u=n==="undo";if(u&&!protDay().adds.length){toast("Nothing to undo");return}const was=protDay().g;addProt(u?"undo":+n);nS[u?"clip":"pour"](.5);nBuzz(14);nLiqs.m.v+=u?3:-5;nShelfSay();const now=protDay().g,t=ST.pt||155;if(was<t&&now>=t)setTimeout(()=>{nS.clank(30,.7);toast(`That’s your ${t} g`);const r=h.getBoundingClientRect();nFX.puff(392*nK,Math.max(80,r.top+180*nK),26,{sp:1,c:nAccRGB(),s:420,r:2.4,g:700,k:1.2,d:.7,w:2.4})},500)}
 function nShelfSay(first){
