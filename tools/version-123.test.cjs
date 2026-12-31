@@ -13,7 +13,7 @@ test("a question about a one-arm lift matches the lift's own name", () => {
 });
 test("the suggested questions name the lift in the plan, not one that sounds like it", () => {
   const src = cut("pickQ=lift.filter(", ",qs=["), ask = names => Array.from(vm.runInNewContext("(()=>{const " + src + ";return pickQ})()", {CO: {cue: () => true}, low: s => s.toLowerCase(), lift: names}));
-  assert.deepEqual(ask(["Machine chest press", "Incline dumbbell press", "Dips"]), ["How do I do a machine chest press?", "How do I do an incline dumbbell press?", "How do I do dips?"]);
+  assert.deepEqual(ask(["Machine chest press", "Incline dumbbell press", "Dips", "Dumbbell Romanian deadlift"]), ["How do I do a machine chest press?", "How do I do an incline dumbbell press?", "How do I do dips?", "How do I do a dumbbell Romanian deadlift?"]);
 });
 test("a dead bug is an exercise, not a fault to report", () => assert.ok(html.includes('re.test(q.replace(/\\bdead bugs?\\b/g,""))')));
 test("a best says how far up it is once, not with a plus as well", () => assert.ok(html.includes("`Up ${esc(recordDelta(q,o).slice(1))}`")));
