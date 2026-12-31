@@ -76,7 +76,8 @@ Open **Meals → Food log → Add food**.
 
 - **Search** forgives typos and knows other names, such as "spag bol". Each food opens on its variations, such as grilled or fried, with portions and any weight in grams.
 - **Scan** reads a barcode on the phone, then looks the number up on [Open Food Facts](https://world.openfoodfacts.org). That number is the only thing sent. Products scanned before work offline.
-- **Earlier days:** use the arrows on **Today's food**, or tap a day under **Last 7 days**. Tap any logged food to change it.
+- **Meal tubs:** tap an empty tub to add to that meal, or a filled one to see what is in it.
+- **Earlier days:** use the arrows on **Today's food**, or tap one of the seven small plates under it. Tap any logged food to change it.
 - **Body weight** keeps weigh-ins and draws a smoothed trend. **Settings → Daily targets → Body units** switches to stones, pounds and feet.
 - **Edit goals** suggests calories from the setup answers and shows the sums.
 
