@@ -207,6 +207,8 @@ button:disabled{opacity:.35;cursor:default;box-shadow:none!important}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--glow)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .clock small{font-size:.875rem;color:var(--mute);margin-left:-3px}
 .clock.over{color:var(--danger)}
+/* the dot is the "timer running" light: once past the planned time it goes red and stops pulsing, matching the numbers */
+.clock.over::before{background:var(--danger);animation:none}
 /* every digit takes the same room, so the title beside the clock stays still */
 .clock{gap:0}.clock::before{margin-right:7px}.clock i{font-style:inherit;width:.52em;text-align:center}.clock small{margin-left:4px;white-space:pre}
 .dots{display:flex;gap:4px;max-width:640px;margin:8px auto 0}
@@ -8703,7 +8705,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=120,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=121,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
