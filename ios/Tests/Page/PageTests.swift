@@ -93,7 +93,7 @@ final class PageTests: XCTestCase {
         print("Test Case video state \(state ?? "none")")
         let seen = try await js("""
         const t=document.querySelector('#tour'),v=t.querySelector('video'),top=document.elementFromPoint(innerWidth/2,innerHeight*.45);
-        return {covers:!!top.closest('#tour'),silent:v.muted,inPlace:!v.webkitDisplayingFullscreen,parts:t.querySelectorAll('.trB i').length===9,skip:t.querySelector('[data-tr=close]').innerText.trim()==='Skip'};
+        return {covers:!!top.closest('#tour'),silent:v.muted,inPlace:!v.webkitDisplayingFullscreen,parts:t.querySelectorAll('.trB i').length===(await fetch('tutorial/steps.json').then(r=>r.json())).chapters.length,skip:t.querySelector('[data-tr=close]').innerText.trim()==='Skip'};
         """) as? [String: Any]
         for (name, value) in try XCTUnwrap(seen) { XCTAssertEqual(value as? Bool, true, name) }
         let shot = XCTAttachment(image: try await web.takeSnapshot(configuration: nil)); shot.name = "tutorial"; shot.lifetime = .keepAlways; add(shot)
