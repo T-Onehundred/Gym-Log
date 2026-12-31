@@ -134,6 +134,20 @@ final class PageTests: XCTestCase {
         XCTAssertNotNil(UIPasteboard.general.data(forPasteboardType: "public.png"))
     }
 
+    /// A backup with photos in it is far too big for one message, so it crosses in pieces.
+    func testABigFileCrossesInPieces() async throws {
+        let sent = try await js("""
+        const url=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)}),all=new Uint8Array(7e6).map((_,i)=>i*7%251),b=new Blob([all]);
+        for(let at=0;at<b.size;at+=3e6)if(!(await BPApp.call('part',{name:'big/test.zip',first:!at,data:await url(b.slice(at,at+3e6))})).ok)return 0;
+        return all.length;
+        """) as? Int
+        XCTAssertEqual(sent, 7_000_000)
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("share/big-test.zip"), bytes = try Data(contentsOf: file)
+        try FileManager.default.removeItem(at: file)
+        XCTAssertEqual(bytes.count, 7_000_000)
+        XCTAssertTrue([0, 2_999_999, 3_000_000, 6_999_999].allSatisfy { Int(bytes[$0]) == $0 * 7 % 251 })
+    }
+
     func testALostLogComesBack() async throws {
         _ = try await js("localStorage.setItem('probe',String(Date.now()))")
         try await until("the second copy is written") { Vault().get()?.contains("\"probe\"") == true }

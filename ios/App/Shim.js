@@ -27,13 +27,15 @@
  put(navigator,"vibrate",p=>{tell("haptic",{p:Array.isArray(p)?p:[p]});return true});
  put(navigator,"standalone",true);
  put(navigator,"wakeLock",{request:async()=>{await call("awake",{on:true});return {released:false,addEventListener(){},removeEventListener(){},async release(){if(this.released)return;this.released=true;await call("awake",{on:false})}}}});
- const pack=async fs=>Promise.all([...(fs||[])].map(async f=>({name:f.name||"BothPlates",type:f.type,data:await dataURL(f)})));
+ /* A backup with photos can be hundreds of megabytes, too much for one message. Anything over PART goes over in pieces, and the app puts them in a file. */
+ const PART=3e6,pieces=async(name,b)=>{for(let at=0;at<b.size;at+=PART)if(!(await call("part",{name,first:!at,data:await dataURL(b.slice(at,at+PART))}))?.ok)throw Error("part");return {name,parts:true}};
+ const pack=async fs=>{const out=[];for(const f of fs||[]){const name=f.name||"BothPlates";out.push(f.size>PART?await pieces(name,f):{name,type:f.type,data:await dataURL(f)})}return out};
  put(navigator,"canShare",d=>!!d&&(!!d.text||!!d.url||!!d.files?.length));
  put(navigator,"share",async d=>{const r=await call("share",{title:d.title||"",text:d.text||"",url:d.url||"",files:await pack(d.files)});if(!r?.done)throw quit()});
  put(navigator,"clipboard",{writeText:async t=>{await call("copy",{text:String(t)})},readText:async()=>(await call("paste"))?.text||"",
   write:async items=>{for(const i of items){const t=i.types.find(x=>/^image\//.test(x));if(t){await call("copy",{image:await dataURL(await i.getType(t))});return}const b=await i.getType("text/plain");await call("copy",{text:await b.text()})}}});
  /* a link with a download name: the bytes go to the share sheet, where Save to Files is */
- const saveLink=a=>{if(!a?.download||!/^(blob|data):/.test(a.href))return false;const name=a.download;fetch(a.href).then(r=>r.blob()).then(dataURL).then(data=>call("save",{name,data})).catch(()=>{});return true};
+ const saveLink=a=>{if(!a?.download||!/^(blob|data):/.test(a.href))return false;const name=a.download;fetch(a.href).then(r=>r.blob()).then(async b=>call("save",b.size>PART?await pieces(name,b):{name,data:await dataURL(b)})).catch(()=>{});return true};
  const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(!saveLink(this))click.call(this)};
  document.addEventListener("click",e=>{const a=e.isTrusted&&e.target.closest?.("a[download]");if(a&&saveLink(a)){e.preventDefault();e.stopPropagation()}},true);
  window.print=()=>tell("print");

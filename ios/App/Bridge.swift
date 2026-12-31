@@ -56,6 +56,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             await LiveBoard.shared.cardio(data)
         case "share": return ["done": await sharing.share(data, from: host)]
         case "save": return ["done": await sharing.save(data, from: host)]
+        case "part": return ["ok": sharing.part(data)]
         case "copy": sharing.copy(data)
         case "paste": return ["text": UIPasteboard.general.string ?? ""]
         case "story": return ["result": await sharing.story(data, from: host)]

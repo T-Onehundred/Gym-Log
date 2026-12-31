@@ -63,7 +63,7 @@ Open **Cardio** from More or the card on Today.
 - **Log one you've already done** saves a session without the timer. It can also import activity files from Garmin Connect and other watch apps (`.fit`, `.tcx`, `.gpx` or `.zip`).
 - In **Plan**, pick a lifting day and tap **Add cardio** for a warm-up or a finisher. **Cardio week** holds single sessions and training plans.
 - **Progress** has Strength, Cardio and Combined views. Cardio bests sit under your lifting bests.
-- After an outdoor GPS session, a **route map** shows where you went. It stays on the phone and can be turned off in **Settings → Cardio**.
+- After an outdoor GPS session, a **route map** shows where you went. It stays on the phone, goes in a backup file only if you include it, and can be turned off in **Settings → Cardio**.
 - To leave cardio out, use **Settings → Cardio**: turn off **Cardio on Today** and **Cardio in workouts**.
 
 Cardio never changes lifting volume, bests or streaks. On iPhone, the web version needs the screen on for GPS and can't reach Apple Health. The iPhone app does both. [docs/cardio.md](docs/cardio.md) has the details, and the plan for Garmin and Apple Watch.
@@ -93,7 +93,7 @@ Open **360 scans** from More to turn a short film into a picture you can spin. T
 - **Side by side** stands the first scan next to the latest, always at the same angle. **Play** runs through every date.
 - **Measure** builds you from the turn as a stack of plates. Pull one out to see its shape then and now, with an estimate of the tape there.
 - **All scans** has the plain list, with Compare, Adjust and Delete.
-- Scans stay on the phone and follow the photo PIN and **Hide saved photos**. Backup codes leave them out, so clearing site data removes them.
+- Scans stay on the phone and follow the photo PIN and **Hide saved photos**. Clearing site data removes them, so save a backup file. A backup code leaves them out.
 
 [docs/360-scans.md](docs/360-scans.md) has the details.
 
@@ -157,7 +157,9 @@ BothPlates is for people aged 18 and over. `MIN_AGE` in `index.html` is checked 
 
 ## Your log
 
-Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Back up**. On a new device, choose **I have a backup code** when BothPlates asks for your name: it sets up your profile, plan and history. If you already have a profile there, use **Settings → Your data → Restore a backup**. The code includes your setup answers, such as age and weight, so keep it private. Your medals come across too. Photos, 360 scans, route maps, any open workout and your PIN stay on the original device.
+Workouts and navigation preferences are saved in the browser on each device, separately for each person. To move your log, open **Settings → Your data → Back up**. On a new device, choose **I have a backup code** when BothPlates asks for your name: it sets up your profile, plan and history. If you already have a profile there, use **Settings → Your data → Restore a backup**. The code includes your setup answers, such as age and weight, so keep it private. Your medals come across too. Any open workout and your PINs stay on the original device.
+
+**Photos, 360 scans and route maps** go in the backup file too, unless you turn them off. The file is then an ordinary zip (`ZIP` in `index.html`): `backup.json` holds the log, the maps and a list of the pictures, and `photos/` and `scans/` hold JPEGs that open anywhere. With a photo PIN on, it has to be entered first. The file isn't locked. A copied code never holds pictures or maps. Restoring reads one picture at a time, checks it, and skips any already on the phone, so the same file can be restored twice. For a new profile the pictures are stored before the profile is made (`gym.bringing` marks that), because the page reloads after it.
 
 If BothPlates is open in two tabs, each one picks up what the other saves.
 

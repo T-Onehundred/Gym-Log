@@ -3101,7 +3101,7 @@ html.nlogo #ttl svg{opacity:0}
 /* Goals that suggest a number */
 .xsg{display:flex;gap:8px;margin:2px 0 18px;flex-wrap:wrap}.xsg button{min-height:44px;padding:0 14px;border-radius:12px;background:rgba(59,161,255,.13);color:#9fdcff;font:700 .98rem/1 var(--f)}.xsg button[aria-pressed=true]{background:#3ba1ff;color:#07121d}
 /* A backup you can actually keep */
-.xbk{display:grid;gap:10px;margin-top:16px}.xbk .go{width:100%}.xbk details{margin-top:4px}.xbk summary{min-height:44px;display:flex;align-items:center;color:#9fdcff;font-weight:600}.xnag{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;padding:8px 4px 8px 16px;border-radius:18px;background:rgba(14,17,20,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.09),0 12px 26px -14px #000;pointer-events:auto}.xnag b{display:block;font:italic 800 1.3rem/1 var(--fh);text-transform:uppercase;color:#fff}.xnag p{margin:3px 0 0;color:#c3ccd4;font-size:.95rem;line-height:1.25}.xnag .x1{min-height:46px;padding:0 16px;border-radius:14px;background:rgba(59,161,255,.2);box-shadow:inset 0 0 0 1px rgba(119,239,253,.4);color:#c4eaff;font:italic 800 1.2rem/1 var(--fh);text-transform:uppercase;white-space:nowrap}.xnag .x2{width:44px;height:46px;padding:0;display:grid;place-items:center;color:#c3ccd4}.xnag .x2 .ic{width:18px;height:18px}.nhero+.xnag{margin:0 0 18px}.nhi:has(.xnag){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}.nhi .xnag{grid-column:1/-1}
+.xinc{margin-top:16px}.xpin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:12px}.xpin p{grid-column:1/-1;margin:0}.xpin button{min-height:48px;padding:0 18px;border-radius:14px;background:rgba(59,161,255,.2);box-shadow:inset 0 0 0 1px rgba(119,239,253,.4);color:#c4eaff;font-weight:600}.xbk{display:grid;gap:10px;margin-top:16px}.xbk .go{width:100%}.xbk details{margin-top:4px}.xbk summary{min-height:44px;display:flex;align-items:center;color:#9fdcff;font-weight:600}.xnag{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;padding:8px 4px 8px 16px;border-radius:18px;background:rgba(14,17,20,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.09),0 12px 26px -14px #000;pointer-events:auto}.xnag b{display:block;font:italic 800 1.3rem/1 var(--fh);text-transform:uppercase;color:#fff}.xnag p{margin:3px 0 0;color:#c3ccd4;font-size:.95rem;line-height:1.25}.xnag .x1{min-height:46px;padding:0 16px;border-radius:14px;background:rgba(59,161,255,.2);box-shadow:inset 0 0 0 1px rgba(119,239,253,.4);color:#c4eaff;font:italic 800 1.2rem/1 var(--fh);text-transform:uppercase;white-space:nowrap}.xnag .x2{width:44px;height:46px;padding:0;display:grid;place-items:center;color:#c3ccd4}.xnag .x2 .ic{width:18px;height:18px}.nhero+.xnag{margin:0 0 18px}.nhi:has(.xnag){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}.nhi .xnag{grid-column:1/-1}
 /* Opens on your last bar */
 .xstep{display:grid;grid-template-columns:62px 1fr 62px;gap:10px;align-items:stretch}.xstep #pcW{margin:0!important;text-align:center;font:italic 800 2.6rem/1 var(--fh)!important;height:62px!important}.xstep button{border-radius:16px;background:linear-gradient(#2a3036,#15191d);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 0 #06080a;font:700 2rem/1 var(--fh);color:#7edcff}.xstep button:active{translate:0 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 #06080a}.xfrom{margin:8px 0 0;color:#aeb9c2;font-size:.95rem}
 /* Search your settings */
@@ -5419,8 +5419,52 @@ $("#heatList").onclick=e=>{
  liftDays=0;chartFor(row.dataset.history);
  $(".chartc").scrollIntoView({behavior:reduced?"instant":"smooth",block:"center"});
 };
+/* A full backup: an ordinary zip, so the photos in it open anywhere, even without BothPlates. backup.json is the same data a code holds, plus the route
+   maps and a list of the pictures. Pictures are already squeezed, so they go in as they are. One is read at a time: a year of scans is bigger than
+   a phone's memory. */
+const ZIP=(()=>{
+ const T=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^n>>>1:n>>>1;return n}),MOST=3.9e9;
+ const crc=b=>{let c=-1;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^c>>>8;return ~c>>>0};
+ const block=(size,f)=>{const b=new Uint8Array(size);f(new DataView(b.buffer),b);return b};
+ /* Add files with put(name, bytes, "2026-12-31"), then end() gives the zip. */
+ function make(){
+  const parts=[],list=[],enc8=new TextEncoder();let at=0;
+  return {get size(){return at},
+   put(name,bytes,date){
+    const n=enc8.encode(name),[y,m,d]=date.split("-").map(Number),day=Math.max(0,y-1980)<<9|m<<5|d,sum=crc(bytes);
+    if(at+bytes.length>MOST||list.length>=65e3)throw Error("big");
+    // what the entry and the list at the end both say about a file
+    const facts=(v,o)=>{v.setUint16(o,20,true);v.setUint16(o+6,12<<11,true);v.setUint16(o+8,day,true);v.setUint32(o+10,sum,true);v.setUint32(o+14,bytes.length,true);v.setUint32(o+18,bytes.length,true);v.setUint16(o+22,n.length,true)},from=at;
+    parts.push(block(30+n.length,(v,b)=>{v.setUint32(0,0x04034b50,true);facts(v,4);b.set(n,30)}),new Blob([bytes]));
+    list.push(block(46+n.length,(v,b)=>{v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);facts(v,6);v.setUint32(42,from,true);b.set(n,46)}));
+    at+=30+n.length+bytes.length;
+   },
+   end(){const size=list.reduce((s,b)=>s+b.length,0);return new Blob([...parts,...list,block(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(8,list.length,true);v.setUint16(10,list.length,true);v.setUint32(12,size,true);v.setUint32(16,at,true)})],{type:"application/zip"})}};
+ }
+ const bytesOf=async b=>new Uint8Array(await b.arrayBuffer());
+ async function inflate(blob,most){
+  const r=blob.stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(),out=new Uint8Array(most);let n=0;
+  for(;;){const {done,value}=await r.read();if(done)return out.subarray(0,n);if(n+value.length>most){r.cancel().catch(()=>{});throw Error("damaged")}out.set(value,n);n+=value.length}
+ }
+ /* Reads only the list at the end, then each file when it is asked for. A Mac may have unpacked the zip and packed it again inside a folder: that works too. */
+ async function open(file){
+  const tail=await bytesOf(file.slice(Math.max(0,file.size-65557))),t=new DataView(tail.buffer);let e=tail.length-22;while(e>=0&&t.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error("damaged");
+  const from=t.getUint32(e+16,true),b=await bytesOf(file.slice(from,from+t.getUint32(e+12,true))),v=new DataView(b.buffer),all=new Map(),text=new TextDecoder();
+  for(let p=0;p+46<=b.length&&v.getUint32(p,true)===0x02014b50;){const nl=v.getUint16(p+28,true);all.set(text.decode(b.subarray(p+46,p+46+nl)),{how:v.getUint16(p+10,true),sum:v.getUint32(p+16,true),size:v.getUint32(p+20,true),full:v.getUint32(p+24,true),at:v.getUint32(p+42,true)});p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+  const main=[...all.keys()].filter(n=>/^([^/]+\/)?backup\.json$/.test(n)&&!n.startsWith("__MACOSX/")).sort((x,y)=>x.length-y.length)[0];if(!main)throw Error("other");
+  const home=main.slice(0,-11);
+  return {async get(name,most){
+   const f=all.get(home+name);if(!f||f.full>most||f.size>most+1e5||f.how&&f.how!==8)throw Error("damaged");
+   const h=new DataView(await file.slice(f.at,f.at+30).arrayBuffer());if(h.byteLength<30||h.getUint32(0,true)!==0x04034b50)throw Error("damaged");
+   const s=f.at+30+h.getUint16(26,true)+h.getUint16(28,true),raw=file.slice(s,s+f.size),out=f.how?await inflate(raw,f.full):await bytesOf(raw);
+   if(out.length!==f.full||crc(out)!==f.sum)throw Error("damaged");return out;
+  }};
+ }
+ return {make,open};
+})();
 const dec=c=>JSON.parse(decodeURIComponent(escape(atob(String(c).replace(/\s+/g,"")))));
-const backupCode=()=>enc({app:"gym-log",v:1,at:Date.now(),OWN,S,RV,ST,PH,PR,AP,ML,water:drinks(),WT:weights(),SV:saved(),CK:checks(),MPL:ls.get(pk("gl-mealplan"),null),...CV.pack(),prefs,MD:medalsOf(ls.get(pk("gl-medals"),null)),...(ME()?{prof:{name:ME().name,plan:ME().plan,info:ME().info,edited:ME().edited}}:{})});
+// more: what only a backup file carries. write: how it is put into words.
+const backupCode=(more={},write=enc)=>write({app:"gym-log",v:1,at:Date.now(),OWN,S,RV,ST,PH,PR,AP,ML,water:drinks(),WT:weights(),SV:saved(),CK:checks(),MPL:ls.get(pk("gl-mealplan"),null),...CV.pack(),prefs,MD:medalsOf(ls.get(pk("gl-medals"),null)),...(ME()?{prof:{name:ME().name,plan:ME().plan,info:ME().info,edited:ME().edited}}:{}),...more});
 function backupSheet(){const code=backupCode();sheet(`<h3>Backup code</h3><p class="mut">The backup includes ${S.length} workout${S.length===1?"":"s"}, ${CV.count()?CV.count()+" cardio session"+(CV.count()===1?"":"s")+", ":""}${RV.length} review${RV.length===1?"":"s"}, ${ME()?"your plan and setup answers (such as age and weight), ":""}settings, protein, water, weigh-ins, your food log, saved meals and meal plans. Photos and your PIN are excluded. On a new phone, choose “I have a backup code” when BothPlates asks for your name.</p><textarea id="bkCode" class="inp" readonly style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px">${esc(code)}</textarea><p class="mut sm" id="bkSay" role="status"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="bkcopy">Copy code</button></div>`)}
 // Backup codes are pasted in by hand, so check every field of a plan before it can replace a working one.
 function cleanPlan(plan){
@@ -5441,16 +5485,15 @@ function cleanProfile(o){
   days:one(i.days,[2,3,4,5,6],3),len:one(i.len,[30,45,60],45),equip:one(i.equip,["gym","db"],"gym"),focus:some(i.focus,FOC),avoid:some(i.avoid,AVD)},...(+o.edited?.at>0?{edited:{at:+o.edited.at,block:+o.edited.block||1,week:+o.edited.week||1}}:{})};
 }
 // fresh: set up a new profile from the code. Otherwise the code is added to the open profile.
-function restoreSheet(fresh=!ME()&&!inClaude){sheet(`<h3>Restore a backup</h3><p class="mut">${fresh?"Choose the backup file from your other phone, or paste its code. It sets up your profile, plan and history here. Photos and your PIN aren't in a backup.":"Choose a backup file or paste a code. Workouts, reviews, food log entries and meal-plan weeks you don't already have are added. Your existing entries stay in place. Your plan changes only if the backup has newer workouts than this phone."}</p><textarea id="bkPaste" class="inp" style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="${fresh?"bknew":"bkgo"}">Restore</button></div>`)}
+function restoreSheet(fresh=!ME()&&!inClaude){sheet(`<h3>Restore a backup</h3><p class="mut">${fresh?"Choose the backup file from your other phone, or paste its code. It sets up your profile, plan and history here. Your PINs aren't in a backup.":"Choose a backup file or paste a code. Workouts, reviews, food log entries and meal-plan weeks you don't already have are added. Your existing entries stay in place. Your plan changes only if the backup has newer workouts than this phone."}</p><textarea id="bkPaste" class="inp" style="height:120px;font:13px ui-monospace,monospace;padding:10px;margin-top:12px" placeholder="Paste the code here"></textarea><p class="mut sm" id="bkMsg"></p><div class="sb"><button data-s="close">Close</button><button class="red" data-s="${fresh?"bknew":"bkgo"}">Restore</button></div>`)}
 function readCode(code){
  let o;try{const t=String(code).trim();o=t[0]==="{"?JSON.parse(t):dec(t)}catch(e){return "That backup didn't work. Choose the file again, or copy the whole code."}
  return o&&o.app==="gym-log"?o:"That isn't a BothPlates backup.";
 }
 // Create the profile from the code, then restore the rest into it after the reload. Returns a message if it can't.
-function restoreNew(code){
+function restoreNew(code,id="p"+Date.now().toString(36)){
  const o=readCode(code);if(typeof o==="string")return o;
  const who=cleanProfile(o.prof);if(!who)return "This backup was made before plans were included. Set up your profile first, then use Settings → Your data → Restore a backup.";
- const id="p"+Date.now().toString(36);
  // Carried over the reload as plain text. A code is a third longer, and a big log that fits on the phone would not fit here.
  try{sessionStorage.setItem("gym.restore",JSON.stringify(o))}catch(e){return "This device is out of storage, so nothing was restored. Free up some space and try again."}
  if(!PROFILES.length)adoptLegacy(id);
@@ -5502,14 +5545,15 @@ async function restoreCode(code){
   if(!(all.foods&&Array.isArray(all.foods.likes)&&all.foods.likes.length)&&o.MPL.foods&&typeof o.MPL.foods==="object"&&Array.isArray(o.MPL.foods.likes)&&o.MPL.foods.likes.length){all.foods=o.MPL.foods;mpFoods=true}
   const ks=Object.keys(all.weeks).sort();while(ks.length>26)delete all.weeks[ks.shift()];
   if(mpAdd||mpFoods){ls.set(k,all);MP.reset()}}
- const cxAdd=CV.unpack(o),medals=nMedMerge(o.MD);
+ const cxAdd=CV.unpack(o),medals=nMedMerge(o.MD),maps=o.MAPS?CV.putMaps(o.MAPS):{n:0};
  // Everything here came from the backup, so it was last backed up on the day the backup was made.
  if(bare&&cxAdd>=0&&+o.at>0)ls.set(pk("gl-backup-at"),Math.min(+o.at,Date.now()));
  saveState();
  if(db&&dbOK){for(const x of addS){const b=Object.assign({},x);delete b.id;delete b.local;try{await db.collection("sessions").doc(x.id).set(b)}catch(e){}}for(const x of addR){const b=Object.assign({},x);delete b.id;try{await db.collection("reviews").doc(x.id).set(b)}catch(e){}}}
- const pl=(n,one,many)=>n+" "+(n===1?one:many),got=[pl(addS.length,"workout","workouts"),pl(addR.length,"review","reviews"),pl(mlAdd,"food entry","food entries")];
- if(mpAdd)got.push(pl(mpAdd,"meal-plan week","meal-plan weeks"));if(mpFoods)got.push("your planner food choices");if(wtAdd)got.push(pl(wtAdd,"weigh-in","weigh-ins"));if(svAdd)got.push(pl(svAdd,"saved meal","saved meals"));if(cxAdd>0)got.push(pl(cxAdd,"cardio session","cardio sessions"));
- return "Restored "+got.slice(0,-1).join(", ")+" and "+got[got.length-1]+"."+(planSaved?" Your plan came across too.":takePlan?" Your plan couldn't be saved because this device is out of storage.":differs?" Your current plan was kept.":"")+(cxAdd<0?" Your cardio couldn't be saved because this device is out of storage. Free up some space, then restore this backup again.":"")+(medals?"":" Your medals couldn't be saved because this device is out of storage.")+(o.ML?"":" This backup didn't include a food log.");
+ const pl=(n,one,many)=>n+" "+(n===1?one:many),got=[];
+ if(addS.length)got.push(pl(addS.length,"workout","workouts"));if(addR.length)got.push(pl(addR.length,"review","reviews"));if(mlAdd)got.push(pl(mlAdd,"food entry","food entries"));
+ if(mpAdd)got.push(pl(mpAdd,"meal-plan week","meal-plan weeks"));if(mpFoods)got.push("your planner food choices");if(wtAdd)got.push(pl(wtAdd,"weigh-in","weigh-ins"));if(svAdd)got.push(pl(svAdd,"saved meal","saved meals"));if(cxAdd>0)got.push(pl(cxAdd,"cardio session","cardio sessions"));if(maps.n)got.push(pl(maps.n,"route map","route maps"));
+ return (got.length?"Restored "+(got.length>1?got.slice(0,-1).join(", ")+" and ":"")+got[got.length-1]+".":"Restored the backup. Your log already had everything in it.")+(planSaved?" Your plan came across too.":takePlan?" Your plan couldn't be saved because this device is out of storage.":differs?" Your current plan was kept.":"")+(cxAdd<0?" Your cardio couldn't be saved because this device is out of storage. Free up some space, then restore this backup again.":"")+(maps.full?" Some route maps couldn't be saved because this device is out of storage.":"")+(maps.off?" Route maps are turned off on this phone, so none were added.":"")+(medals?"":" Your medals couldn't be saved because this device is out of storage.")+(o.ML?"":" This backup didn't include a food log.");
 }
 const LIB={
 "leg-press":["Leg press","Goblet squat",40,"L","c"],"hack":["Hack squat","Leg press",20,"L","c"],"goblet-sq":["Goblet squat","Bodyweight squat",10,"L","c"],
@@ -6103,7 +6147,7 @@ function renderSettings(){
    ${row("csvCopy","copy","Copy workouts as CSV")}
   </div>
   ${canUpdate?`<p class="lbl">App</p><div class="pref-group card">${row("update","reset","Check for updates","Version "+BUILD)}</div>`:""}
-  <p class="photo-info">${ic("phone")}<span>Backup codes include your plan, workouts, cardio, food log, weigh-ins, meal plans and preferences. Photos and your PIN are left out.</span></p>`;
+  <p class="photo-info">${ic("phone")}<span>A backup file holds everything here, with your photos, 360 scans and route maps if you include them. Your PINs are left out.</span></p>`;
 }
 function changePref(key,value,focus){
  const saved=setPrefs({...prefs,[key]:value});
@@ -6333,7 +6377,7 @@ const TWEEN=(()=>{
 /* a stored picture, opened off to the side so the screen never waits for it */
 TWEEN.open=blob=>{const slow=()=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(blob);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(Error("Picture"))};i.src=u});return window.createImageBitmap?createImageBitmap(blob).catch(slow):slow()};
 
-/* Progress photos are profile-local, separate from workout data and backup codes. */
+/* Progress photos are profile-local, separate from workout data and backup codes. A backup file can carry them. */
 function bpMark(){
  return `<svg class="bpMark" width="48" height="48" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="var(--s1)" stroke="var(--acc)" stroke-width="2"/><g transform="translate(11 9) scale(.1)" fill="var(--acc)">${brandHeader.querySelector("path").outerHTML}</g></svg>`;
 }
@@ -6356,7 +6400,7 @@ const progressPhotos=(()=>{
  const root=$("#photoBody"),camera=$("#photoCamera"),library=$("#photoLibrary");
  const name="gym-log.photos:"+location.pathname.replace(/[^/]*$/,"")+":"+pk("gallery");
  const cameraIcon=ic("camera");
- const localNote='<p class="photo-info">'+ic("phone")+'<span>'+(APP?"Photos stay on this iPhone. Deleting BothPlates removes them. ":"Photos stay in this browser on this device. Clearing site data removes them. ")+'Keep your originals, as backup codes exclude photos.</span></p>';
+ const localNote='<p class="photo-info">'+ic("phone")+'<span>'+(APP?"Photos stay on this iPhone. Deleting BothPlates removes them. ":"Photos stay in this browser on this device. Clearing site data removes them. ")+'To keep a copy, save a backup file in Settings.</span></p>';
  const pairArt=`<svg class="gym-pair" viewBox="-165 -48 1866 1120" fill="none" role="img" aria-label="A man and a woman standing side by side, both flexing their arms">
  <g stroke="currentColor" opacity=".12" stroke-width="5">
   <path d="M-108 366H1644M-108 700H1644M467-6V1030M1069-6V1030" stroke-dasharray="13 28"/>
@@ -6466,6 +6510,18 @@ const progressPhotos=(()=>{
   const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",iterations:600000,salt:new Uint8Array(salt)},key,256);
   return btoa(String.fromCharCode(...new Uint8Array(bits)));
  }
+ // Checks the photo PIN and keeps count of wrong tries, here and before a backup takes the pictures. "" means it is right.
+ async function pinTry(code){
+  const rec=pinRecord();if(!/^\d{6}$/.test(code))return "Enter six digits.";
+  if(rec?.until>Date.now())return "Try again in "+Math.ceil((rec.until-Date.now())/1000)+" seconds.";
+  const value=rec&&await pinVerifier(code,rec.salt);
+  if(!rec||rec.value!==value){
+   const misses=(rec?.misses||0)+1;
+   if(rec)ls.set(lockKey,{...rec,misses,until:misses>=5?Date.now()+30000:0});
+   return misses>=5?"Too many attempts. Wait 30 seconds.":"Incorrect photo PIN.";
+  }
+  ls.set(lockKey,{salt:rec.salt,value});return "";
+ }
  root.addEventListener("submit",async ev=>{
   if(ev.target.id!=="phPinForm")return;
   ev.preventDefault();if(busy)return;
@@ -6475,20 +6531,15 @@ const progressPhotos=(()=>{
   if(rec?.until>Date.now())return error("Try again in "+Math.ceil((rec.until-Date.now())/1000)+" seconds.");
   busy=true;buttonBusy(form.querySelector("[type=submit]"),true);
   try{
-   const salt=rec?.salt||Array.from(crypto.getRandomValues(new Uint8Array(16)));
-   const value=await pinVerifier(code,salt);
-   if(cycle!==active||!here())return;
    if(mode==="set"){
+    const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))),value=await pinVerifier(code,salt);
+    if(cycle!==active||!here())return;
     if(!ls.set(lockKey,{salt,value}))throw Error();
    }else{
-    if(!rec||rec.value!==value){
-     const misses=(rec?.misses||0)+1;
-     if(rec)ls.set(lockKey,{...rec,misses,until:misses>=5?Date.now()+30000:0});
-     $("#phCode").value="";
-     return error(misses>=5?"Too many attempts. Wait 30 seconds.":"Incorrect photo PIN.");
-    }
+    const no=await pinTry(code);
+    if(cycle!==active||!here())return;
+    if(no){$("#phCode").value="";return error(no)}
     if(mode==="remove")localStorage.removeItem(lockKey);
-    else ls.set(lockKey,{salt,value});
    }
    unlocked=true;
    return loadGallery(true);
@@ -6670,10 +6721,10 @@ const progressPhotos=(()=>{
   }catch{if(active===cycle){gallery();error("Capture failed. Try the regular camera.")}}
  }
  /* ---- 360 scans ----
-    A section of its own in the Hub that shares this gallery's rules: saved on this device, behind the photo PIN, covered when photos are hidden, never in backup codes.
+    A section of its own in the Hub that shares this gallery's rules: saved on this device, behind the photo PIN, covered when photos are hidden, and only in a backup file the person chooses to put them in.
     They have their own database, so an older version of the app can still open the photos. */
  const film=$("#photoFilm"),spinName=name.replace("photos","spins"),spins=(mode,run)=>store(mode,run,spinName);
- const spinNote='<p class="photo-info">'+ic("phone")+'<span>360 scans stay '+(APP?"on this iPhone":"in this browser on this device")+', and only the pictures are kept, 6 to 8 MB a scan. Backup codes exclude them.</span></p>';
+ const spinNote='<p class="photo-info">'+ic("phone")+'<span>360 scans stay '+(APP?"on this iPhone":"in this browser on this device")+', and only the pictures are kept, 6 to 8 MB a scan. To keep a copy, save a backup file in Settings.</span></p>';
  const spinArt=`<svg viewBox="-210 -30 1260 1130" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="15" stroke-linecap="round"><path opacity=".3" d="M96 905C-60 935-122 975-88 1010 -20 1078 214 1088 420 1088s440-10 508-78c34-35-28-75-184-105"/><path d="M96 905C-60 935-122 975-88 1010-52 1046 22 1066 120 1077M62 1022l62 55-70 45" transform="translate(0 -34)"/></g>${pairArt.match(/<path fill="currentColor"[^>]*>/)[0]}</svg>`;
  const spinBack=(title,to="spins",label="All scans")=>`<div class="photo-heading"><button class="photo-link" data-photo="${to}">${ic("left")}${label}</button><h2>${title}</h2></div>`;
  // Kept as plain bytes: Safari can refuse or lose Blobs kept in a database.
@@ -7326,7 +7377,66 @@ const progressPhotos=(()=>{
  window.addEventListener("storage",e=>{if(e.key===lockKey&&here())enter()});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)coverGallery()});
  window.addEventListener("pagehide",coverGallery);
- return {enter,leave,erase,filming:()=>spinOn||boothOn};
+ /* ---- backups. The pictures leave only in a backup file the person makes, and never past the photo PIN. ---- */
+ const rowsIn=base=>store("readonly",(rows,_,done)=>{const q=rows.getAll();q.onsuccess=()=>done(q.result)},base),pictureIn=(id,base)=>store("readonly",(_,images,done)=>{const q=images.get(id);q.onsuccess=()=>done(q.result)},base);
+ const bytesOf=async x=>new Uint8Array(x instanceof Blob?await x.arrayBuffer():x),POSE=["front","side","back"];
+ // How many there are and about how big, without opening the scans. null: that store couldn't be read.
+ async function tally(){
+  const photos=await store("readonly",(_,images,done)=>{let n=0,size=0;done({n,size});images.openCursor().onsuccess=e=>{const c=e.target.result;if(!c)return;done({n:++n,size:size+=c.value?.size||0});c.continue()}}).catch(()=>null);
+  const turns=await rowsIn(spinName).then(l=>({n:l.length,size:l.reduce((s,r)=>s+r.n*(r.thumb?.byteLength||r.thumb?.size||0),0)}),()=>null);
+  return {photos,scans:turns,locked:!!pinRecord()};
+ }
+ // One photo or scan at a time: {list, row, files:[[name, bytes]]}. One that can't be read comes as {list, lost:true}.
+ async function* copies(want){
+  let i=0;
+  if(want.photos)for(const r of (await rowsIn(name)).sort((a,b)=>a.id-b.id)){
+   const f=`photos/${r.date}${POSE[r.pose]?"-"+POSE[r.pose]:""}-${++i}.jpg`;let item;
+   try{const b=await bytesOf(await pictureIn(r.id,name));if(!b.length)throw Error();item={list:"photos",row:{f,date:r.date,...(r.pose>=0?{pose:r.pose}:{})},files:[[f,b]]}}catch(e){item={list:"photos",lost:true}}
+   yield item;
+  }
+  i=0;
+  if(want.scans)for(const r of (await rowsIn(spinName)).sort((a,b)=>a.id-b.id)){
+   const d=`scans/${r.date}-${++i}/`;let item;
+   try{const l=await pictureIn(r.id,spinName),files=[];if(l.length!==r.n)throw Error();for(const [k,x] of l.entries())files.push([d+String(k+1).padStart(3,"0")+".jpg",await bytesOf(x)]);item={list:"scans",row:{d,date:r.date,n:r.n,front:r.front,dir:r.dir,at:r.at},files}}catch(e){item={list:"scans",lost:true}}
+   yield item;
+  }
+ }
+ const shelf=id=>id?name.slice(0,name.lastIndexOf(":")+1)+`p.${id}.gallery`:name;
+ /* Puts the pictures of a backup file away. Anything already here is left alone, so the same file can be restored twice. get(name, most) reads one picture.
+    who: a profile about to be made; without it, the open one. A file can hold anything, so each field is checked and one picture of each is opened. */
+ async function bring(list,get,step,who){
+  const into=shelf(who),turnsTo=into.replace("photos","spins"),out={photos:{add:0,had:0,bad:0},scans:{add:0,had:0,bad:0},left:0};
+  const day=d=>{if(typeof d!=="string"||!/^(19|20)\d\d-\d\d-\d\d$/.test(d))return false;const t=new Date(d+"T12:00:00Z");return !isNaN(t)&&t.toISOString().slice(0,10)===d},whole=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi;
+  const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]),pic=async(n,most)=>{const b=await get(n,most);if(b[0]!==0xff||b[1]!==0xd8)throw Error("damaged");return b};
+  const P=Array.isArray(list?.photos)?list.photos:[],T=Array.isArray(list?.scans)?list.scans:[],total=P.length+T.length;let done=0,full=false;
+  const mine=P.length?await rowsIn(into):[],turns=T.length?await rowsIn(turnsTo):[];
+  for(const r of P){
+   step?.(done++/total);if(full){out.left++;continue}let file,thumb;
+   try{
+    if(!day(r?.date))throw Error("damaged");const b=await pic(r.f,25e6);let had=false;
+    for(const m of mine)if(!had&&m.date===r.date){const x=await pictureIn(m.id,into).catch(()=>null);if(x?.size===b.length)had=same(await bytesOf(x),b)}
+    if(had){out.photos.had++;continue}
+    file=jpeg(b);thumb=await resize(await readFile(file),400,.8);
+   }catch(e){out.photos.bad++;continue}
+   try{await store("readwrite",(rows,images)=>{const add=rows.add({date:r.date,thumb,...(whole(r.pose,0,2)?{pose:r.pose}:{})});add.onsuccess=()=>images.add(file,add.result)},into);out.photos.add++}catch(e){full=true;out.left++}
+  }
+  for(const r of T){
+   step?.(done++/total);if(full){out.left++;continue}let bytes,row;
+   try{
+    if(!day(r?.date)||!whole(r.n,2,200)||!whole(r.front,0,r.n-1)||r.dir!==1&&r.dir!==-1||typeof r.d!=="string")throw Error("damaged");
+    bytes=[];for(let i=0;i<r.n;i++)bytes.push(await pic(r.d+String(i+1).padStart(3,"0")+".jpg",5e6));
+    let had=false;for(const m of turns)if(!had&&m.date===r.date&&m.n===r.n){const l=await pictureIn(m.id,turnsTo).catch(()=>null);if(l?.length===r.n){const a=await bytesOf(l[0]),z=await bytesOf(l[r.n-1]);had=same(a,bytes[0])&&same(z,bytes[r.n-1])}}
+    if(had){out.scans.had++;continue}
+    await readFile(jpeg(bytes[r.front]));
+    const at=Array.isArray(r.at)&&r.at.length===r.n&&r.at.every((x,i)=>Number.isFinite(x)&&x>=0&&x<=1&&(!i||x>r.at[i-1]))?r.at:undefined;
+    row={date:r.date,n:r.n,front:r.front,dir:r.dir,at,thumb:bytes[r.front].buffer};
+   }catch(e){out.scans.bad++;continue}
+   try{await store("readwrite",(rows,images)=>{const add=rows.add(row);add.onsuccess=()=>images.add(bytes.map(b=>b.buffer),add.result)},turnsTo);out.scans.add++}catch(e){full=true;out.left++}
+  }
+  return out;
+ }
+ const forgetNew=async id=>{await drop(shelf(id).replace("photos","spins"));await drop(shelf(id))};
+ return {enter,leave,erase,tally,copies,bring,forgetNew,pinTry,filming:()=>spinOn||boothOn};
 })();
 
 function dayCard(scope,k,title,summary,state,contents,badge=""){
@@ -8705,7 +8815,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=123,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=124,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -10018,7 +10128,7 @@ const FAQ=[
  ["How do I save my plan?",/how.*save|where.*saved|save (my |the )?plan/,"In Meals › Planner, tap Save plan to keep the week on this phone. Undo steps back one change. Use Export or Print for a copy, and keep your app backup code too."]];
 // Questions about the app come before food and training ones, which share words such as "swap", "water" and "target".
 const APPQ=[
- ["How do I back up my log?",/\bback(ing)? ?up\b|(new|different|another|change|switch) (phone|device)|lose my (log|data|workouts)/,"In Settings, under Your data, tap Back up and save the file somewhere private. On a new phone, choose “I have a backup” when BothPlates asks for your name. Photos and your PIN aren't included."],
+ ["How do I back up my log?",/\bback(ing)? ?up\b|(new|different|another|change|switch) (phone|device)|lose my (log|data|workouts)/,"In Settings, under Your data, tap Back up and save the file somewhere private. On a new phone, choose “I have a backup” when BothPlates asks for your name. It can hold your photos, 360 scans and route maps too. Your PINs aren't included."],
  ["How do I use BothPlates?",/\b(tutorial|walk ?through|how to use|user guide|instructions)\b|\bhow (do|can|does) (i |you |we |this |the |it )*(use |work )?(both ?plates|this app|the app)( work)?\b|\bnew to (this|the) app\b/,"Open Settings, scroll to Help and tap How to use BothPlates. It’s a two-minute video of a first workout, and you can read the steps instead."],
  ["How do I report an issue?",/\b(report|send|flag)\b.*\b(issue|problem|bug|fault|feedback|idea)\b|\b(bug|glitch|crash(es|ed|ing)?|contact|support)\b|\bnot working\b/,"Open Settings, scroll to Help and tap Report an issue. Say what happened in your own words. You see everything before it’s sent, and nothing from your log goes with it."],
  ["How do I put BothPlates on my Home Screen?",/\bhome ?screen\b|\binstall\b/,"Open Settings, scroll to App and tap Add to Home Screen. It shows the steps for the browser you’re in. If you already have workouts in Safari, copy your backup first, because the Home Screen app starts empty."],
@@ -11037,7 +11147,7 @@ function bar(t){
  $("#cvBarN").textContent=L.n+(p&&p.k!=="done"?" · "+PH[p.k].toLowerCase():on?"":" · paused");$("#cvBarT").textContent=K.clock(t);
 }
 /* ---- route maps. Off until the person turns them on. Each route has its own key, pk("gl-map-<session id>"), apart from the sessions, so it
-   is never in a backup code or the CSV, and a share card only gets its shape. The streets come from OpenFreeMap: its server sees which area is being looked at,
+   is never in a backup code or the CSV, only in a backup file if they include it, and a share card only gets its shape. The streets come from OpenFreeMap: its server sees which area is being looked at,
    not the line on top. Without a connection the line is still drawn, on a plain grid.
    Terms: https://openfreemap.org/tos/ (free, also for apps that charge, with no promise that it stays up; a visible credit is required). Any server with
    OpenMapTiles data can take its place: change MAPS.from here, the Content-Security-Policy at the top, and `streets` in ios/App/BundleFiles.swift.
@@ -11815,7 +11925,7 @@ function settings(choose,toggle){
  return `<p class="lbl">Cardio</p><div class="pref-group card">${choose("distUnit","c-run","Distance units",unitOptions)}
  <button type="button" class="pref-row" role="switch" aria-checked="${onToday()}" data-c="todaySwitch">${ic("home")}<span class="pref-name">Cardio on Today<small>Your plan, your weekly goal and a quick start.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>
  ${toggle("cardioWork","dumb","Cardio in workouts","Warm-ups and cardio inside your lifting days.")}${toggle("cardioCues","speaker","Interval tones","Counts you in and out of each round.")}${toggle("cardioEnergy","flame","Cardio in Meals","Shows active calories. Your target never changes by itself.")}
- ${navigator.geolocation?`<button type="button" class="pref-row" role="switch" aria-checked="${mapping()}" data-c="mapSwitch">${ic("route")}<span class="pref-name">Route maps<small>${mapIDs().length?plural(mapIDs().length,"map")+" on this phone, not in backup codes.":"For GPS sessions. Kept on this phone, not in backup codes."} Town names from GeoNames.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("garmin","watch","Connect your Garmin","Heart rate, cardio and strength workouts")}${APP?row("apple","watch","Your Apple Watch","What it can and can’t do"):""}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
+ ${navigator.geolocation?`<button type="button" class="pref-row" role="switch" aria-checked="${mapping()}" data-c="mapSwitch">${ic("route")}<span class="pref-name">Route maps<small>${mapIDs().length?plural(mapIDs().length,"map")+" on this phone.":"For GPS sessions. Kept on this phone."} Town names from GeoNames.</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`:""}${row("goals","target","Cardio goals",CS.goals.length?plural(CS.goals.length,"goal")+" set":"None set")}${row("zones","cardio","Heart rate zones",h.max?`Max ${h.max} bpm${h.est?", estimated":""}`:"Not set up")}${row("garmin","watch","Connect your Garmin","Heart rate, cardio and strength workouts")}${APP?row("apple","watch","Your Apple Watch","What it can and can’t do"):""}${row("health","phone","Health and devices","What can connect, and what can’t yet")}${C.length?row("csv","down","Download cardio as CSV",plural(C.length,"session")+", for a spreadsheet"):""}</div>`;
 }
 DO.todaySwitch=b=>{const on=!onToday();setAP({hide:on?AP.hide.filter(x=>x!=="cardio"):[...AP.hide,"cardio"]});if(on&&!used())set({seen:false});b.setAttribute("aria-checked",String(onToday()))};
 DO.csv=()=>{try{const u=URL.createObjectURL(new Blob(["\ufeff"+K.csv(C)],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="BothPlates-cardio.csv";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}catch{toast("Couldn’t save")}};
@@ -11946,6 +12056,11 @@ document.addEventListener("click",ev=>{
 const everything=()=>{const ids=new Set(S.map(s=>s.id));return [...S,...C.filter(s=>!ids.has(s.sid))]};
 return {everything,placeOf,get n(){return {L,C,CS,K,F,counting,A,DO,DN}},lastID:()=>lastID,secsNow,liveDist,liveMap,hasLiveMap:()=>!!L?.gps&&mapping(),LIVEMAP,weekView,goalText,setup,dt,bits,fday,running:()=>run(),onShow,render,home,progress,renderCardioBests,planExtras,slides,slide,addButton,warmLink,forDay,cxGot:u=>{const x=cxOf(u);return !!x&&!!cxGot(x)},cxLeft,isLive:x=>!!L&&L.link?.w===D?.start&&L.link.u===x.u,liftMins,lifted,hrChip,attach,extraMins,workoutCard,linkedText,linkedLines,history,histTop,histRow,meals,extra,settings,card,boot,
  count:()=>C.length,busy:()=>run()||counting>0,pack:()=>({CX:C,CS}),
+ /* Route maps go in a backup file, if the person includes them, and never in a code. */
+ maps(){const o={};for(const s of C){const v=ls.get(mapKey(s.id),null);if(K.routeRead(v).length)o[s.id]=v}return o},
+ putMaps(o){const r={n:0,full:false,off:false};if(!o||typeof o!=="object")return r;
+  for(const s of C)if(Object.hasOwn(o,s.id)&&ls.get(mapKey(s.id),null)===null&&K.routeRead(o[s.id]).length){if(CS.map===false){r.off=true;break}if(ls.set(mapKey(s.id),o[s.id]))r.n++;else{r.full=true;break}}
+  return r},
  /* Restores a backup: sessions this phone doesn't have, and any settings it hasn't set. Returns how many sessions were added, or -1 when
     there was no room for them. */
  unpack(o){let n=0,ok=true;if(Array.isArray(o.CX)&&!change(have=>{const m=K.merge(have,o.CX);n=m.added.length;return m.list}))ok=false;if(o.CS&&typeof o.CS==="object"){CS=K.mergeSet(CS,o.CS);if(!ls.set(SK,CS))ok=false}return ok?n:-1},
@@ -13499,7 +13614,8 @@ const HOMEWARD=(()=>{
   if(w==="android"){if(await install())toast("Added. You’ll find it with your apps");return}
   if(w==="inapp"){sheet(`<h3>Open it in Safari first</h3><p class="mut">This page is inside another app, which can’t add to your Home Screen.${got()?" Back up here first, so your log can come with you.":""}</p>${steps(w)}<div class="sb">${got()?'<button type="button" id="hwBk">Back up</button>':""}<button type="button" class="red" data-s="close">Done</button></div>`);const b=$("#hwBk");if(b)b.onclick=()=>backupSheet();return}
   if(!got()){sheet(`<h3>Add to Home Screen</h3>${scene()}${steps(w)}<p class="mut sm">You’ll answer the setup questions once more there, because the Home Screen app starts fresh.</p><div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);return}
-  sheet(`<h3>Move to your Home Screen</h3><p class="mut">The Home Screen app starts empty, so your log goes across in a backup.</p><ol class="hw" style="margin-top:14px"><li style="align-items:start"><span class="k" style="margin-top:5px">${ic("copy")}</span><span><b>Copy your backup</b><small>${S.length} workout${S.length===1?"":"s"}${CV.count()?`, ${CV.count()} cardio`:""}, your plan, meals and medals.</small><button type="button" class="do" id="hwCode">Copy backup</button></span></li></ol>${steps(w).replace(/<li>(?:(?!<li>)[\s\S])*<\/li><\/ol>$/,step(app(),"Tap Add, then open it from there","Tap I have a backup and paste it in.")+"</ol>")}<p class="mut sm" style="margin-top:14px">Photos, 360 scans and route maps don’t come across. Leave this page open until you’ve checked everything arrived.</p><div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+  sheet(`<h3>Move to your Home Screen</h3><p class="mut">The Home Screen app starts empty, so your log goes across in a backup.</p><ol class="hw" style="margin-top:14px"><li style="align-items:start"><span class="k" style="margin-top:5px">${ic("copy")}</span><span><b>Copy your backup</b><small>${S.length} workout${S.length===1?"":"s"}${CV.count()?`, ${CV.count()} cardio`:""}, your plan, meals and medals.</small><button type="button" class="do" id="hwCode">Copy backup</button></span></li></ol>${steps(w).replace(/<li>(?:(?!<li>)[\s\S])*<\/li><\/ol>$/,step(app(),"Tap Add, then open it from there","Tap I have a backup and paste it in.")+"</ol>")}<p class="mut sm" style="margin-top:14px">A copied backup leaves out photos, 360 scans and route maps. To bring those, save a backup file and choose it there instead. Leave this page open until you’ve checked everything arrived.</p><button type="button" class="nlx" id="hwFile">Save a backup file</button><div class="sb"><button type="button" class="red" data-s="close">Done</button></div>`);
+  $("#hwFile").onclick=()=>backupSheet();
   $("#hwCode").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(backupCode());b.textContent="Copied";b.classList.add("ok");ls.set(pk("gl-backup-at"),Date.now())}catch(x){backupSheet()}};
  }
  return {way,first,atRisk,nag,open,steps,install,draw};
@@ -13746,9 +13862,77 @@ const xw0=waterSheet;waterSheet=goals=>{xw0(goals);if(!goals)return;const i=ME()
 /* A backup you can actually keep */
 {
 const xAgo=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<1?"today":d===1?"yesterday":d<14?d+" days ago":d<60?Math.round(d/7)+" weeks ago":Math.round(d/30)+" months ago"},xLast=()=>+ls.get(pk("gl-backup-at"),0)||0,xMark=()=>{ls.set(pk("gl-backup-at"),Date.now());xNag();if(view==="settings")renderSettings()};
-async function xSaveFile(text,name){try{const f=new File([text],name,{type:"text/plain"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}}catch(e){if(e&&e.name==="AbortError")return false}try{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2500);return true}catch(e){toast("Couldn't save the file. Copy the code instead.");return false}}
-const xb0=backupSheet;backupSheet=()=>{xb0();const box=$("#sheetIn"),ta=$("#bkCode"),code=ta.value,l=xLast(),n=S.length,cd=CV.count();box.querySelector("h3").textContent="Back up";const p=box.querySelector("p.mut");p.textContent=`${n} workout${n===1?"":"s"}${cd?`, ${cd} cardio session${cd===1?"":"s"}`:""}, your plan, meals, medals and settings in one file.${l?" Last backup: "+xAgo(l)+".":""}`;const sb=box.querySelector(".sb"),d=document.createElement("div");d.className="xbk";d.innerHTML=`<button type="button" class="go">Save backup file</button><details><summary>Use a code instead</summary></details>`;p.after(d);p.insertAdjacentHTML("afterend",'<p class="mut sm"><b>Left out:</b> photos, your PIN, 360 scans, route maps and any open workout.</p>');const D2=d.querySelector("details");D2.append(ta);const cp=sb.querySelector("[data-s=bkcopy]");cp.classList.remove("red");D2.append(cp);cp.style.cssText="width:100%;margin-top:10px;min-height:48px";D2.append($("#bkSay"));cp.addEventListener("copied",xMark);sb.style.gridTemplateColumns="1fr";d.querySelector(".go").onclick=async()=>{const t=new Date();if(await xSaveFile(code,`BothPlates-backup-${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}.txt`)){xMark();closeSheet();toast("Backup saved")}}};
-const xq0=restoreSheet;restoreSheet=(...a)=>{xq0(...a);const ta=$("#bkPaste");$("#sheetIn h3").textContent="Restore a backup";const b=document.createElement("label");b.className="go xpick";b.style.cssText="display:grid;place-items:center;margin-top:16px;min-height:58px;position:relative;text-align:center";b.innerHTML='<span>Choose backup file</span><input type="file" accept=".txt,text/plain" aria-label="Choose backup file" style="position:absolute;inset:0;opacity:0;width:100%;height:100%">';b.querySelector("input").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e7){$("#bkMsg").textContent="That file is too big to be a backup.";return}ta.value=(await f.text()).trim();$("#bkMsg").textContent=typeof readCode(ta.value)==="string"?readCode(ta.value):"File ready. Tap Restore."};ta.before(b);ta.placeholder="Or paste a code here";ta.style.height="72px"};
+const xSize=n=>n<95e4?Math.max(1,Math.round(n/1e3))+" KB":n<995e4?(n/1e6).toFixed(1).replace(".0","")+" MB":n<995e6?Math.round(n/1e6)+" MB":(n/1e9).toFixed(1)+" GB",xMany=(n,one)=>n.toLocaleString("en-GB")+" "+one+(n===1?"":"s"),xOpen=el=>el.isConnected&&!$("#sheet").classList.contains("hide"),xList=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" and "+l[l.length-1];
+async function xSaveFile(blob,name){try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}}catch(e){if(e&&e.name==="AbortError")return false;if(APP){toast("Couldn’t save the file. Free up some space and try again.");return false}}try{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},6e4);return true}catch(e){toast("Couldn't save the file. Copy the code instead.");return false}}
+/* The whole backup as one zip. want: {photos, scans, maps}. Gives {blob, lost:{photos, scans}}, or null if the sheet was closed. */
+const xBuild=async(want,step,stopped)=>{
+ const z=ZIP.make(),PICS={photos:[],scans:[]},lost={photos:0,scans:0},now=new Date(),today=[now.getFullYear(),now.getMonth()+1,now.getDate()].join("-");
+ for await(const c of progressPhotos.copies(want)){if(stopped())return null;if(c.lost){lost[c.list]++;continue}for(const [name,b] of c.files)z.put(name,b,c.row.date);PICS[c.list].push(c.row);step(z.size)}
+ z.put("backup.json",new TextEncoder().encode(backupCode({PICS,...(want.maps?{MAPS:CV.maps()}:{})},JSON.stringify)),today);
+ return {blob:z.end(),lost};
+};
+const xb0=backupSheet;backupSheet=()=>{xb0();const box=$("#sheetIn"),ta=$("#bkCode"),code=ta.value,l=xLast(),n=S.length,cd=CV.count();box.querySelector("h3").textContent="Back up";const p=box.querySelector("p.mut");p.textContent=`${n} workout${n===1?"":"s"}${cd?`, ${cd} cardio session${cd===1?"":"s"}`:""}, your plan, meals, medals and settings in one file.${l?" Last backup: "+xAgo(l)+".":""}`;const sb=box.querySelector(".sb"),d=document.createElement("div");d.className="xbk";d.innerHTML=`<button type="button" class="go" disabled>Save backup file</button><p class="mut sm" id="bkWait" role="status" hidden></p><details><summary>Use a code instead</summary><p class="mut sm">A code leaves out photos, 360 scans and route maps.</p></details>`;p.after(d);
+ const D2=d.querySelector("details");D2.append(ta);const cp=sb.querySelector("[data-s=bkcopy]");cp.classList.remove("red");D2.append(cp);cp.style.cssText="width:100%;margin-top:10px;min-height:48px";D2.append($("#bkSay"));cp.addEventListener("copied",xMark);sb.style.gridTemplateColumns="1fr";
+ const go=d.querySelector(".go"),wait=$("#bkWait"),out=document.createElement("p");out.className="mut sm";d.after(out);
+ const inc=document.createElement("div"),want={photos:false,scans:false,maps:false},have={};let ready=null,busy=false,locked=false;inc.className="xinc";p.after(inc);
+ const NAMES={photos:["Progress photos","camera","photo"],scans:["360 scans","spin","scan"],maps:["Route maps","route","map"]},shut=k=>locked&&k!=="maps";
+ const say=t=>{wait.textContent=t;wait.hidden=!t},label=()=>{go.textContent=ready?`Save the file, ${xSize(ready.blob.size)}`:"Save backup file"};
+ const draw=()=>{
+  const keys=Object.keys(NAMES).filter(k=>have[k]===null||have[k]?.n);
+  inc.innerHTML=keys.length?`<div class="pref-group card">${keys.map(k=>`<button type="button" class="pref-row" role="switch" aria-checked="${want[k]}" data-inc="${k}"${have[k]&&!shut(k)?"":" disabled"}>${ic(NAMES[k][1])}<span class="pref-name">${NAMES[k][0]}<small>${!have[k]?"Couldn’t be read, so they can’t be included.":xMany(have[k].n,NAMES[k][2])+(have[k].size?", about "+xSize(have[k].size):"")}</small></span><span class="pref-toggle" aria-hidden="true"></span></button>`).join("")}</div>${keys.some(shut)?`<form class="xpin"><p class="mut sm">Your photo PIN is on. Enter it to include photos and scans.</p><input class="inp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Photo PIN" placeholder="6 digits"><button type="submit">Unlock</button><p class="mut sm" role="alert"></p></form>`:""}`:"";
+  const off=keys.filter(k=>!want[k]).map(k=>k==="scans"?"360 scans":NAMES[k][0].toLowerCase());
+  out.innerHTML=`<b>Left out:</b> ${xList([...off,"your PINs","any open workout"])}.${Object.values(want).some(Boolean)?` Anyone who has this file can ${xList([want.photos||want.scans?"open your pictures":"",want.maps?"see where your routes go":""].filter(Boolean))}, so keep it private.`:""}`;
+  const f=inc.querySelector("form");if(f)f.onsubmit=async e=>{e.preventDefault();const i=f.querySelector("input"),b=f.querySelector("button"),m=f.querySelector("[role=alert]");if(b.disabled||busy)return;b.disabled=true;m.textContent="Checking…";const no=await progressPhotos.pinTry(i.value).catch(()=>"Couldn’t check the PIN. Try again.");if(!f.isConnected)return;if(no){b.disabled=false;m.textContent=no;i.value="";i.focus();return}locked=false;for(const k of ["photos","scans"])want[k]=!!have[k]?.n;ready=null;label();draw()};
+ };
+ inc.onclick=e=>{const b=e.target.closest("[data-inc]");if(!b||busy)return;const k=b.dataset.inc;want[k]=!want[k];ready=null;say("");label();draw();inc.querySelector(`[data-inc=${k}]`)?.focus()};
+ out.innerHTML="<b>Left out:</b> your PINs and any open workout.";
+ progressPhotos.tally().then(t=>{if(!go.isConnected)return;have.photos=t.photos;have.scans=t.scans;have.maps={n:Object.keys(CV.maps()).length};locked=t.locked;for(const k in NAMES)want[k]=!!have[k]?.n&&!shut(k);draw();go.disabled=false});
+ const name=ext=>{const t=new Date();return `BothPlates-backup-${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}.${ext}`},save=async(blob,ext)=>{if(await xSaveFile(blob,name(ext))){xMark();if(xOpen(go))closeSheet();toast("Backup saved")}};
+ go.onclick=async()=>{
+  if(busy)return;if(ready)return save(ready.blob,"zip");
+  if(!Object.values(want).some(Boolean))return save(new Blob([code],{type:"text/plain"}),"txt");
+  busy=true;go.disabled=true;say("");const all=(want.photos?have.photos.size:0)+(want.scans?have.scans.size:0);let made=null;
+  try{go.textContent="Preparing…";made=await xBuild(want,n=>{go.textContent=`Preparing… ${Math.min(99,Math.round(n/(all||1)*100))}%`},()=>!xOpen(go))}
+  catch(e){say(e?.message==="big"?"That’s too much for one file. Turn off 360 scans and save them another day.":"Couldn’t prepare the backup. Turn off photos or scans above, or close other apps, and try again.")}
+  busy=false;go.disabled=false;if(!made||!xOpen(go)){label();return}
+  const gone=[made.lost.photos&&xMany(made.lost.photos,"photo"),made.lost.scans&&xMany(made.lost.scans,"scan")].filter(Boolean);
+  ready=made;label();
+  // A phone only opens its share screen straight after a tap. If getting ready took longer than that, or something is missing, ask for another.
+  if(gone.length)say(`${xList(gone)} couldn’t be read, so this file doesn’t have ${gone.length===1&&/^1 /.test(gone[0])?"it":"them"}.`);else if(navigator.userActivation?.isActive)return save(ready.blob,"zip");else say("Ready. Tap again to choose where it goes.");
+ }};
+/* What came of the pictures in a backup, in words. */
+const xBrought=r=>{
+ const two=k=>[r.photos[k]&&xMany(r.photos[k],"photo"),r.scans[k]&&xMany(r.scans[k],"scan")].filter(Boolean),one=k=>r.photos[k]+r.scans[k]===1,cap=s=>s[0].toUpperCase()+s.slice(1);
+ return [two("add").length&&`Added ${xList(two("add"))}.`,two("had").length&&`${xList(two("had"))} ${one("had")?"was":"were"} already here.`,two("bad").length&&`${xList(two("bad"))} ${one("bad")?"was":"were"} damaged and left out.`,r.left&&`This device ran out of room for ${r.left} more. Free up some space, then restore this file again to add ${r.left===1?"it":"them"}.`].filter(Boolean).map(cap).join(" ")};
+const xq0=restoreSheet;restoreSheet=(...a)=>{xq0(...a);const ta=$("#bkPaste"),msg=$("#bkMsg"),go=$("#sheetIn [data-s=bknew],#sheetIn [data-s=bkgo]"),fresh=go.dataset.s==="bknew";let zip=null,text="",turn=0;msg.setAttribute("role","status");$("#sheetIn h3").textContent="Restore a backup";const b=document.createElement("label");b.className="go xpick";b.style.cssText="display:grid;place-items:center;margin-top:16px;min-height:58px;position:relative;text-align:center";b.innerHTML='<span>Choose backup file</span><input type="file" accept=".zip,.txt,.json,application/zip,text/plain,application/json" aria-label="Choose backup file" style="position:absolute;inset:0;opacity:0;width:100%;height:100%">';ta.before(b);ta.placeholder="Or paste a code here";ta.style.height="72px";
+ ta.oninput=()=>{zip=null};
+ b.querySelector("input").onchange=async e=>{const f=e.target.files[0],my=++turn;if(!f)return;zip=null;ta.value="";msg.textContent="Opening…";
+  try{
+   if(await f.slice(0,2).text()==="PK"){
+    const z=await ZIP.open(f),t=new TextDecoder().decode(await z.get("backup.json",5e7)),o=readCode(t);if(my!==turn)return;if(typeof o==="string"){msg.textContent=o;return}
+    const n=x=>Array.isArray(x)?x.length:0,m=o.MAPS&&typeof o.MAPS==="object"?Object.keys(o.MAPS).length:0,list=[xMany(n(o.S),"workout"),n(o.CX)&&xMany(n(o.CX),"cardio session"),n(o.PICS?.photos)&&xMany(n(o.PICS.photos),"photo"),n(o.PICS?.scans)&&xMany(n(o.PICS.scans),"scan"),m&&xMany(m,"route map")].filter(Boolean);
+    zip={z,o};text=t;msg.textContent=`File ready: ${xList(list)}. Tap Restore.`;return}
+   if(f.size>2e7){msg.textContent="That file is too big to be a backup.";return}
+   const t=(await f.text()).trim();if(my!==turn)return;const o=readCode(t);ta.value=t;msg.textContent=typeof o==="string"?o:n0(o.PICS)?"This is only the log from inside a backup. To get the photos and scans too, choose the whole zip file. Tap Restore to carry on without them.":"File ready. Tap Restore.";
+  }catch(x){if(my===turn)msg.textContent=x?.message==="other"?"That isn't a BothPlates backup.":"That file is damaged or didn't finish copying. Save it again and retry."}};
+ const n0=x=>!!x&&((x.photos?.length||0)+(x.scans?.length||0)>0);
+ go.addEventListener("click",async e=>{
+  if(!zip)return;e.stopPropagation();if(go.disabled)return;const {z,o}=zip,pick=b.querySelector("input"),busy=on=>{go.disabled=pick.disabled=ta.disabled=on;buttonBusy(go,on)},step=x=>{msg.textContent=`Restoring pictures… ${Math.round(x*100)}%`};busy(true);msg.textContent="Restoring…";
+  try{
+   if(fresh){
+    // Pictures first, under the profile about to be made, because the page reloads once it exists and the file is let go.
+    if(!cleanProfile(o.prof)){msg.textContent=restoreNew(text);busy(false);return}
+    const id="p"+Date.now().toString(36);ls.set("gym.bringing",id);const r=n0(o.PICS)?await progressPhotos.bring(o.PICS,z.get,step,id):null,undo=()=>progressPhotos.forgetNew(id).catch(()=>{}).then(()=>{try{localStorage.removeItem("gym.bringing");sessionStorage.removeItem("gym.note")}catch(x){}});
+    if(!xOpen(go)){await undo();return}
+    try{sessionStorage.setItem("gym.note",r?xBrought(r):"")}catch(x){}
+    const no=restoreNew(text,id);if(no){await undo();msg.textContent=no;busy(false)}else try{localStorage.removeItem("gym.bringing")}catch(x){}
+    return}
+   let m=await restoreCode(text);if(m.startsWith("Restored")&&n0(o.PICS))m+=" "+xBrought(await progressPhotos.bring(o.PICS,z.get,step));
+   if(planChanged){try{sessionStorage.setItem("gym.note",m)}catch(x){}reloadProfile();return}
+   busy(false);if(xOpen(go))msg.textContent=m;else sheet(`<h3>Backup restored</h3><p class="mut">${esc(m)}</p><div class="sb"><button class="red" data-s="close">OK</button></div>`);
+   if(view==="hist")renderHist();if(view==="settings")renderSettings();
+  }catch(x){busy(false);const t="The pictures couldn't be restored. Close BothPlates in other tabs, then restore the file again.";if(xOpen(go))msg.textContent=t;else toast(t)}
+ })};
 const xs0=renderSettings;renderSettings=(...a)=>{xs0(...a);const b=document.querySelector('[data-pref=backup] .pref-name'),r=document.querySelector('[data-pref=restore] .pref-name');if(b)b.innerHTML=`Back up<small>${xLast()?"Last saved "+xAgo(xLast()):"Not backed up yet"}</small>`;if(r)r.innerHTML="Restore a backup<small>From a file or a code</small>"};
 /* Under the greeting, well clear of the Start button. Where the screen is too short for that, it is the first card below. */
 function xNag(){document.querySelector(".xnag")?.remove();if(HOMEWARD.atRisk()){xPut(HOMEWARD.nag());return}const l=xLast(),w=S.filter(s=>s.ts>l).length,c=CV.n.C.filter(s=>s&&s.ts>l).length,z=+ls.get(pk("gl-backup-nag"),0)||0;if(w+c<10||Date.now()-z<21*864e5)return;
@@ -14197,12 +14381,14 @@ const TOUR=(()=>{
 saveStale();
 startLaunch();
 TOUR.first();
+// Pictures are put away before their profile is made. If the app was closed in between, they belong to nobody, so they go.
+{const id=ls.get("gym.bringing",null);if(typeof id==="string"&&!(Date.now()-parseInt(id.slice(1),36)<36e5)){try{localStorage.removeItem("gym.bringing")}catch(e){}if(!PROFILES.some(q=>q.id===id))progressPhotos.forgetNew(id).catch(()=>{})}}
 // A restore that needed a reload finishes here, before the first screen is drawn.
 let restored=Promise.resolve("");
 try{
  const code=sessionStorage.getItem("gym.restore"),note=sessionStorage.getItem("gym.note");
  sessionStorage.removeItem("gym.restore");sessionStorage.removeItem("gym.note");
- if(ME()&&code)restored=restoreCode(code).then(m=>m.startsWith("Restored")?"Your profile and plan are set up. "+m:m);else if(note)restored=Promise.resolve(note);
+ if(ME()&&code)restored=restoreCode(code).then(m=>(m.startsWith("Restored")?"Your profile and plan are set up. "+m:m)+(note?" "+note:""));else if(note)restored=Promise.resolve(note);
 }catch(e){}
 restored.then(m=>{if(m)sheet(`<h3>${m.includes("Restored ")?"Backup restored":"Backup not restored"}</h3><p class="mut">${esc(m)}</p><div class="sb"><button class="red" data-s="close">OK</button></div>`)});
 const boot=h=>{if(!inClaude&&!ME()){if(PROFILES.length)show("who");else startSetup();return}if(h&&h.D)D=h.D;if(h&&h.view==="work"&&D)openWork();else show(prefs.start);CV.boot()};

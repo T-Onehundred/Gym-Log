@@ -15,21 +15,40 @@ final class Sharing: NSObject {
 
     func share(_ data: [String: Any], from host: UIViewController) async -> Bool {
         var items: [Any] = []
-        for file in data["files"] as? [[String: Any]] ?? [] { if let bytes = file.bytes("data"), let url = store(bytes, as: file["name"] as? String) { items.append(url) } }
+        for file in data["files"] as? [[String: Any]] ?? [] { if let url = locate(file) { items.append(url) } }
         if let text = data["text"] as? String, !text.isEmpty { items.append(text) }
         if let url = URL(string: data["url"] as? String ?? ""), url.scheme == "https" { items.append(url) }
         return items.isEmpty ? false : await sheet(items, subject: data["title"] as? String, from: host)
     }
 
     func save(_ data: [String: Any], from host: UIViewController) async -> Bool {
-        guard let bytes = data.bytes("data"), let url = store(bytes, as: data["name"] as? String) else { return false }
+        guard let url = locate(data) else { return false }
         return await sheet([url], subject: nil, from: host)
     }
 
+    /// One piece of a file too big for a single message. The first one starts the file, the rest go on the end.
+    func part(_ data: [String: Any]) -> Bool {
+        guard let bytes = data.bytes("data") else { return false }
+        if data["first"] as? Bool == true { return store(bytes, as: data["name"] as? String) != nil }
+        guard let end = try? FileHandle(forWritingTo: place(data["name"] as? String)) else { return false }
+        defer { try? end.close() }
+        do { try end.seekToEnd(); try end.write(contentsOf: bytes); return true } catch { return false }
+    }
+
+    /// The file a message is about: already here in pieces, or inside the message.
+    func locate(_ file: [String: Any]) -> URL? {
+        let name = file["name"] as? String
+        if file["parts"] as? Bool == true { return FileManager.default.fileExists(atPath: place(name).path) ? place(name) : nil }
+        return file.bytes("data").flatMap { store($0, as: name) }
+    }
+
+    private func place(_ name: String?) -> URL {
+        folder.appendingPathComponent((name ?? "BothPlates").components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-"))
+    }
+
     private func store(_ bytes: Data, as name: String?) -> URL? {
-        let clean = (name ?? "BothPlates").components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let url = folder.appendingPathComponent(clean)
+        let url = place(name)
         do { try bytes.write(to: url, options: .atomic); return url } catch { return nil }
     }
 
