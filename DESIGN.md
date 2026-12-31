@@ -51,6 +51,12 @@ Mode: **Operate**. People use it on the gym floor, one-handed, between sets, oft
 - **Empty state** (`.empty`): one icon, one condensed title, one line saying what fills this space and how.
 - **Toast** (`#toast`): one line, polite live region, no buttons.
 
+## Data and food colours
+
+These are not accents, so they never mark a button or a state.
+- Macros: protein `#3BA1FF`, carbs `#5CCF8F`, fat `#FFC85A`. A bar that uses them carries the same colours as keys on its labels.
+- Food drawings use the food's own colours (grilled chicken, green veg, red pepper) on a dark plate. The blue stays on the plate rim, where the neon light falls.
+
 ## Don'ts
 
 - Don't add new accent colours, gradient text, glass panels, or side-stripe cards.
