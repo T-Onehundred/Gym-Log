@@ -592,7 +592,7 @@ button.wp:active{transform:scale(.94)}
 #dWhen{margin:10px 0 20px;letter-spacing:.12em;overflow-wrap:anywhere}
 #dFigs{isolation:isolate;overflow:hidden;padding:20px;background:linear-gradient(125deg,#262a2e,#15181b 65%);border-color:#ffffff21}
 #dFigs .lbl{margin:0}
-.dload{font:800 clamp(50px,15vw,84px)/1 var(--fh);letter-spacing:-.035em;margin:6px 0}
+.dload{font:800 clamp(50px,15vw,84px)/1 var(--fh);letter-spacing:0;margin:6px 0}
 .dload small{color:var(--acc);font-size:max(.45em,12px);letter-spacing:0}
 #dfDelta{font-size:13px;color:#c2c6ca;max-width:76%;line-height:1.4}
 #dfDelta strong{color:var(--acc)}
@@ -835,7 +835,7 @@ button.wp:active{transform:scale(.94)}
 /* empty History: the hanging tool and this month's calendar say it, so the generic block steps aside */
 #v-hist:has(>.nhang) #hList>.empty,#v-rev:has(>.nhang) #rList>.empty{display:none}
 .subar{height:6px;border-radius:3px;background:var(--s3);margin-bottom:24px;overflow:hidden}.subar i{display:block;height:100%;border-radius:3px;background:var(--acc);box-shadow:0 0 10px var(--glow);width:0;transition:width var(--t-med) var(--ease-out)}
-#v-setup h2{font-size:2.75rem}#v-setup .wrap{padding-bottom:40px}#v-setup h2+p{margin-top:8px}
+#v-setup h2{font-size:2.75rem}#v-setup .wrap{padding-bottom:40px}#v-setup h2+p{margin-top:8px}#v-setup h2+.lbl{margin-top:16px}#v-setup .pday{margin-top:20px}#v-setup .pday p{margin-top:6px}#v-setup .pday+p{margin-top:20px}
 .opts{display:grid;gap:8px;margin-top:16px}
 .opt{display:block;width:100%;text-align:left;padding:13px 16px;border-radius:16px;background:var(--card-bg);box-shadow:inset 0 0 0 1px var(--line),var(--sh-card)}
 .opt b{display:block;font-weight:600}.opt small{display:block;font-size:.8125rem;opacity:.75}
@@ -1212,7 +1212,7 @@ button.wp:active{transform:scale(.94)}
 }
 
 /* Progress photos */
-#app[data-view=photos] #ttl{font-size:clamp(26px,8.35vw,42px)}
+#app[data-view=photos] #ttl{font-size:clamp(22px,7.2vw,36px)}
 #v-photos .wrap{padding-top:12px;padding-bottom:22px}
 #v-photos .wrap>*,#v-settings .wrap>*{animation:none}
 /* Progress photo studio */
@@ -2325,8 +2325,8 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nround .ic{width:26px;height:26px}
 .nround.nlab{width:auto;min-width:68px;padding:0 8px;grid-auto-flow:row;align-content:center;gap:3px;font:700 13px/1 var(--f);color:#fff}.nround.nlab .ic{width:22px;height:22px}.nround.nlab.on{box-shadow:inset 0 0 0 2px var(--acc);color:#fff}
 .nround:active:not(:disabled){transform:scale(.9)}
-.nres{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 0;color:#fff;font-weight:600;font-size:.95rem}
-.nres button{min-height:36px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.nres{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 22px 0;color:#fff;font-weight:600;font-size:.95rem}
+.nres button{flex:none;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 #v-home .card,.dcard.card{border:0}
 #v-home .wkc .wplates{margin-top:4px}
 .wp svg circle:nth-of-type(2){opacity:.92}
@@ -3046,7 +3046,7 @@ html.nlogo #ttl svg{opacity:0}
 .nlnb u{position:relative;display:block;overflow:hidden;min-width:2px;background:#1c1f20;border-radius:3px;margin:2px 0}.nlnb u.work{background:color-mix(in srgb,var(--acc) 26%,#0c0d0d)}.nlnb u s{position:absolute;inset:0;background:#8f978b;transform-origin:0 50%;transform:scaleX(0)}.nlnb u.work s{background:var(--acc)}
 .nlnb .gh{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff}.nlnb p{margin:7px 0 0;min-height:1.3em;font:600 1.02rem/1.3 var(--f);color:#eef1e9}.nlnb p:empty{display:none}
 #v-clive .cv-m{background:none;box-shadow:none;border-radius:0;padding:4px 6px;text-align:center}#v-clive .cv-m small{font:600 .95rem/1.2 var(--f)!important;letter-spacing:0;text-transform:none;color:#cdd2c9}#v-clive .cv-m b{font:italic 800 2.05rem/1 var(--fh)}#v-clive .cv-m i{font-style:normal;color:#b9bfb5}
-#v-clive .cv-mach .cv-st{background:none;box-shadow:none;padding:0}
+#v-clive .cv-mach .cv-st{background:none;box-shadow:none;padding:0}#v-clive .cv-mach .cv-st>div{grid-template-columns:44px minmax(0,1fr) 44px}#v-clive .cv-mach .cv-st>small{right:2px;top:0;font:600 .875rem/1.45 var(--f);letter-spacing:0;color:#cdd2c9}
 .nbeat[aria-pressed=true]{color:#0b0d07!important;background:var(--acc)!important}.nbeat[aria-pressed=true] .ic{color:#0b0d07!important}
 .ngan{position:absolute;left:50%;top:112px;width:240px;height:84px;margin-left:-120px;border-radius:16px;background:linear-gradient(#1d1f20,#0b0c0c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 14px 26px #000;display:flex;justify-content:space-around;align-items:center;padding:0 12px}.ngan[hidden]{display:none}
 .ngan span{position:relative;width:62px;height:62px;filter:hue-rotate(-78deg) saturate(1.8)}.ngan.go span{filter:none}.ngan img{position:absolute;inset:0;width:62px;height:62px}.ngan .on{opacity:0}.ngan::before,.ngan::after{content:"";position:absolute;bottom:100%;width:5px;height:110px;background:linear-gradient(90deg,#2a2d2e,#9aa09a,#2a2d2e)}.ngan::before{left:36px}.ngan::after{right:36px}
@@ -3055,7 +3055,7 @@ html.nlogo #ttl svg{opacity:0}
 /* a short screen: the lane gets smaller, and moves down so the days of the week clear the line above */
 @media(max-height:610px){.nln{--ls:.40!important;--lo:30!important}}
 @media(max-height:760px){.nln{--ls:.48;--lo:24}.nlv{--ls:.41}#v-clive .cv-dial{height:calc(122px*var(--k))}#v-clive .cv-ctr b{font-size:calc(78px*var(--k))}}
-#v-clive .cv-mach .cv-st input{background:none;box-shadow:none;font:italic 800 1.9rem/1 var(--fh);text-align:center}#v-clive .cv-mach .stp{border-radius:50%}
+#v-clive .cv-mach .cv-st input{background:none;box-shadow:none;font:italic 800 1.9rem/1 var(--fh);text-align:center}#v-clive .cv-mach .stp{width:44px;height:44px;min-height:44px;border-radius:50%}
 #v-clive .cv-ctl{width:auto;align-self:stretch;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
 .ntape.done{height:calc(14px*var(--k))}.ntape.done canvas{opacity:0}
 /* Tap a plate to pick a day */
@@ -3203,7 +3203,7 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
 @media (min-width:600px) and (min-height:760px){.trV{max-height:none}}
 @media (prefers-reduced-motion:reduce){.tour,.tour.bye,.tour.fresh.bye{animation:none}.trP span,.trB i{transition:none}}
 /* on Today, before the first workout */
-.xnag.tcard{grid-template-columns:minmax(0,1fr) 44px;padding:7px 4px 7px 7px}.tcard .tgo{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;align-items:center;min-height:58px;padding:0;text-align:left;color:#fff;border-radius:14px}.tcard .tpl{position:relative;width:58px;height:58px;border-radius:14px;overflow:hidden;background:#06101c url(tutorial/thumb.webp?v=2) center/cover;box-shadow:inset 0 0 0 1px rgba(143,227,255,.5)}.tcard .tpl::after{content:"";position:absolute;inset:0;background:rgba(3,10,18,.38);box-shadow:inset 0 0 0 1.5px rgba(143,227,255,.55);border-radius:14px}.tcard .tpl .ic{position:absolute;z-index:1;left:18px;top:16px;width:26px;height:26px;color:#e8faff;filter:drop-shadow(0 0 6px rgba(59,161,255,.95))}.tcard .tgo:active .tpl{transform:scale(.94)}.tcard .tpl{transition:transform .12s}.tcard .tbar{position:absolute;z-index:1;left:7px;right:7px;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.tcard .tbar i{display:block;height:100%;background:#8fe3ff}
+.xnag.tcard{grid-template-columns:minmax(0,1fr) 44px;padding:7px 4px 7px 7px}.tcard .tgo{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;align-items:center;min-height:58px;padding:0;text-align:left;color:#fff;border-radius:14px}.tcard .tpl{position:relative;width:58px;height:58px;border-radius:14px;overflow:hidden;background:#06101c url(tutorial/thumb.webp?v=3) center/cover;box-shadow:inset 0 0 0 1px rgba(143,227,255,.5)}.tcard .tpl::after{content:"";position:absolute;inset:0;background:rgba(3,10,18,.38);box-shadow:inset 0 0 0 1.5px rgba(143,227,255,.55);border-radius:14px}.tcard .tpl .ic{position:absolute;z-index:1;left:18px;top:16px;width:26px;height:26px;color:#e8faff;filter:drop-shadow(0 0 6px rgba(59,161,255,.95))}.tcard .tgo:active .tpl{transform:scale(.94)}.tcard .tpl{transition:transform .12s}.tcard .tbar{position:absolute;z-index:1;left:7px;right:7px;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.tcard .tbar i{display:block;height:100%;background:#8fe3ff}
 </style>
 </head>
 <body>
@@ -3344,7 +3344,7 @@ html.d-short .trH h2{font-size:1.4rem}html.d-short .trB{height:22px}html.d-short
 <section id="v-settings" class="view hide" aria-label="Settings"><div class="wrap" id="settingsBody"></div></section>
 
 <section id="v-who" class="view hide"><div class="wrap">
-  <h2 class="sec first">Who's training?</h2>
+  <h2 class="sec first">Who’s training?</h2>
   <div class="days" id="whoList"></div>
   <button id="whoAdd" class="tb" style="margin-top:16px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a person</button>
   <p class="cap" style="margin-top:18px">Each person's plan, log, meals and protein are kept separate on this phone.</p>
@@ -7113,7 +7113,7 @@ const progressPhotos=(()=>{
  function error(message){const el=$("#photoError");if(el){el.textContent=message;el.scrollIntoView({block:"nearest"})}}
  function actions(empty){
   return '<div class="photo-actions'+(empty?'':' pair')+'">'+
-    '<button type="button" class="btn-p" data-photo="camera">'+cameraIcon+'Take photo</button>'+
+    '<button type="button" class="'+(empty?'btn-s':'btn-p')+'" data-photo="camera">'+cameraIcon+'Take photo</button>'+
     '<button type="button" class="btn-s" data-photo="library">'+ic("img")+(empty?'Choose from library':'Library')+'</button></div>';
  }
  function gallery(){
@@ -8705,7 +8705,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=122,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=123,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9917,6 +9917,7 @@ function answer(q,c){
  const age=+(/\b(?:i'?m|i am|aged?)\s+(1[0-7])\b(?!\s*(?:kg|kilos?|st|stone|%|min|minutes?|weeks?|months?|reps?|sets?|days?|percent))/.exec(q)||/\b(1[0-7])\s*(?:years? old|yo)\b/.exec(q)||[])[1],minor=age||(+c.info.age>0&&+c.info.age<18);
  if(age)return R(MINOR);
  if(minor&&/calori|kcal|lose|fat|weight loss|cutting|deficit|creatine|bulk|body ?weight|diet/.test(q)&&!/dumbbell|barbell/.test(q))return R(/creatine/.test(q)?"Leave creatine until you're 18, or ask your GP first. Regular meals, sleep and steady training will do far more for you now.":MINOR);
+ if(/\bmy period\b|menstrua|\bpms\b/.test(q))return null; // it has an answer of its own, in the training questions
  if(/pregnan/.test(q)&&!/eat|food|calori|diet|kcal|lose/.test(q))return R("Usually yes, if your pregnancy is going well and you already train. Check with your midwife or GP first, and tell anyone coaching you.\n\nKeep it at a level where you can still hold a conversation, go lighter than usual, drink plenty and don't train on an empty stomach. Skip anything with a risk of falling or a knock to your tummy. In later pregnancy, avoid lying flat on your back for more than a few minutes.\n\nStop and call your midwife or maternity unit if you have bleeding, dizziness, chest pain, or pain in your tummy.");
  if(/diabet|kidney|breastfeed|allerg|coeliac|celiac|intoleran|anaphyla|pregnan|\b(500|600|700|800|900|1000|1100|1200)\s*(kcal|cal)|lose .*\bfast\b|crash diet|rapid weight/.test(q))return null;
  if(/\bdizz|light ?headed/.test(q))return R("Stop, sit or lie down, and sip some water. If it doesn't pass in a few minutes, or you also have chest pain, trouble breathing or a racing heart, call 999.\n\nIt's often from standing up quickly, holding your breath on a heavy rep, or not having eaten. If it keeps happening, see your GP before you train again.");
@@ -10032,8 +10033,9 @@ const APPQ=[
  ["How do I change my plan?",/\b(change|edit|rebuild|redo|switch) (my |the )?(training |workout |gym )?(plan|programme|program|routine)\b(?!.*(meal|food|calor|kcal))/,"Open Plan and tap Edit this plan. You can change the days, exercises, order, sets, reps and rest, or tap Build a new one to start from blank. To answer the questions again instead, tap your profile button at the top right, then Redo my questions and rebuild my plan. Your past workouts stay in History. For one week only, tell me the days, such as “I can train Mon, Wed and Fri this week”. For one exercise, tap Swap on it during a workout."],
  ["How do I use the plate calculator?",/\bplate calculator\b|\b(which|what) plates\b/,"Open Plates from More, or tap the plates button on a lift during a workout. Type the total weight and pick your bar, and it shows what goes on each side."],
  ["How do I connect my Garmin?",/\b(garmin|polar|suunto|coros|wahoo|fitbit)\b|\b(import|sync|connect|link)\b.*\bwatch\b/,"Open Settings, then Connect your Garmin under Cardio. There are two ways. Live heart rate comes over Bluetooth while you lift or do cardio, in Chrome on Android or a computer. And a file from connect.garmin.com brings in any workout, with sets, reps and weights for strength. BothPlates can’t read saved workouts straight off the watch. Files from most other watch apps work too."],
- ["How do I see my live heart rate?",/\b(live|connect|show|see|track|monitor|record|pair)\b.*\b(heart ?rate|hr|pulse|bpm)\b(?! zones?)|\b(heart ?rate|hr) (monitor|strap|sensor|broadcast)|\bchest strap\b/,"During a workout, tap the heart at the top left of a lift. In a cardio session, tap Connect heart rate. It works with a Bluetooth chest strap, or a Garmin set to Broadcast Heart Rate. You need Chrome on Android or a computer: no browser on an iPhone can use Bluetooth. Your average, highest and zones are saved with the session."],
+ ["How do I see my live heart rate?",/\b(live|connect|show|see|track|monitor|record|pair)\b.*\b(heart ?rate|hr|pulse|bpm)\b(?! zones?)|\b(heart ?rate|hr) (monitor|strap|sensor|broadcast)|\bchest strap\b/,"During a workout, tap the heart at the top left of a lift. In a cardio session, tap Connect heart rate. It works with a Bluetooth chest strap, or a Garmin set to Broadcast Heart Rate. You need Chrome on Android or a computer: Safari and Chrome on an iPhone can’t use Bluetooth. Your average, highest and zones are saved with the session."],
  ["How do I set my heart rate zones?",/\b(heart ?rate|hr) zones?\b|\bmax(imum)? heart ?rate\b/,"Open Cardio, then Heart rate zones. Enter your maximum if you know it. Otherwise the app estimates it from your age, and says so."],
+ ["How do I scan a barcode?",/\bbar ?codes?\b|\bscan\b.*\b(food|packet|pack|product|label)s?\b/,"Open Meals, tap Add food, then Scan. Point the camera at the bars, or type the number under them. The first time you scan a product it needs signal. After that it works offline."],
  ["How do I log water?",/\b(log|add|track|record)\b.*\bwater\b/,"In Meals, tap +250, +500 or +750 under Water, or Custom for another amount."],
  ["How do I set my daily goals?",/\b(how|where)\b.*\b(set|change|edit|update)\b.*\b(target|goal)s?\b/,"In Meals, tap Edit goals to set water, calories, protein, carbs and fat."],
  ["How do I add my own food?",/\b(how|where)\b.*\b(add|log|enter|track) (an? |my |some )?(own |custom |new )?(food|meal)s?\b/,"In Meals, tap Add food, then Enter food manually to use your own numbers."],
@@ -10045,7 +10047,7 @@ const STARTER=["What should I do today?","How did my last workout go?","Am I get
 /* the iPhone app is already on the Home Screen */
 if(APP){APPQ.splice(APPQ.findIndex(f=>/Home Screen/.test(f[0])),1);
  APPQ.find(f=>/Apple Watch/.test(f[0]))[2]="Record the workout on your watch as usual. Tap Connect Apple Watch on Today, or open Your Apple Watch in Settings under Cardio. After that, cardio arrives by itself, and heart rate and calories join the sets you log here.";
- for(const f of APPQ)f[2]=f[2].replace("There are two ways","There are three ways").replace(", in Chrome on Android or a computer. And a file",". Cardio arrives by itself through Apple Health. And a file").replace(" You need Chrome on Android or a computer: no browser on an iPhone can use Bluetooth.","")}
+ for(const f of APPQ)f[2]=f[2].replace("There are two ways","There are three ways").replace(", in Chrome on Android or a computer. And a file",". Cardio arrives by itself through Apple Health. And a file").replace(" You need Chrome on Android or a computer: Safari and Chrome on an iPhone can’t use Bluetooth.","")}
 const QLIB=[...new Set([...STARTER,...APPQ.map(f=>f[0]),...FAQ.map(f=>f[0]),...PG.map(g=>"How do I do "+(/^[aeiou]/i.test(g[0])?"an ":"a ")+g[0].toLowerCase()+"?")])];
 const AL={sirloin:"sirloin( steak)?",rump:"rump( steak)?",fillet:"fillet steak",thigh:"chicken thighs?",turkeymince:"turkey mince",eggwhite:"egg whites?",smokedsalmon:"smoked salmon",porkchop:"pork (loin )?chop",lamb:"lamb( leg steak)?",bakedbeans:"baked beans",greenbean:"green beans?",soyabean:"soya beans?",weet:"weetabix|wheat biscuits?",newpot:"new potatoes",fusilli:"fusilli( pasta)?",white:"long grain rice",whitebread:"white bread",darkchoc:"dark chocolate",skimmilk:"skimmed milk",wholemilk:"whole milk",stem:"tenderstem broccoli|tender stem broccoli|broccolini",pepper:"mixed peppers?|bell peppers?|peppers?",chicken:"chicken breast|chicken",rice:"basmati|white rice|rice",brown:"brown rice",sweet:"sweet potatoes|sweet potato",potato:"potatoes|potato",egg:"eggs?|boiled eggs?",bean:"kidney beans?",lentil:"lentils?",chickpea:"chickpeas?",whitebean:"white beans?|cannellini beans?",pasta:"pasta|spaghetti",greek:"greek (style )?yoghu?rt",yoghurt:"yoghu?rt|yogurt",beef:"beef|mince",peanut:"peanut butter",berry:"strawberr(y|ies)",blue:"blueberr(y|ies)",rasp:"raspberr(y|ies)",bread:"toast|bread",broc:"broccoli",avo:"avocado",soy:"soy(a)? milk",oil:"olive oil",cottage:"cottage cheese",pine:"pineapple",tom:"tinned tomatoes",tomato:"tomato(es)?",almonds:"almonds?",prawns:"shrimp|prawns?",mushroom:"mushrooms?",oats:"oats|porridge",onion:"onions?",carrot:"carrots?",banana:"bananas?",apple:"apples?",orange:"oranges?",peas:"peas",corn:"sweetcorn|corn"};
 const FD=MP.FD;
@@ -10171,9 +10173,11 @@ function convert(q){const U="("+UNITS.map(u=>u[1]).join("|")+")",N="(\\d+(?:\\.\
  const v=n===undefined||/^an?$/.test(n)?1:/^half/.test(n)?.5:+n,x=v*a[3]/b[3],num=y=>y.toLocaleString("en-GB",{maximumFractionDigits:y>=100?1:y>=1?2:4}),one=(y,u)=>y===1?u.replace(/s$/,""):u;
  let more="";if(b[0]==="stone"&&x>1){let s=Math.floor(x),l=Math.round((x-s)*14);if(l===14){s++;l=0}more=", or "+s+" stone "+l+" lb"}if(b[0]==="ft"&&x>=1){let f=Math.floor(x),i=Math.round((x-f)*12);if(i===12){f++;i=0}more=", or "+f+" ft "+i+" in"}
  return num(v)+" "+one(v,a[0])+" is "+(Math.abs(+num(x).replace(/,/g,"")-x)<1e-9?"":"about ")+num(x)+" "+one(+num(x).replace(/,/g,""),b[0])+more+"."}
+// A question has its number words turned into digits, so "one-arm dumbbell row" has to be looked up the same way.
+const digits=s=>s.replace(/\b(zero|one|two|three|four|five|six|seven)\b/g,w=>String(["zero","one","two","three","four","five","six","seven"].indexOf(w)));
 function localAnswer(text,ctx){
  const care=CARE.reply(text);if(care)return care;
- let q=text.toLowerCase().replace(/[’']/g,"'").replace(/pescetarian/g,"pescatarian").replace(/vegeterian/g,"vegetarian").replace(/\bno snacks?\b/g,"0 snacks").replace(/\bcals?\s*per day/g,"calories").replace(/without any /g,"without ").replace(/per week/g,"a week").replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/[-–]/g," ").replace(/\b(zero|one|two|three|four|five|six|seven)\b/g,w=>String(["zero","one","two","three","four","five","six","seven"].indexOf(w))).replace(/\s+/g," ").trim();
+ let q=text.toLowerCase().replace(/[’']/g,"'").replace(/pescetarian/g,"pescatarian").replace(/vegeterian/g,"vegetarian").replace(/\bno snacks?\b/g,"0 snacks").replace(/\bcals?\s*per day/g,"calories").replace(/without any /g,"without ").replace(/per week/g,"a week").replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/[-–]/g," ").replace(/\s+/g," ").trim();q=digits(q);
  const R=(text,action="",data=null,safety)=>({text,action,data,...(safety?{safety}:{})}); // safety: never handed to the AI
  if(!q)return R("Type a question first.");
  if(/chest pain|(pain|ache|pressure|tightness)\b.* in my chest|\bchest (is |feels )?(hurts|hurting|tight)|tight chest|heart attack|faint(ed|ing)?\b|severe shortness of breath|can.?t breathe/.test(q))return R("Stop exercising. If these symptoms are happening now, call 999, or your local emergency number, straight away.","",null,true);
@@ -10188,7 +10192,7 @@ function localAnswer(text,ctx){
  if(/\bpain|injur|hurts?\b|dizz|sprain|sharp ache/.test(q))return R("Stop the painful exercise and avoid loading the area. A physio or doctor can assess the cause and advise when to return. Get urgent care for severe or worsening symptoms.","",null,true);
  if(/under 18|\b(1[0-7]|[5-9])\s*(years? old|yo\b)|pregnan|breastfeed|diabet|kidney disease|eating disorder|starv|purge|anorex|crash diet|lose .*fast|rapid weight|\b(500|600|700|800|900|1000|1100|1200)\s*(kcal|cal)/.test(q))return R("I can help with general food and training questions. For this situation, a doctor or registered dietitian should set personal targets. The planner starts at "+MP.num(MP.KMIN)+" kcal and isn't designed for very low-calorie or clinical diets.","",null,!/\bburn/.test(q));
  if(/allerg|coeliac|celiac|anaphyla|intoleran/.test(q))return R("The Leave out filters are ingredient filters. They can't verify product labels, traces or cross-contact. Check every label and get individual advice before relying on a meal for an allergy or intolerance.","",null,true);
- for(const [,re,a] of APPQ)if(re.test(q))return {...R(a),gen:true};
+ for(const [,re,a] of APPQ)if(re.test(q.replace(/\bdead bugs?\b/g,"")))return {...R(a),gen:true};
  // training week
  if(/(train|gym|workout|session|lift)/.test(q)&&(/\b([0-7])\s*(days?|times?|x|sessions?|workouts?)\b/.test(q)||/adjust my (training|workout)|change (my )?(training|workout)|plan my (training )?week/.test(q))&&!/meal|food|calorie|snack/.test(q)){
   const m=q.match(/\b([0-7])\s*(days?|times?|x|sessions?|workouts?)\b/);const n=m?+m[1]:null,named=[...new Set((q.match(/\b(mon(day)?|tue(s|sday)?|wed(s|nesday)?|thu(r|rs|rsday)?|fri(day)?|sat(urday)?|sun(day)?)\b/g)||[]).map(x=>DOW[x]))];
@@ -10249,7 +10253,7 @@ function localAnswer(text,ctx){
  if(sp&&/what|show|make|recipe|cook|how|^dinner|^lunch|^breakfast|^snack/.test(q))return R((dn!==MP.DAYS[s.day]?dn+": ":"")+MP.itemText(sp)+" · "+MP.ntext(sp.n)+" "+sp.method,"plan");
  if(!d1&&/what's for|whats for|for (dinner|lunch|breakfast)/.test(q))return R("Nothing is planned for "+dn+" yet. Want a draft? Try “2,000 calories, two meals and a snack”.");
  // exercise form: your app's own cues first, then the pack's guides
- const clean=x=>x.toLowerCase().replace(/-/g," ").replace(/s\b/g,""),EX=[...Object.keys(GX).map(k=>[k,GX[k][0],GX[k][1]>=0]),...PG.map(g=>[g[0].toLowerCase(),g[1],false])];
+ const clean=x=>digits(x.toLowerCase()).replace(/[^a-z0-9°]+/g," ").replace(/s\b/g,"").trim(),EX=[...Object.keys(GX).map(k=>[k,GX[k][0],GX[k][1]>=0]),...PG.map(g=>[g[0].toLowerCase(),g[1],false])];
  const g=EX.slice().sort((a,b)=>b[0].length-a[0].length).find(e=>clean(q).includes(clean(e[0])));
  if(g&&!/instead of|substitute|alternative/.test(q))return R(g[0].charAt(0).toUpperCase()+g[0].slice(1)+" · "+g[1]+(g[2]?" There's an illustration under View illustration on this exercise in your workout.":""));
  for(const f of FAQ)if(f[1].test(q))return {...R(f[2]),soft:true,loose:!covers(q,f)};
@@ -10401,7 +10405,7 @@ function panel(h){const p=$("#coP");if(!p)return;if(h===null){p.hidden=true;p.in
 function note(t){const n=$("#coN");if(n){n.textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>{if(n.isConnected)n.textContent=""},6000)}}
 function openC(){lastFocus=document.activeElement;open=true;draw();el().hidden=false;document.documentElement.classList.add("gd-lock");requestAnimationFrame(()=>{const q=$("#coQ");if(q)q.focus({preventScroll:true})})}
 function close(){const o=$("#coach");if(!o)return;open=false;inPanel=false;o.hidden=true;document.documentElement.classList.remove("gd-lock");if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})}
-return {open:openC,close,isOpen:()=>open,panel:h=>{if(h===null)panel(null);else panel(h)},note,refreshCtx:()=>{const c=$("#coCtx");if(c)c.innerHTML=ctxCard()},cwUndo,localAnswer,QLIB,approvedContext};
+return {open:openC,close,isOpen:()=>open,panel:h=>{if(h===null)panel(null);else panel(h)},note,refreshCtx:()=>{const c=$("#coCtx");if(c)c.innerHTML=ctxCard()},cwUndo,localAnswer,QLIB,cue:n=>Object.hasOwn(GX,n.toLowerCase())||PG.some(g=>g[0].toLowerCase()===n.toLowerCase()),approvedContext};
 })();
 
 /* ---- Today: show an approved training week ---- */
@@ -10902,7 +10906,7 @@ function hrBox(){
   return `<div class="hr-now${bpm?" live":""}">${ic("cardio")}<b>${bpm||"–"}</b><small>bpm</small></div><p class="hr-st"><b>${n}</b>${line}</p><p class="mut">${L||D?"It’s saved with this session: your average, highest, time in each zone and a line for the whole session.":"Start a workout or cardio and it’s saved with that session."}</p><div class="sb">${b("hrOff","Disconnect")}${done}</div>`;
  }
  const why=SN.why?`<p class="note" role="alert">${HRWHY[SN.why]||HRWHY.none}</p>`:"",guide=`<button type="button" class="cv-lk" data-c="garmin">More about Garmin</button>`;
- if(!canHR())return `<p class="mut">This browser can’t use Bluetooth, and no browser on an iPhone can. Chrome on Android phones and computers can.</p>${guide}<div class="sb">${done}</div>`;
+ if(!canHR())return `<p class="mut">This browser can’t use Bluetooth. Safari and Chrome on an iPhone can’t either. Chrome on Android phones and computers can.</p>${guide}<div class="sb">${done}</div>`;
  if(!APP)return HRHOW+why+guide+`<div class="sb"><button type="button" data-s="close">Not now</button>${b("hrPick","Connect","red")}</div>`;
  const list=SN.found.map(f=>`<button type="button" class="pref-row" data-c="hrTake" data-id="${esc(f.id)}">${ic("strap")}<span class="pref-name">${esc(f.name||"Heart rate sensor")}</span>${ic("right")}</button>`).join("");
  return HRHOW+(why||`<div class="pref-group card">${list||`<p class="hr-look" role="status">Looking for sensors nearby…</p>`}</div>`)+guide+`<div class="sb"><button type="button" data-s="close">Not now</button>${SN.why==="denied"?b("hrSet","Open Settings","red"):SN.why?b("hrTry","Try again","red"):""}</div>`;
@@ -11820,7 +11824,7 @@ const tag=(on,t)=>`<em class="cv-st2${on?" on":""}">${t}</em>`,part=(h,on,t,body
 /* What a Garmin can and can't do with BothPlates, said plainly. Checked against Garmin's manuals and support pages, December 2026 (docs/cardio.md). */
 DO.garmin=()=>{
  sheet(`<h3>Connect your Garmin</h3><p class="mut">There are ${APP?"three":"two"} ways, and each brings something different. BothPlates keeps all of it on your phone.</p>
- ${part("Live heart rate",canHR(),canHR()?"Ready":APP?"Not yet":"Not in this browser",`<p>Your watch sends its reading over Bluetooth while you lift or do cardio, and BothPlates saves it with the session.</p><p class="mut">On the watch, hold the middle left button, then Watch Settings, Health &amp; Wellness, Wrist Heart Rate, Broadcast Heart Rate, and press START. To have it on every time, turn on Broadcast Heart Rate in the settings of the watch’s own Strength activity. It uses more battery.</p>${canHR()?btn("heart","strap","Connect heart rate"):`<p class="mut">No browser on an iPhone can use Bluetooth. Chrome on Android phones and computers can.</p>`}`)}
+ ${part("Live heart rate",canHR(),canHR()?"Ready":APP?"Not yet":"Not in this browser",`<p>Your watch sends its reading over Bluetooth while you lift or do cardio, and BothPlates saves it with the session.</p><p class="mut">On the watch, hold the middle left button, then Watch Settings, Health &amp; Wellness, Wrist Heart Rate, Broadcast Heart Rate, and press START. To have it on every time, turn on Broadcast Heart Rate in the settings of the watch’s own Strength activity. It uses more battery.</p>${canHR()?btn("heart","strap","Connect heart rate"):`<p class="mut">Safari and Chrome on an iPhone can’t use Bluetooth. Chrome on Android phones and computers can.</p>`}`)}
  ${APP?part("Cardio, by itself",true,"Ready",`<p>Garmin Connect passes runs, rides and swims to Apple Health, and BothPlates picks them up from there.</p><p class="mut">In Garmin Connect: More, Settings, Connected Apps (Partner Apps on some phones), Apple Health. It starts from the day you turn it on, and Garmin leaves out the route and the splits.</p>${btn("health","cardio","Apple Health settings")}`):""}
  ${part("Everything, from a file",true,"Ready",`<p>The full workout: splits, heart rate zones${mapping()?", your route":""}, and for strength every set with its reps and weight.</p><p class="mut">On connect.garmin.com, open the activity, tap the gear and choose Export File. If you logged the same workout here, your sets stay and only the heart rate is added.</p>${btn("importHelp","watch","Import a file")}`)}
  ${part("What doesn’t sync",false,"Not possible",`<ul><li>Saved workouts straight off the watch. Garmin only opens that to approved businesses.</li><li>Your plan from here to the watch.</li><li>Sleep, steps, stress and Body Battery.</li><li>Live heart rate from some older or simpler models. They broadcast over ANT+, which phones can’t hear, or not at all.</li></ul>`)}
@@ -13276,7 +13280,7 @@ const nBaseBests=renderBests;renderBests=()=>{
  nBaseBests();const runs=[...recordRuns(S)],c={Gold:0,Silver:0,Bronze:0};runs.forEach(([,ch])=>c[pbGrade(ch.length-1)]++);
  $("#pbRanks").innerHTML=Object.entries(c).map(([g,n])=>`<div class="ncoin" data-grade="${g}"><canvas class="nmed" width="190" height="190" aria-hidden="true"></canvas><b>${n} ${g.toLowerCase()}</b></div>`).join("");if(nMint.ok())$("#pbRanks").querySelectorAll("canvas").forEach((k,i)=>{const [g,n]=Object.entries(c)[i];nMint.draw(k,{name:g,icon:String(n),metal:g.toLowerCase(),value:1,target:1,earned:true,extra:true,unit:""},{big:true,rx:-.14,ry:.24-i*.24,scale:.94,iron:n?0:1,fill:n?1:0})});
  const g=new Map(Object.keys(pbGroups).map(k=>[k,[]]));for(const [id,ch] of runs){const m=pbMuscle(id,ch.at(-1).n);if(!g.has(m))g.set(m,[]);g.get(m).push([id,ch])}
- const row=([id,ch])=>{const q=ch.at(-1),o=ch.at(-2),gr=pbGrade(ch.length-1),fresh=o&&q.session===S[0];return `<button type="button" class="nrk" data-record="${esc(id)}" data-grade="${gr}" aria-haspopup="dialog"><span class="ld" aria-hidden="true"><span class="in">${nHalf(id,q)}</span></span><span class="tx"><strong>${esc(q.n)}</strong><b>${fw(q.w)}<em>kg</em> <small>× ${q.r}</small></b><small>${o?`Up ${esc(recordDelta(q,o))}`:"First mark, "+esc(recordDate(q))}</small></span><i class="tier" aria-hidden="true"></i>${fresh?'<u>New</u>':""}</button>`};
+ const row=([id,ch])=>{const q=ch.at(-1),o=ch.at(-2),gr=pbGrade(ch.length-1),fresh=o&&q.session===S[0];return `<button type="button" class="nrk" data-record="${esc(id)}" data-grade="${gr}" aria-haspopup="dialog"><span class="ld" aria-hidden="true"><span class="in">${nHalf(id,q)}</span></span><span class="tx"><strong>${esc(q.n)}</strong><b>${fw(q.w)}<em>kg</em> <small>× ${q.r}</small></b><small>${o?`Up ${esc(recordDelta(q,o).slice(1))}`:"First mark, "+esc(recordDate(q))}</small></span><i class="tier" aria-hidden="true"></i>${fresh?'<u>New</u>':""}</button>`};
  const full=[...g].filter(([,l])=>l.length),none=[...g].filter(([,l])=>!l.length).map(([k])=>k);
  $("#prList").innerHTML=full.map(([m,l])=>`<h3 class="nrh">${esc(m)}</h3><div class="nrks">${l.sort((a,b)=>b[1].at(-1).v-a[1].at(-1).v).map(row).join("")}</div>`).join("")+(none.length?`<p class="nrn"><b>Empty racks</b>${esc(none.join(", "))}. Log a weighted set and it goes up here.</p>`:"");
  const s=$("#pbSummary");if(s)s.textContent="One coin for each lift. Beat a best once for silver, three times for gold."};
@@ -13306,7 +13310,7 @@ openRestTimer=()=>{
 destinations.timer.launch=()=>openRestTimer();
 
 /* ---------- coach: the board starts with questions about your next workout ---------- */
-{const put=()=>{const l=document.querySelector("#coach #coLog"),h=l?.querySelector(".co-hi");if(!h||l.querySelector(".nask"))return;const d=P[P[ST.next]?ST.next:0],lift=d.b.flat().map(x=>getE(eid(x[0]))?.n||"").filter(Boolean),low=s=>s.toLowerCase(),pickQ=lift.map(n=>CO.QLIB.find(q=>low(q).includes(low(n)))).filter(Boolean),qs=[...new Set([...pickQ,...CO.QLIB.filter(q=>/^(How long should I rest|How do I increase my weights|What if the bench|How should I warm up)/.test(q))])].slice(0,4);if(!qs.length)return;
+{const put=()=>{const l=document.querySelector("#coach #coLog"),h=l?.querySelector(".co-hi");if(!h||l.querySelector(".nask"))return;const d=P[P[ST.next]?ST.next:0],lift=d.b.flat().map(x=>getE(eid(x[0]))?.n||"").filter(Boolean),low=s=>s.toLowerCase(),pickQ=lift.filter(n=>CO.cue(n)).map(n=>`How do I do ${/[^s]s$/i.test(n)?"":/^[aeiou]/i.test(n)?"an ":"a "}${/^(Romanian|Bulgarian|Pallof|Arnold|Smith|Nordic|Copenhagen|Russian|Spanish|[A-Z][A-Z-])/.test(n)?n:n[0].toLowerCase()+n.slice(1)}?`),qs=[...new Set([...pickQ,...CO.QLIB.filter(q=>/^(How long should I rest|How do I increase my weights|What if the bench|How should I warm up)/.test(q))])].slice(0,4);if(!qs.length)return;
   const n=document.createElement("div");n.className="nask";n.innerHTML=`<p>${esc(d.n)} is next. Try one of these:</p>${qs.map(q=>`<button type="button" data-co="ex" data-q="${esc(q)}">${esc(q)}</button>`).join("")}`;h.after(n);if(!nCalm())[...n.children].forEach((e,i)=>e.animate([{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:420,delay:140+i*170,fill:"backwards",easing:"ease-out"}))};
  const op=CO.open;let ob=false;CO.open=()=>{op();put();const o=document.getElementById("coach");if(o&&!ob){ob=true;new MutationObserver(put).observe(o,{childList:true,subtree:true})}}}
 
@@ -13396,6 +13400,11 @@ new MutationObserver(nCardioDress).observe($("#cardioBody"),{childList:true});
 
 /* ---------- a session in progress ---------- */
 const nLv={mv:null,beat:0,lamp:0,map:true};
+/* The scene gives up height until everything below it is clear of the buttons at the bottom. It stops shrinking at 0.3: past that, the page scrolls. */
+function nLiveFit(){
+ const v=$("#v-clive"),sc=v.querySelector(".nlv");if(!sc||view!=="clive")return;sc.style.removeProperty("--ls");
+ const over=v.scrollHeight-v.clientHeight,ls=+getComputedStyle(sc).getPropertyValue("--ls")||.6;if(over>0)sc.style.setProperty("--ls",Math.max(.3,ls-over/(620*nK)).toFixed(3))}
+addEventListener("resize",()=>nLiveFit());
 const nGhost=()=>{const L=CV.n.L;if(!L||L.iv)return null;return CV.n.C.find(s=>s.act===L.act&&s.secs>60&&!s.iv)||null};
 function nLiveDress(){
  const box=$("#liveBody"),r=box?.querySelector(".cv-live"),L=CV.n.L;if(!r||!L||r.dataset.n)return;r.dataset.n="1";const sc=document.createElement("div");sc.className="nlv";sc.innerHTML=`<div class="nlsc"><div class="wall">${nTubes()}</div><canvas aria-hidden="true"></canvas><div class="ngan" hidden>${Array.from({length:3},()=>`<span><img alt="" src="night/lamp-off.webp"><img class="on" alt="" src="night/lamp-on.webp"></span>`).join("")}</div></div>`;r.prepend(sc);
@@ -13403,7 +13412,7 @@ function nLiveDress(){
  if(!cnt){const b=document.createElement("button");b.type="button";b.className="tb nbeat";b.setAttribute("aria-pressed",!!nLv.beat);b.innerHTML=ic("timer")+`<span>${nLv.beat?nLv.beat+" steps a min":"Step beat"}</span>`;sc.append(b);b.addEventListener("click",()=>{const st=[0,150,160,165,170,175,180],row=nFam(L.act)==="row"?[0,20,22,24,26,28,30]:st;nLv.beat=row[(row.indexOf(nLv.beat)+1)%row.length]||0;b.setAttribute("aria-pressed",!!nLv.beat);b.querySelector("span").textContent=nLv.beat?`${nLv.beat} ${nFam(L.act)==="row"?"strokes":"steps"} a min`:"Step beat";initAudio();nBuzz(8)})}
  /* with route maps on, the map takes the moving figure's place. One tap swaps them, and the choice stays until the app is closed */
  if(!cnt&&CV.hasLiveMap()){const m=document.createElement("div"),b=document.createElement("button");m.className="cv-mapb cv-lmap none";m.innerHTML=CV.LIVEMAP;b.type="button";b.className="tb nbeat nmapb";const put=()=>{sc.classList.toggle("mapped",nLv.map);m.hidden=!nLv.map;b.innerHTML=ic("route")+`<span>${nLv.map?"Hide map":"Show map"}</span>`;if(nLv.map)CV.liveMap(m)};sc.append(m,b);put();b.addEventListener("click",()=>{nLv.map=!nLv.map;nS.clip();nBuzz(8);put()})}
- if(!nLv.mv||nLv.id!==L.id){nLv.mv=new NMover(L.act);nLv.id=L.id;nLv.beat=0}nLv.mv.onstep=()=>{if(nLv.beat&&CV.running()){if(prefs.cardioCues)nBeatTick();}};nLiveLoop()}
+ if(!nLv.mv||nLv.id!==L.id){nLv.mv=new NMover(L.act);nLv.id=L.id;nLv.beat=0}nLv.mv.onstep=()=>{if(nLv.beat&&CV.running()){if(prefs.cardioCues)nBeatTick();}};nLiveLoop();requestAnimationFrame(()=>requestAnimationFrame(nLiveFit));setTimeout(nLiveFit,400)}
 /* the beat follows the cardio tones switch, not the tap sounds */
 function nBeatTick(){try{initAudio();if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.setValueAtTime(1100,t);o.frequency.exponentialRampToValueAtTime(420,t+.05);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.09)}catch(e){}}
 function nLiveV(L,ph,on){if(!on)return 0;const f=nFam(L.act),sp=L.spd.at(-1)?.[1],g=L.gps&&CARDIO.gpsPace(L.gps),base={run:2.9,walk:1.35,bike:5.2,row:3.2}[f]||0;if(sp)return ph==="rest"||ph==="cool"?Math.min(1.35,sp/3.6):sp/3.6;if(g)return g.m/g.secs;if(CV.n.A(L.act).fam==="mix")return {work:4.2,rest:1.3,warm:2.2,cool:1.2,done:1}[ph]??2.6;return base*({work:1.45,rest:.5,warm:.75,cool:.6,done:.5}[ph]??1)}
@@ -13419,7 +13428,7 @@ function nLiveLoop(){
    else if(fl){const gh=nGhost(),f=L.mode==="time"?T0/L.secs:L.mode==="dist"&&ld?ld.m/L.dist:gh?ld&&gh.dist?ld.m/gh.dist:T0/gh.secs:(T0%2100)/2100;fl.style.transform=`scaleX(${nClamp(f,0,1)})`;let s="";if(cnt)s="";else if(gh&&ld&&gh.dist&&T0>20){const df=ld.m-gh.dist/gh.secs*T0;s=Math.abs(df)<8?"Level with last time":`${CV.dt(Math.abs(df),L.act)} ${df>0?"ahead of":"behind"} last time`;let e=lane.querySelector(".gh");if(!e){e=document.createElement("i");e.className="gh";lane.querySelector(".tr").append(e)}const len=L.mode==="dist"?L.dist:gh.dist;e.style.left=nClamp(gh.dist/gh.secs*T0/len,0,1)*100+"%"}else if(gh&&L.mode==="open")s=T0<gh.secs?`Last time you went for ${CARDIO.clock(gh.secs)}`:`${CARDIO.clock(Math.floor(T0-gh.secs))} past last time`;else if(L.mode==="open")s="Every light is five minutes";if(say.textContent!==s)say.textContent=s}}
   return true})}
 new MutationObserver(nLiveDress).observe($("#liveBody"),{childList:true});
-{const w=show;show=v=>{w(v);if(v==="clive"){nLiveDress();if(CV.n.L&&$("#liveBody .nlv"))nLiveLoop()}if(v==="cardio"){nLaneLoop()}}}
+{const w=show;show=v=>{w(v);if(v==="clive"){nLiveDress();nLiveFit();if(CV.n.L&&$("#liveBody .nlv"))nLiveLoop()}if(v==="cardio"){nLaneLoop()}}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(view==="clive")nLiveLoop();if(view==="cardio")nLaneLoop()});
 
 /* ---------- tap your pulse: no strap, no watch ---------- */
@@ -13962,7 +13971,7 @@ const BUILDER=(()=>{
  const line=r=>`${r[2]} × ${r[3]===r[4]?r[3]:r[3]+"–"+r[4]} · rest ${r[5]}`;
  function planHTML(){
   const d=day(),n=d.b.flat().length,flat=d.b.flat();let i=-1;
-  return `<div class="bdDays" role="tablist" aria-label="Days">${B.days.map((x,k)=>`<button type="button" role="tab" class="chip${k===B.cur?" on":""}" data-bd="day" data-i="${k}" aria-selected="${k===B.cur}"><small>Day ${k+1}</small>${esc(x.n||"No name")}</button>`).join("")}${B.days.length<7?`<button type="button" class="chip bdNew" data-bd="addDay">${ic("plus")}Day</button>`:""}</div>
+  return `<div class="bdDays" role="group" aria-label="Days">${B.days.map((x,k)=>`<button type="button" class="chip${k===B.cur?" on":""}" data-bd="day" data-i="${k}" aria-pressed="${k===B.cur}"><small>Day ${k+1}</small>${esc(x.n||"No name")}</button>`).join("")}${B.days.length<7?`<button type="button" class="chip bdNew" data-bd="addDay">${ic("plus")}Day</button>`:""}</div>
   <label class="fl"><span>Name of this day</span><input id="bdN" class="inp" maxlength="18" autocomplete="off" value="${esc(d.n)}"></label>
   <div class="bdT"><button type="button" class="tb" data-bd="mvDay" data-by="-1"${B.cur?"":" disabled"}>${ic("left")}Earlier</button><button type="button" class="tb" data-bd="mvDay" data-by="1"${B.cur<B.days.length-1?"":" disabled"}>Later${ic("right")}</button><button type="button" class="tb" data-bd="cpDay"${B.days.length<7?"":" disabled"}>${ic("copy")}Copy</button><button type="button" class="tb danger" data-bd="rmDay"${B.days.length>1?"":" disabled"}>${ic("bin")}Delete</button></div>
   <p class="bdSum">${n?`${n} exercise${n===1?"":"s"}, ${flat.reduce((a,e)=>a+e[2],0)} sets, about ${minsOf(d)} min`:"Nothing in this day yet."}</p>
@@ -14107,7 +14116,7 @@ ICP.play='<path fill="currentColor" stroke-linejoin="round" d="M7 4.500v15l12.50
 ICP.chapB='<path fill="currentColor" stroke-linejoin="round" d="M18 5v14l-9-7z"/><path d="M6 5v14"/>';ICP.chapN='<path fill="currentColor" stroke-linejoin="round" d="M6 5v14l9-7z"/><path d="M18 5v14"/>';
 ICP.loud='<path fill="currentColor" stroke-linejoin="round" d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/>';ICP.hush='<path fill="currentColor" stroke-linejoin="round" d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path d="m16 9.800 4.500 4.500M20.500 9.800 16 14.300"/>';
 const TOUR=(()=>{
- const V="?v=2",FILM="tutorial/first-workout.mp4"+V,can=!inClaude&&(APP||location.protocol.startsWith("http"));
+ const V="?v=3",FILM="tutorial/first-workout.mp4"+V,can=!inClaude&&(APP||location.protocol.startsWith("http"));
  /* how far this person got: at (seconds), and when they finished or closed the card for good */
  const st=()=>{const v=ls.get(pk("gl-tour"),null);return isObj(v)?v:{}},put=x=>{if(ME())ls.set(pk("gl-tour"),{...st(),...x})};
  let film="",W=null,box=null,v=null,stop=null,back=null,then=null,kept=0,run=0,early=false;

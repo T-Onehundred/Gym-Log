@@ -96,7 +96,7 @@ async function story({p, roll, skip, tap, quiet, btn, cap, cam, spot, unspot, ch
   await tap(tab("Progress"), .2); cap("Progress", "Your bests, and how far you’ve come."); await roll(2.4);
   await tap(tab("Plan"), .2); cap("Plan", "Change your days or your exercises."); await roll(2.4);
   await tap(tab("Meals"), .2); cap("Meals", "Food, water and protein."); await roll(2.4);
-  await tap(tab("Hub"), .2); cap("Hub", "Cardio, photos, settings and the rest."); await roll(2.6);
+  await tap(tab("More"), .2); cap("More", "Cardio, photos, settings and the rest."); await roll(2.6);
   await tap(p.locator("#hubPanel [data-act=close]"), .4, .3); cap("Stuck? Ask Coach", "It’s always up here."); await tap("#coachBtn", 2.6, .7);
   await p.evaluate(() => document.querySelector("#coach [data-co=close]").click()); await p.evaluate(() => show("home")); await skip(2600);
   cut(); chapter("end", "Go"); cap("That’s all of it", "Now go and lift something.", "title"); cam(ALL, 362, 0); await roll(3.6);

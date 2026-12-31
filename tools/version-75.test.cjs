@@ -107,7 +107,7 @@ test("a workout already logged here is found, and only gains its heart rate", ()
 /* ---------- what it says ---------- */
 test("the version is raised in both places", () => { const n = +html.match(/const BUILD=(\d+)/)[1]; assert.ok(n >= 75); assert.match(read("sw.js"), new RegExp(`'gym-log-v${n}'`)); });
 test("the guide says what doesn't sync, and nothing in it is medical advice", () => {
-  const g = cut("DO.garmin=()=>{", "\nDO.health="); for (const t of ["straight off the watch", "from here to the watch", "Body Battery", "ANT+", "isn’t made or endorsed by Garmin", "No browser on an iPhone can use Bluetooth"]) assert.ok(g.includes(t), t);
+  const g = cut("DO.garmin=()=>{", "\nDO.health="); for (const t of ["straight off the watch", "from here to the watch", "Body Battery", "ANT+", "isn’t made or endorsed by Garmin", "Safari and Chrome on an iPhone can’t use Bluetooth"]) assert.ok(g.includes(t), t);
   assert.match(html, /const heartCard=.*not medical advice/); assert.doesNotMatch(cut("const SN={", "DO.hr=()=>{sheet("), /doctor|dangerous|unhealthy|too high|abnormal/i);
 });
 test("the coach tells people how to connect a Garmin or a strap", () => {
