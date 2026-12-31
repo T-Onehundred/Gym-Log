@@ -13,7 +13,7 @@ The screenshots are in `~/Gym-Log-compare/goal/`.
 - [~] partly done: reviewed and audited at 390 px, app-wide fixes applied, but the full critique, polish or the 430 px check is still owed.
 - [ ] not started.
 
-State after session 3, 31 Dec 2026, version 115: all 35 items done. Across 345 automated runs at 390 and 430 px: 0 console errors and 0 overflow.
+State after session 3, 31 Dec 2026, version 115: all 35 items done. Across 441 automated runs at 390 and 430 px: 0 console errors and 0 overflow.
 
 ## Screens
 
@@ -98,7 +98,8 @@ State after session 3, 31 Dec 2026, version 115: all 35 items done. Across 345 a
 
 - [x] Pass 1 as a new user: welcome, all 9 set-up questions, the PIN field, and all 10 empty states at 390 and 430.
 - [x] Pass 1 mid-workout: workout, rest, swap, short on time, nothing logged, finish, session complete, plate calculator and rest timer at 390 and 430.
-- [x] Clean pass: 56 runs, 0 console errors, and no overflow, small targets, unnamed controls or missing alt text. Nothing serious or moderate was found on review.
+- [x] Clean pass on version 115 (merged to main as pull request #51): 96 runs at 390 and 430 px covering the new user, mid-workout, the set-up walk and every newly reached sheet. 0 console errors and no overflow, small targets, unnamed controls or missing alt text. Nothing serious or moderate found.
+- [x] Earlier clean pass: 56 runs, 0 console errors, and no overflow, small targets, unnamed controls or missing alt text. Nothing serious or moderate was found on review.
 
 ## Decisions log
 
