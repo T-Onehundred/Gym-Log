@@ -48,6 +48,14 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 - A new shortcut needs a solid icon in `nNav` as well as its entry in `destinations`. A test checks this.
 - The metal is made by `tools/nav/scene.py`. The path of the light in `nNav` is the same line as `arch()` in there, so change both together.
 
+## Meals: both plates
+
+- The big plate is a gym plate's rim round a dinner plate. The number in it is what is left to eat, the ring is how much of the target is eaten, and the target is stamped on the rim like a plate's weight.
+- Each meal has a tub (`MEALS`, `nTUB`). A tub holding a third of the day's target is full. The food drawn in it is only a picture: it never claims to be what was logged. Tapping an empty tub adds to that meal, and a full one goes to its food.
+- `tools/fuel/scene.py` makes `fuel` (all empty), `fuel-full` (all full) and `fuel-plate`. `nShelf` shows `fuel-full` through a hole as tall as each level (`nLiqs`), so the two must be the same room. Move something in the scene and move it in `nLiqs`, `nTUB` and the `.nshelf` styles too.
+- The seven small plates open that day. An earlier day uses the same shelf, without the water and protein buttons.
+- These pictures are icy blue from the start, so the copies in `night/` are the same files.
+
 ## Which phone it is on
 
 - `nDevice` is the first script in the page. It works out the phone before anything is drawn: the size that can really be seen, iPhone or Android, Home Screen or browser, and whether it is short of power. It measures instead of looking phones up, so new ones fit too. The iPhone names are only for the line at the bottom of Settings.

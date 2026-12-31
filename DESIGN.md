@@ -2,7 +2,7 @@
 
 ## Direction: "Night Ice"
 
-BothPlates is a gym at night: a dark room lit by cold blue neon, with real objects in it. These include a chrome logo slab, a plate rail, a protein shaker, a locker, a records flip-board, and a panel of tools hanging on the wall. Every screen is a place in that gym, not a page of cards.
+BothPlates is a gym at night: a dark room lit by cold blue neon, with real objects in it. These include a chrome logo slab, a plate rail, a food shelf with a plate that is half gym plate and half dinner plate, a locker, a records flip-board, and a panel of tools hanging on the wall. Every screen is a place in that gym, not a page of cards.
 
 Mode: **Operate**. People use it on the gym floor, one-handed, between sets, often with sweaty hands and bright overhead light or a dim corner. Precision, big targets and fast reading come first. The room and objects are the identity, and must never slow a task down.
 

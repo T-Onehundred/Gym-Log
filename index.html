@@ -2551,30 +2551,80 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 .nhang p{position:relative;margin:0 calc(146px*var(--k)) 0 20px;padding:calc(40px*var(--k) + 6px) 0 12px;font-size:1.06rem;line-height:1.35;font-weight:500}
 .nhang p b{display:block;font:italic 800 1.9rem/1 var(--fh);text-transform:uppercase;color:var(--acc);margin-bottom:4px}
 
-/* ---------- Meals: a shelf you fill ---------- */
-.nshelf{position:relative;height:calc(var(--shh,770px)*var(--k));margin:0 calc(-1*var(--pad)) 16px}
-.nshelf .nover{top:calc(-1*var(--shy,70px)*var(--k));transform:scale(var(--k))}
-.nliq{position:absolute;inset:0;background:url(night-ice/shelf-full.webp) 0 0/440px 956px;pointer-events:none}
-.nliq.milk{filter:none}
-.nbd{position:absolute;left:44px;top:222px;width:352px;height:196px;color:#141714;transform:rotate(-1.2deg);text-align:left;min-height:0}
-.nbd .nh{position:absolute;left:22px;white-space:nowrap}
-/* a magnet on the whiteboard that adds food */
-.nmag{position:absolute;left:292px;top:318px;width:88px;height:92px;min-height:0;transform:rotate(-1.2deg);color:#141714;transition:transform .22s cubic-bezier(.2,1.7,.4,1)}
-.nmag i{position:absolute;left:15px;top:2px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 34% 26%,color-mix(in srgb,var(--acc) 45%,#fff),var(--acc) 42%,color-mix(in srgb,var(--acc) 62%,#000));box-shadow:-5px 8px 9px rgba(0,0,0,.42),inset 0 -3px 4px rgba(0,0,0,.28),inset 0 2px 2px rgba(255,255,255,.55)}
-.nmag i::before,.nmag i::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:6px;margin:-3px 0 0 -13px;border-radius:3px;background:#10130c}
-.nmag i::after{rotate:90deg}
-.nmag span{position:absolute;left:0;right:0;top:68px;text-align:center;font:italic 800 19px/1 var(--fh);text-transform:uppercase}
-.nmag:active{transform:rotate(-1.2deg) scale(.9)}
-.nshelf .nsn{position:absolute;color:#fff}
-.nshelf .nsn b{font:700 40px/1 var(--fh)}.nshelf .nsn b small{font-size:22px}
-.nshelf .nsn button{min-height:0;font:500 16px/1.3 var(--f);color:#e4e8e1;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
-.nshelf .nbt{position:absolute;display:grid;gap:6px}
-.nshelf .nbt button{height:52px;min-height:0;border-radius:15px;font:700 20px/1 var(--fh);display:grid;place-items:center;transition:transform 220ms cubic-bezier(.2,1.7,.4,1)}
+/* ---------- Meals: both plates, and the day's food on a shelf ---------- */
+.nshelf{position:relative;height:calc(var(--shh,660px)*var(--k));margin:0 calc(-1*var(--pad)) 14px}
+.nshelf .nover{top:calc(-1*var(--shy,150px)*var(--k));transform:scale(var(--k))}
+.nliq{position:absolute;inset:0;background:url(night-ice/fuel-full.webp) 0 0/440px 956px;pointer-events:none}
+/* on an earlier day the shelf hangs lower, so the wall carries on above it */
+#nroom[data-scene=shelf] .nsc::before{content:"";position:absolute;left:0;bottom:100%;width:440px;height:120px;background:url(night-ice/fuel.webp) 0 0/440px 956px;transform:scaleY(-1)}
+.nfp{position:absolute;left:75px;top:183px;width:290px;height:290px;min-height:0;padding:0;border-radius:50%;transform-origin:50% 97%}
+.nfp>img,.nfp>svg{position:absolute;inset:0;width:100%;height:100%}
+.nfp>svg{overflow:visible}.nfp circle,.nwk circle{fill:none;transform:rotate(-90deg);transform-origin:50% 50%}
+.nfp .g{stroke:rgba(120,190,255,.13);stroke-width:5}
+.nfp .r{stroke:#9fdcff;stroke-width:5;stroke-linecap:butt;stroke-dasharray:0 100;filter:drop-shadow(0 0 3px #3ba1ff) drop-shadow(0 0 9px #3ba1ff);transition:stroke-dasharray .8s var(--ease-out)}
+.nfp text{font:800 21px var(--fh);letter-spacing:7px;fill:#9ed3f7;text-anchor:middle}
+.nfw{position:absolute;inset:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#10151b;text-align:center;pointer-events:none;transition:scale .22s cubic-bezier(.2,1.7,.4,1)}
+.nfp:active .nfw{scale:.96}
+.nfw b{font:italic 800 82px/1 var(--fh);letter-spacing:-.01em}
+.nfw small{height:22px;font:600 18px/1.1 var(--f);color:#3d4854;font-variant-numeric:tabular-nums}
+.nfw em{font:italic 800 25px/1 var(--fh);text-transform:uppercase;color:#0f4f8f;margin-top:4px}
+.nshelf .nobj{position:absolute;min-height:0}
+.nshelf .nsn{position:absolute;top:491px;color:#fff}
+.nshelf .nsn>button{display:flex;align-items:baseline;gap:7px;min-height:52px;padding:4px 0 0;white-space:nowrap;text-align:left}
+.nshelf .nsn b{font:700 40px/1 var(--fh)}.nshelf .nsn button>span:last-child{font:500 16px/1.2 var(--f);color:#c9d2da}
+.nshelf .nbt{position:absolute;top:541px;display:grid;gap:6px}
+.nshelf .nbt button{height:52px;min-height:0;border-radius:15px;font:700 20px/1 var(--fh);display:grid;place-items:center;color:#fff;transition:transform 220ms cubic-bezier(.2,1.7,.4,1)}
 .nshelf .nbt button:active{transform:scale(.9)}
 .nshelf .nbt .ic{width:20px;height:20px}
+#nWo{background:rgba(18,20,20,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07)}
+/* a tub for each meal, with its name on masking tape */
+.ntub{position:absolute;top:606px;width:102px;height:190px;min-height:0;padding:0;color:#fff;transition:translate .16s var(--ease-out)}
+.ntub:active{translate:0 3px}
+.ntub b{position:absolute;left:0;right:0;top:127px;height:25px;display:grid;place-items:center;font:italic 800 18px/1 var(--fh);text-transform:uppercase;color:#16191c}
+.ntub span{position:absolute;left:0;right:0;top:157px;height:30px;display:flex;align-items:baseline;justify-content:center;gap:3px;font:700 25px/30px var(--fh);font-variant-numeric:tabular-nums}
+.ntub small{font:500 15px/1 var(--f);color:#c3ccd4}
+.ntub.e span{align-items:center;color:#7ec4ff;font-size:21px}.ntub .ic{width:17px;height:17px;stroke-width:3}
 #mealBody.nlog .fuel,#mealBody.nlog .drinkCard{display:none}
-#mealBody .mlseg{position:relative;z-index:2}
+#mealBody .mlseg,#mealBody .toToday{position:relative;z-index:2}
+#mealBody.nlog .toToday{display:flex;margin:-8px 0 0}
 #mealBody .mainFood{width:100%;height:58px}
+/* Add food stays under your thumb, wherever you are on the page */
+#mealBody .nstick{position:sticky;z-index:5;bottom:4px;margin:16px 0 8px;overflow:visible;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 0 #1b5da0,0 14px 26px 6px rgba(0,0,0,.75)!important}
+#mealBody .nstick::after{display:none}
+body:has(#v-meals:not(.hide) .nstick) #toast{margin-bottom:68px}
+/* seven small plates */
+.nwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:6px -4px 14px}
+.nwk button{display:grid;justify-items:center;gap:7px;padding:8px 0 9px;min-height:78px;border-radius:14px;color:#b4bec7}
+.nwk span{position:relative;display:block;width:calc(100% - 4px);max-width:56px;aspect-ratio:1}
+.nwk img,.nwk svg{position:absolute;inset:0;width:100%;height:100%}
+.nwk .r{stroke:#46a8ff;stroke-width:17}
+.nwk .e img{opacity:.5}
+.nwk b{position:absolute;inset:0;display:grid;place-items:center;font:800 1.15rem/1 var(--fh);color:#10151b}
+.nwk small{font:600 .875rem/1 var(--f)}
+.nwk [aria-pressed=true]{color:#fff;background:rgba(59,161,255,.16);box-shadow:inset 0 0 0 1.5px rgba(90,180,255,.55)}
+/* what was eaten, big enough to read across a table */
+#mealBody .foodJournal{padding:0;margin:0 0 14px}
+#mealBody .foodJournal h3{font-size:1.9rem;line-height:1}
+#mealBody .macs{margin:0 0 14px;padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.045)}
+#mealBody .macs b{font-size:1.3rem}
+#mealBody .foodJournal .ml-sec{margin:0 0 12px;padding:14px 6px 6px 16px;border:0;border-radius:18px;background:linear-gradient(#1b1f23,#131619);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);scroll-margin-top:14px}
+#mealBody .foodJournal .ml-h{flex-wrap:nowrap;gap:12px;padding-bottom:6px}
+#mealBody .foodJournal .ml-h h3{flex:none;padding:5px 12px 6px;font-size:1.3rem;color:#16191c;background:#d3cfc1;rotate:-1.2deg;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+#mealBody .ml-h .k{flex:1;min-width:0;font:500 .9375rem/1.2 var(--f)!important;letter-spacing:0!important;text-transform:none!important;color:#b4bec7}
+#mealBody .ml-h .k b{display:block;color:#fff;font-weight:700}
+#mealBody .ml-h .ml-add{width:46px;height:46px;padding:0;flex:none;margin-right:6px}
+#mealBody .ml-h .ml-add .ic{width:20px;height:20px;color:#7ec4ff}
+#mealBody .foodJournal .ml-it{gap:0;padding:4px 0;border-top:1px solid var(--line)}
+#mealBody .ml-go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;min-height:54px}
+#mealBody .ml-go>span{font-size:1.0625rem;line-height:1.2}
+#mealBody .ml-go small{font-size:.9rem;margin-top:3px;color:#a7b1ba}
+#mealBody .ml-go .kc{text-align:right}
+#mealBody .kc b{display:block;font:800 1.65rem/.95 var(--fh);font-variant-numeric:tabular-nums}
+#mealBody .ml-keep{min-height:48px;font-size:1rem}
+#mealBody .ml-sec.nhi2{animation:nhi2 1.1s var(--ease-out)}
+@keyframes nhi2{0%,35%{box-shadow:0 0 0 2px var(--acc)}100%{box-shadow:0 0 0 2px transparent}}
+html.less-motion #mealBody .nhi2{animation:none}
+.nfe{padding:22px 18px 24px;text-align:center;border-radius:18px;background:rgba(255,255,255,.04)}.nfe b{display:block;font:italic 800 1.6rem/1 var(--fh);text-transform:uppercase}.nfe p{margin:8px auto 0;max-width:30ch;color:#b4bec7;line-height:1.4}
 
 /* ---------- History: every workout adds a plate to the stack ---------- */
 #hList{gap:5px}
@@ -3017,8 +3067,8 @@ html.nlogo #ttl svg{opacity:0}
 #setUndo{display:flex;align-items:center;gap:12px;margin:0 18px 6px;padding:6px 6px 6px 18px;border-radius:16px;background:rgba(20,24,28,.94);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(119,239,253,.35);color:#fff}#setUndo[hidden],.nresting #setUndo{display:none}#setUndo span{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}#setUndo b{font-weight:600}#setUndo small{font:700 1.15rem/1.2 var(--fh);color:#c3ccd4}#setUndo button{min-height:46px;padding:0 22px;border-radius:12px;background:#3ba1ff;color:#07121d;font:italic 800 1.25rem/1 var(--fh);text-transform:uppercase}
 /* Tap the bottle to drink */
 .nshelf [data-nbot]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-.nshelf [data-nbot]{border-radius:22px;transition:background .2s}.nshelf [data-nbot]:active{background:radial-gradient(closest-side,rgba(119,239,253,.22),transparent)}.nshelf .nsn{white-space:nowrap}.nshelf #nWo{margin-left:4px!important;padding:0 10px!important}.nshelf #nWg,.nshelf #nPg,.nshelf #nWo{height:32px;min-height:0;margin:0 0 0 -10px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,.08)!important;text-decoration:none!important;border:0!important;font-weight:600}
-.nshelf .xtap{position:absolute;top:643px;font:italic 800 19px/1 var(--fh);color:#fff;pointer-events:none;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 10px rgba(0,0,0,.6)}
+.nshelf [data-nbot]{border-radius:22px;transition:background .2s}.nshelf [data-nbot]:active{background:radial-gradient(closest-side,rgba(119,239,253,.22),transparent)}
+.nshelf .xtap{position:absolute;font:italic 800 19px/1 var(--fh);color:#fff;pointer-events:none;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 10px rgba(0,0,0,.6)}
 /* Yesterday’s breakfast in one tap */
 .xus{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;margin:14px 0 4px;padding:14px 16px;border-radius:16px;text-align:left;color:#fff;background:linear-gradient(100deg,rgba(46,147,247,.28),rgba(46,147,247,.10));box-shadow:inset 0 0 0 1px rgba(90,180,255,.35)}.xus b{display:block;font:italic 800 1.45rem/1 var(--fh);text-transform:uppercase}.xus span{display:block;margin-top:5px;color:#d5dee6;font-size:.95rem;line-height:1.3}.xus i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-style:normal}.xus:active{transform:translateY(2px)}
 /* Seven days you can read */
@@ -8220,12 +8270,12 @@ function renderMeals(){
  const data=drinks(),top=fuelSummary(kc,p,pt,kt,d);
  const wasWater=$("#waterBox")?.dataset.date===d?drinkTotal(data,d):0;
  const kept=new Set(saved().map(x=>sameFood(x.items)));
- const secs=MEALS.filter(([key])=>items.some(x=>x.meal===key)).map(([k,n])=>{const L=items.filter(x=>x.meal===k),sk=L.reduce((a,x)=>a+(+x.kcal||0),0);
-  return `<section class="ml-sec"><div class="ml-h"><h3>${n}</h3><span class="k">${kfmt(sk)} kcal</span><button class="ml-add" data-ml="add" data-m="${k}" aria-label="Add to ${n}">${ic("plus")}Add</button></div>`+
-  L.map(x=>`<div class="ml-it"><button type="button" class="ml-go" data-ml="edit" data-id="${esc(x.id)}" aria-label="Change ${esc(x.name)}"><span>${esc(foodTitle(x))}<small>${foodCaption(x)}</small></span></button><button class="ml-del" data-ml="del" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic("x")}</button></div>`).join("")+(kept.has(sameFood(L.map(bare)))?"":`<button type="button" class="ml-keep" data-ml="keep" data-m="${k}">Save ${L.length>1?"this "+(k==="snacks"?"snack":n.toLowerCase()):"this food"} to use again</button>`)+`</section>`}).join("");
+ const secs=MEALS.filter(([key])=>items.some(x=>x.meal===key)).map(([k,n])=>{const L=items.filter(x=>x.meal===k),sum=f=>L.reduce((a,x)=>a+(+x[f]||0),0);
+  return `<section class="ml-sec" data-m="${k}"><div class="ml-h"><h3>${n}</h3><span class="k"><b>${kfmt(sum("kcal"))} kcal</b>${kfmt(sum("p"))} g protein</span><button class="ml-add" data-ml="add" data-m="${k}" aria-label="Add to ${n}">${ic("plus")}</button></div>`+
+  L.map(x=>`<div class="ml-it"><button type="button" class="ml-go" data-ml="edit" data-id="${esc(x.id)}" aria-label="Change ${esc(x.name)}, ${kfmt(+x.kcal||0)} kcal, ${kfmt(+x.p||0)} g protein"><span>${esc(foodTitle(x))}<small>${esc(loggedPortion(x))}</small></span><span class="kc"><b>${x.kcal?kfmt(x.kcal):"–"}</b><small>${kfmt(+x.p||0)} g</small></span></button><button class="ml-del" data-ml="del" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic("x")}</button></div>`).join("")+(kept.has(sameFood(L.map(bare)))?"":`<button type="button" class="ml-keep" data-ml="keep" data-m="${k}">Save ${L.length>1?"this "+(k==="snacks"?"snack":n.toLowerCase()):"this food"} to use again</button>`)+`</section>`}).join("");
  const nav=`<nav class="dayNav" aria-label="Day"><button type="button" data-ml="day" data-d="${dayBack(d,1)}" aria-label="The day before"${d<=dayBack(today(),399)?" disabled":""}>${ic("back")}</button><h3>${past?esc(dayName(d)):"Today’s food"}</h3><button type="button" data-ml="day" data-d="${dayBack(d,-1)}" aria-label="The day after"${past?"":" disabled"}>${ic("right")}</button></nav>`;
  $("#mealBody").innerHTML=mseg+(past?`<button type="button" class="toToday" data-ml="day" data-d="">${ic("back")}Back to today</button>`:"")+top+(past?"":CV.meals()+`<div class="drinkCard card" id="waterBox" data-date="${d}">${waterCard(data)}</div>
- ${nextMealLink()}`)+`<section class="foodJournal card"><header>${nav}</header>${items.length?dayMacros(items,data):""}${secs||`<p class="ml-empty">${past?"Nothing logged on this day. Add food above if you forgot.":"Add your first food above or use Planner to build your week."}</p>`}</section>
+ ${nextMealLink()}`)+`<section class="foodJournal"><header>${nav}</header>${nWeekPlates(d)}${items.length?dayMacros(items,data):""}${secs||`<div class="empty nfe"><b>${past?"Nothing logged":"Nothing on the plate yet"}</b><p>${past?"If you forgot something, add it now and it counts for this day.":"Tap a tub or Add food and it lands here. The Planner can build your week for you."}</p></div>`}</section>
  ${past?"":weighCard()+checkCard()}<details class="card weekFood" id="weekLog">${foodWeek(data)}</details>`;
  if(!past)drawWater(data,wasWater);
  $("#mealBody").querySelectorAll("[data-fill]").forEach(bar=>{requestAnimationFrame(()=>bar.style.width=bar.dataset.fill+"%")});
@@ -8648,7 +8698,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=115,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=116,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12508,26 +12558,42 @@ function nHang(v){
  const pane=document.getElementById("v-"+(v==="scans"?"photos":v));if(!pane)return;pane.querySelectorAll(":scope>.nhang").forEach(x=>x.remove());const f=nLine[v]?.();if(!f)return;
  const T=nToolOf(v),h=document.createElement("div");h.className="nhang";h.style.marginLeft=h.style.marginRight="0";h.innerHTML=`${nToolBack(T).slice(0,2).join("")}<i class="nbar" aria-hidden="true"></i><i class="nhkc"></i><p><b>${esc(f[0])}</b>${esc(f[1])}</p><button type="button" class="nsw" tabindex="-1" aria-hidden="true">${nToolFront(T)}</button>`;pane.prepend(h);const s=h.querySelector(".nsw");nSway("page",s,150,[h.querySelector(".nhks"),h.querySelector(".nhkb"),h.querySelector(".nhkc")]);s.addEventListener("click",()=>{nSway("page",s,Math.random()<.5?-160:160);nS.ring(3)})}
 
-/* ---------- Meals: a shelf you fill ---------- */
-const nLiqs={w:{x0:86,x1:172,y0:529,y1:687,h:new NSpring(0,60,13),a:0,v:0},m:{x0:252,x1:360,y0:546,y1:685,h:new NSpring(0,60,13),a:0,v:0}};
+/* ---------- Meals: both plates. A gym plate's rim round a dinner plate, with the day's food on the shelf under it ----------
+   The picture is made by tools/fuel/scene.py. These are the places of things in it, in points on a phone 440 wide. */
+const nTUB=[64,168,272,376],nLiqs={w:{x0:7,x1:81,y0:284,y1:475,h:new NSpring(0,60,13),a:0,v:0},m:{x0:350,x1:434,y0:357,y1:475,h:new NSpring(0,60,13),a:0,v:0},...Object.fromEntries(MEALS.map(([k],i)=>[k,{x0:nTUB[i]-46,x1:nTUB[i]+46,y0:636,y1:699,h:new NSpring(0,60,13),a:0,v:0}]))};
+/* what a day adds up to, for the big plate and the small ones */
+function nDay(d,data=drinks()){const now=d===today(),items=mealsDay(d),kc=items.reduce((a,x)=>a+(+x.kcal||0),0),kt=ST.kt?+ST.kt+CV.extra(d):0,w=data.days[d];return {d,now,items,kc,kt,p:proteinOn(d),pt:!now&&PH.find(x=>x.date===d)?.t||ST.pt||155,w:drinkTotal(data,d),wg:now?data.goal:w?.goal||data.goal,last:!!w?.adds.length}}
+const nRing=(kc,kt)=>kt?Math.min(1,kc/kt):0;
 function nShelf(){
- const box=$("#mealBody"),log=mlMode!=="plan"&&!mlDay;box.classList.toggle("nlog",log);const sg=box.querySelector(".mlseg").getBoundingClientRect().bottom+$("#v-meals").scrollTop;nRoom.set(log?"shelf":"plan-blank",{follow:true,kind:log?"shelf":"plan",shift:60,min:log?nClamp(181-sg/nK,0,110)+nInset()/nK:null});if(!log){nFit();return}
- const h=document.createElement("section");h.className="nshelf";h.innerHTML=`<div class="nover"><div class="nliq" data-l="w"></div><div class="nliq milk" data-l="m"></div>
-  <button type="button" class="nbd" data-ml="goals" aria-label="Edit your food goals"><span class="nh" id="nB1" style="top:17px;font-size:25px"></span><span class="nh" id="nB2" style="top:46px;font-size:62px;color:color-mix(in srgb,var(--acc-x) 58%,#000)"></span><span class="nh" id="nB3" style="top:115px;font-size:23px"></span><span class="nh" id="nB4" style="top:143px;font-size:23px;max-width:218px;overflow:hidden;text-overflow:ellipsis"></span></button><button type="button" class="nmag" data-ml="add" aria-label="Add food"><i aria-hidden="true"></i><span>Add food</span></button>
-  <button type="button" data-nbot="w" aria-label="Add a custom water amount" style="position:absolute;left:86px;top:452px;width:86px;height:244px;min-height:0"></button><button type="button" data-nbot="m" data-ml="add" aria-label="Add food" style="position:absolute;left:252px;top:476px;width:108px;height:220px;min-height:0"></button>
-  <div class="nsn" style="left:20px;top:722px;width:196px"><b><span id="nWv"></span> <small>ml</small></b><br><button type="button" data-ml="goals" id="nWg"></button><button type="button" data-ml="waterCustom" id="nWo" aria-label="Other amount of water">Other</button></div><div class="nsn" style="left:232px;top:722px;width:196px"><b><span id="nPv"></span> <small id="nPo"></small></b><br><button type="button" data-ml="goals" id="nPg"></button></div>
-  <div class="nbt" style="left:20px;top:800px;width:194px;grid-template-columns:repeat(3,1fr)">${[250,500].map(v=>`<button type="button" class="nglass" data-ml="water" data-amount="${v}" aria-label="Add ${v} ml">+${v}</button>`).join("")}<button type="button" class="nglass" id="nWu" data-ml="undoWater" aria-label="Undo last drink">${ic("undo")}</button></div>
-  <div class="nbt" style="left:232px;top:800px;width:188px;grid-template-columns:1fr 1fr 52px">${[25,40].map(v=>`<button type="button" class="nglass" data-np="${v}" aria-label="Add ${v} g protein">+${v} g</button>`).join("")}<button type="button" class="nglass" data-np="undo" aria-label="Undo last protein">${ic("undo")}</button></div></div>`;
- box.querySelector(".mlseg").after(h);const add=document.createElement("button");add.type="button";add.className="mainFood nslab go";add.dataset.ml="add";add.innerHTML="Add food";h.after(add);
- h.addEventListener("click",e=>{const b=e.target.closest("[data-np]"),c=e.target.closest("[data-nbot]");if(b){const u=b.dataset.np==="undo";if(u&&!protDay().adds.length){toast("Nothing to undo");return}const was=protDay().g;addProt(u?"undo":+b.dataset.np);nS[u?"clip":"pour"](.5);nBuzz(14);nLiqs.m.v+=u?3:-5;nShelfSay();const now=protDay().g,t=ST.pt||155;if(was<t&&now>=t)setTimeout(()=>{nS.clank(30,.7);toast(`That’s your ${t} g`);const r=h.getBoundingClientRect(),a=nPhone.getBoundingClientRect().left;nFX.puff(306*nK,Math.max(80,r.top-a*0+370*nK),26,{sp:1,c:nAccRGB(),s:420,r:2.4,g:700,k:1.2,d:.7,w:2.4})},500)}
-  if(c&&c.dataset.nbot==="w"){nLiqs.w.v+=4;const q=document.querySelector('#waterBox [data-ml="waterCustom"]');if(q)q.click()}});
- nFit();const top=h.getBoundingClientRect().top+$("#v-meals").scrollTop;h.style.setProperty("--shy",(top/nK+nRoom.shift).toFixed(1)+"px");h.style.setProperty("--shh",(868-(top/nK+nRoom.shift)).toFixed(1)+"px");nShelfSay(true);
- nLoop("shelf",(dt,t)=>{if(view!=="meals"||!h.isConnected||document.hidden)return false;let live=false;for(const k of ["w","m"]){const v=nLiqs[k],el=h.querySelector(`[data-l="${k}"]`);v.h.step(dt);v.v+=(-v.a*190-v.v*2.3)*dt;v.a+=v.v*dt;if(Math.abs(v.v)>.01||Math.abs(v.a)>.002||v.h.v)live=true;const y=nMix(v.y1+2,v.y0,nClamp(v.h.x,0,1.03)),n=12,p=[];for(let i=0;i<=n;i++){const u=i/n;p.push(`${nMix(v.x0,v.x1,u).toFixed(1)}px ${(y+(u-.5)*v.a*40+Math.sin(u*9+t/90)*Math.min(3,Math.abs(v.v)*.8)).toFixed(1)}px`)}el.style.clipPath=v.h.x<.004?"inset(100%)":`polygon(${p.join(",")},${v.x1-(k==="m"?13:0)}px ${v.y1+3}px,${v.x0+(k==="m"?13:0)}px ${v.y1+3}px)`}return live||t-(nShelf.t||0)<1200})}
+ const box=$("#mealBody"),log=mlMode!=="plan",past=!!mlDay;box.classList.toggle("nlog",log);if(!log){nRoom.set("plan-blank",{follow:true,kind:"plan",shift:60});nFit();return}
+ const head=box.querySelector(".toToday")||box.querySelector(".mlseg"),sg=head.getBoundingClientRect().bottom+$("#v-meals").scrollTop;nRoom.set("fuel",{follow:true,kind:"shelf",shift:60,min:nClamp(152-sg/nK,-60,110)+nInset()/nK});
+ const h=document.createElement("section");h.className="nshelf";h.setAttribute("aria-label",past?dayName(mlDay):"Today so far");h.innerHTML=`<div class="nover"><div class="nliq" data-l="w"></div><div class="nliq" data-l="m"></div>${MEALS.map(([k])=>`<div class="nliq" data-l="${k}"></div>`).join("")}
+  <button type="button" class="nfp" data-ml="goals"><img src="${NI}fuel-plate.webp" alt="" decoding="async"><svg viewBox="0 0 290 290" aria-hidden="true"><defs><path id="nfA" d="M19 145a126 126 0 0 0 252 0"/></defs><circle class="g" cx="145" cy="145" r="99"/><circle class="r" cx="145" cy="145" r="99" pathLength="100"/><text><textPath href="#nfA" startOffset="50%" id="nfT"></textPath></text></svg><span class="nfw" aria-hidden="true"><small id="nF0"></small><b id="nF1"></b><em id="nF2"></em></span></button>
+  ${past?"":`<button type="button" class="nobj" data-nbot="w" aria-label="Add 250 ml of water. Hold for another amount" style="left:0;width:86px;top:238px;height:240px"></button><button type="button" class="nobj" data-nbot="m" aria-label="Add 25 g of protein. Hold to add a food" style="left:346px;width:94px;top:292px;height:186px"></button><span class="xtap" style="left:0;width:88px;top:442px">+250 ml</span><span class="xtap" style="left:346px;width:92px;top:442px">+25 g</span>`}
+  <div class="nsn" style="left:14px;width:200px"><button type="button" data-ml="goals"><b id="nWv"></b><span id="nWg"></span></button></div><div class="nsn" style="left:228px;width:198px"><button type="button" data-ml="goals"><b id="nPv"></b><span id="nPg"></span></button></div>
+  ${past?"":`<div class="nbt" style="left:14px;width:200px;grid-template-columns:1fr 1fr 52px"><button type="button" class="nglass" data-ml="water" data-amount="500" aria-label="Add 500 ml">+500</button><button type="button" data-ml="waterCustom" id="nWo" aria-label="Other amount of water">Other</button><button type="button" class="nglass" id="nWu" data-ml="undoWater" aria-label="Undo last drink">${ic("undo")}</button></div>
+  <div class="nbt" style="left:228px;width:198px;grid-template-columns:1fr 52px"><button type="button" class="nglass" data-np="40" aria-label="Add 40 g protein">+40 g</button><button type="button" class="nglass" id="nPu" data-np="undo" aria-label="Undo last protein">${ic("undo")}</button></div>`}
+  ${MEALS.map(([k,n],i)=>`<button type="button" class="ntub" data-ntub="${k}" style="left:${nTUB[i]-51}px"><b style="rotate:${[-1.1,.8,-.6,1.2][i]}deg">${n}</b><span></span></button>`).join("")}</div>`;
+ head.after(h);const add=document.createElement("button");add.type="button";add.className="mainFood nslab go nstick";add.dataset.ml="add";add.innerHTML="Add food";box.append(add);
+ h.addEventListener("click",e=>{const b=e.target.closest("[data-np]"),t=e.target.closest("[data-ntub]");if(b)nProtTap(b.dataset.np,h);
+  if(t){const k=t.dataset.ntub,q=box.querySelector(`.ml-sec[data-m="${k}"]`);nS.clip();nBuzz(8);if(q){q.scrollIntoView({block:"start",behavior:nCalm()?"instant":"smooth"});q.classList.remove("nhi2");void q.offsetWidth;q.classList.add("nhi2")}else mealSheet(k)}});
+ /* a tap adds, a hold asks how much */
+ for(const [k,tap,hold] of [["w",()=>changeDrink(250),()=>waterSheet(false)],["m",()=>nProtTap("25",h),()=>mealSheet()]]){const b=h.querySelector(`[data-nbot="${k}"]`);if(!b)continue;let t=0,held=false;b.addEventListener("pointerdown",()=>{held=false;t=setTimeout(()=>{held=true;hold()},480)});for(const n of ["pointerup","pointerleave","pointercancel"])b.addEventListener(n,()=>clearTimeout(t));b.addEventListener("contextmenu",e=>e.preventDefault());b.addEventListener("click",e=>{e.stopPropagation();if(!held)tap()})}
+ nFit();const y=(h.getBoundingClientRect().top+$("#v-meals").scrollTop)/nK+nRoom.shift;h.style.setProperty("--shy",y.toFixed(1)+"px");h.style.setProperty("--shh",(800-y).toFixed(1)+"px");nShelfSay(true);
+ nLoop("shelf",(dt,t)=>{if(view!=="meals"||!h.isConnected||document.hidden)return false;let live=false;for(const k in nLiqs){const v=nLiqs[k],el=h.querySelector(`[data-l="${k}"]`),q=k==="m"?6:0;if(nCalm()){v.h.x=v.h.to;v.h.v=v.v=v.a=0}v.h.step(dt);v.v+=(-v.a*190-v.v*2.3)*dt;v.a+=v.v*dt;if(Math.abs(v.v)>.01||Math.abs(v.a)>.002||v.h.v)live=true;const y=nMix(v.y1+2,v.y0,nClamp(v.h.x,0,1.03)),n=12,p=[];for(let i=0;i<=n;i++){const u=i/n;p.push(`${nMix(v.x0,v.x1,u).toFixed(1)}px ${(y+(u-.5)*v.a*40+Math.sin(u*9+t/90)*Math.min(3,Math.abs(v.v)*.8)).toFixed(1)}px`)}el.style.clipPath=v.h.x<.004?"inset(100%)":`polygon(${p.join(",")},${v.x1-q}px ${v.y1+3}px,${v.x0+q}px ${v.y1+3}px)`}return live||t-(nShelf.t||0)<1200})}
+function nProtTap(n,h){const u=n==="undo";if(u&&!protDay().adds.length){toast("Nothing to undo");return}const was=protDay().g;addProt(u?"undo":+n);nS[u?"clip":"pour"](.5);nBuzz(14);nLiqs.m.v+=u?3:-5;nShelfSay();const now=protDay().g,t=ST.pt||155;if(was<t&&now>=t)setTimeout(()=>{nS.clank(30,.7);toast(`That’s your ${t} g`);const r=h.getBoundingClientRect();nFX.puff(392*nK,Math.max(80,r.top+180*nK),26,{sp:1,c:nAccRGB(),s:420,r:2.4,g:700,k:1.2,d:.7,w:2.4})},500)}
 function nShelfSay(first){
- const q=i=>document.getElementById(i);if(!q("nWv"))return;const d=drinks(),n=drinkTotal(d,today()),p=protDay(),t=ST.pt||155,items=mealsDay(today()),kc=items.reduce((a,x)=>a+(+x.kcal||0),0),kt=ST.kt?+ST.kt+CV.extra(today()):0;
- nOdo(q("nWv"),kfmt(n));nOdo(q("nPv"),p.g);q("nPo").textContent=`of ${t} g`;q("nWg").textContent=d.goal?n>=d.goal?"Goal reached":kfmt(d.goal-n)+" ml to go":"Set a water goal";q("nPg").textContent=p.g>=t?"Protein done":`${t-p.g} g to go`;q("nWu").style.opacity=d.days[today()]?.adds.length?1:.4;
- q("nB1").textContent=p.g>=t?"Protein done":"Protein to go";q("nB2").textContent=p.g>=t?p.g+" g":(t-p.g)+" g";q("nB3").textContent=kc?kfmt(kc)+" kcal"+(kt?" of "+kfmt(kt):" so far"):kt?kfmt(kt)+" kcal to eat":"Tap to set your goals";const nx=document.querySelector(".logPlan small");q("nB4").textContent=nx?"Next: "+nx.textContent:items.length?items.length+(items.length===1?" food logged":" foods logged"):p.g?p.g+" g so far":"Nothing logged yet";
- nLiqs.w.h.to=d.goal?Math.min(1,n/d.goal):n?((n-1)%1000+1)/1000:0;nLiqs.m.h.to=Math.min(1,p.g/t);nShelf.t=performance.now();if(!first&&!nSubs.has("shelf"))nShelfLoop()}
+ const q=i=>document.getElementById(i),h=document.querySelector(".nshelf");if(!h||!q("nWv"))return;const t=nDay(logDay()),{kc,kt}=t,left=kt-kc,big=kt?Math.abs(left):kc,was=nShelfSay.was,same=first&&was&&was.d===t.d&&was.kc!==kc&&!nCalm(),ring=h.querySelector(".r"),arc=v=>`${(nRing(v,kt)*100).toFixed(2)} 100`;
+ nOdo(q("nWv"),kfmt(t.w));nOdo(q("nPv"),kfmt(t.p));q("nWg").textContent=t.wg?`of ${kfmt(t.wg)} ml`:t.now?"ml. Set a goal":"ml";q("nPg").textContent=`of ${t.pt} g protein`;if(q("nWu"))q("nWu").style.opacity=t.last?1:.4;if(q("nPu"))q("nPu").style.opacity=protDay().adds.length?1:.4;
+ /* the big number. After a food goes on, it rolls from what it was, the ring runs on and the plate rocks on its pegs */
+ if(same)nOdo(q("nF1"),kfmt(was.big));const say=()=>{nOdo(q("nF1"),kfmt(big));ring.style.strokeDasharray=arc(kc)};ring.style.strokeDasharray=arc(same?was.kc:kc);if(same){ring.getBoundingClientRect();requestAnimationFrame(say);const up=kc>was.kc?1:-1;h.querySelector(".nfp").animate([0,2.6,-1.9,1.1,-.5,0].map(r=>({transform:`rotate(${r*up}deg)`})),{duration:760,easing:"ease-out"})}else say();
+ h.querySelector(".r").style.opacity=kc&&kt?1:0;q("nF0").textContent=kt&&kc?kfmt(kc)+" eaten":"";q("nF2").textContent=!kt?kc?"kcal eaten":"kcal so far":!kc&&t.now?"kcal to eat":left>=0?"kcal left":"kcal over";q("nfT").textContent=kt?kfmt(kt)+" KCAL":"SET A TARGET";
+ h.querySelector(".nfp").setAttribute("aria-label",(kt?`${kfmt(kc)} of ${kfmt(kt)} kcal eaten, ${kfmt(Math.abs(left))} ${left>=0?"left":"over"}`:`${kfmt(kc)} kcal eaten`)+". Edit your goals");
+ MEALS.forEach(([k,n])=>{const L=t.items.filter(x=>x.meal===k),c=L.reduce((a,x)=>a+(+x.kcal||0),0),b=h.querySelector(`[data-ntub="${k}"]`);b.classList.toggle("e",!L.length);b.lastChild.innerHTML=L.length?`${kfmt(c)}<small> kcal</small>`:`${ic("plus")}Add`;b.setAttribute("aria-label",L.length?`${n}, ${kfmt(c)} kcal. See what’s in it`:`Add to ${n}`);/* a full tub is a third of the day */nLiqs[k].h.to=L.length?nClamp(c/((kt||2100)/3),.3,1):0});
+ nShelfSay.was={d:t.d,kc,big};nLiqs.w.h.to=t.wg?Math.min(1,t.w/t.wg):t.w?((t.w-1)%1000+1)/1000:0;nLiqs.m.h.to=Math.min(1,t.p/t.pt);nShelf.t=performance.now();if(!first&&!nSubs.has("shelf"))nShelfLoop()}
+/* the last seven days, each one a small plate. Tap one to open that day */
+function nWeekPlates(d){const n=today(),end=d<dayBack(n,6)?d:n,data=drinks();
+ return `<div class="nwk" role="group" aria-label="Pick a day">${Array.from({length:7},(_,i)=>{const k=dayBack(end,6-i),t=nDay(k,data),on=k===d,dt=new Date(k+"T12:00");return `<button type="button" data-ml="day" data-d="${k}" aria-pressed="${on}" aria-label="${esc(dayName(k))}, ${t.items.length?kfmt(t.kc)+" kcal":"nothing logged"}"><span class="${t.items.length?"":"e"}"><img src="${NI}fuel-plate.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 290 290" aria-hidden="true"><circle class="r" cx="145" cy="145" r="104" pathLength="100" style="stroke-dasharray:${(nRing(t.kc,t.kt)*100).toFixed(1)} 100"/></svg><b>${dt.getDate()}</b></span><small>${k===n?"Today":dt.toLocaleDateString("en-GB",{weekday:"short"})}</small></button>`}).join("")}</div>`}
 const nShelfLoop=()=>{if(view==="meals"&&mlMode!=="plan"){const y=$("#v-meals").scrollTop;renderMeals();$("#v-meals").scrollTop=y}};
 const nBaseMeals=renderMeals;renderMeals=()=>{nBaseMeals();if(view==="meals")nShelf()};
 const nBaseDrink=changeDrink;changeDrink=a=>{const ok=nBaseDrink(a);if(ok&&view==="meals"){nLiqs.w.v+=a?5:-3;nS[a?"pour":"clip"](.5);nBuzz(14);nShelfSay();nShelfLoop2()}return ok};
@@ -13587,7 +13653,6 @@ const b0=updNav;updNav=()=>{b0();rdy()};new MutationObserver(()=>requestAnimatio
 }
 /* Tap the bottle to drink */
 {
-{const b0=nShelf;nShelf=()=>{b0();const h=document.querySelector(".nshelf .nover");if(!h||h.querySelector(".xtap"))return;h.insertAdjacentHTML("beforeend",'<span class="xtap" style="left:74px;width:110px">+250 ml</span><span class="xtap" style="left:251px;width:110px">+25 g</span>');const w=h.querySelector('[data-nbot="w"]'),m=h.querySelector('[data-nbot="m"]');w.setAttribute("aria-label","Add 250 ml of water. Hold for another amount");m.setAttribute("aria-label","Add 25 g of protein. Hold to add a food");m.removeAttribute("data-ml");for(const [b,tap,hold] of [[w,()=>h.querySelector('[data-ml="water"][data-amount="250"]').click(),()=>document.querySelector('#waterBox [data-ml="waterCustom"]')?.click()],[m,()=>h.querySelector('[data-np="25"]').click(),()=>mealSheet()]]){let t=0,held=false;b.addEventListener("pointerdown",()=>{held=false;t=setTimeout(()=>{held=true;hold()},480)});for(const k of ["pointerup","pointerleave","pointercancel"])b.addEventListener(k,()=>clearTimeout(t));b.addEventListener("contextmenu",e=>e.preventDefault());b.addEventListener("click",e=>{e.stopPropagation();if(!held)tap()})}}}
 }
 /* Yesterday’s breakfast in one tap */
 {
