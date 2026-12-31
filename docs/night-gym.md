@@ -53,6 +53,7 @@ The big number is what gets saved. If you don't type anything, **Log set** saves
 - The big plate is a gym plate's rim round a dinner plate. The number in it is what is left to eat, the ring is how much of the target is eaten, and the target is stamped on the rim like a plate's weight.
 - Each meal has a tub (`MEALS`, `nTUB`). A tub holding a third of the day's target is full. The food drawn in it is only a picture: it never claims to be what was logged. Tapping an empty tub adds to that meal, and a full one goes to its food.
 - `tools/fuel/scene.py` makes `fuel` (all empty), `fuel-full` (all full) and `fuel-plate`. `nShelf` shows `fuel-full` through a hole as tall as each level (`nLiqs`), so the two must be the same room. Move something in the scene and move it in `nLiqs`, `nTUB` and the `.nshelf` styles too.
+- The water is see-through: a lit card behind the bottle, which only the water sees, gives it its colour. `nSurf` draws the top of it, which tips as it sloshes.
 - The seven small plates open that day. An earlier day uses the same shelf, without the water and protein buttons.
 - These pictures are icy blue from the start, so the copies in `night/` are the same files.
 

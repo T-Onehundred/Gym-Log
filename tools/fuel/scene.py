@@ -17,6 +17,7 @@ SPOT=dict(neon=162,plate=(220,328,138),shelf1=472,shelf2=690,tubs=[64,168,272,37
 X=lambda x:(x-220)/100
 Z=lambda y:-y/100
 s=reset(int(440*scale),int(956*scale),spp,what=='plate')
+s.cycles.max_bounces=16; s.cycles.transmission_bounces=16   # light goes through plastic, water and plastic again
 D=14; zc=Z(150)
 c=cam((0,-D,zc),(0,0,zc),36*D/4.4,shift=(0,(Z(478)-zc)/4.4))
 
@@ -72,11 +73,22 @@ if what!='plate':
     # two pegs hold the plate up
     for dx in (-.42,.42): cyl('peg',(dx,.0,Z(py)-math.sqrt(R*R-dx*dx)-.045),.045,.5,steel,(math.pi/2,0,0),.012)
     # bottle
-    smoke=mat('smoke',(.022,.034,.040),rough=.16,coat=1); water=mat('water',(.018,.27,.86),rough=.14,coat=1)
-    b=water.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value=(.02,.30,1,1); b.inputs['Emission Strength'].default_value=.22
+    # clear plastic, and water you can see through. A lit card behind the bottle, which only the water sees, is what makes it glow the way a glass of water does by a window
+    plastic=mat('plastic',(.90,.96,1.0),rough=.04); tone(plastic,Transmission_Weight=1.0,IOR=1.18)
+    water=mat('water',(.90,.97,1.0),rough=.015); tone(water,Transmission_Weight=1.0,IOR=1.333)
     base=Z(SPOT['shelf1'])
     prof=[(.0001,0),(.30,0),(.335,.02),(.345,.06),(.345,.62),(.338,.72),(.318,.82),(.318,.92),(.340,1.02),(.345,1.12),(.345,1.52),(.325,1.66),(.265,1.78),(.225,1.84),(.225,1.90)]
-    bx=X(44); lathe('bottle',prof,water if FULL else smoke,(bx,0,base))
+    bx=X(44)
+    o=lathe('bottle',prof,plastic,(bx,0,base)); m=o.modifiers.new('s','SOLIDIFY'); m.thickness=.016; o.visible_shadow=False
+    if FULL:
+        o=lathe('water',[(max(.0001,a-.022),b+(.02 if b<.03 else 0)) for a,b in prof]+[(.0001,1.90)],water,(bx,0,base)); o.visible_shadow=False
+        # a few bubbles
+        air=mat('air',(1,1,1),rough=.02); tone(air,Transmission_Weight=1.0,IOR=.75)
+        for q in range(16):
+            a=random.uniform(-1.2,1.2); bpy.ops.mesh.primitive_uv_sphere_add(radius=random.uniform(.007,.016),segments=20,ring_count=12,location=(bx+.27*math.sin(a),-.27*math.cos(a),base+random.uniform(.1,1.6))); o=bpy.context.object; o.data.materials.append(air); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); o.visible_shadow=False
+        card=bpy.data.materials.new('card'); card.use_nodes=True; n=card.node_tree; n.nodes.clear(); e=n.nodes.new('ShaderNodeEmission'); ou=n.nodes.new('ShaderNodeOutputMaterial'); tc=n.nodes.new('ShaderNodeTexCoord'); sp=n.nodes.new('ShaderNodeSeparateXYZ'); cr=n.nodes.new('ShaderNodeValToRGB')
+        cr.color_ramp.elements[0].color=(.055,.20,.31,1); cr.color_ramp.elements[1].color=(.50,.72,.82,1); n.links.new(tc.outputs['Generated'],sp.inputs[0]); n.links.new(sp.outputs['Y'],cr.inputs[0]); nz=n.nodes.new('ShaderNodeTexVoronoi'); nz.feature='SMOOTH_F1'; nz.inputs['Scale'].default_value=7; nz.inputs['Smoothness'].default_value=.6; mr=n.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value=.1; mr.inputs[2].default_value=.75; mr.inputs[3].default_value=.72; mr.inputs[4].default_value=1.5; vm=n.nodes.new('ShaderNodeVectorMath'); vm.operation='SCALE'; n.links.new(tc.outputs['Object'],nz.inputs['Vector']); n.links.new(nz.outputs['Distance'],mr.inputs[0]); n.links.new(cr.outputs[0],vm.inputs[0]); n.links.new(mr.outputs[0],vm.inputs['Scale']); n.links.new(vm.outputs[0],e.inputs[0]); e.inputs[1].default_value=.85; n.links.new(e.outputs[0],ou.inputs[0])
+        bpy.ops.mesh.primitive_plane_add(size=1,location=(bx,.5,base+.95),rotation=(math.pi/2,0,0)); o=bpy.context.object; o.scale=(.95,2.0,1); o.data.materials.append(card); o.visible_camera=False; o.visible_diffuse=False; o.visible_glossy=False; o.visible_shadow=False
     cyl('collar',(bx,0,base+1.985),.245,.19,blue,bev=.03); 
     for i in range(36):
         a=2*math.pi*i/36; box('rib',(bx+.247*math.cos(a),.247*math.sin(a),base+1.975),(.012,.012,.13),blue,rot=(0,0,a))
@@ -143,5 +155,7 @@ if what!='plate':
     area((0,-2.8,Z(500)),(0,0,Z(660)),3.6,125,(.95,.98,1),sy=.6); area((0,-.1,Z(494)),(0,0,Z(690)),4.2,26,(.55,.80,1),sy=.12)
 if what=='plate':
     c.data.shift_x=0; W=2.9; c.location=(P0[0],-D,P0[2]); c.data.lens=36*D/W; c.data.shift_y=0; s.render.resolution_x=s.render.resolution_y=int(290*scale)
+if len(ARGS)>5:  # only a part: x0,y0,x1,y1 in points, for trying things out
+    a=[float(v) for v in ARGS[5].split(',')]; s.render.use_border=s.render.use_crop_to_border=True; s.render.border_min_x=a[0]/440; s.render.border_max_x=a[2]/440; s.render.border_min_y=1-a[3]/956; s.render.border_max_y=1-a[1]/956
 s.render.filepath=out; s.render.image_settings.file_format='PNG'; s.render.image_settings.color_mode='RGBA' if what=='plate' else 'RGB'
 bpy.ops.render.render(write_still=True)
