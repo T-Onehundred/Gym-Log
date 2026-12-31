@@ -1454,7 +1454,7 @@ button.wp:active{transform:scale(.94)}
 .prepList{margin:0 14px 10px;border-top:1px solid var(--line)}
 .prepList summary{font-size:.88rem}
 .prepList label{display:flex;align-items:center;gap:10px;flex:1;min-height:44px;cursor:pointer}
-.prepList input{flex:none;width:20px;height:20px;accent-color:var(--acc)}
+.prepList input{flex:none;width:24px;height:24px;accent-color:var(--acc)}
 .prepList li:has(input:checked) span,.mp-shop li:has(input:checked) span,.mp-shop li:has(input:checked) b{text-decoration:line-through;color:var(--mute)}
 .prepList li:has(input:checked) b{color:var(--mute)}
 .prepList .mp-ing li{padding:4px 0}
@@ -1853,7 +1853,7 @@ input,select,textarea{font-size:16px}
 .fp-demo{padding:14px 16px 6px;margin:0 0 20px}
 .fp-line,.fp-count,.fp-bar,.fp-top,.fp-top div,.fp-jump,.fp-tile{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .fp-line{margin-bottom:10px}
-.fp-line b,.mp-card .mp-lb{font:italic 800 1.45rem/1 var(--fh);text-transform:uppercase;letter-spacing:.01em;color:var(--acc)}
+.fp-line b,.mp-card .mp-lb{font:italic 800 1.45rem/1 var(--fh);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
 .fp-line span,.fp-top span{font-size:.75rem;font-weight:600;color:var(--mute)}
 .fp-line span{text-transform:uppercase;letter-spacing:.1em}
 .fp-foot{font-size:.75rem;line-height:1.4;color:var(--mute);text-align:center;margin:12px auto 0}
@@ -2601,7 +2601,7 @@ body:has(#v-meals:not(.hide) .nstick) #toast{margin-bottom:68px}
 .nwk span{position:relative;display:block;width:calc(100% - 4px);max-width:56px;aspect-ratio:1}
 .nwk img,.nwk svg{position:absolute;inset:0;width:100%;height:100%}
 .nwk .r{stroke:#46a8ff;stroke-width:17}
-.nwk .e img{opacity:.5}
+.nwk .e img{opacity:.5}.nwk .e b{color:#eef2f6}
 .nwk b{position:absolute;inset:0;display:grid;place-items:center;font:800 1.15rem/1 var(--fh);color:#10151b}
 .nwk small{font:600 .875rem/1 var(--f)}
 .nwk [aria-pressed=true]{color:#fff;background:rgba(59,161,255,.16);box-shadow:inset 0 0 0 1.5px rgba(90,180,255,.55)}
@@ -8287,7 +8287,7 @@ function renderMeals(){
 // Everything else the day adds up to. A plus sign marks a total that is missing a food's figure, so it reads as "at least".
 function dayMacros(items,data){
  const {sum,part}=FOOD.total(items),some=k=>items.some(x=>Number.isFinite(x[k])),cell=(k,n,goal)=>`<div><small>${n}</small><b>${some(k)?(k==="salt"?progressNum(sum[k]):kfmt(sum[k]))+" g"+(part[k]?"+":""):"–"}</b>${goal?`<small>of ${goal} g</small>`:""}</div>`;
- return `<div class="macs">${cell("carb","Carbs",data.carb)}${cell("fat","Fat",data.fat)}${cell("fib","Fibre")}${cell("sug","Sugars")}${cell("salt","Salt")}</div>${["carb","fat","fib","sug","salt"].some(k=>part[k]&&some(k))?'<p class="cap">+ means at least. Some foods here have no figure for it.</p>':""}`;
+ return `<div class="macs">${cell("carb","Carbs",data.carb)}${cell("fat","Fat",data.fat)}${cell("fib","Fibre")}${cell("sug","Sugars")}${cell("salt","Salt")}</div>${["carb","fat","fib","sug","salt"].some(k=>part[k]&&some(k))?'<p class="cap">+ means at least. Some foods here have no figure for it.</p>':items.length&&!["carb","fat","fib","sug","salt"].some(some)?'<p class="cap">These fill in when a food’s label gives them.</p>':""}`;
 }
 /* ----- The food list on this phone. It comes with the app, so it works with no signal. ----- */
 let FOODS=null,FIX=[],foodsAsked=null,FS=null;
@@ -8701,7 +8701,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=118,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=119,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -9220,7 +9220,7 @@ const macro=n=>Math.round(n[1])+" g protein · "+Math.round(n[2])+" g carbs · "
 const qty=g=>g>=1000?(Math.round(g/100)/10)+" kg":(Math.round(g*10)/10)+" g";
 const plateG=m=>Object.values(m.parts).reduce((a,b)=>a+b,0);
 const bigPortion=m=>plateG(m)>(m.type==="main"?900:500);
-const missingN=items=>{const out=new Set();items.forEach(m=>Object.keys(m.parts).forEach(k=>FD[k][1].forEach((v,i)=>{if(v===null)out.add(["kcal","protein","carbs","fat","fibre","sugars"][i]+" for "+FD[k][0].toLowerCase())})));return [...out]};
+const missingN=items=>{const by={};items.forEach(m=>Object.keys(m.parts).forEach(k=>FD[k][1].forEach((v,i)=>{if(v===null)(by[["kcal","protein","carbs","fat","fibre","sugars"][i]]??=new Set()).add(FD[k][0].toLowerCase())})));return Object.entries(by).map(([n,f])=>`No ${n} figure for ${[...f].join(" or ")}.`)};
 
 /* ----- dates and storage ----- */
 const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -9377,7 +9377,7 @@ function summaryHTML(){
  if(!missing.length){
   const n=dayN(form.week[st().day]);
   const repeat=numbers.some(([t,num])=>num<slots(c).filter(s=>s.type===t).length);
-  info=`<div class="fp-count"><strong>${form.likes.length} foods</strong><span>${num(n[0])} / ${num(c.target)} kcal · ${DAYS[st().day]}</span></div>${gapNotice(n,c.target)}${repeat?'<p class="mp-min">Some meals repeat because of your selections. Add more favourites for variety.</p>':""}`;
+  info=`<div class="fp-count"><strong>${form.likes.length} foods</strong><span>${DAYS[st().day]}’s sample: ${num(n[0])} of ${num(c.target)} kcal</span></div>${gapNotice(n,c.target)}${repeat?'<p class="mp-min">Some meals repeat because of your selections. Add more favourites for variety.</p>':""}`;
  }
  return heading("Check your choices","Your plan will use only these foods. Tap a section to change it.")+issues+info+
  `<div class="fp-review card">${B("fjump",`<span><b>Routine</b><small>${esc(describe(c))}${c.breakfast?" · breakfast":""}</small></span>${ic("right")}`,"fp-jump",'data-i="0"')}${lines}</div>
@@ -9568,7 +9568,7 @@ function dayView(){const s=st(),d=s.week[s.day];
  if(!d)return settingsHTML()+`<div class="mp-empty card"><h3>${DAYS[s.day]} is empty</h3><p class="mut">Generate it with the settings above, or fill every empty day at once.</p>${s.week.some(Boolean)?B("fill","Fill remaining days","btn"):""}</div>`;
  const n=dayN(d),miss=missingN(d.items);
  return settingsHTML()+`<div class="mp-dh"><div><h2>${DAYS[s.day]}</h2><p class="mut">${num(n[0])} of ${num(d.c.target)} kcal</p></div>${B("reroll",ic("swap")+"Shuffle","mp-sm",'aria-label="New menu for this day, keeping kept and logged meals"')}</div>`+
- gapNotice(n,d.c.target)+d.items.map((m,i)=>card(m,i,d,s.day)).join("")+totalBox(n,d.c.target)+(miss.length?`<p class="mp-min">Unavailable in CoFID: ${esc(miss.join("; "))}.</p>`:"")+
+ gapNotice(n,d.c.target)+d.items.map((m,i)=>card(m,i,d,s.day)).join("")+totalBox(n,d.c.target)+(miss.length?`<p class="mp-min">${esc(miss.join(" "))}</p>`:"")+
  `<div class="mp-tools">${B("coach",ic("chat")+"Ask coach","btn")}${B("shop",ic("cart")+"Shopping list","btn",'data-all="0"')}${s.week.filter(Boolean).length<7?B("fill","Fill remaining days","btn"):B("sub","Week overview","btn",'data-v="week"')}</div>`}
 function weekView(){const s=st(),ds=s.week.filter(Boolean);
  return `<div class="mp-dh"><div><h2>Your week</h2><p class="mut">${ds.length} of 7 days planned${ds.length<7?" · empty days aren't counted":""}</p></div></div>`+
@@ -12591,7 +12591,7 @@ function nSurf(h,y,v){const e=h.querySelector(".nsurf"),z=(472-y)/100,P=[[0,.31]
 function nProtTap(n,h){const u=n==="undo";if(u&&!protDay().adds.length){toast("Nothing to undo");return}const was=protDay().g;addProt(u?"undo":+n);nS[u?"clip":"pour"](.5);nBuzz(14);nLiqs.m.v+=u?3:-5;nShelfSay();const now=protDay().g,t=ST.pt||155;if(was<t&&now>=t)setTimeout(()=>{nS.clank(30,.7);toast(`That’s your ${t} g`);const r=h.getBoundingClientRect();nFX.puff(392*nK,Math.max(80,r.top+180*nK),26,{sp:1,c:nAccRGB(),s:420,r:2.4,g:700,k:1.2,d:.7,w:2.4})},500)}
 function nShelfSay(first){
  const q=i=>document.getElementById(i),h=document.querySelector(".nshelf");if(!h||!q("nWv"))return;const t=nDay(logDay()),{kc,kt}=t,left=kt-kc,big=kt?Math.abs(left):kc,was=nShelfSay.was,same=first&&was&&was.d===t.d&&was.kc!==kc&&!nCalm(),ring=h.querySelector(".r"),arc=v=>`${(nRing(v,kt)*100).toFixed(2)} 100`;
- nOdo(q("nWv"),kfmt(t.w));nOdo(q("nPv"),kfmt(t.p));q("nWg").textContent=t.wg?`of ${kfmt(t.wg)} ml`:t.now?"ml. Set a goal":"ml";q("nPg").textContent=`of ${t.pt} g protein`;if(q("nWu"))q("nWu").style.opacity=t.last?1:.4;if(q("nPu"))q("nPu").style.opacity=protDay().adds.length?1:.4;
+ nOdo(q("nWv"),kfmt(t.w));nOdo(q("nPv"),kfmt(t.p));q("nWg").textContent=t.wg?`of ${kfmt(t.wg)} ml`:t.now?"ml · Set a goal":"ml";q("nPg").textContent=`of ${t.pt} g protein`;if(q("nWu"))q("nWu").style.opacity=t.last?1:.4;if(q("nPu"))q("nPu").style.opacity=protDay().adds.length?1:.4;
  /* the big number. After a food goes on, it rolls from what it was, the ring runs on and the plate rocks on its pegs */
  if(same)nOdo(q("nF1"),kfmt(was.big));const say=()=>{nOdo(q("nF1"),kfmt(big));ring.style.strokeDasharray=arc(kc)};ring.style.strokeDasharray=arc(same?was.kc:kc);if(same){ring.getBoundingClientRect();requestAnimationFrame(say);const up=kc>was.kc?1:-1;h.querySelector(".nfp").animate([0,2.6,-1.9,1.1,-.5,0].map(r=>({transform:`rotate(${r*up}deg)`})),{duration:760,easing:"ease-out"})}else say();
  h.querySelector(".r").style.opacity=kc&&kt?1:0;q("nF0").textContent=kt&&kc?kfmt(kc)+" eaten":"";q("nF2").textContent=!kt?kc?"kcal eaten":"kcal so far":!kc&&t.now?"kcal to eat":left>=0?"kcal left":"kcal over";q("nfT").textContent=kt?kfmt(kt)+" KCAL":"SET A TARGET";
