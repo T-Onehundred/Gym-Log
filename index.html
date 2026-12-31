@@ -2592,8 +2592,10 @@ html:not(.nkey) #dock button:not(.picked):focus-visible{outline:none}
 #mealBody.nlog .toToday{display:flex;margin:-8px 0 0}
 #mealBody .mainFood{width:100%;height:58px}
 /* Add food stays under your thumb, wherever you are on the page */
-#mealBody .nstick{position:sticky;z-index:5;bottom:4px;margin:16px 0 8px;overflow:visible;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 0 #1b5da0,0 14px 26px 6px rgba(0,0,0,.75)!important}
-#mealBody .nstick::after{display:none}
+/* its own strip of page colour, so the food under it fades out instead of peeking round the edges */
+#mealBody .nstick{position:sticky;z-index:5;bottom:0;margin:16px calc(-1*var(--pad)) 0;padding:24px var(--pad) 4px;background:linear-gradient(rgba(16,18,20,0),#101214 30px);box-shadow:0 48px 0 #101214;pointer-events:none}
+#mealBody .nstick>.go{pointer-events:auto;overflow:visible;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 0 #1b5da0,0 14px 26px 6px rgba(0,0,0,.75)!important}
+#mealBody .nstick>.go::after{display:none}
 body:has(#v-meals:not(.hide) .nstick) #toast{margin-bottom:68px}
 /* seven small plates */
 .nwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:6px -4px 14px}
@@ -8701,7 +8703,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=119,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=120,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12579,7 +12581,7 @@ function nShelf(){
   ${past?"":`<div class="nbt" style="left:14px;width:200px;grid-template-columns:1fr 1fr 52px"><button type="button" class="nglass" data-ml="water" data-amount="500" aria-label="Add 500 ml">+500</button><button type="button" data-ml="waterCustom" id="nWo" aria-label="Other amount of water">Other</button><button type="button" class="nglass" id="nWu" data-ml="undoWater" aria-label="Undo last drink">${ic("undo")}</button></div>
   <div class="nbt" style="left:228px;width:198px;grid-template-columns:1fr 52px"><button type="button" class="nglass" data-np="40" aria-label="Add 40 g protein">+40 g</button><button type="button" class="nglass" id="nPu" data-np="undo" aria-label="Undo last protein">${ic("undo")}</button></div>`}
   ${MEALS.map(([k,n],i)=>`<button type="button" class="ntub" data-ntub="${k}" style="left:${nTUB[i]-51}px"><b style="rotate:${[-1.1,.8,-.6,1.2][i]}deg">${n}</b><span></span></button>`).join("")}</div>`;
- head.after(h);const add=document.createElement("button");add.type="button";add.className="mainFood nslab go nstick";add.dataset.ml="add";add.innerHTML="Add food";box.append(add);
+ head.after(h);const add=document.createElement("button");add.type="button";add.className="mainFood nslab go";add.dataset.ml="add";add.innerHTML="Add food";const stick=document.createElement("div");stick.className="nstick";stick.append(add);box.append(stick);
  h.addEventListener("click",e=>{const b=e.target.closest("[data-np]"),t=e.target.closest("[data-ntub]");if(b)nProtTap(b.dataset.np,h);
   if(t){const k=t.dataset.ntub,q=box.querySelector(`.ml-sec[data-m="${k}"]`);nS.clip();nBuzz(8);if(q){q.scrollIntoView({block:"start",behavior:nCalm()?"instant":"smooth"});q.classList.remove("nhi2");void q.offsetWidth;q.classList.add("nhi2")}else mealSheet(k)}});
  /* a tap adds, a hold asks how much */
