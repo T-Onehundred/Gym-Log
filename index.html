@@ -831,7 +831,7 @@ button.wp:active{transform:scale(.94)}
 #v-setup .sufoot{position:sticky;bottom:0;z-index:3;margin-inline:calc(-1*var(--pad));padding:14px var(--pad) calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(rgba(16,18,20,0),#101214 22px)}
 #v-setup .sufoot .sb{margin-top:10px}#v-setup .sufoot .err2:empty{display:none}
 /* empty History: the hanging tool and this month's calendar say it, so the generic block steps aside */
-#v-hist:has(>.nhang) #hList>.empty{display:none}
+#v-hist:has(>.nhang) #hList>.empty,#v-rev:has(>.nhang) #rList>.empty{display:none}
 .subar{height:6px;border-radius:3px;background:var(--s3);margin-bottom:24px;overflow:hidden}.subar i{display:block;height:100%;border-radius:3px;background:var(--acc);box-shadow:0 0 10px var(--glow);width:0;transition:width var(--t-med) var(--ease-out)}
 #v-setup h2{font-size:2.75rem}#v-setup .wrap{padding-bottom:40px}#v-setup h2+p{margin-top:8px}
 .opts{display:grid;gap:8px;margin-top:16px}
@@ -5587,7 +5587,7 @@ function swapsFor(plan){
 }
 function renderWho(){$("#whoList").innerHTML=PROFILES.map(q=>`<button class="day" data-pid="${esc(q.id)}"><span class="av">${portraitHTML(q,true)}</span><span><b>${esc(q.name)}</b><small>${esc(planLine(q))}</small></span><small class="ld">${q.pin?"PIN":""}</small></button>`).join("")||'<p class="mut">No one set up yet.</p>'}
 function pickProfile(id){const q=PROFILES.find(x=>x.id===id);if(!q)return;if(!q.pin){ls.set("gym.active",id);reloadProfile();return}
- sheet(`<h3>${esc(q.name)}'s PIN</h3><div class="sb"><input id="pinIn" class="inp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN"><button class="red" data-s="pin" data-id="${esc(id)}">Open</button></div><p class="mut sm" id="pinMsg" role="status"></p><div class="sb"><button data-s="close">Cancel</button></div>`);setTimeout(()=>{const i=$("#pinIn");if(i)i.focus()},60)}
+ sheet(`<h3>${esc(q.name)}'s PIN</h3><div class="sb"><input id="pinIn" class="inp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN" placeholder="4 digits"><button class="red" data-s="pin" data-id="${esc(id)}">Open</button></div><p class="mut sm" id="pinMsg" role="status"></p><div class="sb"><button data-s="close">Cancel</button></div>`);setTimeout(()=>{const i=$("#pinIn");if(i)i.focus()},60)}
 function meSheet(){const me=ME();if(!me)return;sheet(`<div class="member-sheet"><span class="av">${portraitHTML(me)}</span><h3>${esc(me.name)}</h3></div><p class="mut">${esc(planLine(me))} · protein target ${ST.pt||155} g</p><div class="mlist"><button id="editMe">${ic("camera")}Edit name and photo</button><button data-s="predo">${ic("file")}Redo my questions and rebuild my plan</button><button data-s="look">${ic("layers")}Display</button><button data-s="padd">${ic("plus")}Add a person</button><button data-s="pswitch">${ic("user")}Switch person</button><button class="danger" data-s="pdel">${ic("x")}Delete this profile</button></div><div class="sb"><button data-s="close">Close</button></div>`)}
 $("#sheetIn").addEventListener("click",e=>{if(e.target.closest("#editMe"))editIdentity()});
 // Profile portraits are separate from progress photos and never enter backup codes.
@@ -8648,7 +8648,7 @@ function setRing(root,pct,now){const c=root&&root.querySelector(".rp");if(!c)ret
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=v}))}
 /* Has a newer version gone out? BUILD goes up with the cache number in sw.js. Phones keep an app open in the background for days, so ask on every
    start and every time it comes back, and offer the update instead of waiting for it to be closed. */
-const BUILD=114,canUpdate=!inClaude&&location.protocol.startsWith("http");
+const BUILD=115,canUpdate=!inClaude&&location.protocol.startsWith("http");
 const fresh=(()=>{
  const pill=$("#newV");let last=0;
  const ask=()=>fetch("sw.js",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>+(/gym-log-v(\d+)/.exec(t)||[])[1]||0);
@@ -12503,7 +12503,7 @@ const nLine={
  settings:()=>{const m=ME();return [m?`${m.name}’s gym`:"Your gym","Change anything. It saves as you go."]},
  bests:()=>{const n=Object.keys(bests(S)).length;return n?[n+(n===1?" lift":" lifts"),"with a best. Beat one to move it up a metal."]:["No bests yet","Log a set with weight on it and your first one goes up."]},
  awards:()=>{const m=milestones(S),n=m.filter(b=>b.earned).length,q=m.filter(b=>!b.earned).sort((a,b)=>b.value/b.target-a.value/a.target)[0];return [n+" of "+m.length,q?q.value?`${medalTitle(q)} is closest, ${Math.floor(q.value/q.target*100)}% there.`:"Finish a workout to get started.":"Every one earned."]},
- rev:()=>RV.length?[RV.length+(RV.length===1?" review":" reviews"),"What went well and what to do next time."]:null};
+ rev:()=>{const n=RV.length+S.filter(s=>s.log&&s.log.length&&!RV.some(r=>r.sid===s.id)).slice(0,12).length;return n?[n+(n===1?" review":" reviews"),"What went well and what to do next time."]:["No reviews yet","Finish a workout and its review shows up here."]}};
 function nHang(v){
  const pane=document.getElementById("v-"+(v==="scans"?"photos":v));if(!pane)return;pane.querySelectorAll(":scope>.nhang").forEach(x=>x.remove());const f=nLine[v]?.();if(!f)return;
  const T=nToolOf(v),h=document.createElement("div");h.className="nhang";h.style.marginLeft=h.style.marginRight="0";h.innerHTML=`${nToolBack(T).slice(0,2).join("")}<i class="nbar" aria-hidden="true"></i><i class="nhkc"></i><p><b>${esc(f[0])}</b>${esc(f[1])}</p><button type="button" class="nsw" tabindex="-1" aria-hidden="true">${nToolFront(T)}</button>`;pane.prepend(h);const s=h.querySelector(".nsw");nSway("page",s,150,[h.querySelector(".nhks"),h.querySelector(".nhkb"),h.querySelector(".nhkc")]);s.addEventListener("click",()=>{nSway("page",s,Math.random()<.5?-160:160);nS.ring(3)})}

@@ -13,7 +13,7 @@ The screenshots are in `~/Gym-Log-compare/goal/`.
 - [~] partly done: reviewed and audited at 390 px, app-wide fixes applied, but the full critique, polish or the 430 px check is still owed.
 - [ ] not started.
 
-State after session 2, 31 Dec 2026, version 114: 26 items done, 9 partly done (only the sub-sheets named under each are unseen). Across 293 automated runs at 390 and 430 px: 0 console errors and 0 overflow.
+State after session 3, 31 Dec 2026, version 115: all 35 items done. Across 345 automated runs at 390 and 430 px: 0 console errors and 0 overflow.
 
 ## Screens
 
@@ -21,8 +21,8 @@ State after session 2, 31 Dec 2026, version 114: 26 items done, 9 partly done (o
   - Checked at 390 and 430: clean.
 - [x] 2. Set-up: Home Screen step and the 9 questions (v-setup)
   - Checked at 390 and 430: clean.
-- [~] 3. Who's lifting (v-who) and the PIN sheet
-  - Who's lifting seen at both widths. The PIN sheet is not seen (it needs a second profile with a PIN).
+- [x] 3. Who's lifting (v-who) and the PIN sheet
+  - Seen at both widths with a second, PIN-locked profile. The PIN box now says "4 digits" so it isn't an empty unlabelled box.
 - [x] 4. Today (v-home)
   - Checked at 390 and 430: clean.
 - [x] 5. Workout (v-work): warm-up, sets, rest
@@ -43,16 +43,16 @@ State after session 2, 31 Dec 2026, version 114: 26 items done, 9 partly done (o
   - Checked at 390 and 430: clean.
 - [x] 13. History (v-hist)
   - Checked at 390 and 430: clean.
-- [~] 14. Reviews (v-rev)
-  - The Reviews list (v-rev) is not reached by the harness. Its empty state is the generic block; same follow-up as History.
+- [x] 14. Reviews (v-rev)
+  - Seen with no reviews, with workout notes only, and with a saved review. Version 115: the hanging whistle header now shows in all three (it was missing when only workout notes existed), and the empty state uses it instead of a generic icon block.
 - [x] 15. Meals (v-meals)
   - Checked at 390 and 430: clean.
 - [x] 16. Cardio (v-cardio)
   - Checked at 390 and 430: clean.
 - [x] 17. Live cardio (v-clive)
   - Checked at 390 and 430: clean.
-- [~] 18. Cardio done (v-cdone)
-  - The cardio finish sheet ("That was 4 seconds") is seen. The full cardio-done view needs a session long enough to save.
+- [x] 18. Cardio done (v-cdone)
+  - The full Session complete view after a 20-minute treadmill run, top and bottom, at both widths: clean.
 - [x] 19. Photos and 360 scans (v-photos)
   - Checked at 390 and 430: clean.
 - [x] 20. Settings (v-settings)
@@ -64,26 +64,26 @@ State after session 2, 31 Dec 2026, version 114: 26 items done, 9 partly done (o
 
 ## Sheets and pop-ups
 
-- [~] 23. Workout sheets: unfinished workout, no sets logged, discard, swap exercise, which week, short on time, session already open, still going
-  - Seen: short on time, nothing logged, finish with 1 of 22 sets, swap. Not seen: unfinished workout, discard confirm, which week, session already open, still going.
-- [~] 24. Saving sheets: workout not saved yet, workout saved, food not saved
-  - Seen: workout not saved, food not saved. Not seen: workout saved (it needs stale data).
+- [x] 23. Workout sheets: unfinished workout, no sets logged, discard, swap exercise, which week, short on time, session already open, still going
+  - All seen at both widths, plus the Resume card on Today: clean.
+- [x] 24. Saving sheets: workout not saved yet, workout saved, food not saved
+  - All seen; "Workout saved" from a workout left open for 9 hours: clean.
 - [x] 25. Plate calculator
   - Checked at 390 and 430: clean.
 - [x] 26. Rest timer
   - Checked at 390 and 430: clean.
 - [x] 27. Backup code and Restore a backup
   - Checked at 390 and 430: clean.
-- [~] 28. Profile sheets: edit profile, delete profile, PIN
-  - Seen: edit profile, the profile sheet with Delete this profile. Not seen: the delete confirm and the PIN sheet.
-- [~] 29. Food sheets: add food, change this food, save to use again, protein target, calorie target
-  - Seen: add food, change this food, protein target, calorie target. Not seen: save to use again (it needs a logged meal).
+- [x] 28. Profile sheets: edit profile, delete profile, PIN
+  - All seen, including the delete confirm (Back up first, Keep profile as the main button) and the PIN sheet.
+- [x] 29. Food sheets: add food, change this food, save to use again, protein target, calorie target
+  - All seen; save to use again from a logged breakfast: clean.
 - [x] 30. Body weight
   - Checked at 390 and 430: clean.
-- [~] 31. Cardio sheets: cardio week, goals, heart rate zones, live heart rate, import from a watch, check and save
-  - Seen: cardio week, goals, goal picker, live heart rate, import, the finish sheet. Not seen: check and save.
-- [~] 32. Settings sheets: health and devices, Garmin, Apple Watch, report an issue, credits and licences
-  - Seen: health and devices, report an issue, credits. Not seen: the Garmin and Apple Watch sheets.
+- [x] 31. Cardio sheets: cardio week, goals, heart rate zones, live heart rate, import from a watch, check and save
+  - All seen; check and save top and bottom: clean.
+- [x] 32. Settings sheets: health and devices, Garmin, Apple Watch, report an issue, credits and licences
+  - All seen; Garmin top and bottom, Apple Watch: clean. The Apple Watch sheet carries the same iPhone-app claim as Health and devices (left for the owner).
 - [x] 33. Home Screen sheets and the "Keep your log safe" nag
   - Checked at 390 and 430: clean.
 - [x] 34. Toasts and the "New version ready" banner
@@ -92,7 +92,7 @@ State after session 2, 31 Dec 2026, version 114: 26 items done, 9 partly done (o
 ## Empty states
 
 - [x] 35. A brand-new person's Today, Progress, History, Reviews, Bests, Awards, Meals, Cardio and Photos
-  - Checked at 390 and 430: clean.
+  - Checked at 390 and 430. History (version 114) and Reviews (version 115) now use the hanging tool like the rest.
 
 ## Final passes
 
@@ -111,3 +111,5 @@ State after session 2, 31 Dec 2026, version 114: 26 items done, 9 partly done (o
 - Empty History now uses the hanging History tool and this month's calendar, like every other tool page, instead of a generic icon block.
 - Item 9 is the Display settings screen (v-look), not an exercise look-up. It is renamed.
 - Fixed in version 114: the empty History state.
+- Fixed in version 115: the Reviews header (it now counts saved reviews and workout notes, and shows when empty), and a "4 digits" hint in the PIN box.
+- The swipeable row of exercise cards on Today cuts the second card at the screen edge on purpose, to show it scrolls. Left as is.
